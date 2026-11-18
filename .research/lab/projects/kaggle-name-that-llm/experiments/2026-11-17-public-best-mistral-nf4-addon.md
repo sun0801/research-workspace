@@ -3,7 +3,7 @@ date: 2026-11-17
 project: kaggle-name-that-llm
 type: experiment-log
 spec: ../specs/2026-11-17-mistral-nf4-publicbest-addon-spec.md
-status: runtime-gate-passed-awaiting-public-baseline
+status: submitted-pending
 ---
 
 # NF4 Mistral add-on to Public `.626`
@@ -48,3 +48,10 @@ Resume with the next scheduled Kaggle session poll. If the pilot passes, record 
 - Downloaded `mistral-nf4-runtime.json` and `submission.parquet`. The preview artifact has 3 rows, columns `id, model`, exact local `test.csv` ID order, no nulls or duplicate IDs, and all predictions in the 18-label training domain. Predictions: `claude-opus-4-8`, `gpt-5.6-sol`, `gemini-3.1-pro-preview`.
 - No competition submission was made. Under the 2026-11-16 policy, first submit the license-audited `.684` public Notebook baseline; then add this passing NF4 Mistral branch to that new baseline for its LB check. At the latest CLI read, the five newest submissions were all dated 2026-11-17 UTC, so the UTC-day allowance had not reset at 00:14 JST. Report before the `.684` submission.
 - Current quota at 00:00 JST: 27.36 GPU hours remaining of 30; refresh `2026-11-21 09:00 JST`.
+
+## 2026-11-18 17:32 JST — `.626` + Mistral NF4 competition submission
+
+- The `.626` base and Mistral NF4 branch were submitted as private kernel v2 `suntree0801/name-that-llm-private-publicbest-mistral-nf4`, ref `58501877`. Immediately before submit, rate guard passed (5-hour 99%, weekly 54%), quota was 27.12h/30h, and two earlier submissions that day left three available slots. The private session status remained `COMPLETE`.
+- Official Kaggle model metadata for exact source `mistral-ai/mistral/PyTorch/7b-v0.1-hf/1` states Apache 2.0. The existing primary Mistral adapter/head bundle is in the private CC BY-SA 4.0 blend asset dataset; the private bitsandbytes wheel dataset includes its MIT `LICENSE` and provenance. The parent baseline code and other attached model/data sources were already license-audited; no OQ1/OQ4 or unknown-license member is attached.
+- Existing 64-row five-fold T4 pilot: 251.4 s total; peak reserved 2,064 MiB (GPU0) and 2,434 MiB (GPU1); per-GPU 10% reserve passed. The projected 4,000-row Mistral inference is 5,721.7 s, with the 1.25× margin the complete path projects to 2.995 h, below the internal 8 h limit. These are pilot-based projections, not measured hidden-test runtime. The three-row preview artifact passed schema, ID order, null/duplicate, and label checks.
+- Immediate authenticated submission-list read showed `PENDING`, with public/private score fields blank and two daily slots remaining. Wait at the standard 30-minute status cadence; record only changes and do not duplicate this submission.
