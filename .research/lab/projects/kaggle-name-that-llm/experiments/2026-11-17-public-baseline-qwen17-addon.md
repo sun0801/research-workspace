@@ -2,7 +2,7 @@
 date: 2026-11-17
 project: kaggle-name-that-llm
 type: experiment-log
-status: .626-rebased-private-preview-complete-hidden-runtime-unverified
+status: .626-rebased-submitted-pending
 ---
 
 # Qwen17 add-on to the Public `.620` blend: private preview runtime
@@ -40,3 +40,10 @@ Keep the candidate pending one Public LB comparison against current best ref `58
 ## 2026-11-18 02:27 JST — private preview complete
 
 - Authenticated `kaggle kernels status suntree0801/name-that-llm-private-olmo-qwen17-add-on` changed to `COMPLETE`. Recovered output with `kaggle kernels output`; the session log ends at about 716 seconds. The downloaded `submission.parquet` has 3 rows, columns `id, model`, no nulls or duplicate IDs, and labels within the 18-class domain. This remains a public-format preview: the log reports `test (3, 2)` and does not verify the hidden full-test runtime. No competition submission or duplicate push was made.
+
+## 2026-11-18 17:23 JST — `.626` + Qwen17 competition submission
+
+- Pre-submit gates: current Public best parent `.626` (ref `58456880`); fixed Qwen17 log-probability weight `.25`; no tuning. Prior primary OOF screen was a small negative delta (`−.001491`, paired prompt-bootstrap 95% CI `[−.009310,+.006296]`), so it is not a clear rejection and the Public LB comparison is informative. Private T4 preview completed and validated 3-row schema/IDs/labels; a 64-row pilot and 1.25× projection feed the candidate's 8-hour internal gate. This is a projection, not a measured hidden full-run runtime.
+- License audit for the exact private Notebook inputs: source baseline Notebook code Apache-2.0; `ntl-handwriting-blend`, private OLMo adapter assets, and private blend assets list CC BY-SA 4.0; Qwen3-14B, Qwen2.5-14B, Qwen3-1.7B, and OLMo-2 model sources have explicit Apache-2.0 metadata. The private bitsandbytes dataset metadata field is `Other`, but its official file listing includes the pinned `0.50.2` wheel, `LICENSE`, provenance README, and checksum; the wheel package metadata explicitly declares MIT and the saved integrity check passed. No OQ1/OQ4 or unlicensed component is attached to this candidate.
+- Immediately before submission: rate guard passed (5-hour 99%, weekly 54%); Kaggle GPU quota was 27.12h/30h; submission history showed one submission that day (`58492917`) and four slots remaining. Private kernel v1 `suntree0801/name-that-llm-private-olmo-qwen17-add-on`, T4/GPU enabled, Internet disabled.
+- Submitted with `kaggle competitions submit name-that-llm --file submission.parquet --kernel suntree0801/name-that-llm-private-olmo-qwen17-add-on --version 1`; accepted as ref `58501557`. Immediate authenticated submission-list read showed `PENDING`, score fields blank, and three daily slots remaining. Do not repeat or alter the candidate while scoring; resume with the 30-minute status cadence and record only a state change.
