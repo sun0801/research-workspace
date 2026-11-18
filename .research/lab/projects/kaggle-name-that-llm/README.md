@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: Current bestはPublic`.626`；`.684` ref `58492917`、Qwen17 ref `58501557`、Mistral NF4 ref `58501877`が採点中。Qwen3-14B fold0 stage1 step300。
+summary: Current bestはPublic`.626`；`.684` ref `58492917`、Qwen17 ref `58501557`、Mistral NF4 ref `58501877`が採点中。Qwen3-14B fold0 stage1 step700。
 created: 2026-11-02
 last_updated: 2026-11-18
 ---
@@ -31,7 +31,8 @@ last_updated: 2026-11-18
 - `.684`+Mistral NF4単独のprivate T4 preview v2はcanonical slug `suntree0801/name-that-llm-ntl684-mistral-nf4-add-on`で`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
 - `.684`+OLMo2単独のprivate T4 preview v1 `suntree0801/name-that-llm-ntl684-olmo2-add-on`は`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
 - `.684`+Qwen17単独のprivate T4 preview v1 `suntree0801/name-that-llm-ntl684-qwen17-add-on`は`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
-- 11/18承認specのQwen3-14B自前adapterはloaderの`no_final_norm`を合わせたGPU1 pilot pass。fold0 stage1はHost142上の既知PIDで継続中、最新checkpoint step300。step間の実測所要時間は未取得なのでpilotベースの15%込み約98h見積もりを据え置く。全件fit前に報告する条件に合わせ、runnerは報告済み時のみ`--long-fit-reported`でfull-fitへ進めるよう修正（実行中fold0には影響なし）。誤設定run step56は別archiveに保全。OQ4 weights/data不使用。`.70` Notebookはcode license欄がなく、依存assetにもUnknown/Other未確認があるため提出元として保留。[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
+- 11/18承認specのQwen3-14B自前adapterはloaderの`no_final_norm`を合わせたGPU1 pilot pass。fold0 stage1はHost142上の既知PIDで継続中、最新checkpoint step700。step300→700の平均からの15%込み仮見積もりは約104.6h（72h超）。fold0完了後に再見積もりし、全件fit前に報告する。runnerは報告済み時だけ`--long-fit-reported`でfull-fitへ進める。誤設定run step56は別archiveに保全。OQ4 weights/data不使用。`.70` Notebookはcode license欄がなく、依存assetにもUnknown/Other未確認があるため提出元として保留。[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
+- 既存Qwen17+Mistral固定複合のprimary OOF screen（旧`.586408` parent）はBA`.595324`、paired-prompt CIが0をまたぎ、Mistral単独より低かったため複合LB候補には進めない。現`.626` parentのmerged OOFは未保有で、LB確認は提出済み単独候補の結果を待つ。[screen log](experiments/2026-11-18-publicbest-qwen17-mistral-composition-screen.md)
 - 次にすること: fold0 Qwen3-14Bを継続し、BA gateを確認。`<.58`なら報告して止める。`>=.58`なら新しい実測から全件fit時間を再見積もり、72h超なら開始前に再報告してrunnerの`--long-fit-reported`で進む。ref `58492917`は30分間隔でscore/runtimeを回収するが、`.684` stackのactive token-attention部品のlicenseが未確認なので、派生提出には使わない。Qwen add-onはlicense確認済みの`.626` parentを使う。[Qwen spec/log](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [`.684` license audit](experiments/2026-11-17-public-684-system-private-runtime.md)
 
 ## 記録方針
