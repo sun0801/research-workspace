@@ -55,3 +55,8 @@ Resume with the next scheduled Kaggle session poll. If the pilot passes, record 
 - Official Kaggle model metadata for exact source `mistral-ai/mistral/PyTorch/7b-v0.1-hf/1` states Apache 2.0. The existing primary Mistral adapter/head bundle is in the private CC BY-SA 4.0 blend asset dataset; the private bitsandbytes wheel dataset includes its MIT `LICENSE` and provenance. The parent baseline code and other attached model/data sources were already license-audited; no OQ1/OQ4 or unknown-license member is attached.
 - Existing 64-row five-fold T4 pilot: 251.4 s total; peak reserved 2,064 MiB (GPU0) and 2,434 MiB (GPU1); per-GPU 10% reserve passed. The projected 4,000-row Mistral inference is 5,721.7 s, with the 1.25× margin the complete path projects to 2.995 h, below the internal 8 h limit. These are pilot-based projections, not measured hidden-test runtime. The three-row preview artifact passed schema, ID order, null/duplicate, and label checks.
 - Immediate authenticated submission-list read showed `PENDING`, with public/private score fields blank and two daily slots remaining. Wait at the standard 30-minute status cadence; record only changes and do not duplicate this submission.
+
+
+## 2026-11-18 21:08 JST — Public LB result recovered
+
+- Authenticated submission listing changed ref `58501877` to `COMPLETE`, Public score `.629`. Against the license-cleared parent `.626` (ref `58456880`), delta is `+.003`, below the `.005` adoption threshold; keep as a measured candidate but do not adopt. CLI exposed no private score or full hidden runtime.
