@@ -69,3 +69,11 @@ At 14:19 JST, the private kernel reached `COMPLETE`. Its output parquet has 3 ro
 The unchanged `.684` baseline remains submission ref `58492917`, accepted at 12:30:59 JST and last observed `PENDING` at 14:05 JST; do not duplicate it. Select a scored add-on only after its baseline score/runtime is available.
 
 The CPU pairing probe took `1.238 s` on 2,699 rows; scaling by row count estimates about `1.83 s` for 4,000 rows (arithmetic corrected on 2026-11-18). This covers only the TF-IDF pair postprocess and does not establish Kaggle T4 runtime for the full Notebook.
+
+## 2026-11-18 — TF-IDF source attribution and private preview v2
+
+Added source attribution and the Kaggle public-submission permission basis to the candidate's existing Markdown cell; prediction composition and pairer code were unchanged. Pushed private version 2. Remote readback confirms private, GPU enabled, Internet disabled, NvidiaTeslaT4, and the attribution text present.
+
+The version 2 session reached `COMPLETE`. Its `submission.parquet` contains 3 rows with `id,model`, no nulls, unique IDs, and only the valid preview label; it matches the version 1 preview exactly. `submission.mode.json` reports `exact_public_format_preview`, `model_weights_loaded=false`, and `hidden_runtime_verified=false`; the session log explicitly says the hidden pair postprocess was skipped. The approximately 22-second session is only the three-row format preview, not a full T4 runtime result. The separate CPU probe remains an estimate for the pair postprocess only.
+
+Baseline submission ref `58492917` was still `PENDING` at 15:01 JST. No competition submission was made for this candidate. Keep the candidate behind the baseline score/runtime and parent-inclusive resource gate; full hidden inference, pairer execution, and runtime remain unverified.
