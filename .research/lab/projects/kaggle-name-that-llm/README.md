@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: Current bestはPublic`.626`；`.684`基準ref `58492917`採点中。Qwen3-14B自前adapterのHost142 GPU1 pilotはpass、fold0 OOF前（保守的所要予測約207h）。
+summary: Current bestはPublic`.626`；`.684`基準ref `58492917`採点中。Qwen3-14B自前adapterはloader互換pilot pass、fold0 OOFを再実行予定（保守的約209h）。
 created: 2026-11-02
 last_updated: 2026-11-18
 ---
@@ -31,7 +31,7 @@ last_updated: 2026-11-18
 - `.684`+Mistral NF4単独のprivate T4 preview v2はcanonical slug `suntree0801/name-that-llm-ntl684-mistral-nf4-add-on`で`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
 - `.684`+OLMo2単独のprivate T4 preview v1 `suntree0801/name-that-llm-ntl684-olmo2-add-on`は`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
 - `.684`+Qwen17単独のprivate T4 preview v1 `suntree0801/name-that-llm-ntl684-qwen17-add-on`は`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
-- 11/18承認specに基づくQwen3-14B自前adapterはHost142 GPU1 pilot pass（447 tokens、finite logits/loss/gradients、reserve pass）。fold0 OOF前。全件fitの保守的予測は約207hで72h超のため、全件fit前に報告する。OQ4のweights/dataは不使用。候補`.70` Notebookは多数の依存部品のlicense auditが未完了で、提出には使わない。[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [実験ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)
+- 11/18承認specのQwen3-14B自前adapterはloaderの`no_final_norm`を合わせたGPU1 pilot pass（447 tokens、finite logits/loss/gradients、reserve pass）。fold0 stage1は誤設定でstep56 checkpoint stopし、別archiveに保全。正条件のfold0未再開。保守的予測はfold0約208.5h/全件fit約209.1hで72h超。OQ4 weights/data不使用。`.70` Notebookはcode license欄がなく、依存assetにもUnknown/Other未確認があるため提出元として保留。[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
 - 次にすること: baseline ref `58492917`を30分間隔で確認し、Public scoreとhidden runtimeを回収する。完了後、実測parent時間込み8時間gateを通るadd-onをLB比較する。候補優先は`.684`+OLMo2+Mistral NF4（旧`.586` OOF fixed screen delta`+.016316`、k=2補助screenでもdelta`+.017093`/1000 draw中851 positive。新parent上では未確認）、Mistral NF4単独、OLMo2単独、Qwen17。続けてTF-IDF pair後処理を旧OOFでscreen（k=2 delta`+.0046`、pair precision/recall`.972/.956`）。[k=2詳細](experiments/2026-11-18-publicbest-olmo-mistral-addon-screen.md)
 
 ## 記録方針
