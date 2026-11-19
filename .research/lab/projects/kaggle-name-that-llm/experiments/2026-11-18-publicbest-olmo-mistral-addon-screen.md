@@ -77,3 +77,7 @@ Added source attribution and the Kaggle public-submission permission basis to th
 The version 2 session reached `COMPLETE`. Its `submission.parquet` contains 3 rows with `id,model`, no nulls, unique IDs, and only the valid preview label; it matches the version 1 preview exactly. `submission.mode.json` reports `exact_public_format_preview`, `model_weights_loaded=false`, and `hidden_runtime_verified=false`; the session log explicitly says the hidden pair postprocess was skipped. The approximately 22-second session is only the three-row format preview, not a full T4 runtime result. The separate CPU probe remains an estimate for the pair postprocess only.
 
 Baseline submission ref `58492917` was still `PENDING` at 15:01 JST. No competition submission was made for this candidate. Keep the candidate behind the baseline score/runtime and parent-inclusive resource gate; full hidden inference, pairer execution, and runtime remain unverified.
+
+## 2026-11-18 16:37 JST — current-best OOF availability check
+
+Read-only inventory of local `artifacts/` found OLMo2 component OOF (`gpu18-olmo2-1124-7b-4bit-openpool-v15/primary/oof-all.parquet`) but no merged OOF predictions for the current Public`.626` baseline. The existing k=2 and TF-IDF pair screens therefore remain evidence only on the older`.586408` base; no valid current-best CPU rescreen can be run from the available aligned artifacts.
