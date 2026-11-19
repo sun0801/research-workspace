@@ -64,3 +64,8 @@ Further source tracing found `W['tokattn_deb'] = 0.185` in the ensemble and `TOK
 ### 2026-11-18 21:08 JST — baseline submission result and license eligibility
 
 - Authenticated submission listing changed ref `58492917` to `COMPLETE`, Public score `.676`. This is the highest score observed so far, but the active token-attention DeBERTa head/base path still has no explicit license evidence (see the 18:01 audit above). Do not reuse this Notebook or its active unverified component in future submissions or derivatives; the license-cleared comparison parent remains `.626`. CLI exposed no private score or full hidden runtime.
+
+### 2026-11-19 — license-policy supersession
+
+- The user-approved [license-scope revision](../specs/2026-11-06-gpu-autonomous-first-place-spec.md) identifies `lbjyang/ntl-684-ozertuu-mirror` v4 as an allowed `.676` submission base and confirms the licenses of active weights/data as MIT, Apache, CC BY, and CC BY-SA. Public competition Notebook code is also usable under Rules 3.6.b despite an empty code-license field. This supersedes the 11/18 code/asset-license hold for the v4 source used by ref `58492917`.
+- Ref `58492917` completed at Public`.676`; the exact v4 source match is recorded in the 11/17 audit. The hidden full-run duration remains unavailable from the submission CLI, so any add-on must still pass the parent-inclusive runtime gate. This correction does not permit OQ4 or any other active `Other`/blank or `Unknown` weight/data.
