@@ -3,7 +3,7 @@ project: kaggle-name-that-llm
 status: active
 summary: Raw最高Public`.676`（ref `58492917`）はactive部品のlicense未確認で再利用不可。license-clear基準`.626`、Mistral NF4は`.629`で不採用。Qwen fold0継続中。
 created: 2026-11-02
-last_updated: 2026-11-18
+last_updated: 2026-11-19
 ---
 
 # Kaggle — Name That LLM
@@ -31,7 +31,7 @@ last_updated: 2026-11-18
 - `.684`+Mistral NF4単独のprivate T4 preview v2はcanonical slug `suntree0801/name-that-llm-ntl684-mistral-nf4-add-on`で`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
 - `.684`+OLMo2単独のprivate T4 preview v1 `suntree0801/name-that-llm-ntl684-olmo2-add-on`は`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
 - `.684`+Qwen17単独のprivate T4 preview v1 `suntree0801/name-that-llm-ntl684-qwen17-add-on`は`COMPLETE`。artifactは基準previewと一致したが3行fixtureでweights未読込、hidden runtimeは未確認。[runtime log](experiments/2026-11-17-public-684-system-private-runtime.md)
-- 11/18承認specのQwen3-14B自前adapterはloaderの`no_final_norm`を合わせたGPU1 pilot pass。fold0 stage1はHost142上の既知PIDで継続中、最新checkpoint step1275。直近step1125→1275の15%込み仮見積もりは約91.8h（72h超）。fold0完了後に再見積もりし、全件fit前に報告する。runnerは報告済み時だけ`--long-fit-reported`でfull-fitへ進める。誤設定run step56は別archiveに保全。OQ4 weights/data不使用。`.70` Notebookはcode license欄がなく、依存assetにもUnknown/Other未確認があるため提出元として保留。[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
+- 11/18承認specのQwen3-14B自前adapterはloaderの`no_final_norm`を合わせたGPU1 pilot pass。fold0 stage1はHost142上の既知PIDで継続中、最新checkpoint step7500。直近step7375→7500の15%込み全件fit仮見積もりは約110.1h（72h超）。fold0完了後に再見積もりし、全件fit前に報告する。runnerは報告済み時だけ`--long-fit-reported`でfull-fitへ進み、final metadataにOpen Pool v15/official-trainのsource ID・version・licenseを記録、package helperでsource provenanceとpooling/LoRA構成を照合する。誤設定run step56は別archiveに保全。OQ4 weights/data不使用。`.70` Notebookはcode license欄がなく、依存assetにもUnknown/Other未確認があるため提出元として保留。[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
 - 既存Qwen17+Mistral固定複合のprimary OOF screen（旧`.586408` parent）はBA`.595324`、paired-prompt CIが0をまたぎ、Mistral単独より低かったため複合LB候補には進めない。現`.626` parentのmerged OOFは未保有で、LB確認は提出済み単独候補の結果を待つ。[screen log](experiments/2026-11-18-publicbest-qwen17-mistral-composition-screen.md)
 - 次にすること: fold0 Qwen3-14Bを継続し、BA gateを確認。`<.58`なら報告して停止。`>=.58`なら最新実測から全件fitを再見積もりし、72h超なら開始前に報告する。`.70` Notebookはcode licenseと依存部品のclearanceが未完了のため提出元にせず、構成変更前に方針を報告する。次のlicense-clear LB比較候補は`.626` parentへの自前Q14固定追加。[Qwen spec/log](specs/2026-11-18-qwen3-14b-own-adapter-spec.md) · [`.684` license audit](experiments/2026-11-17-public-684-system-private-runtime.md)
 

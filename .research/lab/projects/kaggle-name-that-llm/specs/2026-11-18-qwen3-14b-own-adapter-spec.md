@@ -3,7 +3,7 @@ date: 2026-11-18
 project: kaggle-name-that-llm
 status: approved
 approval_basis: user-request-2026-11-18（自前学習のspec案を作成してCodexへ渡すよう依頼）
-execution_status: not-started
+execution_status: fold0-running
 tags: [spec, experiment, gpu, qwen3-14b, lora, open-pool, license-clean]
 ---
 
