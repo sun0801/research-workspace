@@ -35,6 +35,8 @@ status: in-progress
 - Kaggle's [Notebook documentation](https://www.kaggle.com/docs/notebooks) explains that public Notebooks can be forked, and [Terms of Use §9](https://www.kaggle.com/terms) grants service-scoped rights to use public submissions through Kaggle functionality. Neither source assigns this exact Notebook an explicit Apache-2.0 code license. Under the project's explicit-component-license rule, these platform permissions do not substantiate the earlier Apache-2.0 claim.
 - Correction: the `.620` result and its `.626` derivative remain valid historical LB observations, but their Notebook code is not cleared for new submissions. The earlier Apache-2.0 assumption is unsupported and superseded for reuse decisions. Any later submission using this lineage requires an explicit author license or a separately approved clean-room implementation plan.
 
+- 2026-11-19 21:08 JST policy supersession: the user-approved [license-scope revision](../specs/2026-11-06-gpu-autonomous-first-place-spec.md) now permits code publicly posted for this competition, including a public fork/mirror, under Rules 3.6.b even when Kaggle metadata has no code-license field. The prior code-license-only hold on `.620`/`.626` is lifted; retain the source URL/version and Rules 3.6.b basis. This does not clear external weights/data: audit the active prediction path and exclude `Other` with blank description and `Unknown` assets. The `.626` parent is eligible for the approved add-on comparison after that asset check.
+
 ## 2026-11-17 実行
 
 - 00:36 JST: ユーザー指定の`kaggle quota`でGPU残量29.79h/30h、refresh 2026-11-21 09:00 JSTを確認。`codex_rate_limit.py --guard 15`は5h 100%・weekly 74%。
