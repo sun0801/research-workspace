@@ -2,7 +2,7 @@
 date: 2026-11-19
 project: kaggle-name-that-llm
 type: experiment-log
-status: submission-pending-score
+status: adopted-public-best
 parent: lbjyang/ntl-684-ozertuu-mirror-v4
 component: kozykappa/name-that-llm-matched-prompt-reranking-v3
 tags: [matched-prompt, reranking, cpu-screen, private-notebook, public-lb]
@@ -37,8 +37,9 @@ tags: [matched-prompt, reranking, cpu-screen, private-notebook, public-lb]
 ## Submission
 
 - Submitted private kernel v1 with the `submission.parquet` output at about 2026-11-19 23:56 JST using `kaggle competitions submit name-that-llm --kernel suntree0801/name-that-llm-676-matched-prompt-rerank --version 1 --file submission.parquet`. Kaggle returned ref `58565764` and four submissions remaining today.
-- Public score and hidden runtime have not been returned yet. Treat ref `58565764` as pending; do not infer a score from the 3-row preview. Recover the result at the next scheduled 30-minute check.
+- 2026-11-20 08:28 JST: ref `58565764` became `COMPLETE`, Public score `.682`, Private score blank. This is `.006` above the `.676` hand-best parent and clears the fixed `.005` adoption threshold, so v1 is the new hand-best baseline. The latest official leaderboard read was at 2026-11-19 23:45 JST: top `.776`; this candidate remains `.094` below it, so the goal is not achieved.
+- `kaggle kernels status` reports `KernelWorkerStatus.COMPLETE`. However, `kaggle kernels output` and `kaggle kernels logs .../1` return the interactive three-row preview: `submission.mode.json` says `model_weights_loaded=false` and `hidden_runtime_verified=false`, and the preview log ends around 24 seconds. The competition submission record exposes score/status but no runtime. Treat the `.682` score as the completed hidden-scoring result, but do not report the preview duration as hidden inference runtime; exact hidden runtime is unavailable from the current CLI output.
 
 ## Next
 
-Poll submission ref `58565764` after the scheduled interval. Record the hidden runtime, output mode and Public score; compare against `.676` and the current `.776` leader using the fixed `.005` noise threshold. Do not tune the reranker on LB.
+Use fixed v1 as the current hand-best parent for later pre-approved add-on checks; do not tune the reranker on LB. If Kaggle exposes the submission-run runtime through another result endpoint, record it separately from the preview log. Continue toward the official top `.776`.
