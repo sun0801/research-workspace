@@ -1,0 +1,38 @@
+{
+ "started": "2026-11-18T16:53:51",
+ "host": "142-X10DAi",
+ "gpu": "NVIDIA RTX A4000",
+ "torch": "2.10.0+cu128",
+ "argv": [
+  "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/t1.py",
+  "--split",
+  "S1",
+  "--out",
+  "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/data/t1_S1"
+ ],
+ "split": "S1",
+ "videos": 100,
+ "pairs_per_video": 12,
+ "methods": [
+  "identity",
+  "softmax",
+  "argmax",
+  "base1_bilinear",
+  "base1_nearest",
+  "base3_bilinear",
+  "base3_nearest",
+  "base5_bilinear",
+  "base5_nearest",
+  "base9_bilinear",
+  "base9_nearest",
+  "base15_bilinear",
+  "base15_nearest",
+  "base64_bilinear",
+  "base64_nearest",
+  "raft",
+  "dis"
+ ],
+ "finished": "2026-11-18T17:24:53",
+ "rows": 2900,
+ "seconds": 1857.3
+}

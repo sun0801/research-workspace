@@ -1,0 +1,14 @@
+{
+ "started": "2026-11-18T16:56:45",
+ "host": "142-X10DAi",
+ "gpu": "NVIDIA RTX A4000",
+ "torch": "2.10.0+cu128",
+ "argv": [
+  "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/t2.py"
+ ],
+ "samples": 200,
+ "finished": "2026-11-18T17:05:41",
+ "rows": 3755,
+ "skipped": 1245,
+ "seconds": 532.6
+}

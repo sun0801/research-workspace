@@ -1,9 +1,9 @@
 ---
 project: sam2-mamba-motion-tracking
 status: active
-summary: 11/17：位置合わせ付きの対応付けのspecを作成（draft、レビュー中）。基準はブロックの平行移動、本命は学習ベースの対応付け。MOSE・DanceTrackの動きの内訳を診断し、DanceTrackは1フレームの動きが小さい（中央値0.14マス、MOSE 0.74）と確認。分岐はQ1〜Q3とも満たす（Q1はきわどい）。次はspecの承認と、対応付けの比較台。stateのシリアル／並列は別に検討。ViEWには手法2も入れる。
+summary: 11/19：位置合わせ付きの対応付け spec の段階0-方式と段階1を完了。基準案（ブロックの平行移動）は 9×9・双線形補間に決めたが、関門 (b) 遅い動きで identity を下回れない・(e) 全体の IoU で A-b に負ける、で落ち、基準案での学習はしない。学習済み A-b で推論時だけ W を RAFT・DIS に替えても A-b を上回らない（並びの改善はそのままは効かない）。段階1の実装（追加のみ、未コミット）と単体確認は合格。次は MTG で報告し、段階2（学習ベースの対応付け）の設計を spec 改訂で固定。
 created: 2026-07-07
-last_updated: 2026-11-17
+last_updated: 2026-11-19
 ---
 
 # Mambaによる動き予測を用いたSAM2ベースの物体追跡
@@ -90,6 +90,8 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 **再現実装 `sam2mot_repro/`（2026-09-08〜）**：同リポジトリ内に、承認済みspec [`specs/2026-09-08-sam2mot-reproduction-spec.md`](specs/2026-09-08-sam2mot-reproduction-spec.md) に基づく再現実装を新規に作成した（`sam2mot_lite/` は変更禁止・読み取り専用）。検出器はCo-DINO-L、セグメンタはSAM2.1-large per-instance。S0〜S4完了（2026-10-03）。段階実装のプロトコルは同リポジトリの `CLAUDE.md`、結果は [`experiments/2026-09-27-sam2mot-s0-s2-results.md`](experiments/2026-09-27-sam2mot-s0-s2-results.md)、[`experiments/2026-09-28-sam2mot-s3-coi-results.md`](experiments/2026-09-28-sam2mot-s3-coi-results.md) を参照。
 
 ## 現在の状況
+
+**11/18〜11/19：位置合わせ付きの対応付けの段階0-方式と段階1**：spec（11/18 承認）の比較台（T1〜T5、C1・C2）と、基準案の SAM2 への実装まで進めた（[`experiments/2026-11-18-alignment-correspondence-stage0-method.md`](experiments/2026-11-18-alignment-correspondence-stage0-method.md)）。基準案は選択用の動画 S1 で 9×9・双線形補間に決めた（RAFT との差 1.24 マス、最小の 15×15 と区別できない）。関門の判定用の S2 では (a)・(c)・(d) は通ったが、(b)（動きが 0.62 マス未満の層で identity を下回れない）と (e)（全マスの IoU が A-b 0.737 に対して 0.666）で落ちたため、spec どおり基準案での Mamba の学習はせず、比較の基準として残す。どの k でも (b)・(e) を同時には満たさない。1マス未満の動きを続ける試験では、真の移動なら端数の持ち越しで位置も広がりも保てるが、推定した移動では大きく遅れる（原因は未確認）。C1（学習済み A-b のまま推論時だけ W を差し替え、tuning 125動画）は、A-b 78.53、identity 77.97、RAFT 77.99、DIS 78.04、基準案 9×9 78.21（J&F %）で、RAFT・DIS − A-b の区間は 0 をまたぐ → 「学習済みの Mamba には、並びの改善はそのままは効かない」と読む。段階1の実装（`latent_correspondence.py`・`temporal_adapters.py`・`short_clip_trainer.py` への追加と `check_blockshift.py`、未コミット）は単体確認 (1)〜(6) すべて合格（既存の c4 は 141 で確認）。次は MTG で報告し、段階2の設計値を spec の改訂で固定する。
 
 **11/16〜11/17：位置合わせ付きの対応付けの設計**：11/13 MTG の宿題（位置合わせ付きの対応付け）を brainstorm で詰め、spec [`specs/2026-11-17-alignment-correspondence-adapter-spec.md`](specs/2026-11-17-alignment-correspondence-adapter-spec.md) を作成した（`draft`。承認前のレビュー中。実装は未着手）。平行移動のみの案は「局所ブロックごとの平行移動」にして比較の基準とし、本命は基準案の移動を直す学習ベースの対応付けにする（データセットをまたいで使えることを重視）。対応付けは「基準の移動＋直し」の2段に分け、出力は今と同じ重み W のまま。事前確認（MOSE、RAFT を参照）では、物体ごとに1つの平行移動から1マスより離れるマスは 14%（速い層 28%）で、最良の平行移動でもマスクの IoU は 0.73（A-b 0.76）だった（[`experiments/2026-11-16-translation-only-precheck.md`](experiments/2026-11-16-translation-only-precheck.md)）。動きの内訳の診断（MOSE 125動画・DanceTrack train 40系列、手法の評価ではない）では、DanceTrack は1フレームの動きが小さく（中央値 0.14 マス、MOSE 0.74 マス。0.5 マス未満の組が 86%）、1つの平行移動で合うマスは DanceTrack 95%・MOSE 76%、対応する元が分からないマスは 6%・21% だった。参照を DIS に替えると「合わない」が増えるので、部分ごとの動きの割合は幅でしか言えない（[`experiments/2026-11-16-dataset-motion-diagnosis.md`](experiments/2026-11-16-dataset-motion-diagnosis.md)）。spec の分岐は Q1〜Q3 とも「満たす」（Q1 はきわどい：DanceTrack の動きの大きい層で 12.3%、区間の下限 9.5%、88行）。DanceTrack に対応付けを当てる計測は、MTG で位置づけを確認するまで実行しない。SportsMOT は手元になく、入手できたら同じ診断を追加する。
 
@@ -234,7 +236,7 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 - [x] 英論文紹介の4本（MambaOut、TV3S、TS-Mamba、Memory as Dynamics）を読む（11/6 MTG）（11/13までにスライド作成）
 - [ ] A-bの可視化を見直す（矢印の色の閾値、運んだマスクの図の数え方・表示範囲）（11/13 MTG）
 - [ ] optical flowのパラメータ（探索範囲など）を理解して設定し直し、大きな動きに追従できるか確かめる（11/13 MTG）
-- [ ] 位置合わせ付き（平行移動のみ）の対応付けでA-bを実装し、アダプターとして差し替えられる形にする（11/13 MTG） → 設計中：[`specs/2026-11-17-alignment-correspondence-adapter-spec.md`](specs/2026-11-17-alignment-correspondence-adapter-spec.md)（draft、実装は未着手）
+- [ ] 位置合わせ付き（平行移動のみ）の対応付けでA-bを実装し、アダプターとして差し替えられる形にする（11/13 MTG） → spec 承認済み（11/18、段階0-方式と段階1）：[`specs/2026-11-17-alignment-correspondence-adapter-spec.md`](specs/2026-11-17-alignment-correspondence-adapter-spec.md)
 - [ ] Mambaの入れ方（シリアル＝ラスタースキャン／並列＝マスごと）を入れる場所ごとに検討する（11/13 MTG）
 - [ ] ViEWの原稿・ポスターに手法2を入れる（2手法を半分ずつ、図を半分程度に）（11/13 MTG）
 
@@ -248,6 +250,7 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 
 | 日付 | 内容 |
 |------|--------|
+| 2026-11-19 | 位置合わせ付きの対応付けの段階0-方式（C1・C2・T1〜T5）と段階1を完了。基準案は 9×9・双線形補間に決めたが、関門 (b)・(e) で落ち、基準案での学習はしない。C1：推論時だけ W を RAFT・DIS に替えても A-b を上回らない。段階1の実装（追加のみ、未コミット）と単体確認は合格。 |
 | 2026-11-17 | 位置合わせ付きの対応付けの spec を作成（draft、レビュー中）。基準はブロックの平行移動、本命は学習ベースの対応付け。動きの内訳の診断を MOSE・DanceTrack train で全量実行（手法の評価ではない）：DanceTrack は1フレームの動きの中央値 0.14 マス、1つの平行移動で合うマス 95%（MOSE 0.74 マス・76%）。分岐は Q1〜Q3 とも満たす（Q1 はきわどい）。 |
 | 2026-11-16 | brainstorm：11/13 MTG の「平行移動のみ」は 11/12 の制約案（滑らかさ）より強い制約と整理。事前確認（CPU、MOSE）：物体ごとの平行移動から1マスより離れるマス 14%（速い層 28%）。DanceTrack の予備計測。 |
 | 2026-11-13 | MTG: A-bは外形は保つが内側の並びが崩れると報告。可視化の正しさとoptical flowの設定を見直すよう指摘。位置合わせ付き（平行移動のみ）の対応付けから実装し、stateのシリアル／並列は入れる場所ごとに検討。ViEWに手法2も入れる。 |

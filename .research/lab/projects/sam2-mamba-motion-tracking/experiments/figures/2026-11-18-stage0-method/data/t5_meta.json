@@ -1,0 +1,24 @@
+{
+ "started": "2026-11-18T17:08:01",
+ "host": "142-X10DAi",
+ "gpu": "NVIDIA RTX A4000",
+ "torch": "2.10.0+cu128",
+ "argv": [
+  "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/t5.py"
+ ],
+ "videos": [
+  "002b4dce",
+  "00e92ab4",
+  "03c99e83",
+  "05a7d84d",
+  "06ad78e0",
+  "073baf48",
+  "0a7a3629",
+  "0be33bc1",
+  "115adda4",
+  "1339321a"
+ ],
+ "finished": "2026-11-18T17:25:35",
+ "rows": 840,
+ "seconds": 1050.3
+}

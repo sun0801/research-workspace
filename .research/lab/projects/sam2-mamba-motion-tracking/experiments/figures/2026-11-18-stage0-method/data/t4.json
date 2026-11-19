@@ -1,0 +1,28 @@
+{
+ "gpu": "NVIDIA RTX A4000",
+ "frames_timed": 20,
+ "warmup": 3,
+ "other_gpu0_processes_before": "",
+ "other_gpu0_processes_after": "1659792, 5834 MiB",
+ "median_ms": {
+  "similarity": 1.5,
+  "identity": 0.83,
+  "softmax": 1.04,
+  "argmax": 0.89,
+  "base1_bilinear": 3.77,
+  "base1_nearest": 2.32,
+  "base3_bilinear": 3.7,
+  "base3_nearest": 2.31,
+  "base5_bilinear": 3.69,
+  "base5_nearest": 2.31,
+  "base9_bilinear": 3.68,
+  "base9_nearest": 2.3,
+  "base15_bilinear": 3.69,
+  "base15_nearest": 2.3,
+  "base64_bilinear": 3.73,
+  "base64_nearest": 2.33,
+  "raft": 214.18,
+  "dis": 65.64
+ },
+ "note": "base*/softmax/argmax/identity include the local similarity; raft/dis include the flow"
+}
