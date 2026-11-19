@@ -12,7 +12,7 @@ status: in-progress
 - 出典: [Nishant Dahal, Two-stage LoRA, part two v2](https://www.kaggle.com/code/nishantdahal/two-stage-lora-part-two)。2026-11-16にKaggle MCPでmetadata/sourceを確認。public、GPU有効、Internet無効、T4、version 2、session status `COMPLETE`。
 - Public LB`.620`はKaggle search metadataの`best_public_score`で確認。現手元bestはv13の`.560`。Notebook説明の作者報告CV`.642`（prompt-grouped 5-fold）とT4×2約15分は未独立再現。CV値は足切り用の参考にとどめる。
 - 構成: 4-view n-gram SVC、Qwen3-14B LoRA、Qwen2.5-14B LoRA、DeBERTa-v3-large。推論のみ。入力は公式competition data、`nishantdahal/ntl-handwriting-blend` v1、Qwen3-14B-Base v1、Qwen2.5-14B v1。
-- License: dataset v1はCC BY-SA 4.0で、説明にpoolの由来と各元データのlicenseを記載。Qwen3-14B-Base/Qwen2.5-14BはApache 2.0、dataset内DeBERTa-v3-largeはMIT。Kaggleの公開Notebook codeはApache 2.0。private forkでも帰属情報を保持する。
+- License: dataset v1はCC BY-SA 4.0で、説明にpoolの由来と各元データのlicenseを記載。Qwen3-14B-Base/Qwen2.5-14BはApache 2.0、dataset内DeBERTa-v3-largeはMIT。Notebook code licenseは初回確認時に独立根拠を取得できず、2026-11-19のfollow-upで再利用保留へ訂正した。
 - 判定: **(a) 試す**。`.701`/`.694`/`.684`候補はQ14 LoRA等のlicense根拠がないため保留。現時点で確認した候補中、licenseとoffline/T4条件を確認でき、手元Public`.560`を超える最高スコア系統として本候補を選ぶ。
 
 ## Source review
@@ -28,6 +28,12 @@ status: in-progress
 - **停止中のgate**: Kaggle GPU weekly quotaの残量は公式CLI/MCPから読めず、Kaggle公式案内はAccount/Notebook UIの表示を参照するよう記載。quota残量の確認後にprivate pushを実行する。現時点でpush・GPU run・提出は行っていない。
 - Runtime gate: Kaggleで全処理成功、Internet無効、出力`submission.parquet`の形式・件数・ID順を検証し、9時間以内。失敗した場合はログと原因を残し、構成を変えず報告する。
 - Runtime gate通過後にquotaと日次残数を再確認して1件提出し、score・順位・version・時刻・残枠を追記する。public LBの`.620`との差は参考として記録し、以後のLB比較は手元Public`.560`を基準とする。
+
+## 2026-11-19 follow-up — exact Notebook code license
+
+- The exact public source, `nishantdahal/two-stage-lora-part-two` v2, returns no code-license value in Kaggle Notebook metadata. Its source cell 13 documents public-passage, Qwen, and DeBERTa licenses, but no license for the Notebook code. The private `.620` fork's `kernel-metadata.json` also has no license field.
+- Kaggle's [Notebook documentation](https://www.kaggle.com/docs/notebooks) explains that public Notebooks can be forked, and [Terms of Use §9](https://www.kaggle.com/terms) grants service-scoped rights to use public submissions through Kaggle functionality. Neither source assigns this exact Notebook an explicit Apache-2.0 code license. Under the project's explicit-component-license rule, these platform permissions do not substantiate the earlier Apache-2.0 claim.
+- Correction: the `.620` result and its `.626` derivative remain valid historical LB observations, but their Notebook code is not cleared for new submissions. The earlier Apache-2.0 assumption is unsupported and superseded for reuse decisions. Any later submission using this lineage requires an explicit author license or a separately approved clean-room implementation plan.
 
 ## 2026-11-17 実行
 
