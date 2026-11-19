@@ -1,0 +1,123 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[93mSAMURAI mode: False, motion_model_type: kalman[0m
+Raw dataset length = 1121
+WARNING:root:Loading failed (id=407); Retry 0 with exception: Cannot sample 16 frames from video 60b19cd3 as it only has 12 annotated frames.
+WARNING:root:Loading failed (id=412); Retry 0 with exception: Cannot sample 16 frames from video 61cf0ec8 as it only has 12 annotated frames.
+WARNING:root:Loading failed (id=640); Retry 0 with exception: Cannot sample 16 frames from video 90cb46cb as it only has 10 annotated frames.
+WARNING:root:Loading failed (id=290); Retry 0 with exception: Cannot sample 16 frames from video 4411fdee as it only has 14 annotated frames.
+WARNING:root:Skip RandomAffine for zero-area mask in first frame after 1 tentatives
+WARNING:root:Skip RandomAffine for zero-area mask in first frame after 1 tentatives
+clip 0: loss 13.587 grad_norm_total 23.82
+clip 1: loss 14.762 grad_norm_total 19.19
+clip 2: loss 1.495 grad_norm_total 1.827
+clip 3: loss 4.464 grad_norm_total 2.074
+clip 4: loss 4.412 grad_norm_total 9.367
+clip 5: loss 15.174 grad_norm_total 648.1
+clip 6: loss 1.813 grad_norm_total 3.741
+clip 7: loss 787.814 grad_norm_total 125.1
+clip 8: loss 1.512 grad_norm_total 3.512
+clip 9: loss 2.203 grad_norm_total 1.625
+clip 10: loss 8.073 grad_norm_total 13.7
+clip 11: loss 6.667 grad_norm_total 16.45
+clip 12: loss 7.578 grad_norm_total 15.04
+clip 13: loss 0.985 grad_norm_total 1.483
+clip 14: loss 5.327 grad_norm_total 3.54
+clip 15: loss 2.679 grad_norm_total 8.473
+clip 16: loss 2.857 grad_norm_total 10
+clip 17: loss 2.321 grad_norm_total 2.434
+clip 18: loss 3.352 grad_norm_total 3.859
+clip 19: loss 34.027 grad_norm_total 48.28
+clip 20: loss 1.083 grad_norm_total 0.6844
+clip 21: loss 1.810 grad_norm_total 2.627
+clip 22: loss 2.458 grad_norm_total 14.32
+clip 23: loss 3.815 grad_norm_total 5.223
+clip 24: loss 0.681 grad_norm_total 1.131
+clip 25: loss 1.392 grad_norm_total 0.8964
+clip 26: loss 0.954 grad_norm_total 0.9044
+clip 27: loss 0.289 grad_norm_total 0.4847
+clip 28: loss 1.837 grad_norm_total 10.66
+clip 29: loss 1.186 grad_norm_total 0.7974
+clip 30: loss 4.297 grad_norm_total 12.85
+clip 31: loss 1.043 grad_norm_total 2.053
+clip 32: loss 3.441 grad_norm_total 5.389
+clip 33: loss 4.316 grad_norm_total 11.46
+clip 34: loss 1.084 grad_norm_total 1.24
+clip 35: loss 0.016 grad_norm_total 0.3469
+clip 36: loss 6.178 grad_norm_total 4.936
+clip 37: loss 5.630 grad_norm_total 6.442
+clip 38: loss 2.613 grad_norm_total 6.335
+clip 39: loss 7.295 grad_norm_total 10.57
+clip 40: loss 1.281 grad_norm_total 0.8032
+clip 41: loss 2.414 grad_norm_total 1.424
+clip 42: loss 1.915 grad_norm_total 2.05
+clip 43: loss 2.094 grad_norm_total 5.584
+clip 44: loss 1.452 grad_norm_total 9.849
+clip 45: loss 3.821 grad_norm_total 7.081
+clip 46: loss 0.504 grad_norm_total 1.446
+clip 47: loss 1.426 grad_norm_total 1.546
+clip 48: loss 2.349 grad_norm_total 4.289
+clip 49: loss 18.028 grad_norm_total 64.31
+clip 50: loss 1.626 grad_norm_total 2.381
+clip 51: loss 5.717 grad_norm_total 7.624
+clip 52: loss 1.860 grad_norm_total 1.706
+clip 53: loss 4.028 grad_norm_total 10.33
+clip 54: loss 5.030 grad_norm_total 3.137
+clip 55: loss 0.514 grad_norm_total 0.2121
+clip 56: loss 0.894 grad_norm_total 0.7323
+clip 57: loss 5.258 grad_norm_total 10.14
+clip 58: loss 5.360 grad_norm_total 11.79
+clip 59: loss 0.570 grad_norm_total 0.2161
+clip 60: loss 7.675 grad_norm_total 42.42
+clip 61: loss 1681.632 grad_norm_total 30.33
+clip 62: loss 16.161 grad_norm_total 11.27
+clip 63: loss 1.054 grad_norm_total 0.4178
+grad_norm_total median 4.936, clip factor median 0.02331, 1/sqrt(K) 0.125
+name                                               grad_rms  ×clip(med)    share   align   elem
+norms.64.weight                                   1.346e-01   3.138e-03  0.00066   0.161  0.123
+norms.64.bias                                     1.563e-01   3.645e-03  0.00089   0.148  0.127
+norms.128.weight                                  1.667e-02   3.887e-04  0.00000   0.114  0.098
+norms.128.bias                                    2.486e-02   5.795e-04  0.00001   0.122  0.104
+norms.256.weight                                  3.080e-02   7.180e-04  0.00000   0.133  0.117
+norms.256.bias                                    5.748e-02   1.340e-03  0.00002   0.130  0.119
+cells.64.mamba.A_log                              1.689e-04   3.939e-06  0.00000   0.144  0.118
+cells.64.mamba.D                                  6.914e-02   1.612e-03  0.00035   0.148  0.124
+cells.64.mamba.in_proj.weight                     5.303e-02   1.236e-03  0.10517   0.133  0.114
+cells.64.mamba.conv1d.weight                      1.549e-01   3.611e-03  0.00701   0.142  0.117
+cells.64.mamba.conv1d.bias                        1.301e-01   3.034e-03  0.00124   0.142  0.123
+cells.64.mamba.x_proj.weight                      1.017e-02   2.371e-04  0.00036   0.144  0.131
+cells.64.mamba.dt_proj.weight                     1.263e-03   2.943e-05  0.00000   0.131  0.118
+cells.64.mamba.dt_proj.bias                       2.595e-03   6.049e-05  0.00000   0.130  0.120
+cells.64.mamba.out_proj.weight                    2.268e-02   5.287e-04  0.00962   0.134  0.117
+cells.128.mamba.A_log                             2.288e-05   5.334e-07  0.00000   0.125  0.110
+cells.128.mamba.D                                 6.766e-03   1.577e-04  0.00000   0.123  0.107
+cells.128.mamba.in_proj.weight                    1.079e-02   2.517e-04  0.00027   0.119  0.109
+cells.128.mamba.conv1d.weight                     9.174e-03   2.139e-04  0.00001   0.120  0.104
+cells.128.mamba.conv1d.bias                       2.275e-02   5.303e-04  0.00001   0.120  0.105
+cells.128.mamba.x_proj.weight                     5.782e-04   1.348e-05  0.00000   0.074  0.071
+cells.128.mamba.dt_proj.weight                    1.729e-04   4.032e-06  0.00000   0.117  0.099
+cells.128.mamba.dt_proj.bias                      6.576e-04   1.533e-05  0.00000   0.121  0.099
+cells.128.mamba.out_proj.weight                   8.821e-03   2.057e-04  0.00009   0.121  0.109
+cells.256.mamba.A_log                             3.213e-06   7.490e-08  0.00000   0.123  0.108
+cells.256.mamba.D                                 1.287e-02   3.001e-04  0.00000   0.119  0.116
+cells.256.mamba.in_proj.weight                    3.683e-02   8.587e-04  0.00079   0.133  0.119
+cells.256.mamba.conv1d.weight                     1.679e-02   3.914e-04  0.00001   0.128  0.115
+cells.256.mamba.conv1d.bias                       6.160e-02   1.436e-03  0.00003   0.125  0.123
+cells.256.mamba.x_proj.weight                     8.109e-05   1.891e-06  0.00000   0.057  0.068
+cells.256.mamba.dt_proj.weight                    4.485e-06   1.046e-07  0.00000   0.114  0.111
+cells.256.mamba.dt_proj.bias                      5.295e-05   1.235e-06  0.00000   0.111  0.112
+cells.256.mamba.out_proj.weight                   2.811e-02   6.553e-04  0.00023   0.127  0.117
+outs.64.weight                                    4.230e-02   9.863e-04  0.01673   0.133  0.117
+outs.64.bias                                      7.795e-01   1.817e-02  0.02220   0.132  0.123
+outs.128.weight                                   3.874e-02   9.032e-04  0.00088   0.121  0.111
+outs.128.bias                                     1.293e+00   3.013e-02  0.01526   0.136  0.125
+outs.256.weight                                   1.162e-01   2.708e-03  0.00197   0.125  0.109
+outs.256.bias                                     1.333e+01   3.108e-01  0.81170   0.132  0.128
+topdown.128.weight                                1.383e-03   3.224e-05  0.00000   0.126  0.111
+topdown.128.bias                                  2.486e-02   5.796e-04  0.00001   0.122  0.104
+topdown.256.weight                                1.487e-03   3.468e-05  0.00000   0.121  0.104
+topdown.256.bias                                  5.749e-02   1.340e-03  0.00002   0.130  0.119
+alphas.64                                         5.475e+00   1.276e-01  0.00428   0.200  0.200
+alphas.128                                        1.085e-01   2.529e-03  0.00000   0.123  0.123
+alphas.256                                        1.111e+00   2.589e-02  0.00018   0.129  0.129

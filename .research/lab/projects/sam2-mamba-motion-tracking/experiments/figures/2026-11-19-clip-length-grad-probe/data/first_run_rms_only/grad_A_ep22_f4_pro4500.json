@@ -1,0 +1,393 @@
+{
+ "config": "A_v3",
+ "overrides": [
+  "scratch.num_frames=4"
+ ],
+ "num_frames": 4,
+ "peak_mem_gb": 6.022821426391602,
+ "checkpoint": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_v3_nockpt/20261027T154219+0900_1895c45/checkpoints/checkpoint.pt",
+ "clips": 64,
+ "max_norm": 0.1,
+ "loss_mean": 3.616272730898345,
+ "grad_norm_total": {
+  "min": 0.007963542467993493,
+  "median": 1.3045415902070598,
+  "max": 18.346795473274543
+ },
+ "clip_factor": {
+  "min": 0.005450543128671613,
+  "median": 0.08516736745994306,
+  "max": 1.0
+ },
+ "noise_floor_alignment": 0.125,
+ "params": {
+  "temporal_mamba_adapter.norms.64.weight": {
+   "numel": 256,
+   "grad_rms": 0.018468148628058036,
+   "grad_norm_rms": 0.2954903780489286,
+   "share_of_total_sq": 0.0029369981661996375,
+   "alignment_tensor": 0.13386196732041195,
+   "alignment_element_mean": 0.1083176603722388
+  },
+  "temporal_mamba_adapter.norms.64.bias": {
+   "numel": 256,
+   "grad_rms": 0.017553594113237966,
+   "grad_norm_rms": 0.2808575058118074,
+   "share_of_total_sq": 0.0026533164983284373,
+   "alignment_tensor": 0.1445692924207271,
+   "alignment_element_mean": 0.11499455138547647
+  },
+  "temporal_mamba_adapter.norms.128.weight": {
+   "numel": 64,
+   "grad_rms": 0.003840048740476371,
+   "grad_norm_rms": 0.030720389923810973,
+   "share_of_total_sq": 3.174464213479613e-05,
+   "alignment_tensor": 0.12429178351340357,
+   "alignment_element_mean": 0.10357598914594326
+  },
+  "temporal_mamba_adapter.norms.128.bias": {
+   "numel": 64,
+   "grad_rms": 0.004047103165425792,
+   "grad_norm_rms": 0.032376825323406334,
+   "share_of_total_sq": 3.526026016893227e-05,
+   "alignment_tensor": 0.12434381474688704,
+   "alignment_element_mean": 0.10214870919614488
+  },
+  "temporal_mamba_adapter.norms.256.weight": {
+   "numel": 32,
+   "grad_rms": 0.0036000807051901344,
+   "grad_norm_rms": 0.020365131835670337,
+   "share_of_total_sq": 1.3950553526706808e-05,
+   "alignment_tensor": 0.07590988577706996,
+   "alignment_element_mean": 0.07061648512847177
+  },
+  "temporal_mamba_adapter.norms.256.bias": {
+   "numel": 32,
+   "grad_rms": 0.003043902589319052,
+   "grad_norm_rms": 0.01721891329743034,
+   "share_of_total_sq": 9.973060795287052e-06,
+   "alignment_tensor": 0.11066683327914566,
+   "alignment_element_mean": 0.09116969255800732
+  },
+  "temporal_mamba_adapter.cells.64.mamba.A_log": {
+   "numel": 8192,
+   "grad_rms": 7.930792798319876e-06,
+   "grad_norm_rms": 0.0007178134230883099,
+   "share_of_total_sq": 1.733165912155584e-08,
+   "alignment_tensor": 0.09892496104896527,
+   "alignment_element_mean": 0.1010626663762027
+  },
+  "temporal_mamba_adapter.cells.64.mamba.D": {
+   "numel": 512,
+   "grad_rms": 0.00847441604817278,
+   "grad_norm_rms": 0.19175414573629043,
+   "share_of_total_sq": 0.001236820037097257,
+   "alignment_tensor": 0.1376679294623548,
+   "alignment_element_mean": 0.11097699331080044
+  },
+  "temporal_mamba_adapter.cells.64.mamba.in_proj.weight": {
+   "numel": 262144,
+   "grad_rms": 0.0069192042014362635,
+   "grad_norm_rms": 3.5426325511353665,
+   "share_of_total_sq": 0.4221523445455548,
+   "alignment_tensor": 0.12807540160831687,
+   "alignment_element_mean": 0.10493212885932664
+  },
+  "temporal_mamba_adapter.cells.64.mamba.conv1d.weight": {
+   "numel": 2048,
+   "grad_rms": 0.016927588615226117,
+   "grad_norm_rms": 0.7660552127336056,
+   "share_of_total_sq": 0.019739544746522838,
+   "alignment_tensor": 0.14194371538631248,
+   "alignment_element_mean": 0.10674457654756325
+  },
+  "temporal_mamba_adapter.cells.64.mamba.conv1d.bias": {
+   "numel": 512,
+   "grad_rms": 0.020856327057322144,
+   "grad_norm_rms": 0.47192480937206266,
+   "share_of_total_sq": 0.007491393436630065,
+   "alignment_tensor": 0.1326954126182718,
+   "alignment_element_mean": 0.10937246104194716
+  },
+  "temporal_mamba_adapter.cells.64.mamba.x_proj.weight": {
+   "numel": 24576,
+   "grad_rms": 0.0005698134554534999,
+   "grad_norm_rms": 0.089328141723724,
+   "share_of_total_sq": 0.00026840684496379935,
+   "alignment_tensor": 0.1092787952822316,
+   "alignment_element_mean": 0.09521283227749906
+  },
+  "temporal_mamba_adapter.cells.64.mamba.dt_proj.weight": {
+   "numel": 8192,
+   "grad_rms": 0.00014973044459944942,
+   "grad_norm_rms": 0.01355205282897246,
+   "share_of_total_sq": 6.177704915911015e-06,
+   "alignment_tensor": 0.11855735192028015,
+   "alignment_element_mean": 0.10437306492102716
+  },
+  "temporal_mamba_adapter.cells.64.mamba.dt_proj.bias": {
+   "numel": 512,
+   "grad_rms": 0.0002755394976442216,
+   "grad_norm_rms": 0.006234747112606842,
+   "share_of_total_sq": 1.3075390665750712e-06,
+   "alignment_tensor": 0.11752014968473158,
+   "alignment_element_mean": 0.10384528377166191
+  },
+  "temporal_mamba_adapter.cells.64.mamba.out_proj.weight": {
+   "numel": 131072,
+   "grad_rms": 0.003152405166120261,
+   "grad_norm_rms": 1.1412925798457043,
+   "share_of_total_sq": 0.04381380544308416,
+   "alignment_tensor": 0.1273698267051259,
+   "alignment_element_mean": 0.1062982881089137
+  },
+  "temporal_mamba_adapter.cells.128.mamba.A_log": {
+   "numel": 2048,
+   "grad_rms": 3.8253766845294324e-07,
+   "grad_norm_rms": 1.7311678683031514e-05,
+   "share_of_total_sq": 1.0080808236666133e-11,
+   "alignment_tensor": 0.11321643187248119,
+   "alignment_element_mean": 0.08636799358413093
+  },
+  "temporal_mamba_adapter.cells.128.mamba.D": {
+   "numel": 128,
+   "grad_rms": 0.0020736484688200245,
+   "grad_norm_rms": 0.02346065430559585,
+   "share_of_total_sq": 1.851387078998504e-05,
+   "alignment_tensor": 0.11389405344060598,
+   "alignment_element_mean": 0.10606427824092983
+  },
+  "temporal_mamba_adapter.cells.128.mamba.in_proj.weight": {
+   "numel": 16384,
+   "grad_rms": 0.0023175854287205296,
+   "grad_norm_rms": 0.29665093487622773,
+   "share_of_total_sq": 0.0029601139573027266,
+   "alignment_tensor": 0.11974683572653778,
+   "alignment_element_mean": 0.10411607857458727
+  },
+  "temporal_mamba_adapter.cells.128.mamba.conv1d.weight": {
+   "numel": 512,
+   "grad_rms": 0.002377996464390821,
+   "grad_norm_rms": 0.0538079176194683,
+   "share_of_total_sq": 9.738887703923236e-05,
+   "alignment_tensor": 0.10043904265422175,
+   "alignment_element_mean": 0.10228211302778026
+  },
+  "temporal_mamba_adapter.cells.128.mamba.conv1d.bias": {
+   "numel": 128,
+   "grad_rms": 0.0055849362671162,
+   "grad_norm_rms": 0.06318634091156078,
+   "share_of_total_sq": 0.00013429609995798026,
+   "alignment_tensor": 0.1209964459642068,
+   "alignment_element_mean": 0.10897788072395986
+  },
+  "temporal_mamba_adapter.cells.128.mamba.x_proj.weight": {
+   "numel": 4608,
+   "grad_rms": 0.00010205466332427268,
+   "grad_norm_rms": 0.006927700270877111,
+   "share_of_total_sq": 1.6143405920193499e-06,
+   "alignment_tensor": 0.12221257982604018,
+   "alignment_element_mean": 0.12147034694598045
+  },
+  "temporal_mamba_adapter.cells.128.mamba.dt_proj.weight": {
+   "numel": 512,
+   "grad_rms": 2.012561113242995e-05,
+   "grad_norm_rms": 0.00045539059543247,
+   "share_of_total_sq": 6.975656762536158e-09,
+   "alignment_tensor": 0.11440559792660265,
+   "alignment_element_mean": 0.10074890054367086
+  },
+  "temporal_mamba_adapter.cells.128.mamba.dt_proj.bias": {
+   "numel": 128,
+   "grad_rms": 8.024512485143713e-05,
+   "grad_norm_rms": 0.0009078699510337973,
+   "share_of_total_sq": 2.7724535066100773e-08,
+   "alignment_tensor": 0.11216366521556605,
+   "alignment_element_mean": 0.10047761044955777
+  },
+  "temporal_mamba_adapter.cells.128.mamba.out_proj.weight": {
+   "numel": 8192,
+   "grad_rms": 0.0020127949326025395,
+   "grad_norm_rms": 0.1821774010855905,
+   "share_of_total_sq": 0.0011163644352580311,
+   "alignment_tensor": 0.11611996209314548,
+   "alignment_element_mean": 0.10731121278712805
+  },
+  "temporal_mamba_adapter.cells.256.mamba.A_log": {
+   "numel": 1024,
+   "grad_rms": 1.0490747051244722e-07,
+   "grad_norm_rms": 3.3570390563983105e-06,
+   "share_of_total_sq": 3.790790432973912e-13,
+   "alignment_tensor": 0.14272802868407228,
+   "alignment_element_mean": 0.08725858951916818
+  },
+  "temporal_mamba_adapter.cells.256.mamba.D": {
+   "numel": 64,
+   "grad_rms": 0.0013757971670291626,
+   "grad_norm_rms": 0.0110063773362333,
+   "share_of_total_sq": 4.074795179222742e-06,
+   "alignment_tensor": 0.10327443130348274,
+   "alignment_element_mean": 0.08820490719129874
+  },
+  "temporal_mamba_adapter.cells.256.mamba.in_proj.weight": {
+   "numel": 4096,
+   "grad_rms": 0.0025799023370074803,
+   "grad_norm_rms": 0.16511374956847877,
+   "share_of_total_sq": 0.0009170298401485798,
+   "alignment_tensor": 0.10857565938058399,
+   "alignment_element_mean": 0.0913062813372926
+  },
+  "temporal_mamba_adapter.cells.256.mamba.conv1d.weight": {
+   "numel": 256,
+   "grad_rms": 0.0012401558372517872,
+   "grad_norm_rms": 0.019842493396028598,
+   "share_of_total_sq": 1.3243704344477054e-05,
+   "alignment_tensor": 0.11009838133565675,
+   "alignment_element_mean": 0.09985041468628125
+  },
+  "temporal_mamba_adapter.cells.256.mamba.conv1d.bias": {
+   "numel": 64,
+   "grad_rms": 0.00551013536064322,
+   "grad_norm_rms": 0.04408108288514577,
+   "share_of_total_sq": 6.536142281313632e-05,
+   "alignment_tensor": 0.11952878801990391,
+   "alignment_element_mean": 0.09100004393644047
+  },
+  "temporal_mamba_adapter.cells.256.mamba.x_proj.weight": {
+   "numel": 2176,
+   "grad_rms": 1.146318225418345e-05,
+   "grad_norm_rms": 0.0005347301142879042,
+   "share_of_total_sq": 9.618033241940032e-09,
+   "alignment_tensor": 0.10041578020107256,
+   "alignment_element_mean": 0.0935320465585563
+  },
+  "temporal_mamba_adapter.cells.256.mamba.dt_proj.weight": {
+   "numel": 128,
+   "grad_rms": 4.981766262221557e-07,
+   "grad_norm_rms": 5.636225130085157e-06,
+   "share_of_total_sq": 1.068547055745241e-12,
+   "alignment_tensor": 0.10020297801470589,
+   "alignment_element_mean": 0.0767449720757668
+  },
+  "temporal_mamba_adapter.cells.256.mamba.dt_proj.bias": {
+   "numel": 64,
+   "grad_rms": 6.281469547771863e-06,
+   "grad_norm_rms": 5.025175638217491e-05,
+   "share_of_total_sq": 8.494141264087982e-11,
+   "alignment_tensor": 0.1014226880966024,
+   "alignment_element_mean": 0.07943504409775269
+  },
+  "temporal_mamba_adapter.cells.256.mamba.out_proj.weight": {
+   "numel": 2048,
+   "grad_rms": 0.0026953036472569924,
+   "grad_norm_rms": 0.12197551912526425,
+   "share_of_total_sq": 0.0005004518952533371,
+   "alignment_tensor": 0.11119945176423478,
+   "alignment_element_mean": 0.09961271679653536
+  },
+  "temporal_mamba_adapter.outs.64.weight": {
+   "numel": 65536,
+   "grad_rms": 0.006860257843094365,
+   "grad_norm_rms": 1.7562260078321574,
+   "share_of_total_sq": 0.10374753733818157,
+   "alignment_tensor": 0.12530294048735066,
+   "alignment_element_mean": 0.10469940662686415
+  },
+  "temporal_mamba_adapter.outs.64.bias": {
+   "numel": 256,
+   "grad_rms": 0.07178180061960118,
+   "grad_norm_rms": 1.148508809913619,
+   "share_of_total_sq": 0.04436961392953121,
+   "alignment_tensor": 0.11941221572679829,
+   "alignment_element_mean": 0.10088811926437
+  },
+  "temporal_mamba_adapter.outs.128.weight": {
+   "numel": 4096,
+   "grad_rms": 0.006821084266272673,
+   "grad_norm_rms": 0.436549393041451,
+   "share_of_total_sq": 0.006410379863157767,
+   "alignment_tensor": 0.11716023301312216,
+   "alignment_element_mean": 0.09993352564308942
+  },
+  "temporal_mamba_adapter.outs.128.bias": {
+   "numel": 64,
+   "grad_rms": 0.09272401950164341,
+   "grad_norm_rms": 0.7417921560131473,
+   "share_of_total_sq": 0.018508936321677313,
+   "alignment_tensor": 0.1150135187643947,
+   "alignment_element_mean": 0.09676709929326813
+  },
+  "temporal_mamba_adapter.outs.256.weight": {
+   "numel": 1024,
+   "grad_rms": 0.010879142009114552,
+   "grad_norm_rms": 0.3481325442916657,
+   "share_of_total_sq": 0.00407667637194144,
+   "alignment_tensor": 0.12754431772441474,
+   "alignment_element_mean": 0.11202706248727264
+  },
+  "temporal_mamba_adapter.outs.256.bias": {
+   "numel": 32,
+   "grad_rms": 0.5298041295242487,
+   "grad_norm_rms": 2.997024741497858,
+   "share_of_total_sq": 0.30213263926016104,
+   "alignment_tensor": 0.1450017579219434,
+   "alignment_element_mean": 0.11432645833165783
+  },
+  "temporal_mamba_adapter.topdown.128.weight": {
+   "numel": 16384,
+   "grad_rms": 0.0002508672456233487,
+   "grad_norm_rms": 0.03211100743978864,
+   "share_of_total_sq": 3.468365442302822e-05,
+   "alignment_tensor": 0.12393160453221762,
+   "alignment_element_mean": 0.10813200473824654
+  },
+  "temporal_mamba_adapter.topdown.128.bias": {
+   "numel": 64,
+   "grad_rms": 0.0040434398272713975,
+   "grad_norm_rms": 0.03234751861817118,
+   "share_of_total_sq": 3.5196455620214266e-05,
+   "alignment_tensor": 0.12429755233181612,
+   "alignment_element_mean": 0.1021374793426468
+  },
+  "temporal_mamba_adapter.topdown.256.weight": {
+   "numel": 2048,
+   "grad_rms": 0.00019276233158686866,
+   "grad_norm_rms": 0.008723427316633899,
+   "share_of_total_sq": 2.5597130454146197e-06,
+   "alignment_tensor": 0.09763741641778333,
+   "alignment_element_mean": 0.09247819655777118
+  },
+  "temporal_mamba_adapter.topdown.256.bias": {
+   "numel": 32,
+   "grad_rms": 0.0030433289578100124,
+   "grad_norm_rms": 0.017215668347590786,
+   "share_of_total_sq": 9.969302250005068e-06,
+   "alignment_tensor": 0.11079580177589995,
+   "alignment_element_mean": 0.0912778536425075
+  },
+  "temporal_mamba_adapter.alphas.64": {
+   "numel": 1,
+   "grad_rms": 0.639230744459768,
+   "grad_norm_rms": 0.639230744459768,
+   "share_of_total_sq": 0.013744606074632152,
+   "alignment_tensor": 0.18955154538786223,
+   "alignment_element_mean": 0.18955154538786223
+  },
+  "temporal_mamba_adapter.alphas.128": {
+   "numel": 1,
+   "grad_rms": 0.1277779496849807,
+   "grad_norm_rms": 0.1277779496849807,
+   "share_of_total_sq": 0.0005491978373886207,
+   "alignment_tensor": 0.10716097184678561,
+   "alignment_element_mean": 0.10716097184678561
+  },
+  "temporal_mamba_adapter.alphas.256": {
+   "numel": 1,
+   "grad_rms": 0.06863274084240271,
+   "grad_norm_rms": 0.06863274084240271,
+   "share_of_total_sq": 0.00015844541396833623,
+   "alignment_tensor": 0.11448728283566985,
+   "alignment_element_mean": 0.11448728283566985
+  }
+ }
+}

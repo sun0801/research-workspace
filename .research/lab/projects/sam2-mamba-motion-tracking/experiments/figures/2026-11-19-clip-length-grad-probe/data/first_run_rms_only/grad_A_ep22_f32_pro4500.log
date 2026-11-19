@@ -1,0 +1,85 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[93mSAMURAI mode: False, motion_model_type: kalman[0m
+Raw dataset length = 1121
+WARNING:root:Loading failed (id=376); Retry 0 with exception: Cannot sample 32 frames from video 5968c2d8 as it only has 29 annotated frames.
+WARNING:root:Loading failed (id=1040); Retry 0 with exception: Cannot sample 32 frames from video ed81c485 as it only has 31 annotated frames.
+WARNING:root:Loading failed (id=407); Retry 0 with exception: Cannot sample 32 frames from video 60b19cd3 as it only has 12 annotated frames.
+WARNING:root:Loading failed (id=412); Retry 0 with exception: Cannot sample 32 frames from video 61cf0ec8 as it only has 12 annotated frames.
+WARNING:root:Loading failed (id=425); Retry 1 with exception: Cannot sample 32 frames from video 63b37343 as it only has 30 annotated frames.
+WARNING:root:Loading failed (id=468); Retry 0 with exception: Cannot sample 32 frames from video 6dc5e55d as it only has 21 annotated frames.
+WARNING:root:Skip RandomAffine for zero-area mask in first frame after 1 tentatives
+WARNING:root:Loading failed (id=1022); Retry 0 with exception: Cannot sample 32 frames from video e85301d5 as it only has 26 annotated frames.
+WARNING:root:Loading failed (id=755); Retry 1 with exception: Cannot sample 32 frames from video a9f5e251 as it only has 25 annotated frames.
+WARNING:root:Loading failed (id=640); Retry 0 with exception: Cannot sample 32 frames from video 90cb46cb as it only has 10 annotated frames.
+WARNING:root:Loading failed (id=836); Retry 0 with exception: Cannot sample 32 frames from video bbc485d6 as it only has 16 annotated frames.
+WARNING:root:Loading failed (id=1025); Retry 1 with exception: Cannot sample 32 frames from video e957b2b5 as it only has 19 annotated frames.
+WARNING:root:Loading failed (id=693); Retry 0 with exception: Cannot sample 32 frames from video 9d299f60 as it only has 20 annotated frames.
+WARNING:root:Loading failed (id=470); Retry 0 with exception: Cannot sample 32 frames from video 6df96f15 as it only has 30 annotated frames.
+WARNING:root:Loading failed (id=290); Retry 0 with exception: Cannot sample 32 frames from video 4411fdee as it only has 14 annotated frames.
+WARNING:root:Loading failed (id=428); Retry 0 with exception: Cannot sample 32 frames from video 6487110a as it only has 22 annotated frames.
+WARNING:root:Loading failed (id=764); Retry 0 with exception: Cannot sample 32 frames from video aafea009 as it only has 30 annotated frames.
+WARNING:root:Skip RandomAffine for zero-area mask in first frame after 1 tentatives
+WARNING:root:Loading failed (id=679); Retry 0 with exception: Cannot sample 32 frames from video 99350a74 as it only has 19 annotated frames.
+WARNING:root:Loading failed (id=335); Retry 0 with exception: Cannot sample 32 frames from video 529c6889 as it only has 24 annotated frames.
+WARNING:root:Loading failed (id=764); Retry 1 with exception: Cannot sample 32 frames from video aafea009 as it only has 30 annotated frames.
+WARNING:root:Loading failed (id=830); Retry 0 with exception: Cannot sample 32 frames from video ba61a719 as it only has 22 annotated frames.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-19-clip-length-grad-probe/grad_probe_len.py", line 108, in <module>
+[rank0]:     main()
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-19-clip-length-grad-probe/grad_probe_len.py", line 66, in main
+[rank0]:     outputs = model(batch)
+[rank0]:               ^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/training/model/sam2.py", line 150, in forward
+[rank0]:     previous_stages_out = self.forward_tracking(backbone_out, input)
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/training/model/sam2.py", line 367, in forward_tracking
+[rank0]:     current_out = self.track_step(
+[rank0]:                   ^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/training/model/sam2.py", line 428, in track_step
+[rank0]:     current_out, sam_outputs, high_res_features, pix_feat = self._track_step(
+[rank0]:                                                             ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/modeling/sam2_base.py", line 1190, in _track_step
+[rank0]:     pix_feat, high_res_features, temporal_state = self.temporal_mamba_adapter(
+[rank0]:                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/modeling/temporal_adapters.py", line 176, in forward
+[rank0]:     return self._forward_impl(pix_feat, high_res_features, state)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/modeling/temporal_adapters.py", line 325, in _forward_impl
+[rank0]:     hseq, new_state[name] = self.cells[name](x, state[name])
+[rank0]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/modeling/temporal_adapters.py", line 85, in forward
+[rank0]:     out, conv_state, ssm_state = checkpoint(
+[rank0]:                                  ^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/utils/checkpoint.py", line 512, in checkpoint
+[rank0]:     ret = function(*args, **kwargs)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/modeling/temporal_adapters.py", line 108, in _step
+[rank0]:     state.ssm_state * torch.exp(delta.unsqueeze(-1) * a.unsqueeze(0))
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 0 has a total capacity of 31.35 GiB of which 84.00 MiB is free. Including non-PyTorch memory, this process has 31.02 GiB memory in use. Of the allocated memory 30.45 GiB is allocated by PyTorch, and 270.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
