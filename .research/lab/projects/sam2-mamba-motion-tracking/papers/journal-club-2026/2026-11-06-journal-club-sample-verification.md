@@ -755,3 +755,4 @@
 - 発表者の希望で、TS-Mamba の実験設定（26・27枚目）を tsma-fixes にまとめた（2026-11-19）。`2026-11-19-tsma-fixes/` は 24〜27枚目の4枚、比較 PDF も4ページ。別フォルダ `2026-11-19-tsm-setup-fixes/` は消した。スクリプトは `make_tsm_all_fixes.py`（個別版と中身が一致することを確認済み）。
 - 28枚目の表に Run. [ms] の列を足した（2026-11-19、発表者の指摘：本文で「速度はオンライン手法で2番目」と言うのに表に速度がなかった）。値は Table 1（RRN 34、BasicVSR++ 40、DAP-128 38、FDAN 34、KSNet 31、TMP 25、VSRM 31、TS-Mamba 29）。tsma-fixes に入れ、5枚にした。
 - TS-Mamba に定性的評価の成功例を足した（2026-11-19）。Fig. 4 の上2行（REDS4_011・Vid4_City、BI）を論文 PDF p.9 から 400dpi で切り出し、TS-Mamba の列を赤枠。本文は 4.2節の主張「BI・BD どちらでも他のオンライン手法より画質がよい」。30枚目は「定性的評価：失敗例（軌跡が崩れる）」に改題。tsma-fixes は7枚（24〜28、成功例、30）。
+- MaD 36枚目に HiM2SAM の一言説明を足した（2026-11-19、差し込み用フォルダ `2026-11-19-mad-fixes/`、スクリプト `make_mad_fixes.py`）。説明は MaD 論文 2.3節 "HiM2SAM further enhances SAM2 with hierarchical motion modeling and memory optimization for long-term tracking" による。HiM2SAM のモデル図は入れない（紹介する4本ではなく、MaD 論文もこの1文しか説明していない）。
