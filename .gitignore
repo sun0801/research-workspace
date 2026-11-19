@@ -5,3 +5,8 @@
 *-poster.jpg
 __pycache__/
 *.py[cod]
+
+# SAM2 Stage0 legacy output location; keep summaries, metadata and sample lists.
+# Keep these files locally while C1 still uses this directory.
+/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/data/**/*.log
+/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/data/**/*.jsonl
