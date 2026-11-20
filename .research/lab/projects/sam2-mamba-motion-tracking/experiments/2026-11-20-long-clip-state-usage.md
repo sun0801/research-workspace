@@ -52,6 +52,7 @@ tags: [experiment, temporal-mamba, v3, state, clip-length, mose]
 | A16 − A8（判定に使わない） | +0.26pp | [−0.48, +1.09] | — |
 | A16-reset1 − A8-reset1（参考） | −0.87pp | [−2.04, +0.05] | — |
 
+- **判定の扱い（11/20 ユーザー）**：段階B（Ab16）へ進むかは保留。主な評価を MOT にすることが決まり、state の単位（マスごと／物体ごと）を見直す可能性があるため、Codex のアーキテクチャ調査の結果を見てから決める。
 - **spec の段階A の表に当てはめると**：R(A16) 判定できない × ΔR 増加 →「8フレームより寄与は増えたが、正の寄与は確認できない」→ 次は段階B（Ab16）。ただし R(A16) の下限は −0.02pp で境界ぎりぎり。spec は「実質的に無視できる幅」を決めていないので、表のとおりに読む。
 - ΔR の増加は、主に reset1 側が下がった分（A16-reset1 − A8-reset1 = −0.87pp）で、持ち越し側の上昇（A16 − A8 = +0.26pp）は小さい。「16フレームの学習で、reset すると悪くなる依存が増えた」とも読める。
 - 副指標：`A_log`・`dt_proj.bias` の動き（11/17 の [param_motion.py](figures/2026-11-17-mamba-state-time-constants/param_motion.py)、CPU）
