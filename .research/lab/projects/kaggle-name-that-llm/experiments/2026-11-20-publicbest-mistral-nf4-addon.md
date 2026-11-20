@@ -29,3 +29,10 @@
 - Official readback: Public leader `.776`, 6,513 teams; Timeline deadline Jan 13, 2027 UTC while metadata says Jan 14 UTC. Code Requirements remain Notebook-only, offline, <=9 hours, with `submission.parquet`. Foundational Rules §3.6.b was rechecked. Use the earlier Timeline date.
 - Rate guard passes (5-hour remaining 83%, weekly 20%). GPU quota is 22.29/30.00 h. Authenticated submission history has no Nov 20 entry (five daily slots available).
 - Candidate is technically eligible for the fixed Public LB check: fixed 0.75 parent + 0.25 primary Mistral, unchanged reranker, pilot VRAM gate passed, projected runtime passes. However, the completed v1 was format-only; full hidden inference, actual runtime, competition submission, and LB score are unverified. **Do not submit until the user has received this report and responds.**
+- 2026-11-20 18:17 JST: The pre-submission report has been delivered in chat. No user response has arrived; the competition submission remains withheld. Continue the independent Qwen and W125 jobs without affecting the completed Mistral v1.
+
+## Competition submission result (2026-11-21)
+
+- 2026-11-20 22:29 JST: after the user approved submission (22:28 JST, Claude Code session), submitted private kernel v1 with `kaggle competitions submit name-that-llm --kernel suntree0801/ntl-public-682-matched-rerank-mistral-nf4 --version 1 --file submission.parquet`. Ref `58615208`; four slots remained that UTC day. GPU quota before submit: 18.74 h remaining.
+- 2026-11-21 07:19 JST check: `COMPLETE`, **Public `.676`**. Versus the `.682` parent (ref `58565764`) the difference is `−.006`, beyond the `.005` noise threshold in the unfavorable direction. **Rejected**; the `.682` matched-prompt rerank v1 remains the Public best. The hidden rerun finished within the 9-hour cap (scored ~8.8 h after submission; exact runtime not exposed).
+- Together with the earlier `.626`+Mistral NF4 result (`.629`, +.003, within noise), the fixed 0.25 Mistral add-on has not improved Public LB on either base. Do not repeat this add-on on the `.682` line.
