@@ -41,3 +41,4 @@ spec: specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md
 - DDPの勾配集約は新規実装のため、最初のcheckpoint（25 update）で速度・lossの有限性・両rankの稼働を確認する。
 - 00:42 JST: 初回checkpoint step 25/6,642（15:37:16Z）、mean loss 2.982（有限、ln 18≈2.89にlabel smoothing込みで開始直後相当）、両rank稼働（GPU1/2各8.4 GB、空き7.6 GB）、`stop_requested=false`。stage1_planから約16.6分/25 update＝約39.7 s/update（初回load込み）。この速度なら残り約73 h（11/24 01時台）。定常速度は次のcheckpointで確認する。
 - 01:13 JST: step 75（16:10:13Z）、loss 2.982→2.882→2.788と低下。定常速度は25 updateあたり986–994 s＝**約39.5 s/update**（rankあたり32行で1.23 s/行、pilot計時と整合）。残り6,567 updateで約72 h、完了見込み11/24 01時台（Stage 2はその後）。VRAM空き7.6 GBで安定。
+- 03:49 JST: step 275（18:44:08Z）。step 175以降の25 update間隔は1,230–1,240 sで安定し、**約49.3 s/update**（step 75までの約39.5 sより25%遅い）。両rank・GPU0のQwen14 fold0とも稼働中で、Host141のload averageは3.0、他のcompute processはない。原因は未特定（行の長さの偏り、またはGPU0との同居による帯域の競合が候補）。この速度が続くと残り6,367 updateで約87 h、完了見込みは11/24 18時台（承認時の81 h見込みより約6 h遅い）。
