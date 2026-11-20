@@ -27,4 +27,15 @@ tags: [experiment, temporal-mamba, v3, state, clip-length, mose]
 
 実行スクリプト：[figures/2026-11-20-long-clip-state-usage/run_train_eval.sh](figures/2026-11-20-long-clip-state-usage/run_train_eval.sh)（A16 → A8 を GPU 1 で順に学習し、評価を GPU 0 で回す。A16 の評価は A8 の学習中に並行）。
 
-（未実施。結果はここに書く）
+### 実行状況（2026-11-20 15:40 時点、ユーザーが tmux で実行）
+
+- 実行スクリプトは 04:32:57 に開始（PID 2929428）。
+- A16（16フレーム）の学習：完了。run `runs/short_clip/A_v3_f16_e10/20261120T043257+0900_26268cd`（04:33〜12:14 ごろ、10 epoch・11,210更新、`checkpoint_10.pt` まで保存）。
+- A16 の評価（tuning 125動画、`checkpoint_10.pt`、GPU 0 = RTX A4000）：完了。`eval_tuning.log` より（未判定の生の値）
+    - A16（state を持ち越す）：J&F 0.7795（J 0.7426、F 0.8164）
+    - A16-reset1（毎フレーム state を戻す）：J&F 0.7700（J 0.7329、F 0.8070）
+    - 1回の評価は約80分（4,765秒、21,919フレーム）
+- A8（8フレーム）の学習：実行中。run `runs/short_clip/A_v3_f8_e10/20261120T121455+0900_26268cd`（12:14 開始、GPU 1。15:40 に epoch 7 の 930/1121 更新、GPU メモリ 10〜11 GB）。このあと A8・A8-reset1 の評価を GPU 0 で回す。
+- spec の判定は、A8 の評価がそろってから行う。
+
+（結果と判定はここに書く）
