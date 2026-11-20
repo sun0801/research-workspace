@@ -483,3 +483,8 @@ CUDA_VISIBLE_DEVICES=<A_corr を評価した GPU> experiments/short_clip/eval.sh
 - 学習後の A・Δ の動きについての先行研究（S4D、Mamba の recency の分析など）は未確認。利用の上限が戻ったら（20:50 以降）調べ直せる。
 - Adam の eps・区間の長さを変えたら時定数が動くか、state の寄与が増えるかは、学習が要るので試していない。
 - D1 の判断の基準の ＋0.5 pp は、私が仮に置いた値。ユーザーの判断が要る。
+
+## 追記 2026-11-20（TV3S の state の単位の訂正）
+
+- 2.2 節と「読み取り」で TV3S を「パッチごと」「マスごとの state」に入れていたのは不正確。TV3S は特徴マップを 20×20 の window に分け、window の中の token を1列に並べて Mamba に通し、window ごとに state を1つ持ち越す（window の中はシリアル、window の間は並列。1. の表の「ブロック」に近い）。空間方向は、Swin と同じく window を半分ずらしたもう1系統（別の state）で混ぜる。attention ではない。window の位置は固定。出典はユーザーの英論文紹介の発表原稿（`papers/journal-club-2026/2026-11-19-notes-fixes/2026-11-19-presentation-script.md` の 14・15・53 枚目）。論文の "each patch" の patch は window を指す。
+- マスごとの state の例として残るのは、AUSM とイベントカメラの SSM。
