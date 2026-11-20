@@ -3,6 +3,10 @@
 数式（2026-11-16 追加）: `d.equation(slide, r"LaTeX", left, top, width, size=32)` で PowerPoint の数式オブジェクト（OMML，Fallback は画像）を置く．戻り値は置いた高さ（EMU）．
 
 
+コード枚（2026-11-20 追加）: `d.code(slide, lines, left, top, width, size=16, highlight={行番号}, label="After")` で
+等幅フォント（DejaVu Sans Mono）の暗い枠にコードを置く．highlight に入れた行（0 始まり）は背景帯＋黄色の太字で目立たせる
+（Before/After の「変えた行」）．行頭が `#` の行は注釈色．行の高さは固定（size×1.35）なので帯と文字がずれない．戻り値は置いた下端（EMU）．
+
 使い方の例:
     from slidekit import Deck
     d = Deck()                                  # tools/template.pptx（研究室テンプレートのマスター）から開始
@@ -116,6 +120,52 @@ class Deck:
                 r.font.color.rgb = color
         _tag_runs(tf._txBody)
         return tb
+
+    def code(self, s, lines, left, top, width, size=16, highlight=(), label=None, label_color=None, label_size=18):
+        """等幅のコード枠．highlight: 目立たせる行（0 始まり）．label: 枠の上に置く見出し（Before / After など）．下端（EMU）を返す．"""
+        from pptx.enum.shapes import MSO_SHAPE
+        from pptx.util import Pt as _Pt
+
+        if label:
+            self.textbox(s, label, left, top, width, 360000, size=label_size, bold=True, color=label_color or ACCENT)
+            top += 380000
+        lh = int(size * 1.35 * 12700)
+        padx, pady = 120000, 90000
+        h = lh * len(lines) + 2 * pady
+        box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Emu(left), Emu(top), Emu(width), Emu(h))
+        box.fill.solid()
+        box.fill.fore_color.rgb = RGBColor(0x2B, 0x2F, 0x36)
+        box.line.fill.background()
+        box.adjustments[0] = 0.04
+        for i in sorted(set(highlight)):
+            bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(left + 40000), Emu(top + pady + i * lh), Emu(width - 80000), Emu(lh))
+            bar.fill.solid()
+            bar.fill.fore_color.rgb = RGBColor(0x6B, 0x55, 0x1A)
+            bar.line.fill.background()
+        tb = s.shapes.add_textbox(Emu(left + padx), Emu(top + pady), Emu(width - 2 * padx), Emu(lh * len(lines)))
+        tf = tb.text_frame
+        tf.word_wrap = False
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        hl = set(highlight)
+        for k, line in enumerate(lines):
+            p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+            p.line_spacing = _Pt(size * 1.35)
+            r = p.add_run()
+            r.text = line if line else " "
+            r.font.size = _Pt(size)
+            if k in hl:
+                r.font.bold = True
+                r.font.color.rgb = RGBColor(0xFF, 0xD8, 0x66)
+            elif line.lstrip().startswith("#"):
+                r.font.color.rgb = RGBColor(0x9F, 0xB4, 0xC8)
+            else:
+                r.font.color.rgb = RGBColor(0xE8, 0xE8, 0xE8)
+        _tag_runs(tf._txBody)
+        for r in tf._txBody.iter(qn("a:r")):
+            rPr = r.find(qn("a:rPr"))
+            for t in ("a:latin", "a:ea"):
+                rPr.find(qn(t)).set("typeface", "DejaVu Sans Mono")
+        return top + h
 
     def source(self, s, text, left=LEFT, width=FULL_W):
         """出典（12pt）．スライド下端に置く．"""

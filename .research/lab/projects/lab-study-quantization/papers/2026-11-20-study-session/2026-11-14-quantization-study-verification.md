@@ -94,3 +94,12 @@
 - 時間（字数からの見積もり，1分325字，動作指示を除く）: 本編50枚で約17,060字＝約52分。演習作業と質疑を含む区間合計は 0–10: 6.0／10–28: 11.8〜12.3／28–45: 12.1／45–62: 12.5／62–80: 13.7／80–90: 9.8分（枠 10/18/17/17/18/10）。間を挟まず読むと約20分早く終わる。80–90 は質疑4分を含めると枠ぎりぎりなので，S47・S48 は押していれば省略（ノートに【押していれば省略】）。
 - 残った好み（直していない）: S39 が約590字で長め，S50 の「低ビットの浮動小数」はやや緩い言い方（MXFP4 の scale E8M0 は指数のみ），S45 以降の根拠の言い換え（「約3割」）は表の値からの読み。
 - 未確認: 実際に声に出した所要時間，PowerPoint のノート表示，台本を通して読んだときの話し言葉としての自然さ（検査は文面のみ）。
+
+## 実践編の追加6枚（2026-11-20，ユーザー依頼）
+- 依頼: 本番版に実践編の追加6枚（`2026-11-20-practical-extension-request.md`）。方針（ユーザー指示）: 既存スライドは追加だけ（圧縮・削除・書き換えなし），発表時間からはみ出してよい，PyTorch(torchao)・Lightning・Hugging Face の3つを本編に，**コードは動かさない**（全コード「公式ドキュメント準拠・未実行」，効果は「想定」，数値は「架空の例」），ハンズオン（ResNet18・DeiT-Tiny・演習の実測値）から切り離して汎用的な内容（`model = MyModel()`，Before/After），API は公式ドキュメントで確認したもののみ。
+- 追加: S49〜S54（実践編③全体の流れ／④どこを量子化するか／⑤どの方式を選ぶか／⑥PyTorch(torchao)／⑦Lightning／⑧Hugging Face）。位置は S48 の直後・まとめ（S55）の前。全体は本編56枚＋補足11枚＝67枚。仕組み: `tools/practical_slides.py`，`tools/make_figs_practical.py`，`tools/notes_practical.json`，`tools/apply_notes_final.py`（INSERT_AFTER=48, N_NEW=6），`slidekit.Deck.code`。API の確認結果は `tools/practical_api_verified.md`（実行は中止。実行結果は使っていない）。
+- 検査（作者とは別のエージェント）: ①事実・API・出典 `final-v-practical-1-fact.md`（必須1: S53 Lightning の configure_model 前提の欠落，推奨5），③見た目 `final-v-practical-3-visual.md`（必須0，推奨: コード14pt→16pt，After のハイライトが広すぎる，上部の小さな流れ図，S49 の矢印の重なり，語中改行）→ 修正 → 再検査 `final-v-practical-r2.md`（**必須0**，前回の必須・推奨は全て直った。8コードは構文のみ確認，実行なし。公式ドキュメント（Lightning precision ガイド，PyTorch Profiler レシピ，torchao，Transformers 移行ガイド）で照合）。その後の軽微な修正（S52 の語中改行，S53 ノートの【】位置，S54 の Before の import）は作者が実施し OVERFLOW 0・同梱 PDF 更新を確認。
+- 既存スライドの変更: 許可された2点のみ（S40 出典欄の枚番号参照「S61→S67」，S48 ノート末尾の橋渡し1文）とページ番号。変更前 pptx との全枚比較で確認（本文・表・ノート・図形位置・画像ハッシュ）。
+- 未解決（ユーザー判断）: S47（既存の実践編①）の副題が「コード例は載せない」のままで，S52〜S54 のコードと矛盾（既存スライドは変更しない指示のため未変更）。
+- 増えた発表時間: 追加ノート約3,930字＝約12分（325字/分）。90分の枠からはみ出す（減らす判断はユーザー）。全体の見積もりは読み上げ約64分＋演習・質疑。
+- 未確認: PowerPoint 実機（等幅フォント DejaVu Sans Mono の表示を含む），コードの実行（しない方針），Lightning の Trainer/LightningModule の import 行（公式本文に載っていないため載せていない），Qwen 系 VLM の bitsandbytes 4bit 例（公式未確認で断定していない），torchao INT4 の GPU・dtype 制約（公式未確認）。

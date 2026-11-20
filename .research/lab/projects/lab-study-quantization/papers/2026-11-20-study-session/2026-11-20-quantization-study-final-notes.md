@@ -159,10 +159,71 @@ target: 2026-11-20-quantization-study-final.pptx
 - リンクなし（引用ノートで arXiv ID 未確認）: AdaRound，LLM.int8()，SmoothQuant，AWQ，QLoRA。URL を推測して作っていない。
 - ツール（S47・S48）・FP4（S50）: `tools/practice_tools_verified.md` の確認済み URL のみ。URL の記載がない llm-compressor，vLLM，PEFT はリンクなし。
 - S50 のさらに学ぶ6件: 既存資料の調査ノート 2026-11-13-quantization-study-existing-materials.md に記載の URL（ページ内容は未確認と同ノートにあり）。引用ノートの確認済みではない点に注意。
-- 同時に、リンクで出典欄が折り返さないよう，S22・S28・S37・S40・S48・S50 の出典欄を短縮し，S22・S40 は「白書」を「白書 [Nagel+…]」と明記した（どの白書か特定できるように）。
-- リンク検査後の修正: S28 の「設定: 結果ログ §1」，S48 の「実測: 結果ログ §2-5，§4，§5」，S37 の「（量子化への適用は白書）」，S40 の「（会議名・年は S61）」を出典欄に戻した。2 行になる長い出典欄は少し上に上げ（`build_final.py` の `_src`），下端切れ（OVERFLOW）を防いだ。S47 の「NVIDIA Model Optimizer（ModelOpt）+ / TensorRT / vLLM」は「+」で改行して TensorRT を割らない。ModelOpt と PFN のリンクは末尾の全角括弧（）・」を含めず，下線が余白へ伸びないようにした。`tools/links_report.md` を再生成（リンク数は変わらず 76）。
+- 同時に、リンクで出典欄が折り返さないよう，S22・S28・S37・S40・S48・S50 の出典欄を短縮し，S22・S40 は出典を [Nagel+…] と明記した（どの解説論文か特定できるように）。
+- リンク検査後の修正: S28 の「設定: 結果ログ §1」，S48 の「実測: 結果ログ §2-5，§4，§5」，S37 の「（量子化への適用は解説論文）」，S40 の「（会議名・年は S61）」を出典欄に戻した。2 行になる長い出典欄は少し上に上げ（`build_final.py` の `_src`），下端切れ（OVERFLOW）を防いだ。S47 の「NVIDIA Model Optimizer（ModelOpt）+ / TensorRT / vLLM」は「+」で改行して TensorRT を割らない。ModelOpt と PFN のリンクは末尾の全角括弧（）・」を含めず，下線が余白へ伸びないようにした。`tools/links_report.md` を再生成（リンク数は変わらず 76）。
 
 ## ノートの全面書き直し（2026-11-20）
 - 上の「時間表」「枚ごとのノート量」は旧ノート基準。**現在のノートは台本として書き直し済み**（`tools/notes_final_p{1,2,3}.json`，適用: `tools/apply_notes_final.py`）。本編50枚で約17,060字（動作指示【】を除く）＝約52分（1分325字）。区間ごとの時間は検査記録の「本番版ノートの全面書き直し」を参照。
 - 旧ノートの時間表の分数は「間・アドリブ・演習作業を含む予算」で，実ノート量とは一致しない。
 - build_final.py で再生成した場合は，そのあと `python tools/apply_notes_final.py` でノートを台本に置き換える。
+
+## 実践編の追加（2026-11-20，実践編 ③〜⑧ の 6 枚）
+
+依頼: `2026-11-20-practical-extension-request.md`。本編 50 → 56 枚（全体 61 → 67 枚）。既存スライドの圧縮・削除・書き換えはなし（下の一覧の枚番号参照のみ更新）。
+
+### 方針（途中で 2 回変更された，最終形）
+- コードは**実行していない**。すべて「公式ドキュメント準拠・未実行」「書き方の例」と明記（コード枠の見出しと出典欄）。API の確認は `tools/practical_api_verified.md`（調査担当）。profiler の import 行は公式レシピ原文（`from torch.profiler import profile, ProfilerActivity, record_function`，`sort_by="cpu_time_total"`）を自分で確認。
+- ハンズオンの実測値（ResNet18・DeiT-Tiny，0.69 倍，90.7% など）は実践編で使わない。②の数値は「架空の例」と図に明記。既存の枚への参照は概念のつながり（「演習④で見たように」「45 枚目の確認項目」）のみ。
+
+### 追加位置と理由
+S48（実践編 ②: 進め方）の直後・「今日のまとめ」の前（S49〜S54）。S47・S48 の「何を使うか・どう進めるか」から「自分のコードではどう判断し実装するか」への橋渡しにするため（推奨どおり）。S48 のノート末尾に 1 文を追加（橋渡し）。
+
+### 各枚の主張と出典
+| 新番号 | タイトル | 主張 | 出典・種別 |
+|---|---|---|---|
+| S49 | 実践編 ③: 全体の流れ | 目的→モデル分析→対象・方式→実装→評価・改善。コードは 4 番目。評価は既存の枚へ戻る | 参考（公式）TensorRT Best Practices・PyTorch Profiler・ORT・NNCF／5 段は発表者の整理（単一の公式手順ではない） |
+| S50 | 実践編 ④: どこを量子化するか | 構造→パラメータ数→処理時間→敏感さ→候補。パラメータ数の多い層と時間の長い層は一致しない。目的で見る列が変わる。CNN と Transformer を架空の出力例で図示。named_modules と profiler のコード | 図の数値は**架空の例**（実測でない）／想定: 一般的な説明／コードは公式ドキュメント準拠・未実行（PyTorch Profiler レシピ）／候補の選び方は解釈 |
+| S51 | 実践編 ⑤: どの方式を選ぶか | メモリ→Weight-only（較正不要，速度は保証なし）／速度→W+A，kernel を調べて測る／INT8→INT4 は粒度／PTQ→QAT／QLoRA は別の枠組み | 原典: QLoRA abstract（QAT との違いの文は abstract にない→発表者の整理と明記）／公式: ORT（CPU は S8S8+QDQ）／整理は解釈 |
+| S52 | 実践編 ⑥: PyTorch (torchao) | Before/After。named_modules で確認→filter_fn で対象指定→`quantize_(model, Int8WeightOnlyConfig(), filter_fn=...)` | 公式: torchao quant_api.py・README（§A1）／INT4 の GPU・dtype 制約は公式で未確認と明記／only_mlp は発表者の例 |
+| S53 | 実践編 ⑦: PyTorch Lightning | `bf16-mixed` は混合精度で量子化ではない。`BitsandbytesPrecision(mode, dtype, ignore_modules)` を `Trainer(plugins=)` へ。CUDA・Linux のみ，experimental，Linear 層，16bit で載るなら遅くなる恐れ | 公式: precision ガイド・API ページ（§A3）。Fabric の import は載せない |
+| S54 | 実践編 ⑧: Hugging Face | `BitsAndBytesConfig(load_in_4bit=True, nf4, ...)` を `quantization_config=` で渡す。公式の「4bit で重み約 1/4」（量子化されない層があれば全体では 1/4 でない）。速度向上の公式数値なし。QLoRA は凍結 4bit ベース+LoRA（QAT とは別，整理は解釈） | 公式: bitsandbytes ガイド・PEFT ガイド・v5 移行ガイド・QLoRA abstract（§A4・A5）／Qwen 系 VLM を bnb 4bit で読む例は公式で未確認（「同じ形の想定」と明記，具体クラス・vision 除外は断定せず「モデルカードで確認」） |
+
+### 回した／回していないコード
+回したコードはなし（全部未実行）。載せていない API: 旧 `int8_weight_only()`，`from_pretrained(load_in_4bit=True)`，`AutoModelForVision2Seq`，`torch_dtype=`，vision tower 除外の書き方，Fabric の import（practical_api_verified.md §3 のとおり）。
+
+### 枚番号参照の更新（S49 以降が +6）
+- S40 出典欄「会議名・年は S61」→「S67」（build_final.py）。
+- 「S47」（S41 の出典欄）は挿入位置より前なので変更なし。他のスライド本文・ノートに枚番号参照は残っていない（検索済み）。
+- ノート: `apply_notes_final.py` に `INSERT_AFTER=48, N_NEW=6` を追加（旧番号キー > 48 を +6），新規 6 枚は `tools/notes_practical.json`（キー 1〜6）。`links.py` は枚番号でなくタイトルで適用範囲を決めるのでずらし不要（実践編 ③〜⑧ 用に `prac` 範囲と公式 URL 12 件を追加）。ページ番号はフィールドで全体再付番（章扉・本編/補足の境界は build_final の n_main に連動: 本編 56 枚）。
+- 既存スライドの文字・ノートを変更前 pptx（`scratchpad/prelinks/final-before-practical.pptx`）と全枚比較: 差分は S40 出典欄と S48 ノート（橋渡し 1 文）のみ。
+
+### 増えた発表時間の見積もり
+追加ノート 約 3,650 字（動作指示込み，S48 追記を含む）÷ 325 字/分 ＝ 約 11 分。90 分枠からはみ出す（調整は入れてから検討）。
+
+### 仕組み・図
+`tools/practical_slides.py`（`build_final.py` の「今日のまとめ」直前で `practical_slides.add(globals())`），図は `tools/make_figs_practical.py` → `figures/final/f-prac-*.png`，コード枠は `slidekit.Deck.code`（docstring 追記）。再生成: make_figs_practical.py → build_final.py → apply_notes_final.py。OVERFLOW 0，PDF を更新済み。
+
+### 不確かな点
+- ②の図の「約 7 割」「約 9 割」は架空の例（実モデルの値ではない）。
+- Lightning の `Trainer` の import 行，named_modules の個別 URL 確認はしていない。
+- 実機 PowerPoint での表示（等幅フォント DejaVu Sans Mono は未導入環境で代替される）。
+- 公式 URL の逐語は要約経由の確認を含む（practical_api_verified.md 冒頭の注意）。
+
+### 検査①③への直し（2026-11-20）
+- 必須（S53 Lightning）: After に `class MyModel(LightningModule): def configure_model(self): # この中でモデルを作る（公式の例）` を追加し，見出し・注記・ノートで「Trainer に plugin を渡すだけでは量子化されない（公式の例はモデルを configure_model で作る）」と明記。Trainer・LightningModule の import は公式例にも無く原文で確認できないため載せず，注記とノートに「公式例も省略」と記載。
+- 推奨: S54 の After/Before に `import torch` と `AutoModelForImageTextToText` の import を追加。S50 ノートに「GPU は ProfilerActivity に CUDA も，並べ替えキーも CUDA（公式レシピ）」と named_modules は PyTorch 標準 API（出典欄にも）。S51 ノートに PTQ・QAT の定義 1 文（QLoRA と QAT の違いは整理と明記）。S53 ノートの【左下を指す】の直後へ bf16-mixed の説明を移動し，configure_model の前提を追加。S52 ノートの旧 API の言い方を公式の警告に合わせ「関数など Callable を渡す古い形は推奨されない」に。
+- 見た目: コードは S50・S52〜S54 すべて 16pt（行を整理，S52 の for 行は S50 に任せて削除，S53 の dtype・S54 の double_quant を省略）。S52〜S54 上部の小さな流れ図は削除（ノート・本文に流れあり）。After のハイライトは Before と違う行だけ。S50 の図は列を 4 つに減らして文字を大きく（実効約 14pt），行ラベルに構造を入れ，リード文を削除。S49 の赤い戻り矢印を下げ灰色文字と重ならないように。S50 出典欄は先頭にリンクを置き語中改行を解消，S51 は列幅と語（「メモリ削減」「整理は解釈」）を調整，S54 は本文・出典欄を短縮し下端に余白。S52 の「つながり」を短縮。
+- 再生成（make_figs_practical.py → build_final.py → apply_notes_final.py）し，同梱 PDF を再描画 PDF で置換（バイト一致を確認）。OVERFLOW 0。既存スライドの変更は S40 出典欄と S48 ノートのみ（再確認済み）。追加ノートは直し後 約 3,900 字＝約 12 分（S49〜S54 の合計）。
+
+### 再検査（r2）への直し（2026-11-20）
+- S52: 出典欄を短縮して「公式ドキュメント準拠」の語中改行を解消，本文の「Weight-only」の語中改行を言い回し変更で解消。
+- S53 ノート: 【configure_modelの行を指す】を「Trainerにpluginを渡すだけでは、量子化されません」の直前へ移動。
+- S54: Before から未使用の `import torch` を削除（`AutoModelForImageTextToText` の import は残す）。ノートに「二重量子化はこのコードには書いていない」と添えた。
+- S50 の `sort_by="cpu_time_total"` は公式レシピ原文どおり（変更なし）。S47 の副題とのずれ（N1）は既存スライドのため変更せず（ユーザー判断）。
+- 再生成・同梱 PDF 置換（バイト一致）・OVERFLOW 0・既存スライドの変更は S40 出典欄と S48 ノートのみ。
+
+## 「白書」の呼び方の廃止（2026-11-20 09:15，ユーザー依頼）
+- 理由: 日本語の「白書」は政府の報告書を連想させ，参考論文の呼び方として伝わりにくい。
+- 置き換え: Krishnamoorthi（arXiv 2018, "...: A whitepaper"）は「Krishnamoorthi の解説論文（2018）」，Nagel ら（arXiv 2021, "A White Paper on Neural Network Quantization"）は「Nagel らの解説論文（2021）」。出典欄は [Krishnamoorthi, arXiv2018]／[Nagel+, arXiv2021] の形だけにした。
+- 初出の一言: S4 のノートに「新しい手法の論文ではなく，量子化の基礎と実践をまとめた解説論文です」。
+- 対象: tools/build_final.py（本文・出典欄・旧ノート），tools/notes_final_p1〜p3.json（台本），tools/links.py（リンクの対応表の正規表現から「白書 」を除いた），このメモ。変更前の pptx は作業用の一時フォルダに退避（コミットなし）。

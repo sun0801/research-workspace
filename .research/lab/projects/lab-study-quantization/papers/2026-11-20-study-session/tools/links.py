@@ -17,8 +17,8 @@ ARX = "https://arxiv.org/abs/"
 
 LINKS = [
     # --- 論文（引用ノート）---
-    (r"白書 \[Nagel\+(?:, arXiv2021)?\]", ARX + "2106.08295", f"{CIT} ファイル一覧: arXiv:2106.08295v1（PDF 表紙）", "all"),
-    (r"白書 \[Krishnamoorthi, arXiv2018\]", ARX + "1806.08342", f"{CIT} ファイル一覧: arXiv:1806.08342v1（PDF 表紙）", "all"),
+    (r"\[Nagel\+(?:, arXiv2021)?\]", ARX + "2106.08295", f"{CIT} ファイル一覧: arXiv:2106.08295v1（PDF 表紙）", "all"),
+    (r"\[Krishnamoorthi, arXiv2018\]", ARX + "1806.08342", f"{CIT} ファイル一覧: arXiv:1806.08342v1（PDF 表紙）", "all"),
     (r"(?:整数演算のみの推論 \[Jacob\+, CVPR2018\]|Jacob\+ \[CVPR2018\])", ARX + "1712.05877", f"{CIT} 付録C: Jacob+ = CVPR 2018（1712.05877）", "all"),
     (r"\[Bengio\+, arXiv2013\]", ARX + "1308.3432", f"{CIT} ファイル一覧: arXiv:1308.3432v1（PDF 表紙）", "all"),
     (r"BRECQ \[Li\+, ICLR2021\]", ARX + "2102.05426", f"{CIT} ファイル一覧: arXiv:2102.05426v2（PDF 表紙）", "all"),
@@ -47,6 +47,19 @@ LINKS = [
     (r"Brevitas", "https://github.com/Xilinx/brevitas", f"{TOOLS} §6", "tools"),
     (r"OCP MX Spec v1\.0 Table 1", "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf", f"{TOOLS} §7", "tools"),
     (r"Introducing NVFP4", "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/", f"{TOOLS} §7", "tools"),
+    # --- 実践編 ③〜⑧（practical_api_verified.md の確認済み URL．適用範囲 "prac"）---
+    (r"TensorRT Best Practices", "https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html", "practical_api_verified.md §A6", "prac"),
+    (r"PyTorch Profiler レシピ", "https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html", "practical_api_verified.md §A2", "prac"),
+    (r"ONNX Runtime 量子化", "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html", f"{TOOLS} §2", "prac"),
+    (r"OpenVINO NNCF 基本フロー", "https://docs.openvino.ai/2026/openvino-workflow/model-optimization-guide/quantizing-models-post-training/basic-quantization-flow.html", f"{TOOLS} §2", "prac"),
+    (r"torchao quant_api\.py", "https://github.com/pytorch/ao/blob/main/torchao/quantization/quant_api.py", "practical_api_verified.md §A1", "prac"),
+    (r"torchao README", "https://github.com/pytorch/ao/blob/main/README.md", "practical_api_verified.md §A1", "prac"),
+    (r"Lightning precision ガイド", "https://lightning.ai/docs/pytorch/stable/common/precision_intermediate.html", "practical_api_verified.md §A3", "prac"),
+    (r"BitsandbytesPrecision API", "https://lightning.ai/docs/pytorch/stable/api/lightning.pytorch.plugins.precision.BitsandbytesPrecision.html", "practical_api_verified.md §A3", "prac"),
+    (r"Transformers bitsandbytes ガイド", "https://huggingface.co/docs/transformers/main/en/quantization/bitsandbytes", "practical_api_verified.md §A4", "prac"),
+    (r"PEFT 量子化ガイド", "https://huggingface.co/docs/peft/main/en/developer_guides/quantization", "practical_api_verified.md §A4", "prac"),
+    (r"Transformers v5 移行ガイド", "https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md", "practical_api_verified.md §A4", "prac"),
+    (r"QLoRA 論文(?: abstract)?", "https://arxiv.org/abs/2305.14314", "practical_api_verified.md §A5（arXiv API で abstract 確認）", "prac"),
     # --- さらに学ぶ（既存資料の調査ノートに記載の URL）---
     (r"MIT 6\.5940 EfficientML\.ai", "https://hanlab.mit.edu/courses/2024-fall-65940", EXM, "tools"),
     (r"CUHK CMSC5743 Mo03", "https://www.cse.cuhk.edu.hk/~byu/CMSC5743/2024Fall/slides/Mo3-quant.pdf", EXM, "tools"),
@@ -58,6 +71,8 @@ LINKS = [
 
 SRC_TOP = 6382512
 BARE_SLIDES = ("手法の分類表", "補足: 原典を読むときの注意")
+PRAC_SLIDES = ("実践編 ③: 全体の流れ", "実践編 ④: どこを量子化するか", "実践編 ⑤: どの方式を選ぶか", "実践編 ⑥: PyTorch (torchao)",
+               "実践編 ⑦: PyTorch Lightning", "実践編 ⑧: Hugging Face")
 TOOL_SLIDES = ("実践編 ①: 目的別ツール早見表", "実践編 ②: 進め方", "さらに学ぶ・質疑")
 
 
@@ -67,6 +82,8 @@ def _scopes(slide_title, in_source, table):
         sc.add("bare")
     if slide_title in TOOL_SLIDES:
         sc.add("tools")
+    if slide_title in PRAC_SLIDES:
+        sc.add("prac")
     return sc
 
 
