@@ -3,7 +3,7 @@ date: 2026-11-21
 project: kaggle-name-that-llm
 status: approved
 approval_basis: ユーザー承認 2026-11-21 08:50頃（「spec案書いて進めて」）。調査結果の提案3（.research/secretary/notes/brainstorm/2026-11-21-kaggle-improvement-research-findings.md）
-execution_status: implemented-validated (filter rule under review)
+execution_status: implemented-validated
 tags: [spec, evaluation, cpu, oof, cut-k, validation]
 ---
 
@@ -38,3 +38,9 @@ tags: [spec, evaluation, cpu, oof, cut-k, validation]
 ## 記録
 
 - 実験ログ `experiments/2026-11-21-cutk-oof-evaluator.md` に、実装、検証（Spectral）、使い方を書く。READMEの「現在の状況」に1行追加する。
+
+## 改訂（2026-11-21 09:00頃、ユーザー承認）: 判定に使う k
+
+- 採用条件を「**k = 2, 3** のすべてで平均差が正かつ正の割合60%以上」に改める（上の「k = 1, 2, 3」より優先）。
+- 理由: k = 1 ではprompt内に比較相手がいないため、prompt内比較型の後処理は原理的に効かず、判定に意味がない。Spectralの検証で、k = 1, 2, 3 の条件だとLBで`+.019`効いたSpectralが不合格になった（[検証ログ](../experiments/2026-11-21-cutk-oof-evaluator.md)）。行ごとの改善（後処理なしのmember追加など）は、従来どおり全行OOFも併せて見る。
+- k = 1 の値は参考として出してよいが、判定には使わない。LB 1点への合わせ込みにならないよう、以後この条件は固定する。
