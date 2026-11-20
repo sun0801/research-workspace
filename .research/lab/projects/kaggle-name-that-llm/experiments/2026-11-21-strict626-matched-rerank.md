@@ -58,3 +58,7 @@ component: kozykappa/name-that-llm-matched-prompt-reranking v3
 - 未検証: hidden 4,000行での実行時間と変更行数。親`.626`のhidden runtimeは分かっていないが、preview 657秒のうち大半はSVCのfitと各modelのloadで、11/17のローカル見積もりではOLMoのhidden分が約54分。rerankは4,000行で73秒（11/19のCPU計測）の見込みで、9時間上限に対して余裕は大きいと見ている。
 - `.626`親は`LOGIT`に複数memberの重み付きlog確率を足すため、`.676`親より確率が鋭い（marginが大きい）可能性がある。rerankの閾値は固定なので、変更行数は`.676`より少なくなるかもしれない。調整はしない。
 - 次: 提出はリードエージェントの判断。提出するときは11/17の注意どおり、出力directoryで`--file submission.parquet`（basename）を指定する。
+
+## 提出（2026-11-21 08:39 JST、Claude Code）
+
+- ユーザー承認（08:38頃）を受け、`kaggle competitions submit name-that-llm --kernel suntree0801/name-that-llm-private-strict626-matched-rerank --version 1 --file submission.parquet`で提出。ref **`58639694`**、UTC 11/20枠の3件目（残り2）。系統: **strict**。比較基準はstrict best `.626`（ref `58456880`）、採用閾値は`+.005`。結果待ち。
