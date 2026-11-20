@@ -33,3 +33,9 @@ spec: specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md
 - Host141 GPU1・GPU2（A4000）: model cacheを転送（sha256全ファイル一致）、runner/configもsha256一致。両GPUでpilot pass（peak 8,160 MiB）、warm 1.22 / 1.18 s/row（Host141はHost142より遅い）。
 - 見積もり（15%余裕込み、Open Pool 212,623行×2 epoch）: Stage 1はHost142 GPU0単独で約124 h、Host141 GPU1＋GPU2のworld 2で約81 h。Stage 2は1 foldあたり約1.6 h。
 - **world 2でも72 hを超えるため、specに従い本学習（Stage 1）の前にユーザーへ報告する。** Stage 1は未開始。
+
+## Stage 1開始（2026-11-21 00:18 JST）
+
+- ユーザーが約81 hの見積もりを承認（00:17 JST頃）。Host141 tmux `native-q8-stage1-141`、`torchrun --standalone --nproc_per_node 2`、`CUDA_VISIBLE_DEVICES=GPU-51b57ca0…,GPU-48a73ba5…`、`--stage1 --long-fit-reported`。log `artifacts/gpu20-native-qwen3-embedding-8b-openpool-v15/stage1.log`。
+- Stage 1 pool: 212,506行（全official promptの近似一致の和集合11 group・117行を除外）、3,321 update/epoch × 2 epoch（実効batch 64、rankごと32行）。開始時の使用VRAMは各GPU約7.9 GB。
+- DDPの勾配集約は新規実装のため、最初のcheckpoint（25 update）で速度・lossの有限性・両rankの稼働を確認する。
