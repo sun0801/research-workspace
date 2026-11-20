@@ -1,9 +1,9 @@
 ---
 date: 2026-11-20
 project: kaggle-name-that-llm
-status: draft
-approval_basis: ユーザー依頼 2026-11-20 23:40（空きGPUで、.704系統から外す部品を自前で作り直す案のspec化）。実行には承認が必要
-execution_status: not-started
+status: approved
+approval_basis: ユーザー依頼 2026-11-20 23:40（空きGPUで、.704系統から外す部品を自前で作り直す案のspec化）。ユーザー承認 2026-11-21 00:20頃（別セッション経由の引き継ぎで「方針OK、承認済みとしてrunner実装→pilotから進める」）
+execution_status: runner-implementation
 tags: [spec, experiment, gpu, qwen3-embedding-8b, lora, license-clean, native]
 ---
 
