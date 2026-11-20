@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 現Public bestは`.682` matched-prompt rerank v1（ref`58565764`）。`.682`+Mistral NF4は`.676`で不採用。Qwen3-14B自前full-fit（Host142 GPU1）とnative Qwen3-Embedding-8B自前Stage 1（Host141 GPU1+2）が学習中。
+summary: 現Public bestは`.682` matched-prompt rerank v1（ref`58565764`）。`.682`+Mistral NF4は`.676`で不採用。Qwen14 full-fit（Host142 GPU1）・fold0（Host141 GPU0）とnative Qwen3-Embedding-8B Stage 1（Host141 GPU1+2）が学習中。
 created: 2026-11-02
 last_updated: 2026-11-21
 ---

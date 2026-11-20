@@ -36,3 +36,8 @@
 - 2026-11-20 22:29 JST: after the user approved submission (22:28 JST, Claude Code session), submitted private kernel v1 with `kaggle competitions submit name-that-llm --kernel suntree0801/ntl-public-682-matched-rerank-mistral-nf4 --version 1 --file submission.parquet`. Ref `58615208`; four slots remained that UTC day. GPU quota before submit: 18.74 h remaining.
 - 2026-11-21 07:19 JST check: `COMPLETE`, **Public `.676`**. Versus the `.682` parent (ref `58565764`) the difference is `−.006`, beyond the `.005` noise threshold in the unfavorable direction. **Rejected**; the `.682` matched-prompt rerank v1 remains the Public best. The hidden rerun finished within the 9-hour cap (scored ~8.8 h after submission; exact runtime not exposed).
 - Together with the earlier `.626`+Mistral NF4 result (`.629`, +.003, within noise), the fixed 0.25 Mistral add-on has not improved Public LB on either base. Do not repeat this add-on on the `.682` line.
+
+## Competition result (2026-11-21 07:26 JST, Claude Code)
+
+- User approved the submission on 2026-11-20 22:28 JST. Submitted 22:29 JST as ref `58615208` from private kernel `suntree0801/ntl-public-682-matched-rerank-mistral-nf4` v1 (`submission.parquet`); four slots remained that UTC day. Hidden scoring took roughly 8–9 h and ended `COMPLETE`.
+- **Public `.676`** vs. the `.682` base (ref `58565764`): **−.006**, beyond the `.005` noise threshold in the unfavorable direction. **Not adopted.** Together with `.626`+Mistral = `.629` (+.003), the fixed 0.25 Mistral addition shows no reliable Public gain on either base. Do not retune the weight against LB.
