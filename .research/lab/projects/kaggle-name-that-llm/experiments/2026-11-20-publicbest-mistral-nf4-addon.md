@@ -15,3 +15,17 @@
 - Pulled remote metadata confirms private, GPU-enabled, Internet-disabled, T4; the OQ4 Dataset is absent. Raw `.ipynb` hashes differ because Kaggle serializes cell `source` arrays as strings. After normalizing that representation, the complete parsed Notebook JSON is identical: `一致`, checked with `sha256sum -c /tmp/ntl-mistral-682-normalized.sha256`, prefix `87aea875`.
 - No competition submission has been made. Do not query session outputs until the kernel is terminal; then inspect pilot/runtime gates and report before any submission.
 - 2026-11-20 17:46 JST: Targeted local artifact inventory found the five-fold Mistral OOF, but no aligned `.676/.682` matched-rerank parent OOF probabilities under the artifact tree. Therefore a fixed prompt-grouped combination screen cannot be computed from the saved artifacts; keep CV as a cutoff only and use the already-authorized fixed-weight Public LB check for the adoption decision. No OOF artifact was modified.
+- Follow-up local preparation: after Kaggle warned that the title-derived slug differed from the configured kernel id, aligned the builder and local metadata id to the actual remote slug `suntree0801/ntl-public-682-matched-rerank-mistral-nf4`. The active remote v1 was not modified or re-pushed.
+- Also corrected the candidate-only generated pilot failure text to name the actual 7h45m gate; the shared `.626` builder remains unchanged. This local follow-up is for future builds only and has not been pushed.
+
+## 2026-11-20 18:07 JST — private preview runtime gates passed
+
+- Authenticated CLI reported the private kernel `suntree0801/ntl-public-682-matched-rerank-mistral-nf4` version 1 `COMPLETE`. Downloaded only after terminal status. The 64-row official-train pilot took 247.49 s across five primary NF4 folds. Both GPUs were Tesla T4 (14,911 MiB); max reserved peaks were 2,182/2,346 MiB, so the 10% per-GPU reserve gate passed.
+- The 4,000-row Mistral inference estimate is 5,793.98 s; projected total including parent elapsed, model loading, 1.25× margin, and the fixed overhead is 2.8024 h, below the 7h45m parent-reranker cap. This is a projection, not a hidden-run runtime measurement.
+- Preview output is exactly 3×2 (`id`, `model`), matches the first three local public test IDs in order, has no nulls or duplicate IDs, and all predictions are in the official 18-class label domain. `submission.mode.json` says `exact_public_format_preview`, `model_weights_loaded=false`, `hidden_runtime_verified=false`, and `full_mistral_test_inference=false`; the scoring path has not run and this preview has no LB score.
+
+## Pre-submission report gate (2026-11-20 18:11 JST)
+
+- Official readback: Public leader `.776`, 6,513 teams; Timeline deadline Jan 13, 2027 UTC while metadata says Jan 14 UTC. Code Requirements remain Notebook-only, offline, <=9 hours, with `submission.parquet`. Foundational Rules §3.6.b was rechecked. Use the earlier Timeline date.
+- Rate guard passes (5-hour remaining 83%, weekly 20%). GPU quota is 22.29/30.00 h. Authenticated submission history has no Nov 20 entry (five daily slots available).
+- Candidate is technically eligible for the fixed Public LB check: fixed 0.75 parent + 0.25 primary Mistral, unchanged reranker, pilot VRAM gate passed, projected runtime passes. However, the completed v1 was format-only; full hidden inference, actual runtime, competition submission, and LB score are unverified. **Do not submit until the user has received this report and responds.**

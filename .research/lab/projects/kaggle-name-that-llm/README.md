@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 現Public bestは`.682` matched-prompt rerank v1（ref`58565764`）。GLM W125の400行private rehearsalと`.682`+Mistral NF4 private rehearsalを実行中。Qwen3-14BはHost141でfold0と全データfitを並行中。
+summary: 現Public bestは`.682` matched-prompt rerank v1（ref`58565764`）。GLM W125の400行private rehearsalを実行中。`.682`+Mistral NF4はprivate pilot/runtime gate通過、提出前報告待ち。Qwen3-14BはHost141でfold0と全データfitを並行中。
 created: 2026-11-02
 last_updated: 2026-11-20
 ---
@@ -18,10 +18,10 @@ last_updated: 2026-11-20
 
 ## 現在の状況
 
-- 公式状況（11/20 13:14 JST、push前確認）：Public首位`.776`。Notebook限定・offline・9時間以内・日次5提出/最終2件。対話previewは3行、hidden rerunは約4,000行。締切はmetadata（1/14 UTC）とTimeline（1/13 UTC）で差があり、早いTimeline日を基準に運用する。[公式状況ログ](experiments/2026-11-20-official-competition-status.md)
+- 公式状況（11/20 18:11 JST、提出前確認）：Public首位`.776`、6,513チーム、Notebook限定・offline・GPU 9時間以内・日次5提出。Timeline締切は2027-01-13 UTC、metadataは1/14 UTCのため早いTimeline日で運用。[公式状況ログ](experiments/2026-11-20-official-competition-status.md)
 - 現手元bestは`.682` matched-prompt rerank v1（ref`58565764`、`COMPLETE`）。`.676`基準を`.006`上回り採用閾値`.005`をクリア。直近公式確認の首位`.776`には未到達。submission記録からhidden runtimeは取得できず、CLIのkernel output/logsは3行previewのみ。[候補ログ](experiments/2026-11-19-publicbest-matched-prompt-rerank.md) · [license方針](specs/2026-11-06-gpu-autonomous-first-place-spec.md#ライセンス確認の範囲2026-11-19ユーザー承認)
 - Qwen3-14B（16:35 JST poll）：fold0はHost141 GPU0でstep 8400、直近4区間平均16.65秒/update、残り15,462 update、15%余裕込み約82.3時間（11/24 02:50頃）。全データfitはGPU1でstep 4225、直近3区間平均16.19秒/update、残り19,701 update、15%余裕込み約101.9時間（11/24 22:27頃）。pilot peak＋reserveは14,718/16,376、14,796/16,376 MiB。2run時MemAvailable約106.5 GiB。fold0 BA待ち、`.58`未満なら全fitを止めるguardは稼働中。Host142はKaggle未使用。[実験ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md) · [Host移行ログ](experiments/2026-11-19-qwen3-14b-host141-migration.md) · [承認spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)
-- `.682`+Mistral NF4 add-on private kernel v1 is `RUNNING` (slug `ntl-public-682-matched-rerank-mistral-nf4`). It adds the five primary folds at fixed 0.75/0.25 before the unchanged reranker; no competition submission yet. [実験ログ](experiments/2026-11-20-publicbest-mistral-nf4-addon.md)
+- `.682`+Mistral NF4 private v1は64行pilot・VRAM reserve・2.80h runtime projection gate通過。previewは3行format-onlyで、hidden inference/runtimeとLBは未検証。固定blendの提出前報告を完了し、ユーザー応答まで提出保留。[実験ログ](experiments/2026-11-20-publicbest-mistral-nf4-addon.md)
 - `.682`+GLM v4の200行private rehearsalは完走（kernel runtime約99分21秒、GLM段で8/200予測変更）。4,000行への単純外挿約33.1時間は9時間上限を超えるスクリーニング値。W125（400行、coverage15%、90k token-row上限、倍率1.25）をprivate version 1で実行中。Public LB未確認、competition提出なし。[実験ログ](experiments/2026-11-20-publicbest-glm-likelihood-addon.md)
 - matched-prompt reranking private v1はPublic`.682`。正確なhidden runtimeは未取得。2-thread CPUの4,000行代理入力でpostprocessor約73秒、これは実測hidden runtimeではない。[実験ログ](experiments/2026-11-19-publicbest-matched-prompt-rerank.md)
 - Mistral confirmationは5/5 fold完了（BA`.676823`、delta`+.022995`）。`.626`+Mistral NF4はPublic`.629`で、差`.003`は`.005`noise threshold未満のため不採用。[NF4 log](experiments/2026-11-17-public-best-mistral-nf4-addon.md) · [v14 log](experiments/2026-11-16-mistral-v14-private-push-runtime.md)
