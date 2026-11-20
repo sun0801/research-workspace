@@ -39,3 +39,4 @@ spec: specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md
 - ユーザーが約81 hの見積もりを承認（00:17 JST頃）。Host141 tmux `native-q8-stage1-141`、`torchrun --standalone --nproc_per_node 2`、`CUDA_VISIBLE_DEVICES=GPU-51b57ca0…,GPU-48a73ba5…`、`--stage1 --long-fit-reported`。log `artifacts/gpu20-native-qwen3-embedding-8b-openpool-v15/stage1.log`。
 - Stage 1 pool: 212,506行（全official promptの近似一致の和集合11 group・117行を除外）、3,321 update/epoch × 2 epoch（実効batch 64、rankごと32行）。開始時の使用VRAMは各GPU約7.9 GB。
 - DDPの勾配集約は新規実装のため、最初のcheckpoint（25 update）で速度・lossの有限性・両rankの稼働を確認する。
+- 00:42 JST: 初回checkpoint step 25/6,642（15:37:16Z）、mean loss 2.982（有限、ln 18≈2.89にlabel smoothing込みで開始直後相当）、両rank稼働（GPU1/2各8.4 GB、空き7.6 GB）、`stop_requested=false`。stage1_planから約16.6分/25 update＝約39.7 s/update（初回load込み）。この速度なら残り約73 h（11/24 01時台）。定常速度は次のcheckpointで確認する。
