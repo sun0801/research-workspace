@@ -18,6 +18,7 @@ last_updated: 2026-11-21
 
 ## 現在の状況
 
+- **2026-11-21 09:55 引き継ぎ**: 実行中job・採点待ち提出・次にやることは[継続ログの引き継ぎ節](experiments/2026-11-20-host-continuation-poll.md#引き継ぎ2026-11-21-0955-jstこのclaude-codeセッション--claude-cli1330以降はcodex)にまとめた。最終提出はstrict系（best `.626`）とpermissive系（best `.682`）の2本立て。
 - 2026-11-21: `.682`+Mistral NF4（ref`58615208`）はPublic`.676`（`−.006`）で不採用。`.626`・`.682`のどちらの基準でもMistral add-onは改善せず、繰り返さない。[Mistral結果](experiments/2026-11-20-publicbest-mistral-nf4-addon.md)。native Qwen3-Embedding-8B自前学習は[承認spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)に従いStage 1実行中（Host141 GPU1+2、完了見込み11/24）。[native実験ログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)。Qwen3-14B full-fitはHost142 GPU1へ移動済み（完了見込み11/23夜）。
 - 公式状況（11/20 19:19 JST、W125 private push前）：Public首位`.776`、6,519チーム、Notebook限定・offline・GPU 9時間以内・日次5提出。Timeline締切は2027-01-13 UTC、metadataは1/14 UTCのため早いTimeline日で運用。[公式状況ログ](experiments/2026-11-20-official-competition-status.md)
 - 現手元bestは`.682` matched-prompt rerank v1（ref`58565764`、`COMPLETE`）。`.676`基準を`.006`上回り採用閾値`.005`をクリア。直近公式確認の首位`.776`には未到達。submission記録からhidden runtimeは取得できず、CLIのkernel output/logsは3行previewのみ。[候補ログ](experiments/2026-11-19-publicbest-matched-prompt-rerank.md) · [license方針](specs/2026-11-06-gpu-autonomous-first-place-spec.md#ライセンス確認の範囲2026-11-19ユーザー承認)

@@ -57,3 +57,52 @@ Codex rate guard（22:25 JST）: 5時間枠88%、週次17%、status `ok`。Kaggl
 - 2026-11-21 07:26 JST: Mistral NF4 add-on ref `58615208`が`COMPLETE`、Public **`.676`**（`.682`基準より−.006）で不採用（[Mistral log](2026-11-20-publicbest-mistral-nf4-addon.md)）。現Public bestは`.682`のまま。学習3本（Host142 Qwen14 full-fit、Host141 fold0、Host141 native Stage 1）は稼働中。
 - 2026-11-21 07:45 JST（ユーザー依頼の確認）: 現Public best `.682`（kernel `suntree0801/name-that-llm-676-matched-prompt-rerank`、ref `58565764`）のnative Q8の出所を確認。Notebook sourceの`CONFIG['native_embedding']['assets']`は`/kaggle/input/ntl-olmo2-native24-final-inference-assets/ntl-native-q8-multidepth-fivefold-0679`で、`lightningv08/ntl-olmo2-native24-final-inference-assets`を添付。`.704`自前候補で「task重みの再利用条件が不明」として外したもの（CHEN Han、元`concyclics/ntl-native-q8-multidepth-fivefold-20261103`、aggregate license `Other`）と**同じ重み**。W125 rehearsalのexecution contractでも`native_embedding_share 0.4`・`native_folds 5`で実際に読まれていた。同じ`.682`は、`.704`候補で外したGSQ（`gsq_share 0.03`）とntl666 prefit cacheも使う。11/19改訂の「`.676`基準の使われる部品はMIT・Apache・CC BY・CC BY-SAと確認済み」はこれらの部品を確認から漏らしており、`.704`候補の扱いと食い違う。`deb`はどちらも`nishantdahal/ntl-handwriting-blend/deberta_v3_large`（CC BY-SA 4.0）で問題なし。ユーザー判断待ち（`.682`を提出の土台に残すか、native/GSQ/prefitを外した版を作るか、基準を揃えて`.704`側でも使うか）。
 - 2026-11-21 08:25 JST: ユーザー指示で、Codexへの戻しを11:00から**13:30 JST**に変更（Codexの週間枠が6%で、リセットが13:19のため）。Claude Codeは13:00以降の確認で引き継ぎを書いて止める。並行中: Opus xhighの方針調査（brief `.research/secretary/notes/brainstorm/2026-11-21-kaggle-improvement-research-brief.md`）、strict `.626`+matched-prompt reranker候補の作成（未提出）、自前Q14 loader互換smoke（Host142 GPU0）。W125のhidden runtime見積もりは完了（[estimate](2026-11-21-w125-hidden-runtime-estimate.md)）。
+
+## 引き継ぎ（2026-11-21 09:55 JST、このClaude Codeセッション → Claude CLI、13:30以降はCodex）
+
+このセッションで11/20 22:27〜11/21 09:55に進めた内容の要約。次の担当は、作業前にこの節、spec本体（特に11/21「最終提出の2本立て」）、READMEの「現在の状況」を読む。
+
+### 実行中（tmux、担当が変わっても止めない）
+
+| job | 場所 | tmux / PID | 見込み | 監視 |
+|---|---|---|---|---|
+| 自前Qwen3-14B full-fit | Host142 GPU1（RTX PRO 4500） | `qwen14b-fullfit-142-gpu1` / PID `3620532` | step 8,400台/23,926、約12 s/update、11/23 21時頃 | `artifacts/gpu19-…-fullfit-host142-gpu1/fullfit.log` |
+| 自前Qwen3-14B fold0 | Host141 GPU0 | `qwen14b-fold0-host141-gpu0-r2` / PID `292226` | step 12,000、11/24朝 | `artifacts/gpu19-…-v15/fold0/fold-0/stage1/latest.json`（Host141） |
+| fold0 BA guard | Host142 | `qwen14b-fold0-summary-sync`・`qwen14b-fold0-ba-guard-142` | fold0 summaryを2分ごと同期し、BA<.58ならfull-fitをSIGTERM | full-fitがfold0より先に終わる見込み。その場合BA<.58ならadapterを使わない |
+| native Qwen3-Embedding-8B Stage 1 | Host141 GPU1+GPU2（DDP） | `native-q8-stage1-141` | step 700/6,642、40〜49 s/update、11/24頃 → fold別Stage 2（各約1.6 h） | `artifacts/gpu20-native-…/stage1.log`（Host141） |
+| GLM重みDL（約396 GB） | Host142 disk | `glm-download` | 約36 MB/s、3〜4 h | `artifacts/model-cache/glm53-iq3xxs-segs/download.log` |
+| llama.cpp b12247＋ntl patch の自前build | Host142 CPU | `segrun-build` | 数十分 | `third_party/llama.cpp-b12247-ntl/build.log` |
+
+- Host142 GPU0はユーザーの研究用。Kaggleでは使わない。
+
+### 採点待ちの提出（UTC 11/20枠、残り2件で09:00 JSTにリセット済み）
+
+- ref `58639694` **strict** `.626`＋matched-prompt reranker（[log](2026-11-21-strict626-matched-rerank.md)）。採用条件: Public ≥ `.631`。
+- ref `58638747` **permissive** `.704`無改変fork（[log](2026-11-21-alex704-permissive-fork.md)）。採点に8〜9 hかかる見込み。
+- 結果はそれぞれのログ・READMEに記録する。
+
+### このセッションで決まったこと・作ったもの
+
+- spec改訂「最終提出の2本立て」（strict系＝主、permissive系＝保険。`.682`系はnative Q8・GSQ・prefitを使うのでstrict不可）。現在のstrict best `.626`、permissive best `.682`。
+- Mistral NF4 add-on（`.682`基準）はPublic `.676`で不採用、Mistral add-onは繰り返さない。
+- 新spec: [native Qwen3-Embedding-8B自前学習](../specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)（承認済み・Stage 1実行中）、[cut-k OOF評価器](../specs/2026-11-21-cutk-oof-evaluator-spec.md)（実装・検証済み、判定はk=2,3）、[GLM尤度の全行化](../specs/2026-11-21-glm-likelihood-full-coverage-spec.md)（段階(a)準備中、計算はGPU空き待ち）。
+- `.704`自前Q14候補: `deb`（handwriting-blend、CC BY-SA）を戻した（builder `scripts/build_alexchilton_704_qwen14_own.py`）。自前Q14 checkpointが`.704` loaderで読めることを確認（[Q14 log](2026-11-18-qwen3-14b-own-adapter.md) 11/21節）。
+- W125はhidden約8 hで終わるがGLM・rerankerの効果がほぼ消える見込み → 続行しない（[estimate](2026-11-21-w125-hidden-runtime-estimate.md)）。
+- 方針調査: [brief](../../../../secretary/notes/brainstorm/2026-11-21-kaggle-improvement-research-brief.md)・[findings](../../../../secretary/notes/brainstorm/2026-11-21-kaggle-improvement-research-findings.md)。提案1（strict `.704`再構成）が本線、提案2（GLM全行化）・3（cut-k）は着手済み。
+
+### 次にやること（順）
+
+1. 提出2件の結果を回収・記録（strictが`.631`以上ならstrict bestを更新）。
+2. GLM: DL・build完了を確認し、`ntl-segrun --help`などCPU側の確認まで。GPU計算は11/23夜以降、Host142 GPU1かHost141が空いてから、specの段階(a)（pilot→本計算→cut-k判定）。
+3. 11/23夜: Q14 full-fit完了 → `final-model`をprivate Dataset化（CC BY-SA 4.0）→ strict `.704`候補A（自前Q14＋deb＋GLM、native 0）をprivate preview → runtime確認 → 提出（ユーザーへ報告後）。
+4. 11/24〜: native Stage 1完了 → Stage 2（fold別、空きGPUで並行可）→ cut-kで足切り → 候補B（Aに自前native）。native用`base/`のtokenizerはEOS post-processor付きの公式版が必要（[native log](2026-11-20-native-qwen3-embedding-8b-own.md)）。
+
+### ユーザー判断待ち
+
+- 有料APIでのデータ生成（Host基準では約$5kまで可、specの対象外）。
+- permissive系を最終候補にする前の、入賞者ライセンス条項（OSI・CC BY 4.0）との関係確認。
+
+### 担当
+
+- 〜13:00頃: Claude CLI（ユーザー指定）。このセッションの監視ループはこの引き継ぎで止める。
+- 13:30〜: Codex（週間枠リセット13:19後）。
