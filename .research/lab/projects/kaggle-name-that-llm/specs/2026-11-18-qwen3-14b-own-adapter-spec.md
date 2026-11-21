@@ -3,7 +3,7 @@ date: 2026-11-18
 project: kaggle-name-that-llm
 status: approved
 approval_basis: user-request-2026-11-18（自前学習のspec案を作成してCodexへ渡すよう依頼）
-execution_status: fold0-running
+execution_status: fold0-resumed-running; full-fit-running
 tags: [spec, experiment, gpu, qwen3-14b, lora, open-pool, license-clean]
 ---
 
@@ -54,6 +54,15 @@ tags: [spec, experiment, gpu, qwen3-14b, lora, open-pool, license-clean]
 - **pilot**: 447 token、microbatch 1で、load・forward・backward・optimizer stepを通す。全fold分と全データ学習の所要時間の見積もりを記録する。
 - **見積もりが長い場合**: 合計が72時間を超える見込みなら、本学習の前にユーザーへ報告する。
 - **pilotが通らない場合**: 試してよい変更は、使うGPUを32GBのGPU1へ移すことだけ。系列長やLoRAの範囲は変えずに報告する。
+
+### 改訂（2026-11-19、ユーザー承認）: Host141への移動と全データ学習の並行実行
+
+- **移動**: ユーザーが研究でHost142を使うため、fold 0はHost141のA4000へ移して、`--resume` で続きから再開する。ユーザーから指示があるまで、Host142のGPU0/GPU1はKaggleで使わない。上の「Host142 GPU1を優先する」より、この項を優先する。
+- **全データ学習の並行開始**: fold 0の結果を待たずに、全データ学習（評価と採否の手順3）をHost141の別のA4000で今すぐ始めてよい。72時間を超える見込みは、ユーザーが承認済み。全データ学習の設定は手順3のとおりとし、fold 0と同じ固定設定を使う。
+  - fold 0のBAが `.58` 未満になったら、全データ学習はその時点で安全に停止し、checkpointを残して報告する。
+  - `.58` 以上なら、全データ学習をそのまま続け、終わったら手順4へ進む。
+- **資源条件**: 2つのrunは、それぞれ別のGPUでUUIDを固定する。GPUごとに資源gate（実測peak＋4,096 MiB）を確認する。Host141の `MemAvailable >= 16 GiB` は、2つのrunを合わせた状態で確認する。
+- **途中での移動**: 今後もユーザーの指示があれば、checkpointの保存直後に安全に停止し、別のGPU・ホストで `--resume` から再開してよい。
 
 ## 評価と採否（2026-11-16改訂の方針に従い、LBで決める）
 
