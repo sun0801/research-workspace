@@ -107,3 +107,4 @@ Codex rate guard（22:25 JST）: 5時間枠88%、週次17%、status `ok`。Kaggl
 - 〜13:00頃: Claude CLI（ユーザー指定）。このセッションの監視ループはこの引き継ぎで止める。
 - 13:30〜: Codex（週間枠リセット13:19後）。
 - 2026-11-21 10:05 JST: ユーザー判断「有料APIでのデータ生成は使わない（お金をかけない）」。spec「最終提出の2本立て」節に追記。判断待ちは「permissive系を最終候補にする前の入賞者ライセンス条項の確認」のみ。
+- 2026-11-21 11:21 JST（Claude CLI）: strict `.626`＋reranker ref `58639694`はPublic `.625`で不採用（[log](2026-11-21-strict626-matched-rerank.md)）。permissive `.704` fork ref `58638747`は採点待ち。GLM DLは2本目（135 GB）の24%、`segrun-build`は`EXIT=0`。学習3本・ガード2本は稼働中。

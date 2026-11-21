@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 最終提出はstrict系とpermissive系の2本立て（11/21）。strict best`.626`（Nishant+自前OLMo）、permissive best`.682`。`.704`無改変fork（permissive）を提出し採点待ち（ref`58638747`）。自前Q14・自前native Q8を学習中（strict系`.704`置換用）。
+summary: 最終提出はstrict系とpermissive系の2本立て（11/21）。strict best`.626`（Nishant+自前OLMo、+rerankerは`.625`で不採用）、permissive best`.682`。`.704`無改変fork（permissive、ref`58638747`）が採点待ち。自前Q14・自前native Q8を学習中（strict系`.704`置換用）。
 created: 2026-11-02
 last_updated: 2026-11-21
 ---

@@ -62,3 +62,7 @@ component: kozykappa/name-that-llm-matched-prompt-reranking v3
 ## 提出（2026-11-21 08:39 JST、Claude Code）
 
 - ユーザー承認（08:38頃）を受け、`kaggle competitions submit name-that-llm --kernel suntree0801/name-that-llm-private-strict626-matched-rerank --version 1 --file submission.parquet`で提出。ref **`58639694`**、UTC 11/20枠の3件目（残り2）。系統: **strict**。比較基準はstrict best `.626`（ref `58456880`）、採用閾値は`+.005`。結果待ち。
+
+## 結果（2026-11-21 11:21 JST、Claude Code）
+
+- ref `58639694`は`COMPLETE`、**Public `.625`**（strict基準`.626`との差 −.001）。採用条件（`.631`以上）に届かず**不採用**。差はnoise threshold `.005`の範囲内で、matched-prompt rerankerは`.626`基準ではLB上の効果が見えない（`.676`基準では+.006）。strict bestは`.626`のまま。
