@@ -108,3 +108,12 @@ Codex rate guard（22:25 JST）: 5時間枠88%、週次17%、status `ok`。Kaggl
 - 13:30〜: Codex（週間枠リセット13:19後）。
 - 2026-11-21 10:05 JST: ユーザー判断「有料APIでのデータ生成は使わない（お金をかけない）」。spec「最終提出の2本立て」節に追記。判断待ちは「permissive系を最終候補にする前の入賞者ライセンス条項の確認」のみ。
 - 2026-11-21 11:21 JST（Claude CLI）: strict `.626`＋reranker ref `58639694`はPublic `.625`で不採用（[log](2026-11-21-strict626-matched-rerank.md)）。permissive `.704` fork ref `58638747`は採点待ち。GLM DLは2本目（135 GB）の24%、`segrun-build`は`EXIT=0`。学習3本・ガード2本は稼働中。
+
+### 13:00追記（2026-11-21 13:02 JST、Claude CLI）
+
+- 提出: strict `.626`＋reranker ref `58639694`はPublic **`.625`**で不採用（strict bestは`.626`のまま）。permissive `.704`無改変fork ref `58638747`は**採点待ち**（11/21 00:44頃の提出から約12 h、`PENDING`）。結果は[permissive log](2026-11-21-alex704-permissive-fork.md)とREADMEに記録すること。
+- Mistral NF4 add-on（`.682`基準）ref `58615208`はPublic `.676`で不採用（07:26記録済み）。
+- GLM重みDL（tmux `glm-download`）: 3本目（124 GB）の20%、累計270 GB / 約396 GB、約37 MB/s（残り約1 h）。完了後に`ntl-segrun --help`などCPU側の確認をする。
+- llama.cpp b12247＋ntl patchの自前build: `third_party/llama.cpp-b12247-ntl/build.log`末尾が`EXIT=0`（296/296）。tmux `segrun-build`は終了済み。
+- 学習: Qwen14 full-fit（Host142 GPU1）step 9,525 / 23,926、loss 1.393。fold0（Host141 GPU0）step 12,900。native Q8 Stage 1（Host141 GPU1+2）step 1,000 / 6,642、loss 1.829。fold0 BA guard（2本）稼働中。すべて止めない。
+- Claude利用枠: 5h 34%、weekly 98%（11/21 11:00にリセット済み）。
