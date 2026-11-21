@@ -117,3 +117,4 @@ Codex rate guard（22:25 JST）: 5時間枠88%、週次17%、status `ok`。Kaggl
 - llama.cpp b12247＋ntl patchの自前build: `third_party/llama.cpp-b12247-ntl/build.log`末尾が`EXIT=0`（296/296）。tmux `segrun-build`は終了済み。
 - 学習: Qwen14 full-fit（Host142 GPU1）step 9,525 / 23,926、loss 1.393。fold0（Host141 GPU0）step 12,900。native Q8 Stage 1（Host141 GPU1+2）step 1,000 / 6,642、loss 1.829。fold0 BA guard（2本）稼働中。すべて止めない。
 - Claude利用枠: 5h 34%、weekly 98%（11/21 11:00にリセット済み）。
+- **13:25 Codexへ引き継ぎ完了**（Claude CLI）: 13:22にCodex週間枠のリセット（13:19、guard `status=ok`）とcodex-workerの入力待ちを確認し、引き継ぎ本文を送信。Codexは引き継ぎ節とspecを読み、提出状況とrate guard（weekly 100%）を確認して応答。13:25に`/goal resume`を送り、画面下が`Pursuing goal`になったことを確認。Claude側の監視ループはここで終了。実行中のtmux jobはすべて継続。
