@@ -1,0 +1,7 @@
+# Unit checks 1-5 (2026-11-21, A4000, fp32, TF32 off). Test set: DanceTrack val dancetrack0004 frames 1/250/500/750, first 13 GT boxes (6 per frame, capped).
+CHECK2 single-vs-batch: n=13 maxdp=1.28e-06 mincos=1.000000 maxdlogit=3.81e-06 fails=0
+CHECK1 video-predictor vs direct (mask compared after fill_holes): n=13 excl=0 maxdp=1.28e-06 mincos=1.000000 maxdlogit=3.81e-06 minIoU=1.00000 fails=0
+CHECK3 hook calls=0 maskmem None=True -> PASS
+CHECK4 (observation) dancetrack0004 frames 100-129: same-ID consecutive cos pct[5,25,50,75,95]=[0.88,0.947,0.972,0.988,0.995] n=116 | different-ID same-frame cos=[0.286,0.495,0.643,0.812,0.934] n=174
+CHECK5 main(min_obj_score_logits=0) vs official 2b90b9f: n=13 excl=0 maxdp=0.00e+00 mincos=0.9999999 maxdlogit=0.00e+00 minIoU=1.000000 fails=0 -> MATCH (bit-identical)
+Note: box prompts gave object-score logits of 12-24 for 1,500 random boxes and all GT boxes; no box with logit in [-1.5, 0.5] could be found, so the boundary-logit part of checks 1/5 was not exercised.
