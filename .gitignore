@@ -14,3 +14,5 @@ __pycache__/
 # lab-rinko: 参考書のスキャン（著作物）はローカルのみに置く
 /.research/lab/projects/lab-rinko/references/book/
 /.research/lab/projects/lab-rinko/references/past-slides/
+/.research/lab/projects/lab-rinko/papers/2026-11-26-rinko-final/figures/book/
+/.research/lab/projects/lab-rinko/papers/2026-11-26-rinko-final/2026-11-26-rinko-8.4.5-8.6.pdf
