@@ -1,9 +1,9 @@
 ---
 project: research-workspace-governance
-status: active
-summary: brainstormから研究実装へ進む前に、承認済みspecを必須とするImplementation Gateを導入し、想定シナリオで確認済み。
+status: completed
+summary: 承認済みspecを必須とするImplementation Gateを導入し、運用中。第2段階（議事録・TODOからspecへの導線）は見送りとして完了。
 created: 2026-07-10
-last_updated: 2026-07-10
+last_updated: 2026-11-24
 ---
 
 # Research Workspace 運用ガバナンス
@@ -22,7 +22,7 @@ Plan mode未使用は実装直行を促す一因だが、主な課題はmodeに�
 - [x] 第1段階のImplementation Gateをspec化する
 - [x] brainstormスキルとルートAGENTS.mdへImplementation Gateを導入する
 - [x] 想定シナリオでゲートの動作を確認する
-- [ ] meeting-minutesとTODOのspec参照導線を第2段階として検討する
+- [x] meeting-minutesとTODOのspec参照導線を第2段階として検討する（見送り 11/24：第1段階のゲートで運用上の問題が出ていないため。ユーザー確認）
 
 ## 更新履歴
 
@@ -31,3 +31,4 @@ Plan mode未使用は実装直行を促す一因だが、主な課題はmodeに�
 | 2026-07-10 | プロジェクト作成。Implementation Gate導入の第1段階specを追加。 |
 | 2026-07-10 | brainstormスキルとルートAGENTS.mdへImplementation Gateを導入。 |
 | 2026-07-10 | 4つの想定シナリオで開始条件・例外・mode非依存性を静的確認。 |
+| 2026-11-24 | 第2段階（meeting-minutes・TODOからspecへの導線）を見送りにし、statusをcompletedにした（ユーザー確認）。 |
