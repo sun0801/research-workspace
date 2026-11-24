@@ -16,3 +16,9 @@ Retrieved through Kaggle MCP on 2026-11-24 13:35 JST.
 - Authenticated CLI submission history had no entries dated Nov 24 before this attempt; daily capacity was available. The candidate Notebook and Dataset remain private.
 - GPU quota before and immediately after submission: 0.73/30 h used, 29.27 h remaining; refresh 2026-11-28 09:00 JST.
 - Strict `.704` family with GLM likelihood removed was submitted from private Notebook `suntree0801/name-that-llm-private-alex704-qwen14-own`, version 2, as submission ref `58814764`. CLI acknowledged 4 submissions remaining today; status is `PENDING`, with no score yet.
+
+## 2026-11-24 19:47 JST — pre-private-Dataset push refresh
+
+- Kaggle MCP refreshed competition metadata, Rules, Code Requirements, Data Description, Timeline, and public leaderboard before creating the native inference Dataset. Team count is 6,932; public top remains `.809`; submissions remain capped at 5/day and 2 final selections. Code submissions remain Notebook-only, offline, at most 9 hours CPU/GPU, with `submission.parquet`; interactive test has 3 rows and hidden rerun about 4,000. Metadata deadline Jan 14 conflicts with Timeline Jan 13, so Jan 13 UTC remains the operational cutoff.
+- Rules reconfirm competition-data CC BY-SA 4.0, the winner-code OSI requirement, and public/free external data/model access. These gates are met by the self-trained native assets and the private Dataset; no OQ4 or GLM likelihood weights are included in the strict add-on.
+- Authenticated Kaggle CLI quota at 19:33: 4.13/30 GPU hours used, 25.87 h remaining; refresh 2026-11-28 09:00 JST. Dataset creation is private by default; the upload command will omit `--public`.
