@@ -3,7 +3,7 @@ project: kaggle-name-that-llm
 status: active
 summary: strict ref `58814764`はPublic`.652`。自前native Q8を足したprivate strict候補v1がKaggleでQUEUED、permissive `.721` previewも継続中。
 created: 2026-11-02
-last_updated: 2026-11-24
+last_updated: 2026-11-25
 ---
 
 # Kaggle — Name That LLM
@@ -19,11 +19,11 @@ last_updated: 2026-11-24
 ## 現在の状況
 
 - **2026-11-24 19:33 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit・private Dataset v1まで完了。GLM尤度を除いたstrict `.704`系Notebook v2はsubmission ref `58814764`でPublic`.652`。現strict best`.626`を`.026`上回る。CLIから得た1,214秒は3行previewで、hidden実行時間は取得できていない。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)
-- **2026-11-24 16:12 JST**: 公開Notebook `zayd88903/0-721-name-that-llm` v2をpermissive系候補としてprivate fork。source title `.721`は作者主張、未実測。previewでfull inferenceを通すため`FAST_COMMIT=False`だけ変更。Kaggle ref `suntree0801/name-that-llm-private-zayd-0721-permissive` version 1はprivate/offline/T4、session `RUNNING`。最終2件の選定は未決でユーザー承認が必要。[candidate log](experiments/2026-11-24-permissive-0721-candidate.md)
-- Native Qwen3-Embedding-8B全5fold完了・独立検査済み（OOF BA`.684643`）。private Dataset v1はReady。GLM-free strict self-Q14+native share`.40` Notebook v1をpushし、URL slug `strict-alex704-qwen14-own-native-q8`でQUEUED。permissive `.721` previewもRUNNING。[nativeログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
+- **11/25 00:03 JST**: permissive `.721` private previewはversion 1で`RUNNING`。`FAST_COMMIT=False`、`V1_REHEARSAL_N=0`でcompetition test全体を実行する構成。約7時間51分経過時点でも稼働中で、9時間runtime gateの結果待ち。最終2件の選定にはユーザー承認が必要。[candidate log](experiments/2026-11-24-permissive-0721-candidate.md)
+- **11/24 23:43 JST**: private strict self-Q14+native share`.40` Notebook v1は`QUEUED`。native Qwen3-Embedding-8B全5fold完了・独立検査済み（OOF BA`.684643`）、private Dataset v1はReady。[nativeログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - 現strict bestは`.652`（ref `58814764`）。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補とは区別する。`.721` permissive候補の最終選定は引き続きユーザー承認待ち。
-- 公式状況（11/24 20:08確認）: 6,933 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-24-official-competition-status.md)
-- Kaggle GPU週次枠は使用5.11/30時間・残量24.89/30時間、更新は11/28 09:00 JST（11/24 20:34確認）。Host142 GPU0は研究用予約を維持。有料APIは使用しない。
+- 公式状況（11/25 00:01確認）: 6,966 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-25-official-competition-status.md)
+- Kaggle GPU週次枠は使用8.58/30時間・残量21.42/30時間、更新は11/28 09:00 JST（11/25 00:01確認）。Host142 GPU0は研究用予約を維持。有料APIは使用しない。
 - 過去の比較・提出診断・ライセンス監査は日付別[実験ログ](experiments/)に保持。Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)と[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。
 
 ## 記録方針
