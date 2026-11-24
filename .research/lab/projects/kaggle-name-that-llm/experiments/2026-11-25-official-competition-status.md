@@ -11,3 +11,11 @@ Retrieved through Kaggle MCP and authenticated Kaggle CLI on 2026-11-25 00:01–
 - Authenticated `kaggle quota`: GPU 8.58/30.00 h used, 21.42 h remaining; refresh 2026-11-28 09:00 JST. TPU 0.00/20.00 h used.
 
 No changes to the current candidate gates: prediction-time external weights/data still require explicit usable terms, strict candidate excludes GLM likelihood and OQ4, and the permissive `.721` path remains subject to separate final-selection approval.
+
+## 2026-11-25 00:48 JST — private candidate pre-push refresh
+
+- Competition metadata: 6,970 teams, Balanced Accuracy, metadata deadline 2027-01-14 23:59 UTC, daily cap 5; Public leaderboard leader remains `.813`.
+- Code requirements and Rules were refreshed: Notebook-only, internet disabled, CPU/GPU <=9 hours, `submission.parquet`, up to 2 final submissions; external data/models must satisfy public/free or reasonable-accessibility requirements.
+- Private Dataset `suntree0801/ntl-native-qwen3-embedding-8b-own-stage2` v1 is `Ready`, `is_private=true`, CC BY-SA 4.0. Existing Notebook ref `suntree0801/strict-alex704-qwen14-own-native-q8` is v1, private, internet disabled, GPU-enabled.
+- Authenticated `kaggle quota`: GPU 9.40/30.00 h used, 20.60 h remaining; refresh 2026-11-28 09:00 JST. Codex rate guard passed: 96% five-hour remaining, 42% weekly remaining.
+- Proceeding with a private version 2 after repairing the native Dataset path alias. No submission is being made.
