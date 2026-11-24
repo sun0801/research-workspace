@@ -1,9 +1,9 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 最終候補はstrict`.626`とpermissive`.703`（ref`58638747`）。permissiveはOther/空欄ライセンス資産の入賞リスクを報告し、最終選定のユーザー承認待ち。自前Q14・native Q8を学習中（strict系`.704`置換用）。
+summary: strict ref `58814764`は採点待ち。permissive `.721`公開系統のprivate full-inference previewとnative Q8 Stage2 fold1/2が進行中。最終permissive選定はユーザー承認待ち。
 created: 2026-11-02
-last_updated: 2026-11-21
+last_updated: 2026-11-24
 ---
 
 # Kaggle — Name That LLM
@@ -18,22 +18,19 @@ last_updated: 2026-11-21
 
 ## 現在の状況
 
-- **2026-11-21 14:25 status**: strict bestは`.626`（reranker ref`58639694`は`.625`で不採用）。permissive fork ref`58638747`はCOMPLETE、Public`.703`（従来`.682`から`+.021`）。ただしOQ4等Other/空欄license資産の入賞リスクを報告済みのうえ、最終選定はユーザー承認待ち。入賞者CC BY 4.0/OSI条項とasset権利は未解決。GLM-5.3本体のZ.AI独自License・Flash MITを一次確認、本体重みはpermissive限定。[候補・licenseログ](experiments/2026-11-21-alex704-permissive-fork.md) · [GLM license/準備ログ](experiments/2026-11-21-glm-likelihood-full-coverage.md) · [継続ログ](experiments/2026-11-20-host-continuation-poll.md#13:00追記2026-11-21-1302-jst-claude-cli)。
-- Mistral NF4 add-on ref`58615208`はPublic`.676`（`.682`比`−.006`）で不採用。以後繰り返さない。[Mistral結果](experiments/2026-11-20-publicbest-mistral-nf4-addon.md)。native Qwen3-Embedding-8B Stage 1はHost141 GPU1+2でstep 1,125/6,642、最新49.7 s/update、残りStage1は15%余裕込み約87.6 h（Stage2別）。Host141 MemAvailable 99.38 GB。[native実験ログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)。
-- 公式状況（11/21 14:10 JST）：6,586チーム、Public首位`.776`（同点2件）。Notebook限定・offline・GPU 9時間以内・日次5件・最終2件。Timeline締切1/13 UTCとmetadata 1/14 UTCの差が続くため、早い日付で運用。Kaggle GPU枠30/30 h（11/28 09:00 JST更新）。[公式状況ログ](experiments/2026-11-21-official-competition-status.md)
-- 現手元bestは`.682` matched-prompt rerank v1（ref`58565764`、`COMPLETE`）。`.676`基準を`.006`上回り採用閾値`.005`をクリア。直近公式確認の首位`.776`には未到達。submission記録からhidden runtimeは取得できず、CLIのkernel output/logsは3行previewのみ。[候補ログ](experiments/2026-11-19-publicbest-matched-prompt-rerank.md) · [license方針](specs/2026-11-06-gpu-autonomous-first-place-spec.md#ライセンス確認の範囲2026-11-19ユーザー承認)
-- Qwen3-14B（11/21 14:41 JST poll）：Host141 GPU0 fold0はstep 13,250（loss`.7893`）、平均16.58 s/update、stage1残10,676で15%余裕込み約56.5 h＋stage2。Host142 GPU1 full-fitはstep 9,875（loss`1.3814`）、平均14.4 s/update、stage1残14,051で約64.6 h＋stage2。別UUID固定、両runの`stop_requested=false`。Host141 MemAvailable約94.8 GiB。Host142 GPU0はユーザー研究用のため不使用。ETAは暫定。[実験ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md) · [Host移行ログ](experiments/2026-11-19-qwen3-14b-host141-migration.md) · [承認spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)
-- `.682`+Mistral NF4はPublic`.676`で不採用。strict/permissiveいずれの最終候補にも上積みせず、再提出しない。[実験ログ](experiments/2026-11-20-publicbest-mistral-nf4-addon.md)
-- `.682`+GLM W125のprivate全2,699 train行rehearsalはCOMPLETE、22,509.65秒（6.25h）。出力はtrain IDでLB結果ではない。hidden約4,000行は7.8–8.2h見込みでGLM/rerankerが縮小またはskipされるため候補として続行しない。[runtime分析](experiments/2026-11-21-w125-hidden-runtime-estimate.md)。GLM全行化のFlash/A/B weightsは25 GGUF（395.7 GB）をDL・展開完了、CPU CLI check済み。Host142 GPU0は予約中、feature計算未開始。[承認spec](specs/2026-11-21-glm-likelihood-full-coverage-spec.md) · [実験ログ](experiments/2026-11-21-glm-likelihood-full-coverage.md)
-- matched-prompt reranking private v1はPublic`.682`。正確なhidden runtimeは未取得。2-thread CPUの4,000行代理入力でpostprocessor約73秒、これは実測hidden runtimeではない。[実験ログ](experiments/2026-11-19-publicbest-matched-prompt-rerank.md)
-- Mistral confirmationは5/5 fold完了（BA`.676823`、delta`+.022995`）。`.626`+Mistral NF4はPublic`.629`で、差`.003`は`.005`noise threshold未満のため不採用。[NF4 log](experiments/2026-11-17-public-best-mistral-nf4-addon.md) · [v14 log](experiments/2026-11-16-mistral-v14-private-push-runtime.md)
-- Public LB/CVの対応は旧v12`.541`・v13`.560`の2点。公開Notebook private提出で`.620`を再現し、`.626` OLMo add-onを確認。その後のQwen17 add-onは`.624`で不採用。詳細は[公開基準ログ](experiments/2026-11-16-public-notebook-baseline.md)、[OLMoログ](experiments/2026-11-17-public-baseline-olmo-addon-pilot.md)、[Qwen add-onログ](experiments/2026-11-17-public-baseline-qwen17-addon.md)。
-- OLMo2-7B NF4はOOF BA`.582727`（旧baseline`.586408`比−`.003681`）で単体採用せず、公開Notebook基準へのadd-on候補。DeBERTa primary gate不通過は棄却。公開候補の監査履歴は[11/20](experiments/2026-11-20-source-audit-log.md)、[11/19](experiments/2026-11-19-source-audit-log.md)、[11/18](experiments/2026-11-18-source-audit-log.md)、[11/17](experiments/2026-11-17-source-audit-log.md)、[11/16](experiments/2026-11-16-source-audit-log.md)。
-- 古い状況記録は[README整理アーカイブ](experiments/2026-11-12-readme-status-archive.md)・[11/14アーカイブ](experiments/2026-11-14-readme-status-archive.md)と日付別の実験ログに保持する。
+- **2026-11-24 15:08 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit完了。private Dataset v1を作成・再取得し、`sha256sum -c`で一致。GLM-5.3/Flash尤度を除いたstrict `.704`系Notebook v2はprivate preview完了（1,214秒、3行形式gate通過）後、提出ref `58814764`を送信、現在`PENDING`。Public score/hidden runtime待ち。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)
+- **2026-11-24 16:12 JST**: 公開Notebook `zayd88903/0-721-name-that-llm` v2をpermissive系候補としてprivate fork。source title `.721`は作者主張、未実測。previewでfull inferenceを通すため`FAST_COMMIT=False`だけ変更。Kaggle ref `suntree0801/name-that-llm-private-zayd-0721-permissive` version 1はprivate/offline/T4、session `RUNNING`。最終2件の選定は未決でユーザー承認が必要。[candidate log](experiments/2026-11-24-permissive-0721-candidate.md)
+- Native Qwen3-Embedding-8B Stage1完了。Stage2 fold0 BA`.6648`（plain-only`.6352`）で`.60` gate pass。fold0 OOFは540×18で有限、loader互換524キー一致。Host141 GPU1/2のfold1/2（PIDs 1077745/1078185）は学習中、各約8 GiB使用。Host141 MemAvailable約113.5 GiB。fold3/4は許可済みGPUが空き次第開始。[nativeログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
+- 現strict bestは`.626`。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補の実測ではない。`.703` permissive候補の最終選定は引き続きユーザー承認待ち。
+- 公式状況（11/24確認）: 6,902 teams、Public首位`.809`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-24-official-competition-status.md)
+- Kaggle GPU週次枠は使用0/30時間・残量30/30時間、更新は11/28 09:00 JST。Host142 GPU0は研究用予約を維持。Host142 GPU1とHost141の稼働状態はログ参照。有料APIは使用しない。
+- 過去の比較・提出診断・ライセンス監査は日付別[実験ログ](experiments/)に保持。Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)と[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。
 
 ## 記録方針
 
 2026-11-12改訂：見送り・保留の公開調査は `experiments/YYYY-MM-DD-source-audit-log.md` に1行ずつ集約する。新しい個別文書は実際に試す候補のspec・結果ログを基本とし、監視・提出診断の変化なしは追記しない。既存記録は保持する。開始・再開時は[承認済みspecの記録運用改訂](specs/2026-11-06-gpu-autonomous-first-place-spec.md#記録運用の改訂2026-11-12ユーザー方針)を読む。
+
+- [2026-11-24 public Notebook audit](experiments/2026-11-24-source-audit-log.md)
 
 ## マイルストーン
 
