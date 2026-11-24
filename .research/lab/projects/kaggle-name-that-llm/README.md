@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: strict ref `58814764`は採点待ち。permissive `.721`公開系統のprivate full-inference previewとnative Q8 Stage2 fold1/2が進行中。最終permissive選定はユーザー承認待ち。
+summary: strict ref `58814764`は採点待ち。permissive `.721`公開系統のprivate full-inference previewとnative Q8 Stage2 fold3/4が進行中。最終permissive選定はユーザー承認待ち。
 created: 2026-11-02
 last_updated: 2026-11-24
 ---
@@ -20,7 +20,7 @@ last_updated: 2026-11-24
 
 - **2026-11-24 15:08 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit完了。private Dataset v1を作成・再取得し、`sha256sum -c`で一致。GLM-5.3/Flash尤度を除いたstrict `.704`系Notebook v2はprivate preview完了（1,214秒、3行形式gate通過）後、提出ref `58814764`を送信、現在`PENDING`。Public score/hidden runtime待ち。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)
 - **2026-11-24 16:12 JST**: 公開Notebook `zayd88903/0-721-name-that-llm` v2をpermissive系候補としてprivate fork。source title `.721`は作者主張、未実測。previewでfull inferenceを通すため`FAST_COMMIT=False`だけ変更。Kaggle ref `suntree0801/name-that-llm-private-zayd-0721-permissive` version 1はprivate/offline/T4、session `RUNNING`。最終2件の選定は未決でユーザー承認が必要。[candidate log](experiments/2026-11-24-permissive-0721-candidate.md)
-- Native Qwen3-Embedding-8B Stage1完了。Stage2 fold0 BA`.6648`（plain-only`.6352`）で`.60` gate pass。fold0 OOFは540×18で有限、loader互換524キー一致。Host141 GPU1/2のfold1/2（PIDs 1077745/1078185）は学習中、各約8 GiB使用。Host141 MemAvailable約113.5 GiB。fold3/4は許可済みGPUが空き次第開始。[nativeログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
+- Native Qwen3-Embedding-8B Stage1完了。Stage2 fold0/1/2 BAは`.6648`/`.6741`/`.7111`（plain-only`.6352`/`.6630`/`.6815`）で各gate pass。各540行。fold0 OOFは有限でloader互換524キー一致。Host141 GPU1/2のfold3/4（PIDs 1095387/1095392）は学習中、各約7.7 GiB使用。Host141 MemAvailable約113.5 GiB。[nativeログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - 現strict bestは`.626`。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補の実測ではない。`.703` permissive候補の最終選定は引き続きユーザー承認待ち。
 - 公式状況（11/24確認）: 6,902 teams、Public首位`.809`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-24-official-competition-status.md)
 - Kaggle GPU週次枠は使用0/30時間・残量30/30時間、更新は11/28 09:00 JST。Host142 GPU0は研究用予約を維持。Host142 GPU1とHost141の稼働状態はログ参照。有料APIは使用しない。
