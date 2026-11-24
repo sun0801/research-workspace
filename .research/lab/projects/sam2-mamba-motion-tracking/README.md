@@ -194,54 +194,54 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 - [x] prediction-primary associationとlast accepted observation associationの分離診断（P1、3系列、7/22完了）
 - [x] missing freeze・trusted cache update・prolonged-untrusted resetの診断（P2、3系列・25系列、7/23完了）
 - [x] 元MambaStatefulのSAM2最小統合と25系列TrackEval評価（epoch100、7/23完了）
-- [ ] MambaTrackを論文記載値に近い条件・性能まで再現し、検出入力とMOT評価を含めて比較可能性を確認する
-- [ ] 入力スケーリング（bbox vs bbox delta）の根拠整理
+- [x] MambaTrackを論文記載値に近い条件・性能まで再現し、検出入力とMOT評価を含めて比較可能性を確認する（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため）
+- [x] 入力スケーリング（bbox vs bbox delta）の根拠整理（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため）
 - [x] TrackEval 側の関数化導線を単体で検証し、統合時の問題を切り分ける
 - [x] tracking validation の命名整理（`mot_metrics` への統一）と運用方針の明確化
-- [ ] **validation運用の安定化（過学習チェック用 + tracking 指標評価頻度の調整）**
-- [ ] **State carryのLRスケジューラ修正（warmup比率・decay形状の見直し）**
-- [ ] tracking validation の計算時間増加要因を profiler で特定する
+- [x] **validation運用の安定化（過学習チェック用 + tracking 指標評価頻度の調整）**（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため）
+- [x] **State carryのLRスケジューラ修正（warmup比率・decay形状の見直し）**（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため）
+- [x] tracking validation の計算時間増加要因を profiler で特定する（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため）
 - [x] state carryのepoch間MOT Metrics不変について、frame 6付近のNaN・matching失敗・track再生成を診断する（7/16確認）
-- [ ] state carryの小規模過学習と同一データでのtracker推論を確認する
-- [ ] state carry型のrecurrent学習を導入・検討し、TBPTTを含む学習設計を整理する
+- [x] state carryの小規模過学習と同一データでのtracker推論を確認する（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため）
+- [x] state carry型のrecurrent学習を導入・検討し、TBPTTを含む学習設計を整理する（9/4完了：stateful unroll + TBPTTを実装。11/24整理）
 - [x] stateful unroll + TBPTTの学習コードを実装する（9/4確認）
-- [ ] stateful unroll + TBPTTのdetach・state carry・resetの挙動と内部stateログを検証する
+- [x] stateful unroll + TBPTTのdetach・state carry・resetの挙動と内部stateログを検証する（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため）
 - [x] P4a loss振動を全batch loggingとshuffle対照で診断し、固定chunk順序の影響を確認する（9/11完了）
 - [x] shuffle条件で学習したP4aをSAM2統合側で評価する（9/18完了、HOTA 53.944）
-- [ ] P4aのchunk/TBPTT長、batchサイズ、Mamba内部次元を探索する
-- [ ] padding・maskingの挙動と正規化bbox lossのpixel換算を確認する
-- [ ] オクルージョンを含む定性的トラッキング可視化を用意する
-- [ ] MIRU用の30 FPS動画・追跡結果可視化アプリ・定性候補を準備する
-- [ ] SAM2デコーダーへのMamba統合を実装し、統合位置とトークン数の影響を確認する
+- [x] P4aのchunk/TBPTT長、batchサイズ、Mamba内部次元を探索する（見送り 11/24：9/18 MTGで探索を保留したため）
+- [x] padding・maskingの挙動と正規化bbox lossのpixel換算を確認する（見送り 11/24：9/18 MTGでP4aの細かな探索を保留し、9/30 MTGでSAM2デコーダーのtemporal Mambaへ移行したため。pixel換算は9/18 MTGで確認済み（loss 0.07≒横9px・縦5px））
+- [x] オクルージョンを含む定性的トラッキング可視化を用意する（10/18完了：中間発表で3手法×4パターンの定性比較動画を用意。11/24整理）
+- [x] MIRU用の30 FPS動画・追跡結果可視化アプリ・定性候補を準備する（8月完了：MIRUで発表済み。11/24にユーザー確認）
+- [x] SAM2デコーダーへのMamba統合を実装し、統合位置とトークン数の影響を確認する（10/08完了：MOSEでF0/F1を学習・評価。以降V1・V3・B・A-bを比較。11/24整理）
 - [x] 承認済みMOSE specに基づくSAM2全体fine tuningとtemporal Mamba比較（F0/F1、tuning checkpoint選択、200系列lockbox評価）を完了する（2026-10-08。10/9にF1 adapterが実質未学習と判明し、Mamba効果は未検証）
 - [ ] Mamba・LSTM・Transformerを同程度GFLOPS・速度条件で比較する
 - [ ] state carryのID switch / hidden state contaminationを出力軌跡のシミュレーションで可視化する
 - [ ] testデータで追跡性能を評価する
 - [ ] SAM2MOTから着想を得た途中検出による補正機構を検討する
-- [ ] SAM2/SAMURAI/MOTの物体数変化とマスク特徴量対応を図示し、デコーダー／メモリへのMamba統合位置を比較する
+- [x] SAM2/SAMURAI/MOTの物体数変化とマスク特徴量対応を図示し、デコーダー／メモリへのMamba統合位置を比較する（見送り 11/24：デコーダーへの統合を実装済みで役目を終えたため（ユーザー確認））
 - [x] SAM2MOTの検出器checkpointを公式版（Objects365→COCO、AP 64.1）に差し替え、valで比較する（10/13完了。val S4 ΔHOTA +0.05で当初は不採用、10/15に判断ルールにより採用に変更）
 - [x] SAM2MOTでCoIの寄与が論文より小さい原因（AssA低下）を調べる（10/19完了。原因はCoIのStage 2の判定の誤りで、Stage 2を外すとAssAは上がるが重複が増えてHOTAは変わらない。o365tococoのtestではCoIのAssA低下は−0.11とほぼ消えたが、valでは−1.83残る）
-- [ ] temporal Mambaの統合方法の候補（FPN的な階層的統合など）を並行して試す
+- [x] temporal Mambaの統合方法の候補（FPN的な階層的統合など）を並行して試す（10/23完了：V3を実装し、V1・V3を学習。11/24整理）
 - [x] 中間発表スライドを再構成する（ストーリー整理、手法比較表、3手法×4パターンの定性評価）（10/18発表）
 - [x] ViEW原稿を提出する（締切 2026-10-30）（10/30 レイジ先生に送付、クローズ）
 - [x] 10/14 MTGの指摘で中間発表スライドを再修正し、もう一度見てもらう（10/15にFB、10/18発表）
-- [ ] temporal MambaのV3（FPN的な統合）を試し、ある程度形にする（10/14 MTG、来週まで）
-- [ ] ViEWのコメントを優先度付けし、8ページ程度の原稿に反映する
+- [x] temporal MambaのV3（FPN的な統合）を試し、ある程度形にする（10/14 MTG、来週まで）（10/23完了：V3を実装し学習。11/24整理）
+- [x] ViEWのコメントを優先度付けし、8ページ程度の原稿に反映する（完了：8ページ版の原稿を作成済み。11/24にユーザー確認）
 - [x] temporal Mambaの学習を8フレーム程度の短い区間に切り替え、安定したら16フレーム以上に延ばす。1週間で数値を報告する（10/23 MTG）（10/30報告。8フレームでA〜Eを学習・評価。16フレーム以上への延長は10/30 MTGで見送り、アーキテクチャの開発へ）
-- [ ] 学習が安定した後、空間方向の統合（V3とV4を合わせる案など）を検討する（10/23 MTG）
+- [x] 学習が安定した後、空間方向の統合（V3とV4を合わせる案など）を検討する（10/23 MTG）（11/24整理：10/30 MTGの空間方向の項目に引き継ぎ）
 - [ ] SAM3をトラッキングの比較手法に加える（10/23 MTG）
 - [x] ViEW原稿を10/23 MTGの指摘で直し、10/26ごろSlackで確認してもらう（10/28 FB、10/30 OK）
 - [ ] 修論：SAM2・SAMURAI・SAM2MOTのすべてにMambaを入れた提案手法を2月までにまとめる
-- [ ] temporal Mambaに空間方向（フレーム間の対応）を入れる方法を考える。挿入位置は今のまま、潜在空間での対応の先行研究と、画像空間のフローを潜在空間にマッピングする案を調べる（10/30 MTG）
+- [x] temporal Mambaに空間方向（フレーム間の対応）を入れる方法を考える。挿入位置は今のまま、潜在空間での対応の先行研究と、画像空間のフローを潜在空間にマッピングする案を調べる（10/30 MTG）（11/06完了：①-bを主軸に決定（11/06 MTG）。11/24整理）
 - [ ] 開発用の学習を「Mambaだけ・10 epoch程度」にし、設定が決まったら30〜100 epochで数字を出す（10/30 MTG）
 - [ ] 修論を手法1（動き予測）・手法2（特徴表現）のセクション構成にし、数式（日本語併記）と手法ごとの図を加える（10/30 MTG）
-- [ ] ①-bの対応付けを、ノイズで形が崩れないように改善する（空間的な制約など）。対応付けのアルゴリズムを差し替えられる形にする（11/6 MTG）
+- [x] ①-bの対応付けを、ノイズで形が崩れないように改善する（空間的な制約など）。対応付けのアルゴリズムを差し替えられる形にする（11/6 MTG）（11/19完了：位置合わせ付きの対応付けとして段階0・1を実施。続きは11/20 MTGの学習ベースのヘッド。11/24整理）
 - [x] optical flowを計算してみて、計算量を確かめる（①-a、11/6 MTG）→ [`experiments/2026-11-11-optical-flow-cost.md`](experiments/2026-11-11-optical-flow-cost.md)
 - [x] 英論文紹介の4本（MambaOut、TV3S、TS-Mamba、Memory as Dynamics）を読む（11/6 MTG）（11/13までにスライド作成）
-- [ ] A-bの可視化を見直す（矢印の色の閾値、運んだマスクの図の数え方・表示範囲）（11/13 MTG）
-- [ ] optical flowのパラメータ（探索範囲など）を理解して設定し直し、大きな動きに追従できるか確かめる（11/13 MTG）
-- [ ] 位置合わせ付き（平行移動のみ）の対応付けでA-bを実装し、アダプターとして差し替えられる形にする（11/13 MTG） → spec 承認済み（11/18、段階0-方式と段階1）：[`specs/2026-11-17-alignment-correspondence-adapter-spec.md`](specs/2026-11-17-alignment-correspondence-adapter-spec.md)
-- [ ] Mambaの入れ方（シリアル＝ラスタースキャン／並列＝マスごと）を入れる場所ごとに検討する（11/13 MTG）
+- [x] A-bの可視化を見直す（矢印の色の閾値、運んだマスクの図の数え方・表示範囲）（11/13 MTG）（11/13完了。11/24整理）
+- [x] optical flowのパラメータ（探索範囲など）を理解して設定し直し、大きな動きに追従できるか確かめる（11/13 MTG）（11/13完了。11/24整理）
+- [x] 位置合わせ付き（平行移動のみ）の対応付けでA-bを実装し、アダプターとして差し替えられる形にする（11/13 MTG） → spec 承認済み（11/18、段階0-方式と段階1）：[`specs/2026-11-17-alignment-correspondence-adapter-spec.md`](specs/2026-11-17-alignment-correspondence-adapter-spec.md)（11/19完了：段階0-方式・段階1を実施。基準案は関門で不採用。11/24整理）
+- [x] Mambaの入れ方（シリアル＝ラスタースキャン／並列＝マスごと）を入れる場所ごとに検討する（11/13 MTG）（11/17完了：brainstormで入れる場所ごとに整理。11/24整理）
 - [ ] ViEWの原稿・ポスターに手法2を入れる（2手法を半分ずつ、図を半分程度に）（11/13 MTG）
 
 ### フェーズ2：修論 / CVPR
@@ -254,6 +254,7 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 
 | 日付 | 内容 |
 |------|--------|
+| 2026-11-24 | マイルストーンを整理：実績のある12件とユーザー確認の2件を完了・引き継ぎに、旧ライン（YOLO＋Mamba／P4aの探索、9/18 MTGで保留）の9件と役目を終えた1件を見送りにした（日付ごとのTODOの整理と同じ基準）。 |
 | 2026-11-22 | 古い object pointer の本人照合試験：Codex 利用上限で中断→回復後に再開して完走（全441件、失敗0）。「隠れている」の3候補とも当たり具合が 70% に届かず（A 0.0%、C 12.1%、A∩C 9.0%）、DanceTrack の判定は保留。MOT17 は記述のみ（判定に使わない）。ユーザーの事後確認が未実施のため暫定。 |
 | 2026-11-21 | 古い object pointer の本人照合試験（spec 承認済み）を実行。単体確認・全72系列のキャッシュ作成まで完了。手順3の抜き取り検査で Codex 判定者が利用上限により候補ごと 64〜65% 失敗し、spec の止まる条件で停止中・暫定（判定は未実施）。 |
 | 2026-11-20 | MTG（資料なし・口頭）：16フレームの学習の結果を見て判断（10・12でも可、論文ではアブレーション程度）。動きの対応は別問題として学習ベースのヘッドを実装・実験。A-aは信頼度で切り替え、両方低い場合は対象外。ViEWポスターは2手法を1つの図に、手法2は未実験と明記。 |
