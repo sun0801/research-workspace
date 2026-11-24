@@ -19,7 +19,7 @@ last_updated: 2026-11-25
 ## 現在の状況
 
 - **2026-11-24 19:33 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit・private Dataset v1まで完了。GLM尤度を除いたstrict `.704`系Notebook v2はsubmission ref `58814764`でPublic`.652`。現strict best`.626`を`.026`上回る。CLIから得た1,214秒は3行previewで、hidden実行時間は取得できていない。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)
-- **11/25 01:58 JST**: strict self-Q14+native share`.40` v3はQwen8Bの5 fold preview推論まで成功したが、3行でのnative/blend一致率が最低`.333`となり、設定gate`.35`で`ERROR`。3行previewの分解能による停止で、full hidden testの品質判定にはならない。変更・提出は保留し、原因を報告。[preview log](experiments/2026-11-25-native-q8-private-preview.md)。native OOF BA`.684643`、Dataset v1はReady。[native学習ログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
+- **11/25 02:10 JST**: strict self-Q14+native share`.40` v3は3行previewの`.35`一致率gateで停止。preview時のみこのgateを診断表示にし、full-size入力では維持するv4をprivate/offline/GPU Notebookへpush、初回statusは`QUEUED`。未提出。[preview log](experiments/2026-11-25-native-q8-private-preview.md)。native OOF BA`.684643`、Dataset v1はReady。[native学習ログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - **11/25 00:33 JST**: permissive `.721` private preview version 1は`RUNNING`。`FAST_COMMIT=False`、`V1_REHEARSAL_N=0`でcompetition test全体を実行する構成。投入から約8時間21分経過し、9時間runtime gateの結果待ち。最終2件の選定にはユーザー承認が必要。[candidate log](experiments/2026-11-24-permissive-0721-candidate.md)
 - 現strict bestは`.652`（ref `58814764`）。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補とは区別する。`.721` permissive候補の最終選定は引き続きユーザー承認待ち。
 - 公式状況（11/25 01:26 pre-push確認）: 6,972 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-25-official-competition-status.md)

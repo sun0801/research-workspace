@@ -26,3 +26,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Rules and Code Requirements refreshed: private Notebook uses GPU with internet disabled; runtime limit is 9 hours; output is `submission.parquet`; external data/models must satisfy official accessibility terms.
 - Existing target Notebook `suntree0801/strict-alex704-qwen14-own-native-q8` is private, GPU-enabled, and offline. No submission was made.
 - Authenticated `kaggle quota`: GPU 10.40/30.00 h used, 19.60 h remaining; refresh 2026-11-28 09:00 JST. Rate guard passed: 95% five-hour and 42% weekly remaining.
+
+
+## 2026-11-25 02:09 JST — v4 private preview pre-push refresh
+
+- Rules and Code Requirements refreshed: Notebook-only, internet disabled, CPU/GPU <=9 hours, `submission.parquet`, maximum 5 submissions/day and 2 final submissions. Interactive `test.csv` preview has 3 rows; hidden rerun has about 4,000 rows.
+- Existing strict candidate Notebook metadata remains private, GPU-enabled, offline, attached to `name-that-llm`; this change reuses the existing target and inputs. No submission was made.
+- Authenticated `kaggle quota`: GPU 11.51/30.00 h used, 18.49 h remaining; refresh 2026-11-28 09:00 JST. Rate guard last passed at 01:56 JST (92% five-hour, 41% weekly remaining).
