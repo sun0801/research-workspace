@@ -10,3 +10,7 @@ __pycache__/
 # Keep these files locally while C1 still uses this directory.
 /.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/data/**/*.log
 /.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/data/**/*.jsonl
+
+# lab-rinko: 参考書のスキャン（著作物）はローカルのみに置く
+/.research/lab/projects/lab-rinko/references/book/
+/.research/lab/projects/lab-rinko/references/past-slides/
