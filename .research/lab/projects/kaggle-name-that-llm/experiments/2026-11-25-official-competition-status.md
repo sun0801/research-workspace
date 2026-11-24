@@ -19,3 +19,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Private Dataset `suntree0801/ntl-native-qwen3-embedding-8b-own-stage2` v1 is `Ready`, `is_private=true`, CC BY-SA 4.0. Existing Notebook ref `suntree0801/strict-alex704-qwen14-own-native-q8` is v1, private, internet disabled, GPU-enabled.
 - Authenticated `kaggle quota`: GPU 9.40/30.00 h used, 20.60 h remaining; refresh 2026-11-28 09:00 JST. Codex rate guard passed: 96% five-hour remaining, 42% weekly remaining.
 - Proceeding with a private version 2 after repairing the native Dataset path alias. No submission is being made.
+
+## 2026-11-25 01:26 JST — private candidate pre-push refresh
+
+- Competition metadata: 6,972 teams; Public leaderboard leader remains `.813`; maximum 5 submissions/day and 2 final submissions.
+- Rules and Code Requirements refreshed: private Notebook uses GPU with internet disabled; runtime limit is 9 hours; output is `submission.parquet`; external data/models must satisfy official accessibility terms.
+- Existing target Notebook `suntree0801/strict-alex704-qwen14-own-native-q8` is private, GPU-enabled, and offline. No submission was made.
+- Authenticated `kaggle quota`: GPU 10.40/30.00 h used, 19.60 h remaining; refresh 2026-11-28 09:00 JST. Rate guard passed: 95% five-hour and 42% weekly remaining.
