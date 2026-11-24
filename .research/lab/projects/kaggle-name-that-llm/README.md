@@ -23,7 +23,7 @@ last_updated: 2026-11-24
 - Native Qwen3-Embedding-8B全5fold完了・独立検査済み（OOF BA`.684643`）。private Dataset v1はReady。GLM-free strict self-Q14+native share`.40` Notebook v1をpushし、URL slug `strict-alex704-qwen14-own-native-q8`でQUEUED。permissive `.721` previewもRUNNING。[nativeログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - 現strict bestは`.652`（ref `58814764`）。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補とは区別する。`.721` permissive候補の最終選定は引き続きユーザー承認待ち。
 - 公式状況（11/24 20:08確認）: 6,933 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-24-official-competition-status.md)
-- Kaggle GPU週次枠は使用4.68/30時間・残量25.32/30時間、更新は11/28 09:00 JST（11/24 20:08確認）。Host142 GPU0は研究用予約を維持。有料APIは使用しない。
+- Kaggle GPU週次枠は使用5.11/30時間・残量24.89/30時間、更新は11/28 09:00 JST（11/24 20:34確認）。Host142 GPU0は研究用予約を維持。有料APIは使用しない。
 - 過去の比較・提出診断・ライセンス監査は日付別[実験ログ](experiments/)に保持。Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)と[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。
 
 ## 記録方針

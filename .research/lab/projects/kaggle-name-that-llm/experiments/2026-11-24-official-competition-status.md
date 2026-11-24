@@ -28,3 +28,7 @@ Retrieved through Kaggle MCP on 2026-11-24 13:35 JST.
 - Kaggle MCP refreshed competition metadata, Rules, Code Requirements, Data Description, Timeline, and Public leaderboard. Team count is 6,933; Public leader is now `.813` (up from `.809` at 19:47). Submission cap remains 5/day with 2 final selections. Notebook-only, offline, <=9 h CPU/GPU and `submission.parquet` requirements remain unchanged. Hidden test is about 4,000 rows on unseen prompts. Overview deadline Jan 14 UTC still differs from Timeline Jan 13 UTC; use Jan 13.
 - Rules and asset-license audit remain unchanged for this private strict candidate: competition notebook code is permitted under the public-code-sharing rule; prediction-time external weights/data are checked, and no GLM likelihood or OQ4 asset is attached. The native Dataset is private, CC BY-SA 4.0; base Qwen3-Embedding-8B is Apache 2.0.
 - Authenticated CLI GPU quota: 4.68/30 h used, 25.32 h remaining; refresh 2026-11-28 09:00 JST. These gates were checked immediately before private Notebook version 1 was pushed.
+
+## 2026-11-24 20:34 JST — quota poll
+
+- Authenticated Kaggle CLI quota: GPU 5.11/30 h used, 24.89 h remaining; refresh 2026-11-28 09:00 JST. The permissive `.721` private preview remained `RUNNING` at 20:33; native strict candidate v1 remained queued at its last scheduled check. No state change to either job was inferred from quota alone.
