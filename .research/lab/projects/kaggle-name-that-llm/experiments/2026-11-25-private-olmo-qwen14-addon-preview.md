@@ -50,3 +50,12 @@ tags: [experiment, kaggle, private-preview, strict, olmo, qwen3-14b]
 - After reporting the failure, changed only own-Qwen14 inference to keep NF4/double-quantized weights but use FP32 model/4-bit compute and no FP16 autocast. Batch size, pooling, weights, blend, data and other members are unchanged. The existing post-load 4-GiB reserve and measured pilot/8-hour projection remain the gates.
 - Version 4 was pushed at 13:37 JST; readback status `RUNNING`. It remains private, GPU-enabled and offline with the same inputs. Kaggle GPU quota at 13:36 was 15.04/30h used, 14.96h remaining; rate guard was 88% five-hour and 37% weekly. No competition submission was made.
 - Next: collect v4 logs/output on the next scheduled 30-minute poll. Continue only if FP32 resolves the non-finite values and the memory/runtime gates pass; otherwise report the exact error and retain the current strict `.667` submission as best.
+
+
+## Version 4 preview and competition submission (2026-11-25)
+
+- Version 4 completed at 14:07 JST; preview pipeline took 864 seconds. The Qwen14 64-row pilot returned finite probabilities, took 66.0 seconds, and projected 4,000-row total runtime to 6,019.5 seconds with a 1.25 margin (below the internal 8-hour gate). GPU 0 peak reserved memory was 9,178 MiB; the 4-GiB post-load reserve gate passed. No selected hidden-state non-finite diagnostics appeared.
+- OLMo five-fold pilot completed (0.8–0.9 seconds/fold; peak reserved 6,450 MiB). Fixed `.25` OLMo and `.25` own-Qwen14 members ran. The Notebook preview itself used the public 3-row `test.csv`; `submission.parquet` has columns `id,model`, 3 IDs in test order, 0 nulls, 0 duplicate IDs, and labels inside the 18-class set. Hidden full-test runtime is still a projection, not measured runtime.
+- Readback confirms kernel v4 remains private, GPU-enabled, offline, T4, with only the approved `.626`/OLMo/own-Qwen14 sources and no GLM inference path.
+- After the pre-submission report, submitted v4 as competition ref `58868457` at 14:09 JST. Initial status is `PENDING`; four of five daily submissions remain. Public/Private score and actual hidden runtime are pending.
+- Next: check ref `58868457` on the 30-minute cadence. Compare Public score to the strict best `.667` (ref `58851014`); a gain below `.005` is noise under the spec. Do not select a Final submission yet.

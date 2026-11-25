@@ -75,3 +75,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Reused the 13:01 JST official Rules/metadata refresh for today's pre-push gate: Notebook-only, offline, CPU/GPU <=9h, `submission.parquet`; max 5/day and 2 final selections. Candidate remains private/GPU/offline with unchanged data/model refs.
 - Authenticated quota after v3: GPU 15.04/30.00 h used, 14.96 h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 88% five-hour and 37% weekly.
 - Private version 4 pushed with FP32 Qwen14 inference; initial status `RUNNING`. No competition submission was made.
+
+
+## 2026-11-25 14:10 JST — v4 submission accepted
+
+- `kaggle competitions submissions -c name-that-llm` showed no earlier Nov 25 entry. Submitted private Notebook version 4 via code submission; ref `58868457` is `PENDING`, leaving 4/5 daily submissions. No final submission selection changed.
+- GPU quota after v4 preview: 15.29/30.00 h used, 14.71 h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 86% five-hour and 37% weekly.
+- Public/Private score and hidden full-test runtime remain pending.
