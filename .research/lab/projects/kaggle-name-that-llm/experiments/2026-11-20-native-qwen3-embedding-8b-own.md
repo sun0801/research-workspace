@@ -89,6 +89,7 @@ spec: specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md
 
 - Compared the registered native Q8 Stage2 primary OOF with the existing five-fold OLMo primary OOF using a fixed `0.75 * P_native + 0.25 * P_OLMo` probability blend. All 2,699 IDs, prompt IDs, true labels, and fold assignments matched the official training data; logits were finite and probabilities normalized. No GPU was used.
 - Native-only BA was `.684643`; OLMo-only BA `.582727`; fixed blend BA `.686503` (delta `+.001859`). Prompt-grouped paired bootstrap (2,000 replicates, seed 42) gives 95% CI `[−.007027, +.011124]`, so the primary screen is **uncertain**, not an adoption result.
+- 2026-11-25 21:10 JST: repeated with the submitted candidate's exact operator, `argmax(native logp + 0.25 * OLMo log-softmax)`. BA was `.686508` (delta `+.001864`); prompt-paired 95% CI `[−.007407,+.011126]`, 2,000 replicates/seed 42. This is also uncertain and remains a transfer screen, not an OOF estimate for the `.667` parent.
 - This is only a component-transfer screen: the current `.667` Notebook's self-Q14 parent predictions are unavailable in these OOFs, and this probability-space blend is not identical to its logit-space OLMo add-on. Do not tune the share from this screen. The actual `.667` + OLMo Notebook submission ref `58878374` remains the direct LB check and was last observed `PENDING` at 20:42 JST; continue the 30-minute status cadence.
 
 ## 2026-11-25 fixed Qwen reader transfer screens
