@@ -68,3 +68,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Candidate metadata readback: private, GPU-enabled, internet-disabled; same competition, datasets, and model refs. GLM likelihood/model route and OQ4/third-party native weights are absent. Version 2 was terminal `ERROR`.
 - Authenticated quota: GPU 14.82/30.00 h used, 15.18 h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 89% five-hour, 37% weekly. Submission history has no entry dated Nov 25 JST.
 - Private diagnostic version 3 was pushed. No competition submission was made.
+
+
+## 2026-11-25 13:36 JST — private FP32 retry gate
+
+- Reused the 13:01 JST official Rules/metadata refresh for today's pre-push gate: Notebook-only, offline, CPU/GPU <=9h, `submission.parquet`; max 5/day and 2 final selections. Candidate remains private/GPU/offline with unchanged data/model refs.
+- Authenticated quota after v3: GPU 15.04/30.00 h used, 14.96 h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 88% five-hour and 37% weekly.
+- Private version 4 pushed with FP32 Qwen14 inference; initial status `RUNNING`. No competition submission was made.
