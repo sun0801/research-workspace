@@ -96,3 +96,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - The candidate is a private T4/GPU, offline Notebook. The `.684` parent + fixed OLMo/Mistral add-on remains behind the total-runtime gate; no competition submission was made in this pre-push check.
 - Authenticated Kaggle quota: GPU 15.29/30.00h used, 14.71h remaining; refresh 2026-11-28 09:00 JST. Codex rate guard passed at 14:58 JST (5-hour 97%, weekly 36%).
 - Private kernel v2 was pushed at 15:05 JST after binding the add-on cells to the dedicated private MIT bitsandbytes wheel. Immediate status was `QUEUED`.
+
+## 2026-11-25 18:08 JST — strict `.667` + OLMo v3 pre-submit refresh
+
+- Competition metadata reports 7,035 teams, Balanced Accuracy, and max 5 submissions/day. Public leader remains `.813` from today's earlier official leaderboard check. Rules/Code Requirements/Timeline refreshed: Notebook-only, internet disabled, CPU/GPU <=9 hours, `submission.parquet`, up to 2 final selections, and Jan 13, 2027 UTC as the earlier final deadline.
+- Candidate is private, GPU-enabled, offline, and GLM-5.3/Flash-likelihood-free; no OQ4/unknown-license weights or data. Interactive preview passed output schema validation, but its 3-row input does not measure hidden runtime.
+- Authenticated quota: GPU 16.71/30.00h used, 13.29h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 85% five-hour and 34% weekly remaining. Submission history showed two pending submissions before this candidate; this submission leaves one of five daily slots.
+- After the pre-submit report, strict `.667` parent + own OLMo fixed `.25` was submitted as ref `58878374`; initial status `PENDING`. No final selection changed.
