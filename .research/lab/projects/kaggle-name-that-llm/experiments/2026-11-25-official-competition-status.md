@@ -82,3 +82,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - `kaggle competitions submissions -c name-that-llm` showed no earlier Nov 25 entry. Submitted private Notebook version 4 via code submission; ref `58868457` is `PENDING`, leaving 4/5 daily submissions. No final submission selection changed.
 - GPU quota after v4 preview: 15.29/30.00 h used, 14.71 h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 86% five-hour and 37% weekly.
 - Public/Private score and hidden full-test runtime remain pending.
+
+
+## 2026-11-25 14:15 JST — second strict code submission
+
+- Submitted the pre-audited private `.684` parent + own OLMo v1 as ref `58868708`; initial status `PENDING`. Ref `58868457` is also `PENDING`. Three of five daily slots remain.
+- This candidate's helper runs an OLMo pilot and includes parent elapsed time in an 8-hour projected runtime cutoff; no hidden runtime result is yet available.
+- Rate guard: 85% five-hour and 37% weekly. Authenticated quota unchanged at 15.29/30.00h used, 14.71h remaining (refresh 2026-11-28 09:00 JST).

@@ -69,3 +69,12 @@ Further source tracing found `W['tokattn_deb'] = 0.185` in the ensemble and `TOK
 
 - The user-approved [license-scope revision](../specs/2026-11-06-gpu-autonomous-first-place-spec.md) identifies `lbjyang/ntl-684-ozertuu-mirror` v4 as an allowed `.676` submission base and confirms the licenses of active weights/data as MIT, Apache, CC BY, and CC BY-SA. Public competition Notebook code is also usable under Rules 3.6.b despite an empty code-license field. This supersedes the 11/18 code/asset-license hold for the v4 source used by ref `58492917`.
 - Ref `58492917` completed at Public`.676`; the exact v4 source match is recorded in the 11/17 audit. The hidden full-run duration remains unavailable from the submission CLI, so any add-on must still pass the parent-inclusive runtime gate. This correction does not permit OQ4 or any other active `Other`/blank or `Unknown` weight/data.
+
+
+## 2026-11-25 — `.684` parent + own OLMo code submission
+
+- Reused the previously prepared private Notebook `suntree0801/name-that-llm-ntl684-olmo2-add-on`, v1. Parent is the exact `lbjyang/ntl-684-ozertuu-mirror` v4 family whose ref `58492917` scored Public `.676`; this add-on adds the existing five-fold self-trained OLMo2 predictor at fixed `.25`.
+- Static source check: no GLM likelihood code or OQ4 inference read. The OQ4 mount shim is not referenced by the active config/predictor. Active external assets and their license provenance were audited in this log and the 2026-11-19 policy correction. Remote metadata is private, T4/GPU enabled, Internet disabled, competition-only.
+- The prior v1 public preview was format-only and did not load model weights. For the code submission, the existing `predict_olmo` helper pilots up to 64 rows and computes a margin-adjusted projection that includes parent Notebook elapsed time; it aborts before full OLMo inference when projected total is >=8h. This is within the official 9h Notebook limit and protects remaining runtime.
+- Submitted kernel version 1 as competition ref `58868708` at 14:15 JST; initial status `PENDING`, three daily submission slots remain. No Public/Private score or hidden runtime is available yet.
+- Next: poll alongside ref `58868457` on the 30-minute cadence; record each result and actual hidden runtime.
