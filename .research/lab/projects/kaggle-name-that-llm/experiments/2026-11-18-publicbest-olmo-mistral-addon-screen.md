@@ -70,6 +70,15 @@ The unchanged `.684` baseline remains submission ref `58492917`, accepted at 12:
 
 The CPU pairing probe took `1.238 s` on 2,699 rows; scaling by row count estimates about `1.83 s` for 4,000 rows (arithmetic corrected on 2026-11-18). This covers only the TF-IDF pair postprocess and does not establish Kaggle T4 runtime for the full Notebook.
 
+## 2026-11-25 — wheel binding and private v2
+
+- User clarified that the GLM-5.3/Flash likelihood route must be excluded from the strict candidate. This `.684` parent candidate has no GLM-5.3/Flash likelihood path; its active GLM-4 hidden-state head is MIT-licensed, and GLM label names remain in the class list. The candidate does not load OQ4.
+- Read the current parent source and dataset metadata. The parent runs native Q8 (share `.40`) and Tencent WeMM-4B (share `.07`); WeMM's pinned source revision is documented as Apache-2.0. The prior short audit had omitted this active dependency. `nlm-offline-wheels` and the dedicated private BNB Dataset both contain the same pinned bitsandbytes wheel filename; the parent asset config also names a copy. A recursive `/kaggle/input/**` lookup would therefore fail its “exactly one” assertion once hidden inference reached the add-on.
+- Changed only the two new OLMo/Mistral cells to load the already-attached, MIT-licensed private wheel explicitly from `/kaggle/input/name-that-llm-private-bnb-wheel/`. Model/precision/blend/data settings are unchanged. This avoids the three-source filename collision without removing parent inputs.
+- 2026-11-25 15:05 JST: pushed private kernel v2 `suntree0801/name-that-llm-ntl684-olmo2-mistral-nf4-add-on`; remote readback confirms v2, private, GPU enabled, Internet disabled, and expected parent/add-on model sources. Immediate status `QUEUED`. This push is private Notebook execution only; no competition submission was made.
+- Pre-push gates: rate guard passed at 14:58 JST (5h remaining 97%, weekly 36%); Kaggle GPU quota 14.71h remaining. Official check at 15:03 JST: Notebook-only, offline, CPU/GPU <=9h, 5 submissions/day, 2 final selections; Public top `.813`, 7,022 teams, Jan 13, 2027 Timeline deadline.
+- Next: retrieve the v2 preview result, then wait for the scheduled 30-minute poll before further status checks. If a score-bearing submission is warranted, report the candidate and current gates before using a daily submission slot. Full hidden runtime remains unverified.
+
 ## 2026-11-18 — TF-IDF source attribution and private preview v2
 
 Added source attribution and the Kaggle public-submission permission basis to the candidate's existing Markdown cell; prediction composition and pairer code were unchanged. Pushed private version 2. Remote readback confirms private, GPU enabled, Internet disabled, NvidiaTeslaT4, and the attribution text present.
