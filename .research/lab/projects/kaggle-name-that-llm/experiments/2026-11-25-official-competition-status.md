@@ -60,3 +60,11 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Version 1 of the existing private candidate is terminal `ERROR`; the Qwen14 Dataset's flat file layout was confirmed as the path mismatch. Version 2 changes only that path resolver and the metadata ID needed to match the existing remote slug; privacy, GPU, offline, refs, models, and blend settings remain unchanged.
 - Refreshed official metadata: 7,014 teams, Public top `.813`, max 5 submissions/day. Rules/Code Requirements still require Notebook-only, internet disabled, CPU/GPU <=9 hours, and `submission.parquet`; 2 final submissions maximum. No submission was made.
 - Authenticated quota: GPU 14.59/30.00 h used, 15.41 h remaining; refresh 2026-11-28 09:00 JST. Rate guard passes (5-hour 92%, weekly 38%).
+
+
+## 2026-11-25 13:01 JST — private diagnostic v3 pre-push refresh
+
+- Competition metadata: 7,017 teams, Public top `.813`, max 5 submissions/day, Notebook submissions only. Rules page was refreshed; the candidate remains a private offline Notebook with CPU/GPU <=9-hour gates and `submission.parquet` output. Final-selection limit remains 2.
+- Candidate metadata readback: private, GPU-enabled, internet-disabled; same competition, datasets, and model refs. GLM likelihood/model route and OQ4/third-party native weights are absent. Version 2 was terminal `ERROR`.
+- Authenticated quota: GPU 14.82/30.00 h used, 15.18 h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 89% five-hour, 37% weekly. Submission history has no entry dated Nov 25 JST.
+- Private diagnostic version 3 was pushed. No competition submission was made.

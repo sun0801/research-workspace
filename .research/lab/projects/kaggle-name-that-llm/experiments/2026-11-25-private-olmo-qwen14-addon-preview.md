@@ -30,3 +30,14 @@ tags: [experiment, kaggle, private-preview, strict, olmo, qwen3-14b]
 - 2026-11-25 12:26 JST pre-push refresh: 7,014 teams, Public top `.813`; Rules/Code Requirements still Notebook-only, offline, CPU/GPU <=9 hours, `submission.parquet`, 5 submissions/day and 2 final selections. GPU quota 14.59/30 hours used, 15.41 remaining; rate guard 92% five-hour/38% weekly.
 - 2026-11-25 12:27 JST: remote version 2 is `RUNNING`; metadata readback confirms private, GPU enabled, internet disabled, with the approved datasets and models attached. No competition submission was made.
 - Runtime projection, GPU peak for the self-Qwen14 pilot, Qwen inference, complete blend, and output parquet remain pending for version 2. Do not submit before retrieving and validating them.
+
+
+## Version 2 failure and diagnostic version 3 (2026-11-25)
+
+- Version 2 ended `ERROR` after about 813 seconds at the 64-row self-Qwen14 probability gate. OLMo completed its five pilot folds and fixed predictor; Qwen14 Dataset resolution and model load succeeded. No `submission.parquet` was created, and runtime projection, Qwen14 GPU peak, and full blend were not reached.
+- The exception combined non-finite probabilities and row-sum mismatch, so the log does not identify which predicate failed. Since probabilities are checked immediately after fp32 softmax, non-finite activations/logits are the leading hypothesis; the exact first bad tensor and affected examples remain unconfirmed. No model, precision, batch, pooling, weight, or blend configuration was changed.
+- Per the user's choice, exclude the GLM likelihood route from this strict candidate. Its only GLM references are the required output label classes; there are no GLM model/dataset refs or GLM inference features. OQ4 and third-party native Q8 remain absent.
+- Added diagnostic-only output to the Notebook and its `ADDON_CELL` generator source. It reports the first non-finite stage (selected hidden state/layer, normalized pool, features, logits, or probabilities), affected pilot rows/token lengths, and finite row-sum range/error. It does not change inference values or candidate settings.
+- After the 13:01 JST pre-push refresh (7,017 teams; Public top `.813`; 5 submissions/day; 2 final selections; Notebook-only/offline; CPU/GPU <=9h; `submission.parquet`), pushed private version 3. Kaggle readback remains private, GPU-enabled, and internet-disabled with the same approved inputs. Status was `RUNNING`; no competition submission was made.
+- At push, Kaggle GPU quota was 14.82/30h used, 15.18h remaining (refresh 2026-11-28 09:00 JST); rate guard was 89% five-hour and 37% weekly remaining.
+- Next: collect version 3 output/log on the next 30-minute poll. If validation fails, use the printed stage/row diagnostics before considering a configuration change. Do not submit without a valid parquet and runtime/resource gate.
