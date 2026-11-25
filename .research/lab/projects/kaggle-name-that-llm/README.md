@@ -18,13 +18,13 @@ last_updated: 2026-11-26
 
 ## 現在の状況
 
-- **11/26 00:31 JST**: strict bestはref`58851014` Public`.667`。strict `.704`派生v3 previewは`COMPLETE`（1,119秒、3行`id/model`・ID順/unique/null/label検査通過、全member成功）、GLM-5.3/Flash・OQ4・未許諾task weightsなし。hidden runtimeとLBは未確認。[Qwen14/strict candidate log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
+- **11/26 01:05 JST**: strict bestはref`58851014` Public`.667`。strict `.704`派生v3はGLM-free・private preview完了（1,119秒、3行形式検査通過）。hidden約4,000行はログから2.0h、2倍余裕込み約4.1hと外挿され9h以内の見込みだが、実測runtimeとLBは未確認。次の日次枠でquotaを再確認後に提出。[候補/runtime記録](experiments/2026-11-26-strict-704-and-submission-status.md)
 - ref`58872640`はCOMPLETE Public`.682`。ref`58878374`と`58884697`はPENDING。Public`.676` ref`58868708`もスコア記録として保持するが、親系統のQwen native Q8/WeMM task weightsに元ライセンス確認が取れず、strict候補には数えない。[提出/ライセンスログ](experiments/2026-11-26-strict-704-and-submission-status.md)
 - **permissive best**は未改変`.704` forkのref`58638747` Public`.703`。そのほか候補の詳細は[実験ログ](experiments/)に保持。
-- Kaggleの日次提出枠は5件使用済み。現時点で新規提出なし。次の提出前に枠・公式要件・quota/rate guardを再確認する。
+- Kaggleの日次提出枠は5件使用済み。提出refs`58878374`・`58884697`は01:01 JST時点でPENDING。現時点で新規提出なし。次の提出前に枠・公式要件・quota/rate guardを再確認する。
 - 公式状況（11/26 00:37 JST確認）: 7,072 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切は早いTimeline側の2027-01-13 UTCを基準にする。[公式確認・source review](experiments/2026-11-26-leaderboard-source-review.md)
 - 資源gate（11/26 00:37 JST）: Host141 MemAvailable約0.67 GiBでGPU 0–2は別研究使用中。Host142 GPU0は予約中。GPU1は現在ほぼ空いているがnative Stage2 specの対象外なので使用しない。
-- Kaggle GPU quotaは使用17.99/30時間・残量12.01時間、更新11/28 09:00 JST（11/25 22:22確認）。Host142 GPU0は研究用予約中、Host142 GPU1はKaggle利用不可。Host141 GPU0–2は別研究による資源gate待ち。有料APIは使わない。
+- Kaggle GPU quotaは使用18.00/30時間・残量12.00時間、更新11/28 09:00 JST（11/26 01:05確認）。Host142 GPU0は研究用予約中、Host142 GPU1はKaggle利用不可。Host141 GPU0–2は別研究による資源gate待ち。有料APIは使わない。
 - native Stage2はHost141のMemAvailable不足により未開始。資源状態が変わるまで既存研究のjobには触れず、空きGPUでの作業もHost規則・specを守る。
 - Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)・[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。実験詳細・過去履歴は日付別[experiments/](experiments/)に保存。
 

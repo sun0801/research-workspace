@@ -14,6 +14,13 @@ tags: [strict-candidate, license-audit, submission-status]
 - v3ではGLM-5.3/Flashの重み・likelihood計算、OQ4、第三者native Q8、GSQ、prefit cacheを予測経路と添付metadataから除去。unused Open Pool/matched-clean読込とFAST_COMMIT placeholderも除去。GLMのクラス名がlabel一覧に残ることは、GLM重み・尤度推論を実行することを意味しない。
 - private previewはloader・出力検証であり、LB結果やhidden runtimeの証明ではない。public submissionはまだ行っていない。
 
+### 2026-11-26 01:05 JST: runtime projection and submission readiness
+
+- Recovered the completed private v3 output with `kaggle kernels output suntree0801/name-that-llm-private-alex704-qwen14-own --path /tmp/kaggle-strict704-preview`. `submission.parquet` is 3 rows, columns `id, model`, unique IDs, no nulls, and known labels. The session log reports 1,119 seconds and `members failed: none`.
+- Working estimate for the approximately 4,000-row hidden rerun: the three L24 models that process train plus test took 481 / 172 / 116 seconds over 2,702 rows, scaling to about 6,699 rows gives 1,907 seconds. Test-only inference stages scale from the observed 3-row run using configured batch sizes: own Q14 + N14B about 4,000 seconds, Qwen2.5-14B about 500 seconds, and DeBERTa about 625 seconds. Keeping the remaining 259 seconds fixed yields approximately 7,291 seconds (2.0 h); a 2x uncertainty reserve is 4.1 h, below the 9 h Code Requirement.
+- This is a linear extrapolation from a 3-row preview, not a measured hidden runtime; passage lengths and T4 throughput may differ. The 2x reserve is retained. Rate guard passed at 01:05 JST (5-hour 97%, weekly 30%); authenticated Kaggle GPU quota is 18.00/30.00 h used, 12.00 h remaining, refresh 2026-11-28 09:00 JST. The daily submission allowance remains used for the current UTC day, so submit this candidate only after the next reset and rechecking the quota.
+- Scheduled submission poll at 01:01 JST left refs `58878374` and `58884697` `PENDING`; no state change, new submission, or push.
+
 ## `.676`親系統のライセンス再分類
 
 - `.684`親のactive `native_embedding` / `wemm_embedding` は、第三者のtask weights（Qwen3-Embedding-8B、Tencent WeMM4B）を実際に読み込む。各`ORIGIN.json`は出典と帰属を記すがライセンス欄がない。
