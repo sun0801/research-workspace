@@ -103,3 +103,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Candidate is private, GPU-enabled, offline, and GLM-5.3/Flash-likelihood-free; no OQ4/unknown-license weights or data. Interactive preview passed output schema validation, but its 3-row input does not measure hidden runtime.
 - Authenticated quota: GPU 16.71/30.00h used, 13.29h remaining; refresh 2026-11-28 09:00 JST. Rate guard: 85% five-hour and 34% weekly remaining. Submission history showed two pending submissions before this candidate; this submission leaves one of five daily slots.
 - After the pre-submit report, strict `.667` parent + own OLMo fixed `.25` was submitted as ref `58878374`; initial status `PENDING`. No final selection changed.
+
+## 2026-11-25 18:22 JST — strict OLMo + Mistral v1 pre-push refresh
+
+- Competition metadata: 7,037 teams, Balanced Accuracy, max 5 submissions/day. Public top remains `.813` from today's earlier leaderboard check. Code Requirements and Timeline refreshed: Notebook-only, Internet disabled, CPU/GPU <=9h, `submission.parquet`, up to 2 finals, Jan 13, 2027 UTC final deadline. Rules were refreshed at 18:08 today.
+- Candidate is private, T4 GPU, offline. The added Mistral model is Apache 2.0; the private fivefold Mistral Dataset is CC BY-SA 4.0. Existing strict OLMo candidate assets remain unchanged. Mistral has a 64-row pilot, 10% per-GPU reserve, and parent-inclusive 8-hour projection gate.
+- Authenticated GPU quota: 16.71/30.00h used, 13.29h remaining (refresh 2026-11-28 09:00 JST). Rate guard: 84% five-hour, 34% weekly remaining. One of five daily submission slots remained; this action is only a private kernel push, not a competition submission.
+- Private kernel v1 was pushed at 18:24 JST and initially returned `QUEUED`; no competition submission was made.

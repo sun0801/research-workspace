@@ -1,0 +1,27 @@
+---
+date: 2026-11-25
+project: kaggle-name-that-llm
+tags: [strict-candidate, olmo2, mistral, private-notebook]
+---
+
+# Strict `.667` + OLMo2 + Mistral add-on
+
+## Rationale and scope
+
+- Based on the strict GLM-free submission ref `58851014` (Public `.667`) plus the fixed `.25` own-OLMo2 add-on currently under LB evaluation (`58878374`). Adds the existing five-fold primary Mistral v14 component at fixed probability share `.25`; no new training, no weight tuning, no GLM likelihood, and no OQ4.
+- The historical fixed screen on the older `.586408` primary baseline showed `.599769` with Mistral alone and `.602724` with OLMo2 then Mistral. Those results are only a reason to test transfer on the current `.667` baseline; the Public LB decides adoption.
+- Mistral base `mistral-ai/mistral/PyTorch/7b-v0.1-hf/1` was rechecked through Kaggle model metadata: Apache 2.0. Existing primary-fold adapters/heads are in `suntree0801/name-that-llm-private-blend-assets` v2, private, CC BY-SA 4.0; the official file listing includes all five fold bundles. The candidate reads only `mistral/fold-0..4`; other files in that Dataset are not loaded. Existing OLMo assets are private CC BY-SA 4.0 and its base is Apache-2.0. The inherited strict parent uses the previously audited assets. No paid API.
+- Reused the existing NF4 inference implementation. The sequence is fixed: apply OLMo at `.25` in logit space, softmax the resulting strict parent probabilities, then blend `0.75 * P_parent_plus_olmo + 0.25 * P_mistral`. The OLMo-adjusted logits stay live for the following cell; the original parent scoring/inference cells and final schema checks are preserved.
+
+## Gates and implementation
+
+- Mistral pilot: 64 official training rows over all five folds on Kaggle T4 x2. Each GPU must retain at least 10% free VRAM. Estimate the 4,000-row hidden inference from pilot load and seconds/row, add 30 minutes overhead and 1.25 margin to elapsed end-to-end Notebook time, and stop if the projected total is at least 8 hours. Full inference has the same 10% per-GPU reserve check.
+- Candidate metadata is private, GPU enabled, Internet disabled, T4; inputs add only the licensed Mistral v14 Dataset and Apache-2.0 Mistral base to the existing strict OLMo candidate. The inherited 18 labels remain output classes; there is no GLM predictor/likelihood path.
+- Static checks passed: all code cells parse after IPython transforms, strict parent pipeline and final output-validation cells match the source candidate, metadata is private/offline, exact Mistral refs are present, and both VRAM/runtime gates are present.
+- 2026-11-25 18:22 JST pre-push check: Kaggle metadata reports 7,037 teams and 5 submissions/day. Rules refreshed at 18:08; Code Requirements and Timeline refreshed at 18:22: Notebook-only, internet disabled, CPU/GPU <=9h, `submission.parquet`, 2 final selections, Jan 13, 2027 UTC final deadline. Public leader `.813` was checked earlier today. GPU quota 16.71/30h used, 13.29h remaining (refresh Nov 28 09:00 JST); Codex rate guard 84% five-hour, 34% weekly.
+- Private kernel `suntree0801/strict-qwen14-native-q8-olmo-mistral-add-on` v1 pushed at 18:24 JST. Remote metadata confirms private, T4 GPU, Internet disabled, Mistral model and approved datasets attached. Initial state `QUEUED`. No competition submission made; hidden runtime/LB and actual Mistral pilot remain pending.
+- Implementation commit: `9d819dd`. Workspace record and README are committed together at this candidate milestone.
+
+## Next
+
+Wait for the scheduled 30-minute status poll. If the preview fails, diagnose the exact stage before changing inference settings. If it passes, record the measured 64-row GPU peak, parent-inclusive runtime projection, output parquet checks, and preview-only runtime limitation; report candidate and current submission quota before any competition submission.
