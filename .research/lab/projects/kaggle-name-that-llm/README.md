@@ -1,9 +1,9 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: strict bestはref `58868708` Public`.676`。self-Q14追加のprivate previewが実行中、他3提出はPENDING。native Stage2はGPU/RAM gate待ち。
+summary: strict bestはref `58851014` Public`.667`。GLM-free `.704`派生のprivate previewを完了し、LB/runtime確認待ち。提出2件がPENDING。
 created: 2026-11-02
-last_updated: 2026-11-25
+last_updated: 2026-11-26
 ---
 
 # Kaggle — Name That LLM
@@ -18,24 +18,14 @@ last_updated: 2026-11-25
 
 ## 現在の状況
 
-- **11/24 19:33 JST、11/25 22:18 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit・private Dataset v1完了。GLM-free self-Q14提出ref `58814764`はPublic`.652`（親Notebookの`.704`とは別）。strict `.704`派生version 3 previewはCOMPLETE、推論1,119秒、3行parquetのID・label・null/重複なしを検証。hidden runtime・LB未確認。GLM-5.3/Flash likelihood/OQ4経路なし、提出枠0のため新規提出なし。native Stage2はHost141 GPU 0–2が別研究で使用中・MemAvailable約0.67 GiBのため開始せず。Host142 GPU0は予約中、GPU1はnative specの許可対象外。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)・[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
-- **11/25 11:54 JST**: strict self-Q14+native share`.40` v5はprivate preview `COMPLETE`（pipeline 1,343秒、previewのみ）。native 5 fold・3行推論完了、non-finiteなし。parquet schema・ID順・重複・null・labelを検証済み。提出ref `58851014`はPublic`.667`、比較ref `58814764`の`.652`から`+.015`。固定採用線`.657`を通過し、現strict bestとして採用。hidden runtimeの正確な実行時間とPrivate LBはCLIに未表示。GLM/OQ4なし。[preview/submission log](experiments/2026-11-25-native-q8-private-preview.md)。native OOF BA`.684643`、Dataset v1はReady。[native学習ログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
-- **11/25 17:10–22:49 JST**: ref`58868457`（`.626` parent + own OLMo`.25` + Qwen14`.25`）はPublic`.643`。ref`58868708`（`.676` parent + own OLMo`.25`）はPublic`.676`でCOMPLETE、前strict best`.667`から`+.009`、採用線`.672`を通過。親ref`58492917`と同点で、OLMo add-on単体は親から改善なし。CLIはhidden runtimeを表示しない。ライセンス監査済みstrict経路であるため現strict bestに更新。ref`58872640`と`58878374`、`58884697`はPENDING。[Qwen14 log](experiments/2026-11-25-private-olmo-qwen14-addon-preview.md)・[.684+OLMo audit](experiments/2026-11-17-public-684-system-private-runtime.md)
-- **11/25 18:10 JST**: strict`.667` GLM-free parent + own OLMo`.25` v3 previewは完了（pipeline 1,595s、OLMo peak 6,442 MiB、parquet schema検査到達）。3行previewのためhidden runtimeは未測定。提出ref `58878374`はPENDING。今日の残り枠1件。GLM尤度/OQ4なし。[候補ログ](experiments/2026-11-25-strict-067-olmo-addon.md)
-- **11/25 19:28 JST**: strict`.667` + own OLMo`.25` + Mistral NF4`.25` v1のprivate/offline T4 kernelが`RUNNING`へ変化。quota 17.08/30 h使用、12.92 h残（11/28 09:00 JST refresh）。64-row pilotでGPU reserveとparent-inclusive 8h gateを確認後、LB候補にする。未提出。[候補ログ](experiments/2026-11-25-strict-067-olmo-mistral-addon.md)
-- **11/25 20:00–20:04 JST**: Mistral候補v1はparent推論（1,205秒）とOLMo 5-fold pilotを終えた後、Mistral pilot前に`IsADirectoryError`で失敗（`DATA` directoryを`test.csv`として読込）。pathだけ直したv2を20:04にprivate pushし、初期状態`RUNNING`。Mistral VRAM/runtime gateは未実測。quotaは20:03に17.17/30 h使用、12.83 h残。未提出。[候補ログ](experiments/2026-11-25-strict-067-olmo-mistral-addon.md)
-- **11/25 20:36–20:41 JST**: Mistral候補v2 previewは`COMPLETE`（1,767秒）。64-row五fold pilotでT4 peak 2,176/2,346 MiB（各14,911 MiB）、10% reserve gate通過。4,000行hidden runtimeは1.25倍margin込み3.23 h予測、内部8 h gate通過。3行parquetは`id/model`、unique ID、nullなし、label適合を検査。提出ref `58884697`は`PENDING`。今日の提出枠は0。[候補ログ](experiments/2026-11-25-strict-067-olmo-mistral-addon.md)
-- **11/25 20:53 JST**: native Q8 OOFに固定`.25` OLMo確率を足すCPU screenはBA`.684643`→`.686503`（`+.001859`）、prompt-bootstrap 95% CI `[−.007027,+.011124]`で未確定。現strict Notebook OOFとは異なるtransfer screenで、OLMo単体ref`58878374`のLB確認を置き換えない。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
-- **11/25 21:06 JST**: native Q8 OOFへの固定`.25` Qwen3-8B/1.7B log-prob追加はBA`.684643`→`.682789`/`.679093`（差`−.001854`/`−.005551`）で両screenとも点推定悪化。現strict Notebook OOFとは異なるtransfer screen。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
-- **11/25 23:47 JST**: ref`58868708` strict `.676` parentにself-Q14 plain headを固定`.25`で足す、spec承認済みprivate preview v1をpush。Kaggleはslug`name-that-llm-strict-676-olmo-qwen14-add-on`で受理し、remote readbackはprivate/GPU/offline、状態`RUNNING`。出力・runtime gateは未確認、提出なし。[Qwen14 log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
-- **11/25 21:10 JST**: native Q8＋OLMoを提出Notebookと同じ`.25` log-prob加算で再screenし、BA`.686508`（`+.001864`）、prompt-bootstrap 95% CI `[−.007407,+.011126]`で未確定。現strict parentとは異なるtransfer screen。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
-- **11/25 15:42 JST**: `.684` parent + fixed OLMo`.25` + NF4 Mistral`.25` v2のpreviewは`COMPLETE`だが3-row format-only（weights未load、hidden runtime未検証）。事前報告後Notebook rerunをref`58872640`として提出、score/runtime pending。日次枠2件残。strict bestは引き続き`.667`。[候補ログ](experiments/2026-11-18-publicbest-olmo-mistral-addon-screen.md)
-- **11/25 14:33 JST**: 既存native Q8 + Mistral固定`.25` CPU OOF screenはBA`.68464`→`.68057`（`−.00407`）。native-only組合せは優先せず。ただしself-Q14を含むstrict`.667` NotebookのOOFではないため、同NotebookへのLB評価を直接否定しない。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
-- **11/25 04:33 JST**: permissive `.721` private preview v1は`CANCEL_ACKNOWLEDGED`（当セッションからstop要求なし）。version 1のログ・partial artifactsを回収したが、Qwen14 adapter folds0–4後に停止し、`submission.parquet`・scoreなし。ログにキャンセル理由はない。未提出・自動再実行なし。最終選定にはユーザー承認が必要。[candidate log](experiments/2026-11-24-permissive-0721-candidate.md)
-- 現strict bestは`.676`（ref `58868708`）。比較元のGLM-free self-Q14は`.652`（ref `58814764`）。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補とは区別する。`.721` permissive候補の最終選定は引き続きユーザー承認待ち。
-- 公式状況（11/25 18:22 pre-push確認）: 7,037 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-25-official-competition-status.md)
-- Kaggle GPU週次枠は使用17.99/30時間・残量12.01/30時間、更新は11/28 09:00 JST（11/25 22:22確認）。Host142 GPU0は研究用予約を維持。有料APIは使用しない。
-- 過去の比較・提出診断・ライセンス監査は日付別[実験ログ](experiments/)に保持。Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)と[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。
+- **11/26 00:31 JST**: strict bestはref`58851014` Public`.667`。strict `.704`派生v3 previewは`COMPLETE`（1,119秒、3行`id/model`・ID順/unique/null/label検査通過、全member成功）、GLM-5.3/Flash・OQ4・未許諾task weightsなし。hidden runtimeとLBは未確認。[Qwen14/strict candidate log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
+- ref`58872640`はCOMPLETE Public`.682`。ref`58878374`と`58884697`はPENDING。Public`.676` ref`58868708`もスコア記録として保持するが、親系統のQwen native Q8/WeMM task weightsに元ライセンス確認が取れず、strict候補には数えない。[提出/ライセンスログ](experiments/2026-11-26-strict-704-and-submission-status.md)
+- **permissive best**は未改変`.704` forkのref`58638747` Public`.703`。そのほか候補の詳細は[実験ログ](experiments/)に保持。
+- Kaggleの日次提出枠は5件使用済み。現時点で新規提出なし。次の提出前に枠・公式要件・quota/rate guardを再確認する。
+- 公式状況（11/25確認）: 7,070 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切は早いTimeline側の2027-01-13 UTCを基準にする。[公式確認ログ](experiments/2026-11-25-official-competition-status.md)
+- Kaggle GPU quotaは使用17.99/30時間・残量12.01時間、更新11/28 09:00 JST（11/25 22:22確認）。Host142 GPU0は研究用予約中、Host142 GPU1はKaggle利用不可。Host141 GPU0–2は別研究による資源gate待ち。有料APIは使わない。
+- native Stage2はHost141のMemAvailable不足により未開始。資源状態が変わるまで既存研究のjobには触れず、空きGPUでの作業もHost規則・specを守る。
+- Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)・[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。実験詳細・過去履歴は日付別[experiments/](experiments/)に保存。
 
 ## 記録方針
 

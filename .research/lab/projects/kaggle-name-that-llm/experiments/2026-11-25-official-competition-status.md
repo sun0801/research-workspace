@@ -110,3 +110,10 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Candidate is private, T4 GPU, offline. The added Mistral model is Apache 2.0; the private fivefold Mistral Dataset is CC BY-SA 4.0. Existing strict OLMo candidate assets remain unchanged. Mistral has a 64-row pilot, 10% per-GPU reserve, and parent-inclusive 8-hour projection gate.
 - Authenticated GPU quota: 16.71/30.00h used, 13.29h remaining (refresh 2026-11-28 09:00 JST). Rate guard: 84% five-hour, 34% weekly remaining. One of five daily submission slots remained; this action is only a private kernel push, not a competition submission.
 - Private kernel v1 was pushed at 18:24 JST and initially returned `QUEUED`; no competition submission was made.
+
+## 2026-11-25 23:46 JST — strict `.676` + self-Q14 private preview pre-push refresh
+
+- Official competition metadata: Balanced Accuracy, 7,070 teams, max 5 submissions/day; public leaderboard top remains `.813`. The public leaderboard query is at [Kaggle Leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard).
+- [Official Rules](https://www.kaggle.com/competitions/name-that-llm/rules), Rule 3.6.b, permit public sharing of competition code when third-party IP is respected; public shared code is deemed OSI-approved with no commercial-use restriction. This supports use of the licensed public Notebook code in the candidate.
+- [Code Requirements](https://www.kaggle.com/competitions/name-that-llm/code): Notebook submission only, CPU/GPU <=9h, Internet disabled, external public data/pretrained models allowed, output `submission.parquet`. The [Timeline](https://www.kaggle.com/competitions/name-that-llm/overview) lists Jan 13, 2027 23:59 UTC as final deadline; metadata overview says Jan 14, so operate to the earlier date.
+- Candidate kernel was configured private/GPU/offline and pushed only for preview; no competition submission was made. Submission history showed all five daily slots used. Latest authenticated quota (22:22 JST) is 17.99/30 GPU hours used, 12.01h remaining (refresh 2026-11-28 09:00 JST); rate guard at 23:47 JST passed with 84% five-hour and 31% weekly remaining.
