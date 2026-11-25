@@ -20,10 +20,11 @@ last_updated: 2026-11-25
 
 - **2026-11-24 19:33 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit・private Dataset v1まで完了。GLM尤度を除いたstrict `.704`系Notebook v2はsubmission ref `58814764`でPublic`.652`。現strict best`.626`を`.026`上回る。CLIから得た1,214秒は3行previewで、hidden実行時間は取得できていない。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)
 - **11/25 11:54 JST**: strict self-Q14+native share`.40` v5はprivate preview `COMPLETE`（pipeline 1,343秒、previewのみ）。native 5 fold・3行推論完了、non-finiteなし。parquet schema・ID順・重複・null・labelを検証済み。提出ref `58851014`はPublic`.667`、比較ref `58814764`の`.652`から`+.015`。固定採用線`.657`を通過し、現strict bestとして採用。hidden runtimeの正確な実行時間とPrivate LBはCLIに未表示。GLM/OQ4なし。[preview/submission log](experiments/2026-11-25-native-q8-private-preview.md)。native OOF BA`.684643`、Dataset v1はReady。[native学習ログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
+- **11/25 12:27 JST**: Public`.626`基準に自前OLMo2と自前Qwen14を固定weightで足したstrict候補は、v1がQwen14 Datasetのroot/`adapter/`配置差でERROR。パス解決のみ修正したprivate v2は`RUNNING`。private/GPU/offline、GLM推論経路なし、OQ4・第三者native重みなし。提出未実施。[候補ログ](experiments/2026-11-25-private-olmo-qwen14-addon-preview.md)
 - **11/25 04:33 JST**: permissive `.721` private preview v1は`CANCEL_ACKNOWLEDGED`（当セッションからstop要求なし）。version 1のログ・partial artifactsを回収したが、Qwen14 adapter folds0–4後に停止し、`submission.parquet`・scoreなし。ログにキャンセル理由はない。未提出・自動再実行なし。最終選定にはユーザー承認が必要。[candidate log](experiments/2026-11-24-permissive-0721-candidate.md)
-- 現strict bestは`.652`（ref `58814764`）。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補とは区別する。`.721` permissive候補の最終選定は引き続きユーザー承認待ち。
-- 公式状況（11/25 01:26 pre-push確認）: 6,972 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-25-official-competition-status.md)
-- Kaggle GPU週次枠は使用14.01/30時間・残量15.99/30時間、更新は11/28 09:00 JST（11/25 05:16確認）。Host142 GPU0は研究用予約を維持。有料APIは使用しない。
+- 現strict bestは`.667`（ref `58851014`）。比較元のGLM-free self-Q14は`.652`（ref `58814764`）。`.704`は親NotebookのPublic scoreであり、自前Qwen14置換候補とは区別する。`.721` permissive候補の最終選定は引き続きユーザー承認待ち。
+- 公式状況（11/25 12:26 pre-push確認）: 7,014 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切はOverview 1/14 UTC・Timeline 1/13 UTCの差があるため早い1/13を運用基準にする。[公式確認ログ](experiments/2026-11-25-official-competition-status.md)
+- Kaggle GPU週次枠は使用14.59/30時間・残量15.41/30時間、更新は11/28 09:00 JST（11/25 12:26確認）。Host142 GPU0は研究用予約を維持。有料APIは使用しない。
 - 過去の比較・提出診断・ライセンス監査は日付別[実験ログ](experiments/)に保持。Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)と[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。
 
 ## 記録方針

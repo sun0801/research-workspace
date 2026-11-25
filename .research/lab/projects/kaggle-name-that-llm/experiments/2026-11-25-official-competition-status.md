@@ -48,3 +48,15 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Target v5 metadata: private, Notebook, GPU enabled, internet disabled, competition `name-that-llm`; attached inputs exclude GLM/OQ4. The completed preview has a valid 3-row parquet and measured pipeline runtime 1,343 s; hidden-run time remains an estimate below the 9-hour limit.
 - Authenticated quota: GPU 14.39/30.00 h used, 15.61 h remaining; refresh 2026-11-28 09:00 JST. Rate guard passes (5-hour 95%, weekly 40%).
 - Submitted v5 once as ref `58851014`; status changed from `PENDING` to `COMPLETE` at 11:54 JST, Public `.667`, Private blank. This clears the `.652 + .005` adoption line. Three submissions remained at the time of submission; no final submission selection was changed.
+
+## 2026-11-25 12:03 JST — next strict private-candidate pre-push refresh
+
+- Competition metadata now reports 7,012 teams; Public leaderboard top remains `.813`. Official Rules and Code Requirements remain Notebook-only, offline, CPU/GPU <=9 hours, `submission.parquet`, maximum 5 submissions/day and 2 final selections. Overview/Timeline still differ by one day; use Jan 13, 2027 UTC.
+- Candidate metadata is private, GPU-enabled, internet-disabled, and attached to the intended competition. No competition submission was made for this candidate.
+- Authenticated quota remains GPU 14.39/30.00 h used, 15.61 h remaining; refresh 2026-11-28 09:00 JST. Codex rate guard passed (5-hour 94%, weekly 38%).
+
+## 2026-11-25 12:26 JST — private v2 retry gate
+
+- Version 1 of the existing private candidate is terminal `ERROR`; the Qwen14 Dataset's flat file layout was confirmed as the path mismatch. Version 2 changes only that path resolver and the metadata ID needed to match the existing remote slug; privacy, GPU, offline, refs, models, and blend settings remain unchanged.
+- Refreshed official metadata: 7,014 teams, Public top `.813`, max 5 submissions/day. Rules/Code Requirements still require Notebook-only, internet disabled, CPU/GPU <=9 hours, and `submission.parquet`; 2 final submissions maximum. No submission was made.
+- Authenticated quota: GPU 14.59/30.00 h used, 15.41 h remaining; refresh 2026-11-28 09:00 JST. Rate guard passes (5-hour 92%, weekly 38%).
