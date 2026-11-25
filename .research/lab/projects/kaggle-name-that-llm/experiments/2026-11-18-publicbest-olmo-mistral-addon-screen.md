@@ -90,3 +90,10 @@ Baseline submission ref `58492917` was still `PENDING` at 15:01 JST. No competit
 ## 2026-11-18 16:37 JST — current-best OOF availability check
 
 Read-only inventory of local `artifacts/` found OLMo2 component OOF (`gpu18-olmo2-1124-7b-4bit-openpool-v15/primary/oof-all.parquet`) but no merged OOF predictions for the current Public`.626` baseline. The existing k=2 and TF-IDF pair screens therefore remain evidence only on the older`.586408` base; no valid current-best CPU rescreen can be run from the available aligned artifacts.
+
+## 2026-11-25 — v2 preview recovery and competition rerun
+
+- The v2 private kernel reached `COMPLETE` at 15:40 JST. `submission.mode.json` reports a three-row `exact_public_format_preview`, `model_weights_loaded=false`, and `hidden_runtime_verified=false`; the session log contains setup/Notebook conversion only and ends at about 21 seconds. No inference or hidden-runtime evidence comes from this preview.
+- Recovered `submission.parquet`: 3 rows, columns `id,model`, unique IDs, no nulls, one valid preview label. This confirms format only.
+- After the pre-submit report, submitted the private Notebook output through the code-kernel route at 15:42 JST, ref `58872640`. Two of five daily slots remain. This triggers the actual competition rerun; score and full runtime are pending. The Notebook's 8-hour inclusive runtime gate and Mistral T4 x2 / 10% VRAM reserve gate must pass in that rerun.
+- Comparison remains strict best Public `.667` (ref `58851014`) and parent Public `.676` (ref `58492917`). Earlier OOF deltas are from the older `.586408` base and are not treated as a current-base confirmation.

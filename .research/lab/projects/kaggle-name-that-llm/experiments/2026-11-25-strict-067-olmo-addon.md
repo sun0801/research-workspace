@@ -23,3 +23,7 @@ tags: [strict-candidate, olmo2, private-notebook]
 ## Next
 
 Poll the running kernel on the 30-minute cadence; record only a state change. If successful, read back the exact output and runtime logs, then use the required pre-submission report before spending a competition submission.
+
+## Post-push review
+
+- After v1 started, a scope review found that the parent defines `LABELS` inside its generated `infer.py`, not in the Notebook global scope. The added cell's direct `LABELS` reference would therefore fail. The running v1 was left untouched; the local candidate now takes the exact label order from `final-logits.npz` and validates length/uniqueness before calling the helper. Push a v2 only after v1 reaches a terminal state, then repeat static and runtime checks. No competition submission was made.
