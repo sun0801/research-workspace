@@ -3,7 +3,7 @@ date: 2026-11-15
 project: kaggle-name-that-llm
 type: experiment-log
 spec: ../specs/2026-11-15-mistral-spectral-private-notebook-runtime-spec.md
-status: host141-pilot-pass-kaggle-runtime-pending
+status: kaggle-v3-t4-vram-gate-failed
 ---
 
 # Mistral + Spectral private Notebook runtime check
@@ -27,4 +27,10 @@ The independent confirmation passed with BA `.676823` vs `.653828` baseline, del
 - Three setup attempts exited before inference/GPU allocation: Host141 did not have the new script; the visible test file had only three rows; then one launch used the wrong staging prefix. The script/assets were staged, the spec clarified repetition of visible unlabeled test rows, and paths corrected. No weights, checkpoints, or other jobs changed.
 - Host141's existing base cache matched all nine pinned files: 一致 via `ssh 141 'cd ...candidate10-mistral-7b-v0-1-hf && sha256sum -c /tmp/mistral-v14-base-files.sha256'`; model shard prefix `9742cb47`. Transferred bundle: 一致 via `sha256sum -c ASSET-SHA256SUMS`; fold-0 adapter prefix `052be7d0`. v13 source preservation: 一致 via `sha256sum -c /tmp/mistral-v13-preserved.sha256`; Notebook prefix `344b65ab`.
 - No Kaggle push or submission was made. Host142 checks found no Kaggle write credential sources (`KAGGLE_USERNAME`, `KAGGLE_KEY`, `KAGGLE_API_TOKEN`, configured credential files); credential values were not read. Host141 checks at 03:44 JST found no `kaggle` CLI, default config file, credential environment variables, or alternate `KAGGLE_CONFIG_DIR` configuration. The connected Kaggle tools are read-only. Recheck official rules/leaderboard, privacy, runtime, and quota immediately before any Kaggle write.
-- Current independent job: OLMo primary continues on Host142 GPU0; Host142 GPU1 is idle and was not used. The 02:40 JST checkpoint is recorded in the [OLMo log](2026-11-14-olmo2-7b-4bit-openpool-lora.md).
+- At the time of the original entry, OLMo primary continued on Host142 GPU0; the 02:40 JST checkpoint is recorded in the [OLMo log](2026-11-14-olmo2-7b-4bit-openpool-lora.md).
+
+## 2026-11-26 01:21 JST remote v3 T4 probe result
+
+- Kaggle private Notebook `suntree0801/name-that-llm-private-v14-mistral-spectral` v3 is private, offline, and uses two Tesla T4 GPUs. Its latest session (2026-11-22 16:13:57 UTC) ended `ERROR`; do not submit v3.
+- Captured session output shows the 64-row SVC probe succeeded (`(64,18)`), Qwen stages ran, and five-fold Mistral inference began. The pilot then raised `RuntimeError: Mistral pilot failed the 10% per-GPU VRAM reserve gate`. No CUDA OOM was reported. Allocated GPU memory before Mistral was 2,275 / 1,071 MiB; exact Mistral per-GPU peak reserved values were not emitted before the exception, so they are unavailable.
+- The approved runtime spec requires the per-GPU reserve and runtime gates to pass before submission. This run failed the reserve gate; no submission or code change was made. Keep this candidate private/local-only pending an approved plan for any changed runtime or quantization path.

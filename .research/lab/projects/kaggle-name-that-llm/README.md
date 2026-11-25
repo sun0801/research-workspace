@@ -25,6 +25,7 @@ last_updated: 2026-11-26
 - 公式状況（11/26 00:37 JST確認）: 7,072 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切は早いTimeline側の2027-01-13 UTCを基準にする。[公式確認・source review](experiments/2026-11-26-leaderboard-source-review.md)
 - 資源gate（11/26 00:37 JST）: Host141 MemAvailable約0.67 GiBでGPU 0–2は別研究使用中。Host142 GPU0は予約中。GPU1は現在ほぼ空いているがnative Stage2 specの対象外なので使用しない。
 - Kaggle GPU quotaは使用18.00/30時間・残量12.00時間、更新11/28 09:00 JST（11/26 01:05確認）。Host142 GPU0は研究用予約中、Host142 GPU1はKaggle利用不可。Host141 GPU0–2は別研究による資源gate待ち。有料APIは使わない。
+- 11/26 01:21 JST: Mistral+Spectral private v3はKaggle T4の10%/GPU VRAM reserve gateに失敗（session `ERROR`）。提出せず、変更経路の検討は承認済みruntime specの範囲外。[runtime記録](experiments/2026-11-15-mistral-spectral-private-notebook-runtime.md)
 - native Stage2はHost141のMemAvailable不足により未開始。資源状態が変わるまで既存研究のjobには触れず、空きGPUでの作業もHost規則・specを守る。
 - Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)・[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。実験詳細・過去履歴は日付別[experiments/](experiments/)に保存。
 
