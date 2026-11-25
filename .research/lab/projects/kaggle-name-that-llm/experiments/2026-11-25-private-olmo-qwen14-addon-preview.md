@@ -59,3 +59,9 @@ tags: [experiment, kaggle, private-preview, strict, olmo, qwen3-14b]
 - Readback confirms kernel v4 remains private, GPU-enabled, offline, T4, with only the approved `.626`/OLMo/own-Qwen14 sources and no GLM inference path.
 - After the pre-submission report, submitted v4 as competition ref `58868457` at 14:09 JST. Initial status is `PENDING`; four of five daily submissions remain. Public/Private score and actual hidden runtime are pending.
 - Next: check ref `58868457` on the 30-minute cadence. Compare Public score to the strict best `.667` (ref `58851014`); a gain below `.005` is noise under the spec. Do not select a Final submission yet.
+
+## Competition result and runtime evidence (2026-11-25 17:10 JST)
+
+- Submission ref `58868457` reached `COMPLETE` with Public BA `.643`. Its parent reference was Public `.626`, so the fixed own-OLMo `.25` + own-Qwen14 `.25` candidate improved that parent by `.017`; it is `.083` above the user's local Public-best `.560` comparison point.
+- The remote version 4 logs available through `kaggle kernels logs .../4` show only the 3-row preview (pipeline about 864 s, OLMo and Qwen14 pilots/gates pass). They do not expose the hidden submission rerun's full elapsed time. Treat the real hidden runtime as unavailable, not as 864 seconds.
+- Keep this result as positive LB evidence for the two existing components on the `.626` parent. It does not replace the current strict `.667` reference, and no score-based configuration change was made.
