@@ -90,3 +90,10 @@ spec: specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md
 - Compared the registered native Q8 Stage2 primary OOF with the existing five-fold OLMo primary OOF using a fixed `0.75 * P_native + 0.25 * P_OLMo` probability blend. All 2,699 IDs, prompt IDs, true labels, and fold assignments matched the official training data; logits were finite and probabilities normalized. No GPU was used.
 - Native-only BA was `.684643`; OLMo-only BA `.582727`; fixed blend BA `.686503` (delta `+.001859`). Prompt-grouped paired bootstrap (2,000 replicates, seed 42) gives 95% CI `[−.007027, +.011124]`, so the primary screen is **uncertain**, not an adoption result.
 - This is only a component-transfer screen: the current `.667` Notebook's self-Q14 parent predictions are unavailable in these OOFs, and this probability-space blend is not identical to its logit-space OLMo add-on. Do not tune the share from this screen. The actual `.667` + OLMo Notebook submission ref `58878374` remains the direct LB check and was last observed `PENDING` at 20:42 JST; continue the 30-minute status cadence.
+
+## 2026-11-25 fixed Qwen reader transfer screens
+
+- On the same 2,699-row, 150-prompt primary split, evaluated the existing Qwen3-8B and Qwen3-1.7B Open Pool v15 OOF logits with the fixed add-on `argmax(native logp + 0.25 * candidate log-softmax)`. All IDs, prompts, labels, and fold assignments matched official `train.csv`; values were finite. CPU only; no re-training or coefficient tuning.
+- Qwen3-8B alone BA was `.566431`; native-only `.684643` became `.682789` with the fixed add-on (delta `−.001854`, 2,000 prompt-paired bootstrap 95% CI `[−.010753,+.006678]`, seed 42).
+- Qwen3-1.7B alone BA was `.545662`; the same fixed add-on yielded `.679093` (delta `−.005551`, 95% CI `[−.015185,+.004074]`). Do not prioritize either addition to the native-only blend.
+- These are component-transfer screens, not OOF estimates for the `.667` strict Notebook because its self-Q14 parent OOF is unavailable here. Keep the pending `.667` + OLMo/Mistral Public LB checks as direct evidence for those exact composites.
