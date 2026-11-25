@@ -33,3 +33,18 @@ No changes to the current candidate gates: prediction-time external weights/data
 - Rules and Code Requirements refreshed: Notebook-only, internet disabled, CPU/GPU <=9 hours, `submission.parquet`, maximum 5 submissions/day and 2 final submissions. Interactive `test.csv` preview has 3 rows; hidden rerun has about 4,000 rows.
 - Existing strict candidate Notebook metadata remains private, GPU-enabled, offline, attached to `name-that-llm`; this change reuses the existing target and inputs. No submission was made.
 - Authenticated `kaggle quota`: GPU 11.51/30.00 h used, 18.49 h remaining; refresh 2026-11-28 09:00 JST. Rate guard last passed at 01:56 JST (92% five-hour, 41% weekly remaining).
+
+
+## 2026-11-25 05:18 JST — strict v5 private-push gate
+
+- Rules and Code Requirements refreshed: Notebook-only, offline, CPU/GPU <=9 hours, `submission.parquet`; 5 submissions/day and 2 final submissions.
+- Target Notebook remains private/GPU-enabled/offline. Its active model and dataset refs contain no GLM or OQ4 input. The v5 source change is Markdown-only; v4’s inference code and 25m52s preview result are unchanged.
+- Authenticated quota: GPU 14.01/30.00 h used, 15.99 remaining; refresh 2026-11-28 09:00 JST. Rate guard passes (5-hour 97%, weekly 40%). No competition submission was made.
+
+## 2026-11-25 06:21 JST — strict v5 submission gate
+
+- Refreshed official Rules and Code Requirements: submissions must be through Notebooks; internet disabled; CPU/GPU runtime each <=9 hours; output `submission.parquet`; daily max 5 and final max 2. Rules retain CC BY-SA 4.0 for competition data. Overview deadline is Jan 14, but Timeline gives Jan 13, 2027 23:59 UTC; continue using the earlier date.
+- Competition metadata: 6,992 teams, max 5 submissions/day. Public leaderboard top `.813`. Submission history showed ref `58814764` (`.652`) earlier in this Kaggle day; this candidate is the second, leaving 3 submissions today.
+- Target v5 metadata: private, Notebook, GPU enabled, internet disabled, competition `name-that-llm`; attached inputs exclude GLM/OQ4. The completed preview has a valid 3-row parquet and measured pipeline runtime 1,343 s; hidden-run time remains an estimate below the 9-hour limit.
+- Authenticated quota: GPU 14.39/30.00 h used, 15.61 h remaining; refresh 2026-11-28 09:00 JST. Rate guard passes (5-hour 95%, weekly 40%).
+- Submitted v5 once as ref `58851014`; status changed from `PENDING` to `COMPLETE` at 11:54 JST, Public `.667`, Private blank. This clears the `.652 + .005` adoption line. Three submissions remained at the time of submission; no final submission selection was changed.
