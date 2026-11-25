@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: strict bestはref `58868708` Public`.676`。strict `.704`派生v3 preview完了、3行形式確認済み。3件PENDING、native Stage2はGPU/RAM gate待ち。
+summary: strict bestはref `58868708` Public`.676`。self-Q14追加のprivate previewが実行中、他3提出はPENDING。native Stage2はGPU/RAM gate待ち。
 created: 2026-11-02
 last_updated: 2026-11-25
 ---
@@ -27,6 +27,7 @@ last_updated: 2026-11-25
 - **11/25 20:36–20:41 JST**: Mistral候補v2 previewは`COMPLETE`（1,767秒）。64-row五fold pilotでT4 peak 2,176/2,346 MiB（各14,911 MiB）、10% reserve gate通過。4,000行hidden runtimeは1.25倍margin込み3.23 h予測、内部8 h gate通過。3行parquetは`id/model`、unique ID、nullなし、label適合を検査。提出ref `58884697`は`PENDING`。今日の提出枠は0。[候補ログ](experiments/2026-11-25-strict-067-olmo-mistral-addon.md)
 - **11/25 20:53 JST**: native Q8 OOFに固定`.25` OLMo確率を足すCPU screenはBA`.684643`→`.686503`（`+.001859`）、prompt-bootstrap 95% CI `[−.007027,+.011124]`で未確定。現strict Notebook OOFとは異なるtransfer screenで、OLMo単体ref`58878374`のLB確認を置き換えない。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - **11/25 21:06 JST**: native Q8 OOFへの固定`.25` Qwen3-8B/1.7B log-prob追加はBA`.684643`→`.682789`/`.679093`（差`−.001854`/`−.005551`）で両screenとも点推定悪化。現strict Notebook OOFとは異なるtransfer screen。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
+- **11/25 23:47 JST**: ref`58868708` strict `.676` parentにself-Q14 plain headを固定`.25`で足す、spec承認済みprivate preview v1をpush。Kaggleはslug`name-that-llm-strict-676-olmo-qwen14-add-on`で受理し、remote readbackはprivate/GPU/offline、状態`RUNNING`。出力・runtime gateは未確認、提出なし。[Qwen14 log](experiments/2026-11-18-qwen3-14b-own-adapter.md)
 - **11/25 21:10 JST**: native Q8＋OLMoを提出Notebookと同じ`.25` log-prob加算で再screenし、BA`.686508`（`+.001864`）、prompt-bootstrap 95% CI `[−.007407,+.011126]`で未確定。現strict parentとは異なるtransfer screen。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - **11/25 15:42 JST**: `.684` parent + fixed OLMo`.25` + NF4 Mistral`.25` v2のpreviewは`COMPLETE`だが3-row format-only（weights未load、hidden runtime未検証）。事前報告後Notebook rerunをref`58872640`として提出、score/runtime pending。日次枠2件残。strict bestは引き続き`.667`。[候補ログ](experiments/2026-11-18-publicbest-olmo-mistral-addon-screen.md)
 - **11/25 14:33 JST**: 既存native Q8 + Mistral固定`.25` CPU OOF screenはBA`.68464`→`.68057`（`−.00407`）。native-only組合せは優先せず。ただしself-Q14を含むstrict`.667` NotebookのOOFではないため、同NotebookへのLB評価を直接否定しない。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
