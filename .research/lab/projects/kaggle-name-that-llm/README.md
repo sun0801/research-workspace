@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: strict bestはref `58851014` Public`.667`。4件がPENDING、private v3 previewは実行中。native Stage2はHost141 RAM gate不成立で未開始。
+summary: strict bestはref `58851014` Public`.667`。strict `.704`派生v3 preview完了、3行形式確認済み。4件PENDING、native Stage2はGPU/RAM gate待ち。
 created: 2026-11-02
 last_updated: 2026-11-25
 ---
@@ -18,7 +18,7 @@ last_updated: 2026-11-25
 
 ## 現在の状況
 
-- **11/24 19:33 JST、11/25 21:42 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit・private Dataset v1完了。GLM-free strict `.704`系はref `58814764`でPublic`.652`。11/25は未使用入力・余分な添付・placeholder経路を除いたprivate version 3をpushし`RUNNING`。native Stage2はHost141 GPU 0–2が別研究で使用中・MemAvailable約0.67 GiBのため開始せず。Host142 GPU0は予約中、GPU1はnative specの許可対象外。新たなcompetition submissionはなし。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)・[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
+- **11/24 19:33 JST、11/25 22:18 JST**: 自前Qwen14 fold0 BA`.648`でgate pass、full-fit・private Dataset v1完了。GLM-free self-Q14提出ref `58814764`はPublic`.652`（親Notebookの`.704`とは別）。strict `.704`派生version 3 previewはCOMPLETE、推論1,119秒、3行parquetのID・label・null/重複なしを検証。hidden runtime・LB未確認。GLM-5.3/Flash likelihood/OQ4経路なし、提出枠0のため新規提出なし。native Stage2はHost141 GPU 0–2が別研究で使用中・MemAvailable約0.67 GiBのため開始せず。Host142 GPU0は予約中、GPU1はnative specの許可対象外。[Qwen14/候補ログ](experiments/2026-11-18-qwen3-14b-own-adapter.md)・[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - **11/25 11:54 JST**: strict self-Q14+native share`.40` v5はprivate preview `COMPLETE`（pipeline 1,343秒、previewのみ）。native 5 fold・3行推論完了、non-finiteなし。parquet schema・ID順・重複・null・labelを検証済み。提出ref `58851014`はPublic`.667`、比較ref `58814764`の`.652`から`+.015`。固定採用線`.657`を通過し、現strict bestとして採用。hidden runtimeの正確な実行時間とPrivate LBはCLIに未表示。GLM/OQ4なし。[preview/submission log](experiments/2026-11-25-native-q8-private-preview.md)。native OOF BA`.684643`、Dataset v1はReady。[native学習ログ](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)
 - **11/25 17:10 JST**: ref`58868457`（`.626` parent + own OLMo`.25` + Qwen14`.25`）はPublic`.643`でCOMPLETE、parent比`+.017`、`.560`比較点比`+.083`。Notebook v4 logは3-row preview 864sまでで、hidden runtimeは取得できず。ref`58868708`（`.676` parent + OLMo）と`58872640`（`.684` parent + OLMo + Mistral）は`PENDING`。提出枠2件残。[Qwen14 log](experiments/2026-11-25-private-olmo-qwen14-addon-preview.md)・[.684+OLMo audit](experiments/2026-11-17-public-684-system-private-runtime.md)
 - **11/25 18:10 JST**: strict`.667` GLM-free parent + own OLMo`.25` v3 previewは完了（pipeline 1,595s、OLMo peak 6,442 MiB、parquet schema検査到達）。3行previewのためhidden runtimeは未測定。提出ref `58878374`はPENDING。今日の残り枠1件。GLM尤度/OQ4なし。[候補ログ](experiments/2026-11-25-strict-067-olmo-addon.md)
