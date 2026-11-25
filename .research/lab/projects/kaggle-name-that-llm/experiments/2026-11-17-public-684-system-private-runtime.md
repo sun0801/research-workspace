@@ -76,8 +76,9 @@ Further source tracing found `W['tokattn_deb'] = 0.185` in the ensemble and `TOK
 - Reused the previously prepared private Notebook `suntree0801/name-that-llm-ntl684-olmo2-add-on`, v1. Parent is the exact `lbjyang/ntl-684-ozertuu-mirror` v4 family whose ref `58492917` scored Public `.676`; this add-on adds the existing five-fold self-trained OLMo2 predictor at fixed `.25`.
 - Static source check: no GLM likelihood code or OQ4 inference read. The OQ4 mount shim is not referenced by the active config/predictor. Active external assets and their license provenance were audited in this log and the 2026-11-19 policy correction. Remote metadata is private, T4/GPU enabled, Internet disabled, competition-only.
 - The prior v1 public preview was format-only and did not load model weights. For the code submission, the existing `predict_olmo` helper pilots up to 64 rows and computes a margin-adjusted projection that includes parent Notebook elapsed time; it aborts before full OLMo inference when projected total is >=8h. This is within the official 9h Notebook limit and protects remaining runtime.
-- Submitted kernel version 1 as competition ref `58868708` at 14:15 JST; initial status `PENDING`, three daily submission slots remain. No Public/Private score or hidden runtime is available yet.
-- Next: poll alongside ref `58868457` on the 30-minute cadence; record each result and actual hidden runtime.
+- Submitted kernel version 1 as competition ref `58868708` at 14:15 JST; initial status `PENDING`, three daily submission slots remain.
+- 2026-11-25 22:49 JST: Kaggle CLI reports ref `58868708` `COMPLETE`, Public `.676`. This is `+.009` over the previous strict best ref `58851014` (`.667`) and passes the fixed `.672` adoption threshold; it ties its public parent ref `58492917` (`.676`), so the OLMo add-on itself did not improve that parent. Candidate remains strict: no GLM-5.3/Flash likelihood or OQ4 inference read; active GLM-4 is MIT-licensed as audited above. CLI does not expose hidden runtime or Private LB. No notebook/config change or new submission was made.
+- Other pending refs `58878374`, `58872640`, and `58884697` remain on the 30-minute status cadence.
 
 ### 2026-11-25 14:46 JST — active GLM-4 and external-weight audit follow-up
 
