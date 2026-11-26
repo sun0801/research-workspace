@@ -2,8 +2,8 @@
 date: 2026-11-18
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-11-27-weekly-progress-mtg-materials.md
 ---
 
 <!-- 11/20 判断：11/20のMTGで学習ベースの対応付け（ヘッド）に進むと決まったため、来週の資料には単独では入れない。入れるなら、ヘッドの話の前置きとして1〜2行（基準案は関門(b)(e)で落ちた、推論時だけRAFT・DISに替えてもJ&Fは上がらない）。記録として残す。 -->

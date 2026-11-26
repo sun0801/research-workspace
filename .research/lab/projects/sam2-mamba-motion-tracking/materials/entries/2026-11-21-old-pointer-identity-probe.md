@@ -2,8 +2,8 @@
 date: 2026-11-21
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-11-27-weekly-progress-mtg-materials.md
 ---
 
 ## 古い人物の特徴で再出現時に本人を選べるかの試験：完走したが DanceTrack での判定は保留（暫定）

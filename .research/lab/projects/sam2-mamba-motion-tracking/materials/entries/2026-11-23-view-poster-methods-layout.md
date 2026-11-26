@@ -2,8 +2,8 @@
 date: 2026-11-23
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-11-27-weekly-progress-mtg-materials.md
 ---
 
 ## ViEWのポスター：中段（手法）の作り直し

@@ -2,8 +2,8 @@
 date: 2026-11-17
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-11-27-weekly-progress-mtg-materials.md
 ---
 
 ## stateの持ち方：シリアルか並列かを、入れる場所ごとに検討

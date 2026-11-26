@@ -2,8 +2,8 @@
 date: 2026-11-20
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-11-27-weekly-progress-mtg-materials.md
 ---
 
 <!-- 11/20 MTG の資料用に下書きしたが、先行研究を読み込む時間がなく、ユーザーの判断で 11/27 以降に回した。11/17 のエントリ（stateの持ち方）の先行研究の部分を、位置づけ中心に組み直したもの。TV3S は window ごと（11/20 訂正済み）。AUSM・イベントカメラの SSM は、ユーザー自身はまだ論文を確認していない。 -->

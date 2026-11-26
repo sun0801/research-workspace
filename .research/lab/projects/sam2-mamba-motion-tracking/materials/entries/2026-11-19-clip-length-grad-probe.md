@@ -2,8 +2,8 @@
 date: 2026-11-19
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-11-27-weekly-progress-mtg-materials.md
 ---
 
 ## 学習区間を延ばすと、state の時定数を学ぶ信号は増えるか（勾配の計測、学習なし）
