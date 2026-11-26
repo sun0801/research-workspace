@@ -11,8 +11,9 @@ __pycache__/
 /.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/data/**/*.log
 /.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-11-18-stage0-method/data/**/*.jsonl
 
-# lab-rinko: 参考書のスキャン（著作物）はローカルのみに置く
+# lab-rinko: 教科書のスキャンと加工した図を含むファイルはローカルのみに置く
 /.research/lab/projects/lab-rinko/references/book/
 /.research/lab/projects/lab-rinko/references/past-slides/
 /.research/lab/projects/lab-rinko/papers/2026-11-26-rinko-final/figures/book/
+/.research/lab/projects/lab-rinko/papers/2026-11-26-rinko-final/figures/made/loc_*.png
 /.research/lab/projects/lab-rinko/papers/2026-11-26-rinko-final/2026-11-26-rinko-8.4.5-8.6.pdf

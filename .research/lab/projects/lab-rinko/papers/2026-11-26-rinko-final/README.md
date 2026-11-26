@@ -7,12 +7,14 @@
 | [2026-11-24-rinko-fact-check.md](2026-11-24-rinko-fact-check.md) | 補足の事実確認の記録 |
 | `tools/` | `build.py`（全スライドの中身）、`rinkokit.py`（箱・矢印・吹き出し・リンク）、`slidekit.py`・`template.pptx`（量子化勉強会から流用）、`render.sh`、`check_overflow.py` |
 | `figures/book/` | 教科書の写真から切り抜いた図（著作物のため Git 管理外）。ゆがみ補正済み（下記） |
+| `figures/made/loc_*.png` | 図8.21(a) に赤枠を重ねた位置図（Git 管理外）。`tools/make_loc_figs.py` で生成 |
 
 ## 再生成
 
 ローカルの `tools/template.pptx` と `figures/book/` の図を用意し、python-pptx・Pillow・matplotlib の入った Python で、このフォルダから実行する。
 
 ```sh
+python tools/make_loc_figs.py
 python tools/build.py
 bash tools/render.sh 2026-11-26-rinko-8.4.5-8.6.pptx /tmp/render   # PDF と画像
 python tools/check_overflow.py 2026-11-26-rinko-8.4.5-8.6.pptx /tmp/render/2026-11-26-rinko-8.4.5-8.6.pdf

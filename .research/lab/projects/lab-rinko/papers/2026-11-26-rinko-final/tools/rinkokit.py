@@ -46,10 +46,10 @@ _NS_MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 
 def _plain(latex):
     """数式が表示できない環境（LibreOffice など）向けの代わりの文字列。"""
-    t = re.sub(r"\\(mathbf|mathrm|mathit)\{([^{}]*)\}", r"\2", latex)
+    t = re.sub(r"\\(mathbf|boldsymbol|mathrm|mathit)\{([^{}]*)\}", r"\2", latex)
     t = t.replace(r"^\top", "ᵀ").replace(r"\top", "ᵀ")
     for a, b in [(r"\mathbb{R}", "R"), (r"\in", "∈"), (r"\times", "×"), (r"\ll", "≪"), (r"\Delta", "Δ"),
-                 (r"\hat{w}", "ŵ"), (r"\tau", "τ"), (r"\approx", "≈"), (r"\le", "≤"), (r"\,", " "), (r"\ ", " ")]:
+                 (r"\hat{w}", "ŵ"), (r"\hat{\boldsymbol{w}}", "ŵ"), (r"\tau", "τ"), (r"\approx", "≈"), (r"\cdot", "·"), (r"\quad", " "), (r"\qquad", "  "), (r"\le", "≤"), (r"\,", " "), (r"\ ", " ")]:
         t = t.replace(a, b)
     t = re.sub(r"\^\{([^{}]*)\}", r"^(\1)", t)
     t = re.sub(r"_\{([^{}]*)\}", r"_\1", t)

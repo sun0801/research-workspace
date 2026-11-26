@@ -304,11 +304,11 @@ bl(s, [
     "LLaVA [Liu+, NeurIPS2023]",
     ("画像：CLIP ViT-L/14", 1),
     ("LLM：Vicuna [Chiang+, Blog2023]", 1),
-    ("画像特徴を全結合層 W で単語埋め込みの次元へ変換し，プロンプトとつなげて LLM へ", 1),
+    ("画像特徴を全結合層 $\\boldsymbol{W}$ で単語埋め込みの次元へ変換し，プロンプトとつなげて LLM へ", 1),
 ], x=17.0, y=3.3, w=16.0, h=7.4)
 table(s, [
     ["（補足）", "BLIP-2", "LLaVA"],
-    ["橋渡し", "Q-Former＋全結合層", "⟪全結合層 W だけ⟫"],
+    ["橋渡し", "Q-Former＋全結合層", "⟪全結合層 $\\boldsymbol{W}$ だけ⟫"],
     ["LLM に渡す画像トークン", "32個に要約", "パッチ全部（256個）"],
 ], 16.6, 11.4, 16.5, [5.2, 5.8, 5.5], row_h=1.3, size=15)
 
@@ -327,7 +327,7 @@ table(s, [
     ["目的（補足）", "画像特徴を LLM の単語埋め込みの空間に合わせる\n（特徴のアライメント）", "指示に従って答える力をつける"],
     ["タスク", "画像キャプション生成", "対話，詳細なキャプション生成，視覚推論"],
     ["データ", "Conceptual Captions をフィルタした\n59.5万の画像・キャプションペア", "GPT-4 で作った対話データ\n（次のスライド）"],
-    ["学習する部分", "⟪全結合層 W だけ⟫", "⟪W と LLM⟫（画像エンコーダは固定）"],
+    ["学習する部分", "⟪全結合層 $\\boldsymbol{W}$ だけ⟫", "⟪$\\boldsymbol{W}$ と LLM⟫（画像エンコーダは固定）"],
 ], 0.92, 3.5, 32.0, [5.0, 13.5, 13.5], row_h=1.75, size=17)
 callout(s, "本文の「Coceptual Caption」は\nConceptual Captions の誤植", 22.0, 13.7, 11.0, 2.2, size=15)
 text(s, "LLaVA は BLIP-2 よりシンプルな構成だが，優れた性能を示す（改良版 LLaVA-1.5 [369]）", 0.92, 13.9, 20.5, 1.8, size=18)
@@ -363,8 +363,8 @@ table(s, [
     ["モデル", "画像エンコーダ", "橋渡し", "LLM"],
     ["BLIP-2（前回）", "凍結", "Q-Former＋全結合層", "凍結"],
     ["InstructBLIP", "凍結", "Q-Former", "凍結"],
-    ["LLaVA 1段階目", "凍結", "全結合層 W", "凍結"],
-    ["LLaVA 2段階目", "凍結", "全結合層 W", "全部"],
+    ["LLaVA 1段階目", "凍結", "全結合層 $\\boldsymbol{W}$", "凍結"],
+    ["LLaVA 2段階目", "凍結", "全結合層 $\\boldsymbol{W}$", "全部"],
     ["LaVIN（次の節）", "凍結＋アダプタ", "アダプタ", "凍結＋アダプタ"],
 ], 0.92, 3.5, 32.0, [6.5, 7.5, 9.5, 8.5], row_h=1.35, size=18,
     fills={(1, 1): F, (1, 2): T, (1, 3): F, (2, 1): F, (2, 2): T, (2, 3): F, (3, 1): F, (3, 2): T, (3, 3): F,
@@ -450,37 +450,37 @@ s = new("8.4.6 LaVIN：RepAdapter", src="教科書 pp.323–324 式(8.21)，図8
 （補足）元祖のアダプタと違って，W_d と W_u の間に活性化関数がない．だから式全体が X の1次式（線形）になっている．これが後の再パラメータ化の前提．
 図8.21(b) は，この RepAdapter を2つ（f1，f2）並べて，ルータで混ぜる形．これは次のスライド．
 """)
-eq(d, s, r"f(\mathbf{X}) = \mathbf{X} + \mathbf{W}_u(\mathbf{W}_d\mathbf{X} + \mathbf{b}_d) + \mathbf{b}_u", 0.92, 3.7, 20.0, size=30)
+eq(d, s, r"f(\boldsymbol{X}) = \boldsymbol{X} + \boldsymbol{W}_u(\boldsymbol{W}_d\boldsymbol{X} + \boldsymbol{b}_d) + \boldsymbol{b}_u", 0.92, 3.7, 20.0, size=30)
 bl(s, [
-    "$\\mathbf{X} \\in \\mathbb{R}^{d\\times N}$：入力系列",
-    "$\\mathbf{W}_d \\in \\mathbb{R}^{r\\times d}$：次元を下げる",
-    "$\\mathbf{W}_u \\in \\mathbb{R}^{d\\times r}$：次元を戻す",
+    "$\\boldsymbol{X} \\in \\mathbb{R}^{d\\times N}$：入力系列",
+    "$\\boldsymbol{W}_d \\in \\mathbb{R}^{r\\times d}$：次元を下げる",
+    "$\\boldsymbol{W}_u \\in \\mathbb{R}^{d\\times r}$：次元を戻す",
     "$r < d$ → ⟪ボトルネック⟫",
     ("例：$d = 512$，$r = 8$（脚注39）", 1),
 ], y=6.2, w=20.5, h=6.6)
 picture(s, f"{FIG}/book/fig8_21b.png", 22.0, 3.4, w=11.0)
 callout(s, "（補足）パラメータ数：$2\\times 512\\times 8 \\approx$ 8千個\n（$d\\times d$ の全結合層の約3%）", 0.92, 12.9, 10.3, 3.0, size=16)
-callout(s, "（補足）間に活性化関数が⟪ない⟫\n→ $\\mathbf{X}$ の1次式（線形）", 11.5, 12.9, 9.8, 3.0, size=16)
+callout(s, "（補足）間に活性化関数が⟪ない⟫\n→ $\\boldsymbol{X}$ の1次式（線形）", 11.5, 12.9, 9.8, 3.0, size=16)
 
 s = new("8.4.6 LaVIN：ルータ付き RepAdapter", src="教科書 pp.324–325 式(8.22)(8.23)", notes="""
 本の説明：LaVIN は「画像と言語の2入力」と「言語だけの1入力」の両方を扱えるように，RepAdapter にルータ機能を付ける．
 式(8.22)：f1 と f2 は式(8.21) の RepAdapter を2つ用意したもの．ただし図8.21(b) を見ると，次元を下げる W_d は2つで共通で，別々なのは戻す側の W_u1，W_u2 だけ．s はスカラ（どれくらいアダプタの出力を足すかの強さ）．m は入力のモダリティ（2入力か1入力か）を表す潜在ベクトル．
 m の作り方：入力モダリティを表すワンホットベクトル y（2次元）に全結合層 W_o をかけて m = W_o y．
 式(8.23)：ルータは，m から2つの重み ŵ1，ŵ2 を softmax で作り，f1 と f2 の出力を重み付きで足す．τ は温度パラメータで，小さいほど片方に寄る（ほぼ切り替えになる）．
-（補足）注意：式(8.22) を文字どおり読むと，f1，f2 にもスキップ接続の X が入っているので，X が二重に足されて係数が (1+s) になる．公開実装では X は1回しか足していない．本の式は「f_i の X 以外の部分をルータで混ぜる」と読むのが実態に近い．
+（補足）注意：式(8.21) どおり f1，f2 の中にもスキップ接続の X が入っていると読むと，softmax で ŵ1 + ŵ2 = 1 なのでルータの中では X は1回分（ŵ1 X + ŵ2 X = X）にまとまる．ただし式(8.22) の外側でもう1回 X を足すので，全体では X の係数が (1 + s) になる．原論文（LaVIN）も f_a1，f_a2 を「RepAdapter」とだけ書き，RepAdapter 論文の定義はスキップ接続込みなので，同じ読み方になる（原論文の式から来ている）．公開実装では X は1回しか足していないので，スライドの計算例は実装に合わせている．本の式は「f_i の X 以外の部分をルータで混ぜる」と読むのが実態に近い．
 （補足）直感的には「画像付きの入力用のアダプタ」と「文だけの入力用のアダプタ」を用意して，入力の種類に応じて混ぜ方を変える仕組み．画像付きの指示と文だけの指示で必要な調整は違うだろう，という発想．
 （補足）大事な点：ルータの重み ŵ は m だけで決まり，入力 X の中身には依存しない．だから推論のとき，入力の種類が決まれば ŵ は定数になる（LaVIN の公開実装でも，LLM 側のルータの入力は先頭のモダリティトークンで，これは自分自身にしか注意を向けないので定数になる．画像エンコーダ側は確認できていない）．定数を掛けて足すだけなので f_r 全体も X の1次式のまま．これが次の再パラメータ化に効いてくる．
 """)
-eq(d, s, r"f_r(\mathbf{X}) = \mathbf{X} + s\cdot \mathrm{router}\left(f_1(\mathbf{X}), f_2(\mathbf{X}), \mathbf{m}\right)", 0.92, 3.6, 21.0, size=26)
-eq(d, s, r"\mathrm{router}(f_1, f_2, \mathbf{m}) = \hat{w}_1 f_1(\mathbf{X}) + \hat{w}_2 f_2(\mathbf{X}),\quad \hat{\mathbf{w}} = \mathrm{softmax}\left(\frac{\mathbf{W}_m\mathbf{m} + \mathbf{b}_m}{\tau}\right)", 0.92, 5.6, 21.0, size=24)
+eq(d, s, r"f_r(\boldsymbol{X}) = \boldsymbol{X} + s\cdot \mathrm{router}\left(f_1(\boldsymbol{X}), f_2(\boldsymbol{X}), \boldsymbol{m}\right)", 0.92, 3.6, 21.0, size=26)
+eq(d, s, r"\mathrm{router}(f_1, f_2, \boldsymbol{m}) = \hat{w}_1 f_1(\boldsymbol{X}) + \hat{w}_2 f_2(\boldsymbol{X}),\quad \hat{\boldsymbol{w}} = \mathrm{softmax}\left(\frac{\boldsymbol{W}_m\boldsymbol{m} + \boldsymbol{b}_m}{\tau}\right)", 0.92, 5.6, 21.0, size=24)
 bl(s, [
     "$f_1$，$f_2$：RepAdapter を2つ",
-    ("図では$\\mathbf{W}_d$ は共通，$\\mathbf{W}_u$ だけ別", 1),
-    "$\\mathbf{m}$：入力が画像＋文か文だけか",
-    "$\\hat{\\mathbf{w}}$：$f_1$ と $f_2$ の混ぜ方（$\\tau$ は温度）",
+    ("図では$\\boldsymbol{W}_d$ は共通，$\\boldsymbol{W}_u$ だけ別", 1),
+    "$\\boldsymbol{m}$：入力が画像＋文か文だけか",
+    "$\\hat{\\boldsymbol{w}}$：$f_1$ と $f_2$ の混ぜ方（$\\tau$ は温度）",
 ], y=7.8, w=21.5, h=5.8)
 picture(s, f"{FIG}/book/fig8_21b.png", 23.3, 3.4, w=9.0)
-callout(s, "（補足）$\\hat{\\mathbf{w}}$ は ⟪$\\mathbf{m}$ だけ⟫で決まり，入力 $\\mathbf{X}$ の中身に依存しない\n→ 推論時，入力の種類が決まれば ⟪定数⟫\n→ $f_r$ も $\\mathbf{X}$ の1次式のまま（次の再パラメータ化の前提）", 0.92, 14.2, 32.0, 2.8, size=16)
+callout(s, "（補足）$\\hat{\\boldsymbol{w}}$ は ⟪$\\boldsymbol{m}$ だけ⟫で決まり，入力 $\\boldsymbol{X}$ の中身に依存しない\n→ 推論時，入力の種類が決まれば ⟪定数⟫\n→ $f_r$ も $\\boldsymbol{X}$ の1次式のまま（次の再パラメータ化の前提）", 0.92, 14.2, 32.0, 2.8, size=16)
 
 def H(s, t, y, w=32.0):
     """■ の見出し行（28pt）。"""
@@ -503,14 +503,14 @@ X は1回だけ足す（公開実装と同じ読み方）．
 H(s, "小さな数で1トークン分を計算する", 3.2)
 B(s, "実際は $d$ が数千．ここでは縮める", 4.5, w=15.5)
 eq(d, s, r"d = 2,\quad r = 1", 1.8, 5.8, 14.0, size=28, align="left")
-eq(d, s, r"\mathbf{X} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}", 1.8, 7.6, 14.0, size=28, align="left")
-B(s, "$\\mathbf{X}$ は1回だけ足す（実装どおり）", 10.6, w=15.5)
+eq(d, s, r"\boldsymbol{X} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}", 1.8, 7.6, 14.0, size=28, align="left")
+B(s, "$\\boldsymbol{X}$ は1回だけ足す（実装どおり）", 10.6, w=15.5)
 text(s, "学習で決まる値の例", 17.5, 4.4, 15.0, 1.0, size=24, bold=True)
-eq(d, s, r"\mathbf{W}_d = \begin{bmatrix} 1 & 1 \end{bmatrix}", 17.5, 5.6, 15.0, size=26, align="left")
+eq(d, s, r"\boldsymbol{W}_d = \begin{bmatrix} 1 & 1 \end{bmatrix}", 17.5, 5.6, 15.0, size=26, align="left")
 text(s, "下げる層．$f_1$ と $f_2$ で⟪共通⟫", 17.5, 7.0, 15.0, 0.9, size=20, color=GRAY)
-eq(d, s, r"\mathbf{W}_{u1} = \begin{bmatrix} 1 \\ 0 \end{bmatrix},\quad \mathbf{W}_{u2} = \begin{bmatrix} 0 \\ 2 \end{bmatrix}", 17.5, 8.0, 15.5, size=26, align="left")
-text(s, "戻す層．$f_1$ と $f_2$ で別々", 17.5, 10.4, 15.0, 0.9, size=20, color=GRAY)
-eq(d, s, r"\mathbf{b} = \mathbf{0},\quad s = 1,\quad \tau = 1", 17.5, 11.5, 15.0, size=26, align="left")
+eq(d, s, r"\boldsymbol{W}_{u1} = \begin{bmatrix} 1 \\ 0 \end{bmatrix},\quad \boldsymbol{W}_{u2} = \begin{bmatrix} 0 \\ 2 \end{bmatrix}", 17.5, 8.0, 15.5, size=26, align="left")
+text(s, "戻す層（図8.21(b) の表記）．別々", 17.5, 10.4, 15.5, 0.9, size=20, color=GRAY)
+eq(d, s, r"\boldsymbol{b}_d = \boldsymbol{b}_u = \boldsymbol{0},\quad s = 1,\quad \tau = 1", 17.5, 11.5, 15.5, size=26, align="left")
 
 s = new(T + "（2）アダプタ", notes="""
 ステップ1：2つのアダプタ f1，f2 の出力を計算する．
@@ -518,31 +518,31 @@ s = new(T + "（2）アダプタ", notes="""
 次に次元を戻す．戻す層は別々なので，f1 は W_u1 に 3 を掛けて [3, 0]，f2 は W_u2 に 3 を掛けて [0, 6]．
 ここではまだルータは出てこない．2つのアダプタがそれぞれ別の調整案を出している，というイメージ．
 """)
-H(s, "ステップ1：次元を下げる（$\\mathbf{W}_d$ は共通なので1回）", 3.2)
-eq(d, s, r"\mathbf{W}_d\mathbf{X} = \begin{bmatrix} 1 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 1 \end{bmatrix} = 1 \cdot 2 + 1 \cdot 1 = 3", 1.8, 4.6, 30.0, size=28, align="left")
+H(s, "ステップ1：次元を下げる（$\\boldsymbol{W}_d$ は共通なので1回）", 3.2)
+eq(d, s, r"\boldsymbol{W}_d\boldsymbol{X} = \begin{bmatrix} 1 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 1 \end{bmatrix} = 1 \cdot 2 + 1 \cdot 1 = 3", 1.8, 4.6, 30.0, size=28, align="left")
 B(s, "2次元の入力が，1次元（$r = 1$）の値 3 になる", 7.0)
-H(s, "ステップ1：次元を戻す（$\\mathbf{W}_{u1}$，$\\mathbf{W}_{u2}$ は別々）", 8.6)
-eq(d, s, r"f_1 = \mathbf{W}_{u1} \cdot 3 = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \cdot 3 = \begin{bmatrix} 3 \\ 0 \end{bmatrix}", 1.8, 10.0, 30.0, size=28, align="left")
-eq(d, s, r"f_2 = \mathbf{W}_{u2} \cdot 3 = \begin{bmatrix} 0 \\ 2 \end{bmatrix} \cdot 3 = \begin{bmatrix} 0 \\ 6 \end{bmatrix}", 1.8, 12.6, 30.0, size=28, align="left")
+H(s, "ステップ1：次元を戻す（$\\boldsymbol{W}_{u1}$，$\\boldsymbol{W}_{u2}$ は別々）", 8.6)
+eq(d, s, r"f_1(\boldsymbol{X}) = \boldsymbol{W}_{u1} \cdot 3 = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \cdot 3 = \begin{bmatrix} 3 \\ 0 \end{bmatrix}", 1.8, 10.0, 30.0, size=28, align="left")
+eq(d, s, r"f_2(\boldsymbol{X}) = \boldsymbol{W}_{u2} \cdot 3 = \begin{bmatrix} 0 \\ 2 \end{bmatrix} \cdot 3 = \begin{bmatrix} 0 \\ 6 \end{bmatrix}", 1.8, 12.6, 30.0, size=28, align="left")
 B(s, "2つのアダプタが，それぞれ別の「調整案」を出す", 15.4)
 
 s = new(T + "（3）ルータ", notes="""
 ステップ2：ルータで，f1 と f2 をどれくらいずつ混ぜるか（ŵ）を決める．
 入力の種類をワンホットで表す．画像＋文なら y = [1, 0]，文だけなら y = [0, 1]．
-y から全結合層（W_o，W_m）で2つの点数（ロジット）を作る．学習の結果，画像＋文なら [2, 0]，文だけなら [0, 2] になったとする．
+本の記号では，まず m = W_o y を作り，式(8.23) の W_m m + b_m で2つの点数（ロジット）を作る．y はワンホットなので，この点数は入力の種類ごとに学習された2つの数を取り出しているだけ．学習の結果，画像＋文なら [2, 0]，文だけなら [0, 2] になったとする．
 softmax で割合にする．e^2 ≈ 7.39，e^0 = 1 なので，画像＋文なら [7.39/8.39, 1/8.39] ≈ [0.88, 0.12]．主に f1 を使う．文だけなら逆で [0.12, 0.88]．主に f2 を使う．
 温度 τ を 0.5 にすると点数が2倍の [4, 0] になり，softmax は [0.98, 0.02]．ほぼ f1 だけの「切り替え」になる．τ が小さいほど片方に寄る．
 大事なのは，ここで X を一度も使っていないこと．ŵ を決めるのは入力の種類 y だけ．
 """)
-H(s, "ステップ2：入力の種類をワンホット $\\mathbf{y}$ で表す", 3.2)
-eq(d, s, r"\mathbf{y}_{\text{画像＋文}} = \begin{bmatrix} 1 \\ 0 \end{bmatrix},\quad \mathbf{y}_{\text{文だけ}} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}", 1.8, 4.5, 30.0, size=26, align="left",
-   fallback=r"\mathbf{y}_{\mathrm{img+txt}} = \left[\genfrac{}{}{0}{}{1}{0}\right],\quad \mathbf{y}_{\mathrm{txt}} = \left[\genfrac{}{}{0}{}{0}{1}\right]")
-H(s, "ステップ2：点数を作り，softmax で割合に（画像＋文）", 7.1)
-B(s, "学習の結果，点数が $[2, 0]^\\top$ になったとする（文だけなら $[0, 2]^\\top$）", 8.4)
-eq(d, s, r"\hat{\mathbf{w}} = \mathrm{softmax}\left(\begin{bmatrix} 2 \\ 0 \end{bmatrix}\right) = \begin{bmatrix} e^{2}/(e^{2}+e^{0}) \\ e^{0}/(e^{2}+e^{0}) \end{bmatrix} \approx \begin{bmatrix} 7.39/8.39 \\ 1/8.39 \end{bmatrix} \approx \begin{bmatrix} 0.88 \\ 0.12 \end{bmatrix}", 1.8, 9.6, 31.0, size=26, align="left")
-B(s, "画像＋文 → 主に $f_1$（0.88），文だけ → 主に $f_2$（$\\hat{\\mathbf{w}} \\approx [0.12, 0.88]^\\top$）", 12.4)
-B(s, "$\\tau = 0.5$ なら点数が $[4, 0]^\\top$ になり $\\hat{\\mathbf{w}} \\approx [0.98, 0.02]^\\top$ → ほぼ切り替え", 13.6)
-B(s, "ここで⟪$\\mathbf{X}$ は使っていない⟫（$\\hat{\\mathbf{w}}$ は入力の種類だけで決まる）", 14.8)
+H(s, "ステップ2：入力の種類をワンホット $\\boldsymbol{y}$ で表し，$\\boldsymbol{m} = \\boldsymbol{W}_o\\boldsymbol{y}$ に", 3.2)
+eq(d, s, r"\boldsymbol{y}_{\text{画像＋文}} = \begin{bmatrix} 1 \\ 0 \end{bmatrix},\quad \boldsymbol{y}_{\text{文だけ}} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}", 1.8, 4.5, 30.0, size=26, align="left",
+   fallback=r"\boldsymbol{y}_{\mathrm{img+txt}} = \left[\genfrac{}{}{0}{0}{1}{0}\right],\quad \boldsymbol{y}_{\mathrm{txt}} = \left[\genfrac{}{}{0}{0}{0}{1}\right]")
+H(s, "ステップ2：式(8.23) で混ぜる割合 $\\hat{\\boldsymbol{w}}$ を計算（画像＋文）", 7.0)
+B(s, "$\\boldsymbol{W}_m\\boldsymbol{m} + \\boldsymbol{b}_m$ が $[2, 0]^\\top$ になったとする（文だけなら $[0, 2]^\\top$）", 8.3)
+eq(d, s, r"\hat{\boldsymbol{w}} = \mathrm{softmax}\left(\frac{\boldsymbol{W}_m\boldsymbol{m} + \boldsymbol{b}_m}{\tau}\right) = \mathrm{softmax}\left(\begin{bmatrix} 2 \\ 0 \end{bmatrix}\right)", 1.8, 9.5, 31.0, size=26, align="left")
+eq(d, s, r"= \begin{bmatrix} e^{2}/(e^{2}+e^{0}) \\ e^{0}/(e^{2}+e^{0}) \end{bmatrix} \approx \begin{bmatrix} 7.39/8.39 \\ 1/8.39 \end{bmatrix} \approx \begin{bmatrix} 0.88 \\ 0.12 \end{bmatrix}", 3.0, 11.6, 30.0, size=26, align="left")
+B(s, "画像＋文 → 主に $f_1$，文だけ → 主に $f_2$（$\\hat{\\boldsymbol{w}} \\approx [0.12, 0.88]^\\top$）", 14.1)
+B(s, "ここで⟪$\\boldsymbol{X}$ は使っていない⟫（$\\hat{\\boldsymbol{w}}$ は入力の種類だけで決まる）", 15.3)
 
 s = new(T + "（4）混ぜて足す", notes="""
 ステップ3：ルータの割合 ŵ で f1 と f2 を混ぜ，元の入力 X に足す（s = 1）．
@@ -550,38 +550,65 @@ s = new(T + "（4）混ぜて足す", notes="""
 文だけの場合：0.12×[3, 0] + 0.88×[0, 6] = [0.36, 5.28]．X に足して [2.36, 6.28]．
 同じ X でも，入力の種類によってかかる調整が違う．画像＋文では1番目の成分が，文だけでは2番目の成分が大きく動いている．
 """)
-H(s, "ステップ3：画像＋文（$\\hat{\\mathbf{w}} = [0.88, 0.12]^\\top$）", 3.2)
-eq(d, s, r"f_r(\mathbf{X}) = \mathbf{X} + s(\hat{w}_1 f_1 + \hat{w}_2 f_2) = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + 0.88\begin{bmatrix} 3 \\ 0 \end{bmatrix} + 0.12\begin{bmatrix} 0 \\ 6 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + \begin{bmatrix} 2.64 \\ 0.72 \end{bmatrix} = \boxed{\begin{bmatrix} 4.64 \\ 1.72 \end{bmatrix}}", 1.0, 4.5, 32.0, size=24, align="left")
-H(s, "ステップ3：文だけ（$\\hat{\\mathbf{w}} = [0.12, 0.88]^\\top$）", 7.8)
-eq(d, s, r"f_r(\mathbf{X}) = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + 0.12\begin{bmatrix} 3 \\ 0 \end{bmatrix} + 0.88\begin{bmatrix} 0 \\ 6 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + \begin{bmatrix} 0.36 \\ 5.28 \end{bmatrix} = \begin{bmatrix} 2.36 \\ 6.28 \end{bmatrix}", 1.0, 9.1, 32.0, size=24, align="left")
-B(s, "同じ $\\mathbf{X}$ でも，入力の種類で⟪違う調整⟫がかかる", 12.6)
+H(s, "ステップ3：画像＋文（$\\hat{\\boldsymbol{w}} = [0.88, 0.12]^\\top$）", 3.2)
+eq(d, s, r"f_r(\boldsymbol{X}) = \boldsymbol{X} + s(\hat{w}_1 f_1(\boldsymbol{X}) + \hat{w}_2 f_2(\boldsymbol{X})) = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + 0.88\begin{bmatrix} 3 \\ 0 \end{bmatrix} + 0.12\begin{bmatrix} 0 \\ 6 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + \begin{bmatrix} 2.64 \\ 0.72 \end{bmatrix} = \boxed{\begin{bmatrix} 4.64 \\ 1.72 \end{bmatrix}}", 1.0, 4.5, 32.0, size=24, align="left")
+H(s, "ステップ3：文だけ（$\\hat{\\boldsymbol{w}} = [0.12, 0.88]^\\top$）", 7.8)
+eq(d, s, r"f_r(\boldsymbol{X}) = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + 0.12\begin{bmatrix} 3 \\ 0 \end{bmatrix} + 0.88\begin{bmatrix} 0 \\ 6 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix} + \begin{bmatrix} 0.36 \\ 5.28 \end{bmatrix} = \begin{bmatrix} 2.36 \\ 6.28 \end{bmatrix}", 1.0, 9.1, 32.0, size=24, align="left")
+B(s, "同じ $\\boldsymbol{X}$ でも，入力の種類で⟪違う調整⟫がかかる", 12.6)
 B(s, "画像＋文では1番目の成分，文だけでは2番目の成分が大きく動く", 13.8)
 
-s = new(T + "（5）X に依らない", notes="""
+s = new(T + "（5）s と τ", notes="""
+式(8.22)(8.23) に出てくる s と τ は，学習で決まる値ではなく，あらかじめ人が決めておく定数（ハイパーパラメータ）．本には値の決め方は書かれていない．ここまでの例ではどちらも 1 にしていた．
+s はアダプタの効きの強さ．混ぜた結果に s を掛けてから X に足す．画像＋文の例で，s = 1 なら [2, 1] + [2.64, 0.72] = [4.64, 1.72]．s = 0.5 なら効きが半分で [2, 1] + 0.5×[2.64, 0.72] = [3.32, 1.36]．s = 0 ならアダプタが効かず，元のモデルの [2, 1] のまま．
+τ は温度．softmax にかける前に点数 W_m m + b_m を τ で割る．画像＋文の点数 [2, 0] で比べると，τ = 2 なら [1, 0] になり ŵ ≈ [0.73, 0.27]（e/(e+1)）で両方をそこそこ混ぜる．τ = 1 なら割らないのと同じで [0.88, 0.12]．τ = 0.5 なら [4, 0] になり ŵ ≈ [0.98, 0.02]（e^4 ≈ 54.6，54.6/55.6）で，ほぼ f1 だけの切り替えになる．
+まとめると，s は「どれくらい強く調整するか」，τ は「2つのアダプタをどれくらいはっきり切り替えるか」のつまみ．
+（補足）実際の値（原論文）：LaVIN の論文では温度 τ は LaVIN-7B で 10，13B で 5．例の 1 よりかなり大きく，ルータは「はっきり切り替える」より「なめらかに混ぜる」設定になっている．s の値は LaVIN の論文には書かれていない（RepAdapter の論文では s を 0.1，0.5，1，5，10 から探索して決めている）．
+（補足）記号の対応：論文では本の W_o にあたるものを「モダリティ埋め込み E_m」と呼び，混ぜる割合を ŵ_0，ŵ_1 と0から番号付けしている．2つのアダプタの次元を下げる層（W_d）を共有することも論文に明記されている．
+""")
+H(s, "$s$ と $\\tau$ は学習しない定数（ここまでの例ではどちらも 1）", 3.2)
+eq(d, s, r"f_r(\boldsymbol{X}) = \boldsymbol{X} + s\,(\hat{w}_1 f_1(\boldsymbol{X}) + \hat{w}_2 f_2(\boldsymbol{X})),\qquad \hat{\boldsymbol{w}} = \mathrm{softmax}\left(\frac{\boldsymbol{W}_m\boldsymbol{m} + \boldsymbol{b}_m}{\tau}\right)", 1.0, 4.5, 32.0, size=24, align="left")
+text(s, "■ $s$：アダプタの効きの強さ", 0.92, 7.0, 15.5, 1.1, size=24)
+table(s, [
+    ["$s$", "出力（画像＋文）"],
+    ["1", "$[2, 1] + [2.64, 0.72] = [4.64, 1.72]$"],
+    ["0.5", "$[2, 1] + 0.5\\,[2.64, 0.72] = [3.32, 1.36]$"],
+    ["0", "$[2, 1]$（元のモデルのまま）"],
+], 0.92, 8.3, 15.5, [2.0, 13.5], row_h=1.1, size=18)
+text(s, "■ $\\tau$：切り替えのはっきりさ", 17.2, 7.0, 15.8, 1.1, size=24)
+table(s, [
+    ["$\\tau$", "点数 ÷ $\\tau$", "$\\hat{\\boldsymbol{w}}$", "意味"],
+    ["2", "$[1, 0]$", "$[0.73, 0.27]$", "両方を混ぜる"],
+    ["1", "$[2, 0]$", "$[0.88, 0.12]$", "普通の softmax"],
+    ["0.5", "$[4, 0]$", "$[0.98, 0.02]$", "ほぼ $f_1$ だけ"],
+], 17.2, 8.3, 15.8, [2.0, 3.6, 4.6, 5.6], row_h=1.1, size=18)
+B(s, "$s$：0 なら元のモデルのまま，大きいほど強く調整", 13.4)
+B(s, "$\\tau$：小さいほど片方に寄る（切り替え），大きいほど均等に混ぜる", 14.6)
+
+s = new(T + "（6）割合は入力に依らない", notes="""
 ŵ が X に依存しないことを確かめる．
 X を [0, 5] に変えると，W_d X = 5 なので f1 = [5, 0]，f2 = [0, 10] とアダプタの出力は変わる．
 しかし ŵ は画像＋文なら [0.88, 0.12] のまま．ŵ を決めるのは入力の種類 y だけで，X を使っていないから．
 だから推論のときは，入力の種類が決まれば ŵ をただの定数として扱える．これが次のスライドで1つの行列にまとめられる理由．
 """)
-H(s, "$\\mathbf{X}$ を $[0, 5]^\\top$ に変えると", 3.2)
-eq(d, s, r"\mathbf{W}_d\mathbf{X} = 1 \cdot 0 + 1 \cdot 5 = 5", 1.8, 4.6, 30.0, size=28, align="left")
-eq(d, s, r"f_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \cdot 5 = \begin{bmatrix} 5 \\ 0 \end{bmatrix},\quad f_2 = \begin{bmatrix} 0 \\ 2 \end{bmatrix} \cdot 5 = \begin{bmatrix} 0 \\ 10 \end{bmatrix}", 1.8, 6.4, 30.0, size=28, align="left")
+H(s, "$\\boldsymbol{X}$ を $[0, 5]^\\top$ に変えると", 3.2)
+eq(d, s, r"\boldsymbol{W}_d\boldsymbol{X} = 1 \cdot 0 + 1 \cdot 5 = 5", 1.8, 4.6, 30.0, size=28, align="left")
+eq(d, s, r"f_1(\boldsymbol{X}) = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \cdot 5 = \begin{bmatrix} 5 \\ 0 \end{bmatrix},\quad f_2(\boldsymbol{X}) = \begin{bmatrix} 0 \\ 2 \end{bmatrix} \cdot 5 = \begin{bmatrix} 0 \\ 10 \end{bmatrix}", 1.8, 6.4, 30.0, size=28, align="left")
 B(s, "アダプタの出力は変わる", 9.2)
 H(s, "でもルータの割合は変わらない（画像＋文）", 10.6)
-eq(d, s, r"\hat{\mathbf{w}} = \mathrm{softmax}\left(\begin{bmatrix} 2 \\ 0 \end{bmatrix}\right) \approx \begin{bmatrix} 0.88 \\ 0.12 \end{bmatrix}", 1.8, 12.0, 30.0, size=28, align="left")
-B(s, "$\\hat{\\mathbf{w}}$ を決めるのは入力の種類 $\\mathbf{y}$ だけ → 推論時は⟪定数⟫", 14.9)
+eq(d, s, r"\hat{\boldsymbol{w}} = \mathrm{softmax}\left(\frac{\boldsymbol{W}_m\boldsymbol{m} + \boldsymbol{b}_m}{\tau}\right) = \mathrm{softmax}\left(\begin{bmatrix} 2 \\ 0 \end{bmatrix}\right) \approx \begin{bmatrix} 0.88 \\ 0.12 \end{bmatrix}", 1.8, 12.0, 30.0, size=28, align="left")
+B(s, "$\\hat{\\boldsymbol{w}}$ を決めるのは入力の種類 $\\boldsymbol{y}$ だけ → 推論時は⟪定数⟫", 14.9)
 
-s = new(T + "（6）1つの行列に", notes="""
+s = new(T + "（7）1つの行列に", notes="""
 推論時は ŵ が定数なので，計算全体を1つの行列にまとめられる．
 f_r(X) = X + s(ŵ1 W_u1 + ŵ2 W_u2) W_d X なので，X でくくると (I + s(ŵ1 W_u1 + ŵ2 W_u2) W_d) X．
 中身を計算する：0.88 W_u1 + 0.12 W_u2 = [0.88, 0] + [0, 0.24] = [0.88, 0.24]．これに W_d = [1, 1] を掛けると [[0.88, 0.88], [0.24, 0.24]]．単位行列を足して [[1.88, 0.88], [0.24, 1.24]]．
 確かめ：X = [2, 1] なら [1.88×2 + 0.88×1, 0.24×2 + 1.24×1] = [4.64, 1.72] で，（4）の結果と一致する．
 入力の種類ごとにこの行列を1つずつ（計2組）用意しておけばよい．これが少し後の「数式理解：再パラメータ化（1）」の中身．
 """)
-H(s, "$\\hat{\\mathbf{w}}$ が定数なら，$\\mathbf{X}$ でくくれる", 3.2)
-eq(d, s, r"f_r(\mathbf{X}) = \left(\mathbf{I} + s(\hat{w}_1\mathbf{W}_{u1} + \hat{w}_2\mathbf{W}_{u2})\mathbf{W}_d\right)\mathbf{X}", 1.8, 4.5, 30.0, size=28, align="left")
-eq(d, s, r"= \left(\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 0.88 \\ 0.24 \end{bmatrix}\begin{bmatrix} 1 & 1 \end{bmatrix}\right)\mathbf{X} = \boxed{\begin{bmatrix} 1.88 & 0.88 \\ 0.24 & 1.24 \end{bmatrix}}\,\mathbf{X}", 3.0, 6.3, 29.0, size=28, align="left")
-H(s, "確かめ（$\\mathbf{X} = [2, 1]^\\top$）", 9.6)
+H(s, "$\\hat{\\boldsymbol{w}}$ が定数なら，$\\boldsymbol{X}$ でくくれる", 3.2)
+eq(d, s, r"f_r(\boldsymbol{X}) = \left(\boldsymbol{I} + s(\hat{w}_1\boldsymbol{W}_{u1} + \hat{w}_2\boldsymbol{W}_{u2})\boldsymbol{W}_d\right)\boldsymbol{X}", 1.8, 4.5, 30.0, size=28, align="left")
+eq(d, s, r"= \left(\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 0.88 \\ 0.24 \end{bmatrix}\begin{bmatrix} 1 & 1 \end{bmatrix}\right)\boldsymbol{X} = \boxed{\begin{bmatrix} 1.88 & 0.88 \\ 0.24 & 1.24 \end{bmatrix}}\,\boldsymbol{X}", 3.0, 6.3, 29.0, size=28, align="left")
+H(s, "確かめ（$\\boldsymbol{X} = [2, 1]^\\top$）", 9.6)
 eq(d, s, r"\begin{bmatrix} 1.88 & 0.88 \\ 0.24 & 1.24 \end{bmatrix}\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 1.88 \cdot 2 + 0.88 \cdot 1 \\ 0.24 \cdot 2 + 1.24 \cdot 1 \end{bmatrix} = \begin{bmatrix} 4.64 \\ 1.72 \end{bmatrix}", 1.8, 10.9, 30.0, size=28, align="left")
 B(s, "（4）の結果と一致", 13.8)
 B(s, "入力の種類ごとに1つずつ（計2組）用意 → 再パラメータ化の中身", 15.0)
@@ -595,13 +622,13 @@ s = new("8.4.6 LaVIN：モデル構造", src="教科書 p.324 図8.21(a)，p.325
 （補足）LLaVA と比べると，橋渡し（画像エンコーダのあとのアダプタ）は LLaVA の W と同じ役割．違いは，ViT と LLM の中身も「アダプタ経由で少しだけ」調整できる点．LLM 本体を学習しない代わりに，各層にアダプタを差して調整している．
 """)
 picture(s, f"{FIG}/book/fig8_21a.png", 0.92, 3.3, w=18.5)
-eq(d, s, r"\mathbf{X}'_l = \mathrm{SA}\left(f_r(\mathrm{LN}(\mathbf{X}_{l-1}))\right) + \mathbf{X}_{l-1}", 20.0, 3.8, 13.0, size=24)
+eq(d, s, r"\boldsymbol{X}'_l = \mathrm{SA}\left(f_r(\mathrm{LN}(\boldsymbol{X}_{l-1}))\right) + \boldsymbol{X}_{l-1}", 20.0, 3.8, 13.0, size=24)
 bl(s, [
     "各自己注意の前にRepAdapter",
     "画像エンコーダの後にアダプタ $f_s$",
     "SA・FFN は凍結，学習は⟪アダプタだけ⟫",
 ], x=19.8, y=5.8, w=13.4, h=9.0)
-callout(s, "（補足）画像エンコーダ後のアダプタは，LLaVA の W と同じ橋渡しの役割", 0.92, 15.0, 18.5, 1.6, size=16)
+callout(s, "（補足）画像エンコーダ後のアダプタは，LLaVA の $\\boldsymbol{W}$ と同じ橋渡しの役割", 0.92, 15.0, 18.5, 1.6, size=16)
 
 s = new("8.4.6 数式理解：再パラメータ化（1）", src="教科書 p.325 式(8.25)", notes="""
 本の説明：推論のときは，アダプタ f の中の全結合層と，自己注意の中のクエリ・キー・バリューを計算する全結合層を，再パラメータ化で1つの全結合層に統合できる．
@@ -612,14 +639,16 @@ s = new("8.4.6 数式理解：再パラメータ化（1）", src="教科書 p.32
 （補足）ルータ付きの f_r も，推論時は ŵ が定数なので，同じように1つの全結合層にまとまる．
 """)
 bl(s, ["アダプタを1つの全結合層に（式(8.25)）"], y=3.2, w=22.0, h=1.5)
-eq(d, s, r"f(\mathbf{X}) = \mathbf{X} + \mathbf{W}_u(\mathbf{W}_d\mathbf{X} + \mathbf{b}_d) + \mathbf{b}_u", 1.5, 4.8, 21.0, size=30, align="left")
-text(s, "• 括弧を展開し，$\\mathbf{X}$ の係数をまとめると", 1.5, 6.7, 21.0, 1.0, size=24)
-eq(d, s, r"= \boxed{(\mathbf{W}_u\mathbf{W}_d + \mathbf{I})}\,\mathbf{X} + \boxed{\mathbf{W}_u\mathbf{b}_d + \mathbf{b}_u}", 1.5, 7.9, 21.0, size=30, align="left")
-text(s, "• 赤枠をそれぞれ $\\mathbf{W}$，$\\mathbf{b}$ と置くと $f(\\mathbf{X}) = \\mathbf{W}\\mathbf{X} + \\mathbf{b}$", 1.5, 9.9, 21.5, 1.0, size=24)
-text(s, "• 活性化関数がないから括れる\n　→ スキップ接続＋全結合層2つ ＝ ⟪全結合層1つ⟫", 1.5, 11.1, 21.5, 2.0, size=24)
-picture(s, f"{FIG}/book/fig8_21b.png", 23.6, 3.4, w=9.0)
-text(s, "（補足）本の2行目の「$\\mathbf{X}\\mathbf{I}$」は，次の行で $\\mathbf{I}$ を左から括るなら「$\\mathbf{I}\\mathbf{X}$」と書くのが一貫（表記の不整合）", 1.5, 13.9, 31.0, 1.0, size=18, color=GRAY)
-text(s, "（補足）ルータ付きの $f_r$ も，推論時は $\\hat{\\mathbf{w}}$ が定数なので同じく1つにまとまる", 1.5, 15.0, 31.0, 1.0, size=18, color=GRAY)
+eq(d, s, r"f(\boldsymbol{X}) = \boldsymbol{X} + \boldsymbol{W}_u(\boldsymbol{W}_d\boldsymbol{X} + \boldsymbol{b}_d) + \boldsymbol{b}_u", 1.5, 4.8, 21.0, size=30, align="left")
+text(s, "• 括弧を展開し，$\\boldsymbol{X}$ の係数をまとめると", 1.5, 6.7, 21.0, 1.0, size=24)
+eq(d, s, r"= \boxed{(\boldsymbol{W}_u\boldsymbol{W}_d + \boldsymbol{I})}\,\boldsymbol{X} + \boxed{\boldsymbol{W}_u\boldsymbol{b}_d + \boldsymbol{b}_u}", 1.5, 7.9, 21.0, size=30, align="left")
+text(s, "• 赤枠をそれぞれ $\\boldsymbol{W}$，$\\boldsymbol{b}$ と置くと $f(\\boldsymbol{X}) = \\boldsymbol{W}\\boldsymbol{X} + \\boldsymbol{b}$", 1.5, 9.9, 21.5, 1.0, size=24)
+text(s, "• 活性化関数がないから括れる\n　→ スキップ接続も $\\boldsymbol{I}$ として中に入り，⟪全結合層1つ⟫", 1.5, 11.1, 21.5, 2.0, size=24)
+picture(s, f"{FIG}/made/loc_repadapter.png", 23.2, 3.3, w=9.8)
+text(s, "モデル内の位置（図8.21(a) の赤枠）", 23.2, 8.9, 9.8, 0.8, size=14, color=GRAY, align=PP_ALIGN.CENTER)
+picture(s, f"{FIG}/book/fig8_21b.png", 25.0, 9.9, w=6.2)
+text(s, "（補足）本の2行目の「$\\boldsymbol{X}\\boldsymbol{I}$」は，次の行で $\\boldsymbol{I}$ を左から括るなら「$\\boldsymbol{I}\\boldsymbol{X}$」と書くのが一貫（表記の不整合）", 1.5, 13.3, 23.0, 2.0, size=18, color=GRAY)
+text(s, "（補足）ルータ付きの $f_r$ も，推論時は $\\hat{\\boldsymbol{w}}$ が定数なので同じく1つにまとまる", 1.5, 15.4, 23.0, 2.0, size=18, color=GRAY)
 
 s = new("8.4.6 数式理解：再パラメータ化（2）", src="教科書 p.325 式(8.26)．4.4.2 の再パラメータ化と同じ発想", notes="""
 本の説明：(1) で作った全結合層 W，b は，さらに自己注意 SA の中でクエリ・キー・バリューを計算する全結合層 W_sa，b_sa と統合できる（式(8.26)）．
@@ -631,10 +660,10 @@ s = new("8.4.6 数式理解：再パラメータ化（2）", src="教科書 p.32
 式(8.24) の並びにも注意：LN → f_r → Q,K,V の全結合層．LN 自体は統合されずに残るが，f_r と Q・K・V の全結合層の間に非線形がないので，この2つはまとめられる．また f_r の出力は Q・K・V にしか入らず，スキップ接続で足すのは元の X_{l-1} なので，まとめても結果は変わらない．
 """)
 bl(s, ["自己注意の Q・K・V の全結合層ともまとめる（式(8.26)）"], y=3.2, w=32.0, h=1.5)
-eq(d, s, r"\mathrm{SA}(f(\mathbf{X})) = \mathbf{W}_{\mathrm{sa}}(\mathbf{W}\mathbf{X} + \mathbf{b}) + \mathbf{b}_{\mathrm{sa}}", 1.5, 4.8, 30.0, size=30, align="left")
-text(s, "• SA(・) はここでは Q・K・V を作る全結合層の部分（softmax はこの後）", 1.5, 6.7, 31.0, 1.0, size=24)
-eq(d, s, r"= \boxed{\mathbf{W}_{\mathrm{sa}}\mathbf{W}}\,\mathbf{X} + \boxed{\mathbf{W}_{\mathrm{sa}}\mathbf{b} + \mathbf{b}_{\mathrm{sa}}} = \mathbf{W}_{\mathrm{rep}}\mathbf{X} + \mathbf{b}_{\mathrm{rep}}", 1.5, 7.9, 30.0, size=30, align="left")
-text(s, "• 赤枠を $\\mathbf{W}_{\\mathrm{rep}}$，$\\mathbf{b}_{\\mathrm{rep}}$ と置くと，推論時は⟪全結合層1つ⟫", 1.5, 9.9, 31.0, 1.0, size=24)
+eq(d, s, r"\mathrm{SA}(f(\boldsymbol{X})) = \boldsymbol{W}_{\mathrm{sa}}(\boldsymbol{W}\boldsymbol{X} + \boldsymbol{b}) + \boldsymbol{b}_{\mathrm{sa}}", 1.5, 4.8, 30.0, size=30, align="left")
+text(s, "• $\\mathrm{SA}(\\cdot)$ はここでは Q・K・V を作る全結合層の部分（softmax はこの後）", 1.5, 6.7, 31.0, 1.0, size=24)
+eq(d, s, r"= \boxed{\boldsymbol{W}_{\mathrm{sa}}\boldsymbol{W}}\,\boldsymbol{X} + \boxed{\boldsymbol{W}_{\mathrm{sa}}\boldsymbol{b} + \boldsymbol{b}_{\mathrm{sa}}} = \boldsymbol{W}_{\mathrm{rep}}\boldsymbol{X} + \boldsymbol{b}_{\mathrm{rep}}", 1.5, 7.9, 30.0, size=30, align="left")
+text(s, "• 赤枠を $\\boldsymbol{W}_{\\mathrm{rep}}$，$\\boldsymbol{b}_{\\mathrm{rep}}$ と置くと，推論時は⟪全結合層1つ⟫", 1.5, 9.9, 31.0, 1.0, size=24)
 box(s, "学習時", 1.5, 11.4, 4.0, 1.2, fill=None, size=17, bold=True)
 box(s, "LN", 6.0, 11.4, 2.4, 1.2, fill=C_FROZEN, size=16)
 box(s, "$f_r$（アダプタ）", 9.0, 11.4, 5.0, 1.2, fill=C_TRAIN, size=16)
@@ -642,13 +671,15 @@ box(s, "Q・K・V の全結合層", 14.6, 11.4, 6.4, 1.2, fill=C_FROZEN, size=16
 box(s, "注意の計算", 21.6, 11.4, 4.6, 1.2, fill=C_FROZEN, size=16)
 box(s, "推論時", 1.5, 13.3, 4.0, 1.2, fill=None, size=17, bold=True)
 box(s, "LN", 6.0, 13.3, 2.4, 1.2, fill=C_FROZEN, size=16)
-box(s, "$\\mathbf{W}_{\\mathrm{rep}}$（まとめた全結合層）", 9.0, 13.3, 12.0, 1.2, fill=C_TRAIN, size=16)
+box(s, "$\\boldsymbol{W}_{\\mathrm{rep}}$（まとめた全結合層）", 9.0, 13.3, 12.0, 1.2, fill=C_TRAIN, size=16)
 box(s, "注意の計算", 21.6, 13.3, 4.6, 1.2, fill=C_FROZEN, size=16)
 for x1, x2 in [(8.45, 8.95), (14.05, 14.55), (21.05, 21.55)]:
     arrow(s, x1, 12.0, x2, 12.0, width=1.5)
 for x1, x2 in [(8.45, 8.95), (21.05, 21.55)]:
     arrow(s, x1, 13.9, x2, 13.9, width=1.5)
-text(s, "→ 推論時は元のモデルとほぼ同じ形．追加コストはほぼゼロ（4.4.2 の再パラメータ化と同じ発想）", 1.5, 15.2, 31.0, 1.0, size=18, color=GRAY)
+picture(s, f"{FIG}/made/loc_repadapter_sa.png", 26.5, 10.7, w=6.6)
+text(s, "赤枠：モデル内の位置", 26.0, 14.5, 7.6, 0.8, size=14, color=GRAY, align=PP_ALIGN.CENTER)
+text(s, "→ 推論時は元のモデルとほぼ同じ形．追加コストはほぼゼロ（4.4.2 の再パラメータ化と同じ発想）", 1.5, 15.6, 31.0, 1.0, size=18, color=GRAY)
 
 s = new("8.4.6 LaVIN：画像側のアダプタ", src="教科書 p.325 式(8.27)，p.326 脚注40．SwiGLU [373] [Shazeer, arXiv2020]", notes="""
 本の説明：画像エンコーダの直後のアダプタは，式(8.27) のように，スキップ接続とルータ機能を取り除き，代わりに活性化関数 SwiGLU（σ）を入れたモデルを使う．
@@ -658,16 +689,18 @@ s = new("8.4.6 LaVIN：画像側のアダプタ", src="教科書 p.325 式(8.27)
 （補足）SwiGLU：Swish（なめらかな ReLU のような関数）で作ったゲートを，もう1つの線形変換に掛け合わせる活性化．LLaMA などの LLM の FFN でよく使われる．本の式では σ(・) と1つの関数で書いているが，元の定義 SwiGLU(x) = Swish(xW) ⊗ (xV) では入力を2通りに線形変換して掛け合わせる．FFN に使うと重み行列は3つになる．
 （補足）注意：LaVIN の公開実装のこのアダプタは conv_B(SiLU(conv_A(x))) で，ゲートのない SiLU（Swish）になっている．本の「SwiGLU」と実装は一致しない．
 """)
-eq(d, s, r"f_s(\mathbf{V}) = \mathbf{W}_{\mathrm{vu}}\,\sigma(\mathbf{W}_{\mathrm{vd}}\mathbf{V} + \mathbf{b}_{\mathrm{vd}}) + \mathbf{b}_{\mathrm{vu}}", 0.92, 3.6, 20.0, size=28)
+eq(d, s, r"f_s(\boldsymbol{V}) = \boldsymbol{W}_{\mathrm{vu}}\,\sigma(\boldsymbol{W}_{\mathrm{vd}}\boldsymbol{V} + \boldsymbol{b}_{\mathrm{vd}}) + \boldsymbol{b}_{\mathrm{vu}}", 0.92, 3.6, 20.0, size=28)
 bl(s, [
-    "$\\mathbf{V} \\in \\mathbb{R}^{v\\times L}$：画像エンコーダの出力",
-    "$\\mathbf{W}_{\\mathrm{vd}}$：次元を $d_h$ に減らす（$d_h = 128$）",
-    "$\\mathbf{W}_{\\mathrm{vu}}$：LLM の次元 $d$ にそろえる",
+    "$\\boldsymbol{V} \\in \\mathbb{R}^{v\\times L}$：画像エンコーダの出力",
+    "$\\boldsymbol{W}_{\\mathrm{vd}}$：次元を $d_h$ に減らす（$d_h = 128$）",
+    "$\\boldsymbol{W}_{\\mathrm{vu}}$：LLM の次元 $d$ にそろえる",
     "スキップ接続・ルータなし，SwiGLU",
 ], y=6.0, w=21.0, h=7.0)
 callout(s, "（補足）非線形なので統合不可\nだが差すのは⟪1か所だけ⟫\n→ 遅さはほぼ問題にならない", 22.3, 3.3, 10.7, 3.4, size=16)
-callout(s, "（補足）役割は LLaVA の $\\mathbf{W}$ と同じ「橋渡し」\n画像（$v$ 次元）と LLM（$d$ 次元）は次元が違うので，そのままでは足せない", 0.92, 13.2, 21.0, 3.0, size=15)
-callout(s, "（補足）SwiGLU\n[Shazeer, arXiv2020]\nSwish のゲートを別の\n線形変換に掛ける活性化\n（LLaMA の FFN で使用）", 22.3, 7.3, 10.7, 5.0, size=16)
+callout(s, "（補足）役割は LLaVA の $\\boldsymbol{W}$ と同じ「橋渡し」\n画像（$v$ 次元）と LLM（$d$ 次元）は次元が違うので，そのままでは足せない", 0.92, 13.2, 21.0, 3.0, size=15)
+callout(s, "（補足）SwiGLU\n[Shazeer, arXiv2020]\nSwish のゲートを別の\n線形変換に掛ける活性化\n（LLaMA の FFN で使用）", 22.3, 7.1, 10.7, 4.7, size=16)
+text(s, "モデル内の位置（図8.21(a) の赤枠）", 22.3, 11.9, 10.7, 0.8, size=14, color=GRAY, align=PP_ALIGN.CENTER)
+picture(s, f"{FIG}/made/loc_adapter.png", 23.4, 12.7, w=8.5)
 
 s = new("8.4.6 LaVIN：性能", src="教科書 p.326，脚注41．[370] [Luo+, NeurIPS2023]，ScienceQA [374] [Lu+, NeurIPS2022]", notes="""
 本の説明：LaVIN もこれまでと同様，ファインチューニング用のデータセットで言語モデル損失を最小化する．ScienceQA というベンチマークでファインチューニングしたところ，LLaVA と同等の精度で，学習時間を 71.4%，ストレージコストを 99.9% 削減できた．
@@ -701,16 +734,16 @@ A と B の間の次元 r は，d や k よりずっと小さくする．A は�
 """)
 picture(s, f"{FIG}/book/fig8_22.png", 0.92, 3.4, w=13.5)
 text(s, "LoRA [Hu+, ICLR2022]（図8.22）", 0.92, 12.3, 13.5, 0.9, size=16, align=PP_ALIGN.CENTER)
-eq(d, s, r"\mathbf{W}_0 + \Delta\mathbf{W} = \mathbf{W}_0 + \mathbf{B}\mathbf{A}", 15.5, 3.6, 17.5, size=28)
+eq(d, s, r"\boldsymbol{W}_0 + \Delta\boldsymbol{W} = \boldsymbol{W}_0 + \boldsymbol{B}\boldsymbol{A}", 15.5, 3.6, 17.5, size=28)
 bl(s, [
-    "$\\mathbf{W}_0 \\in \\mathbb{R}^{d\\times k}$：凍結",
-    "$\\mathbf{B} \\in \\mathbb{R}^{d\\times r}$，$\\mathbf{A} \\in \\mathbb{R}^{r\\times k}$：学習",
+    "$\\boldsymbol{W}_0 \\in \\mathbb{R}^{d\\times k}$：凍結",
+    "$\\boldsymbol{B} \\in \\mathbb{R}^{d\\times r}$，$\\boldsymbol{A} \\in \\mathbb{R}^{r\\times k}$：学習",
     ("$r \\ll d, k$", 1),
-    "$\\mathbf{A}$ は正規分布，⟪$\\mathbf{B} = \\mathbf{0}$⟫",
-    ("→ 開始時は $\\Delta\\mathbf{W} = \\mathbf{0}$", 1),
+    "$\\boldsymbol{A}$ は正規分布，⟪$\\boldsymbol{B} = \\boldsymbol{0}$⟫",
+    ("→ 開始時は $\\Delta\\boldsymbol{W} = \\boldsymbol{0}$", 1),
 ], x=15.5, y=5.4, w=17.5, h=6.3)
-callout(s, "（補足）本文の $\\mathbf{A} \\in \\mathbb{R}^{r\\times d}$ は，$\\mathbf{W}_0 \\in \\mathbb{R}^{d\\times k}$ に\n足すなら⟪$\\mathbf{A} \\in \\mathbb{R}^{r\\times k}$⟫のはず（原論文もこちら）", 15.5, 11.9, 17.5, 2.3, size=16)
-callout(s, "（補足）なぜ片方を 0？ 両方 0 だと勾配がどちらも 0 で学習が始まらない\n（$\\mathbf{A}$ を 0 にしてもよい．$\\mathbf{B}$ を 0 にしたのは原論文の選択）", 0.92, 14.6, 22.0, 2.3, size=16)
+callout(s, "（補足）本文の $\\boldsymbol{A} \\in \\mathbb{R}^{r\\times d}$ は，$\\boldsymbol{W}_0 \\in \\mathbb{R}^{d\\times k}$ に\n足すなら⟪$\\boldsymbol{A} \\in \\mathbb{R}^{r\\times k}$⟫のはず（原論文もこちら）", 15.5, 11.9, 17.5, 2.3, size=16)
+callout(s, "（補足）なぜ片方を 0？ 両方 0 だと勾配がどちらも 0 で学習が始まらない\n（$\\boldsymbol{A}$ を 0 にしてもよい．$\\boldsymbol{B}$ を 0 にしたのは原論文の選択）", 0.92, 14.6, 22.0, 2.3, size=16)
 
 s = new("8.4.6 LoRA：なぜ低ランクで十分か", src="教科書 pp.326–327．[376] [Aghajanyan+, ACL2021]，[375] [Hu+, ICLR2022]", notes="""
 本の説明：LoRA は，BERT のような巨大な事前学習済みモデルでは，下流タスクに適応するのに必要な重み空間の次元（部分空間）がとても小さい，という既存の実験結果に基づいて提案された．
@@ -724,8 +757,8 @@ LoRA の最大の強みはメモリとストレージ．GPT-3（175B）に LoRA�
 bl(s, [
     "適応に必要な⟪部分空間は小さい⟫（内在次元）",
     ("RoBERTa は数百次元の更新で文章分類に十分 [Aghajanyan+, ACL2021]", 1),
-    ("LoRA は r = 1〜64 でも既存の FT と同等以上", 1),
-    "最大の強み：メモリとストレージ（GPT-3，r = 4）",
+    ("LoRA は $r = 1$〜64 でも既存の FT と同等以上", 1),
+    "最大の強み：メモリとストレージ（GPT-3，$r = 4$）",
 ], y=3.3, h=6.0)
 table(s, [
     ["", "フル FT", "LoRA"],
@@ -733,7 +766,7 @@ table(s, [
     ["保存するパラメータ", "350 GB", "⟪35 MB⟫"],
     ["学習速度", "—", "約 25% 速い"],
 ], 0.92, 9.6, 17.0, [6.0, 5.0, 5.0], row_h=1.2, size=17)
-callout(s, "（補足）推論時は $\\mathbf{W}_0 + \\mathbf{B}\\mathbf{A}$ を1つの行列に\nしておけば，元のモデルと同じ速さ\n（RepAdapter の再パラメータ化と同じ利点）", 18.8, 9.6, 14.2, 3.4, size=16)
+callout(s, "（補足）推論時は $\\boldsymbol{W}_0 + \\boldsymbol{B}\\boldsymbol{A}$ を1つの行列に\nしておけば，元のモデルと同じ速さ\n（RepAdapter の再パラメータ化と同じ利点）", 18.8, 9.6, 14.2, 3.4, size=16)
 callout(s, "（補足）直感：大まかな能力は事前学習で\nできている → 動かすのは「少しの方向」だけ", 18.8, 13.5, 14.2, 2.6, size=16)
 
 s = new("8.4.6 （補足）RepAdapter と LoRA", src="教科書 p.326「RepAdapter は LoRA に基づいた方法」の補足", notes="""
@@ -743,16 +776,16 @@ s = new("8.4.6 （補足）RepAdapter と LoRA", src="教科書 p.326「RepAdapt
 W_d は r×d なので，ΔW のランクは r 以下．つまり「元の重み＋低ランクの差分」という LoRA と同じ形．B に当たるのが W_sa W_u，A に当たるのが W_d．
 ルータ付きでも，W_d が共通（図8.21(b)）なら ΔW = s W_sa (ŵ1 W_u1 + ŵ2 W_u2) W_d でランクは r 以下のまま．W_d が別々なら 2r 以下．
 違い：LoRA は W_q，W_v ごとに独立な B，A を学習する．RepAdapter は Q，K，V の手前に1つのアダプタを置くので，A（W_d）が Q，K，V で共通なだけでなく，B も B_q = W_q W_u のように同じ W_u から作られていて独立ではない．つまり「LoRA の特殊な場合（制約付きの LoRA）」と言うのが正確．また RepAdapter はルータやバイアスも持つ．
-（補足）本の式(8.22) を文字どおり読むと X が二重に足され，ΔW にフルランクの s W_sa が入ってしまう．公開実装は X を1回しか足さないので，この問題は起きない．
+（補足）本の式(8.21)(8.22) を文字どおり読むと，softmax でルータの中の X は1回分にまとまるが，外側の X と合わせて係数が (1 + s) になり，ΔW にフルランクの s W_sa が入ってしまう．公開実装は X を1回しか足さないので，この問題は起きない．
 まとめると，RepAdapter も LoRA も「凍結した重み＋低ランクの更新」で，推論時は1つの行列にまとめられる，という点で同じ仲間．
 """)
-eq(d, s, r"\mathbf{W}_{\mathrm{rep}} = \mathbf{W}_{\mathrm{sa}}(\mathbf{W}_u\mathbf{W}_d + \mathbf{I}) = \mathbf{W}_{\mathrm{sa}} + (\mathbf{W}_{\mathrm{sa}}\mathbf{W}_u)\,\mathbf{W}_d", 0.92, 3.4, 21.5, size=28)
-box(s, "$\\mathbf{W}_{\\mathrm{sa}}\\mathbf{W}_u$ ＝ LoRA の $\\mathbf{B}$ に相当\n$\\mathbf{W}_d$ ＝ LoRA の $\\mathbf{A}$ に相当", 22.8, 3.4, 10.2, 2.4, fill=C_TEXT, size=17)
+eq(d, s, r"\boldsymbol{W}_{\mathrm{rep}} = \boldsymbol{W}_{\mathrm{sa}}(\boldsymbol{W}_u\boldsymbol{W}_d + \boldsymbol{I}) = \boldsymbol{W}_{\mathrm{sa}} + (\boldsymbol{W}_{\mathrm{sa}}\boldsymbol{W}_u)\,\boldsymbol{W}_d", 0.92, 3.4, 21.5, size=28)
+box(s, "$\\boldsymbol{W}_{\\mathrm{sa}}\\boldsymbol{W}_u$ ＝ LoRA の $\\boldsymbol{B}$ に相当\n$\\boldsymbol{W}_d$ ＝ LoRA の $\\boldsymbol{A}$ に相当", 22.8, 3.4, 10.2, 2.4, fill=C_TEXT, size=17)
 bl(s, [
-    "推論時の重み ＝ $\\mathbf{W}_{\\mathrm{sa}}$ ＋ $\\Delta\\mathbf{W} = \\mathbf{W}_{\\mathrm{sa}}\\mathbf{W}_u\\mathbf{W}_d$",
-    ("$\\Delta\\mathbf{W}$ の⟪ランクは $r$ 以下⟫ → 「凍結＋低ランクの差分」", 1),
-    "違い：LoRA は $\\mathbf{W}_q$，$\\mathbf{W}_v$ ごとに別々の $\\mathbf{B}$，$\\mathbf{A}$",
-    ("RepAdapter：$\\mathbf{A}$ は共通，$\\mathbf{B}$ も同じ $\\mathbf{W}_u$ から → ⟪LoRA の特殊な場合⟫", 1),
+    "推論時の重み ＝ $\\boldsymbol{W}_{\\mathrm{sa}}$ ＋ $\\Delta\\boldsymbol{W} = \\boldsymbol{W}_{\\mathrm{sa}}\\boldsymbol{W}_u\\boldsymbol{W}_d$",
+    ("$\\Delta\\boldsymbol{W}$ の⟪ランクは $r$ 以下⟫ → 「凍結＋低ランクの差分」", 1),
+    "違い：LoRA は $\\boldsymbol{W}_q$，$\\boldsymbol{W}_v$ ごとに別々の $\\boldsymbol{B}$，$\\boldsymbol{A}$",
+    ("RepAdapter：$\\boldsymbol{A}$ は共通，$\\boldsymbol{B}$ も同じ $\\boldsymbol{W}_u$ から → ⟪LoRA の特殊な場合⟫", 1),
     "共通点：推論時は1つの行列にまとめられる",
 ], y=6.6, h=10.2)
 

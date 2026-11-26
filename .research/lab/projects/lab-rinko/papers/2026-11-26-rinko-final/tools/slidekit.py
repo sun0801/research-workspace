@@ -327,6 +327,8 @@ def latex_to_omml(latex):
     root = etree.fromstring(xml.encode("utf-8"))
     om = root.find(".//{%s}oMath" % _NS_M)
     s = etree.tostring(om).decode("utf-8")
+    if "\\boldsymbol" in latex:  # pandoc は \boldsymbol を太字（立体）にするので，教科書どおり太字斜体にする
+        s = s.replace('m:val="b"', 'm:val="bi"')
     _OMML_CACHE[latex] = s
     return s
 
