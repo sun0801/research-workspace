@@ -47,6 +47,7 @@ _NS_MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 def _plain(latex):
     """数式が表示できない環境（LibreOffice など）向けの代わりの文字列。"""
     t = re.sub(r"\\(mathbf|mathrm|mathit)\{([^{}]*)\}", r"\2", latex)
+    t = t.replace(r"^\top", "ᵀ").replace(r"\top", "ᵀ")
     for a, b in [(r"\mathbb{R}", "R"), (r"\in", "∈"), (r"\times", "×"), (r"\ll", "≪"), (r"\Delta", "Δ"),
                  (r"\hat{w}", "ŵ"), (r"\tau", "τ"), (r"\approx", "≈"), (r"\le", "≤"), (r"\,", " "), (r"\ ", " ")]:
         t = t.replace(a, b)
@@ -272,7 +273,20 @@ def table(s, rows, x, y, w, col_w, row_h=1.1, size=16, head_fill=RGBColor(0x2F, 
     return gf
 
 
-def eq(d, s, latex, x, y, w, size=28, align="center"):
-    """数式（OMML、画像化では PNG）。置いた高さ（cm）を返す。"""
-    h = slidekit.equation(d, s, latex, cm(x), cm(y), cm(w), size, align)
+def _mpl_matrix(latex):
+    """matplotlib（画像の代わり）は bmatrix を描けないので，1〜2行の行列を \\genfrac で近似する。"""
+    def conv(m):
+        rows = [r.strip() for r in m.group(1).split(r"\\") if r.strip()]
+        cells = [" \\quad ".join(c.strip() for c in r.split("&")) for r in rows]
+        if len(cells) == 1:
+            return r"\left[" + cells[0] + r"\right]"
+        return r"\left[\genfrac{}{}{0}{0}{" + cells[0] + "}{" + cells[1] + r"}\right]"
+    return re.sub(r"\\begin\{bmatrix\}(.*?)\\end\{bmatrix\}", conv, latex)
+
+
+def eq(d, s, latex, x, y, w, size=28, align="center", fallback=None):
+    """数式（OMML、画像化では PNG）。置いた高さ（cm）を返す。fallback は画像用の別の LaTeX（行列など）。"""
+    if fallback is None and "bmatrix" in latex:
+        fallback = re.sub(r"\\boxed", "", _mpl_matrix(latex))
+    h = slidekit.equation(d, s, latex, cm(x), cm(y), cm(w), size, align, fallback)
     return h / 360000

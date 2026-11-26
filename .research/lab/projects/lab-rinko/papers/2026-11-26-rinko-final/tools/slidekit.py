@@ -352,10 +352,10 @@ def latex_png(latex, size_pt, dpi=300):
     return path, int(w / dpi * 914400), int(h / dpi * 914400)
 
 
-def equation(deck, slide, latex, left, top, width, size=32, align="center"):
+def equation(deck, slide, latex, left, top, width, size=32, align="center", fallback=None):
     """数式オブジェクトを置く．width はこの式が使える横幅（EMU）．置いた高さ（EMU）を返す．
     size は pt（本編の本文 28pt と同程度か大きく）．"""
-    png, iw, ih = latex_png(latex, size * 0.82)  # OMML の Cambria Math と見た目の大きさを揃える係数
+    png, iw, ih = latex_png(fallback or re.sub(r"\\boxed", "", latex), size * 0.82)  # OMML の Cambria Math と見た目の大きさを揃える係数（\boxed は画像では省く）
     if iw > width:  # 幅に収まらないときは画像（と枠）を縮める
         k = width / iw
         iw, ih = int(iw * k), int(ih * k)
@@ -367,6 +367,9 @@ def equation(deck, slide, latex, left, top, width, size=32, align="center"):
     om = etree.fromstring(omml.encode("utf-8"))
     for r in om.iter("{%s}r" % _NS_M):  # 各 run に文字サイズと数式フォントを付ける
         rpr = etree.Element("{%s}rPr" % _NS_A, lang="en-US", sz=str(int(size * 100)))
+        if any(anc.tag == "{%s}borderBox" % _NS_M for anc in r.iterancestors()):  # \boxed{} の中は赤（枠も赤になる）
+            sf = etree.SubElement(rpr, "{%s}solidFill" % _NS_A)
+            etree.SubElement(sf, "{%s}srgbClr" % _NS_A, val="C0392B")
         etree.SubElement(rpr, "{%s}latin" % _NS_A, typeface="Cambria Math", panose="02040503050406030204")
         etree.SubElement(rpr, "{%s}ea" % _NS_A, typeface="Cambria Math")
         mrpr = r.find("{%s}rPr" % _NS_M)
@@ -380,7 +383,7 @@ def equation(deck, slide, latex, left, top, width, size=32, align="center"):
     para.append(om)
     para_xml = etree.tostring(para).decode("utf-8")
     name = f"数式 {shape_id}"
-    descr = latex.replace('"', "'")
+    descr = latex.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "'")
     xml = f"""<mc:AlternateContent xmlns:mc="{_NS_MC}" xmlns:p="{_NS_P}" xmlns:a="{_NS_A}" xmlns:r="{_NS_R}" xmlns:m="{_NS_M}">
 <mc:Choice xmlns:a14="{_NS_A14}" Requires="a14">
 <p:sp><p:nvSpPr><p:cNvPr id="{shape_id}" name="{name}" descr="{descr}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
@@ -397,5 +400,5 @@ def equation(deck, slide, latex, left, top, width, size=32, align="center"):
     return h
 
 
-Deck.equation = lambda self, slide, latex, left, top, width, size=32, align="center": equation(
-    self, slide, latex, left, top, width, size, align)
+Deck.equation = lambda self, slide, latex, left, top, width, size=32, align="center", fallback=None: equation(
+    self, slide, latex, left, top, width, size, align, fallback)
