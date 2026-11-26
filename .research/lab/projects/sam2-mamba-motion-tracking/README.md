@@ -1,9 +1,9 @@
 ---
 project: sam2-mamba-motion-tracking
 status: active
-summary: 11/22 古いobject pointerで再出現した人を選べるかの試験（案Aの判定用、学習なし）は完走したが、DanceTrackの「隠れている」の3候補とも当たり具合が70%に届かず（最大12.1%）、DanceTrackの判定は保留・暫定（ユーザーの事後確認が未実施。MOT17は記述のみ）。本線は11/20 MTGどおり手法2（A-b）に学習ベースの動きの対応ヘッドを入れる（11/17 specを改訂して8フレームで）。16フレームの学習は正の寄与を確認できず、学習区間は設定扱い（アブレーション）とし、段階Bは行わない（11/24判定）。
+summary: 11/26 手法2（A-b、MOSEで学習）をDanceTrack val 25系列にそのまま当てた予備評価で、同じSAM2（Hiera-small・Mambaなし）よりHOTA 57.51→59.81（系列平均の差 +2.01 [+0.18, +3.81]）、IDSW 1501→1303。ViEWポスター（11/26締切）への掲載は検討中。本線は手法2（A-b）に学習ベースの動きの対応ヘッドを入れる（11/17 specの改訂、未承認）。
 created: 2026-07-07
-last_updated: 2026-11-24
+last_updated: 2026-11-26
 ---
 
 # Mambaによる動き予測を用いたSAM2ベースの物体追跡
@@ -90,6 +90,8 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 **再現実装 `sam2mot_repro/`（2026-09-08〜）**：同リポジトリ内に、承認済みspec [`specs/2026-09-08-sam2mot-reproduction-spec.md`](specs/2026-09-08-sam2mot-reproduction-spec.md) に基づく再現実装を新規に作成した（`sam2mot_lite/` は変更禁止・読み取り専用）。検出器はCo-DINO-L、セグメンタはSAM2.1-large per-instance。S0〜S4完了（2026-10-03）。段階実装のプロトコルは同リポジトリの `CLAUDE.md`、結果は [`experiments/2026-09-27-sam2mot-s0-s2-results.md`](experiments/2026-09-27-sam2mot-s0-s2-results.md)、[`experiments/2026-09-28-sam2mot-s3-coi-results.md`](experiments/2026-09-28-sam2mot-s3-coi-results.md) を参照。
 
 ## 現在の状況
+
+**11/25〜11/26：手法2のDanceTrackでの予備評価**（[spec](specs/2026-11-25-method2-dancetrack-prelim-eval-spec.md)、11/25 承認。ViEWポスターに載せられるかを見るため）：MOSE で学習した A-b（checkpoint_22）を DanceTrack val 25系列にそのまま当て、同じ SAM2（Hiera-small、MOSE で追加学習した F0、Mambaなし）と比べた。HOTA 57.51 → 59.81、IDF1 66.48 → 68.65、IDSW 1501 → 1303。系列ごとの差の平均は HOTA +2.01 [+0.18, +3.81]（17/25系列で上）、AssA は区間が0を含む。単一 seed。推論は ID ごとに Mamba の状態を持つよう直した（SAM2 repo worktree `2025_03_aburatani_sam2_dt`、ブランチ `feat/method2-dancetrack-eval`、未コミット）。23系列は RTX A4000、ID の多い2系列（22・25人、1人あたり状態 0.58 GB で 16 GB に載らない）は PRO 4500。ポスターの表（Hiera-tiny）とはモデルが違うので直接比べられない（[実験ログ](experiments/2026-11-25-method2-dancetrack-prelim-eval.md)）。
 
 **11/21〜11/22：古い object pointer で再出現した人を選べるかの試験（完走・DanceTrack の判定は保留・暫定）**：本線の横で回す小さな試験（[spec](specs/2026-11-21-old-pointer-identity-probe-spec.md)、11/21 承認。結果で pointer を入力にする物体ごとの Mamba（案A）に進むかを決める。本線の手法2には影響しない）。単体確認（公式 SAM2 `2b90b9f` と差0で一致。ただし物体スコアが 0 付近の枠は作れず未照合）と、全72系列のキャッシュ作成（GT との不一致0）を完了。手順3の抜き取り検査は、Codex 判定者の利用上限で一度停止（11/21 夕、候補ごと 64〜65% 失敗）したが、回復後に再開し、全441件を Claude・Codex とも失敗0で完走した（11/22 3:24。判定の文面・画像・モデルは不変。上限時に待って再開する `judge.py` の変更は spec にない運用として記録）。DanceTrack の「隠れている」の3候補の当たり具合（保守）は A 0.0%、C 12.1%、A∩C 9.0% で、どれも採用の線 70% に届かず、spec どおり **DanceTrack の判定は保留**（判断に使う2つの数字は未算出。DanceTrack の top-1・val は意図的に計算していない）。MOT17（記述のみ、判定に使わない）は mid − first +0.0831 [0.032, 0.1154]、mid − pre −0.0166 [−0.0619, 0.0358]（n=301、7系列）。ユーザーの事後確認（候補名を伏せた60枚、`runs/2026-11-21-old-pointer-probe/user-check/`）が未実施なので **暫定**（結果を読む前に行う）。案Aへ進む／進まないはこの試験からは言えない。次の行動（判定基準・候補の見直し、保留時の扱いの相談、MTG で相談など）はユーザーが決める（[実験ログ](experiments/2026-11-21-old-pointer-identity-probe.md)）。
 
