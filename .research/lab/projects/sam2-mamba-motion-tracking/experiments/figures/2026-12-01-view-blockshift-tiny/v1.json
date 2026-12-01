@@ -1,0 +1,101 @@
+[93mSAMURAI mode: False, motion_model_type: kalman[0m
+{
+ "diff_vs_TAb_run_config_resolved": {
+  "launcher.experiment_log_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd",
+   "X"
+  ],
+  "trainer.checkpoint.save_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd/checkpoints",
+   "X/checkpoints"
+  ],
+  "trainer.logging.log_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd/logs",
+   "X/logs"
+  ],
+  "trainer.logging.tensorboard_writer.log_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd/tensorboard",
+   "X/tensorboard"
+  ],
+  "trainer.model.min_obj_score_logits": [
+   "<missing>",
+   -1.0
+  ],
+  "trainer.model.temporal_adapter.corr_block_k": [
+   "<missing>",
+   9
+  ],
+  "trainer.model.temporal_adapter.corr_block_transport": [
+   "<missing>",
+   "bilinear"
+  ],
+  "trainer.model.temporal_adapter.corr_method": [
+   "softmax",
+   "blockshift"
+  ],
+  "trainer.short_clip.condition": [
+   "A_corr_tiny",
+   "BS_tiny"
+  ],
+  "trainer.short_clip.spec": [
+   "research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/specs/2026-11-26-method2-tiny-retrain-spec.md",
+   "research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/specs/2026-11-17-alignment-correspondence-adapter-spec.md"
+  ]
+ },
+ "TAb_compose_now_vs_run_file": {
+  "launcher.experiment_log_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd",
+   "X"
+  ],
+  "trainer.checkpoint.save_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd/checkpoints",
+   "X/checkpoints"
+  ],
+  "trainer.logging.log_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd/logs",
+   "X/logs"
+  ],
+  "trainer.logging.tensorboard_writer.log_dir": [
+   "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/A_corr_tiny_nockpt/20261126T202140+0900_26268cd/tensorboard",
+   "X/tensorboard"
+  ]
+ },
+ "pilot_diff_vs_BS": {
+  "trainer.short_clip.stop_after_steps": [
+   null,
+   30
+  ]
+ },
+ "init_ckpt": {
+  "path": "checkpoints/sam2.1_hiera_tiny.pt",
+  "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+ },
+ "missing_non_adapter": [],
+ "missing_adapter_count": 46,
+ "unexpected": [],
+ "sam2_keys_loaded": 471,
+ "hiera_params_M": 26.849,
+ "trainable_count": 46,
+ "trainable_numel": 570563,
+ "trainable_all_adapter": true,
+ "trainable_match_TAb_names_shapes": true,
+ "TAb_adapter_numel": 570563,
+ "TAb_sam2_equals_official_tiny": true,
+ "adapter": {
+  "class": "CorrespondencePyramidAdapter",
+  "corr_method": "blockshift",
+  "corr_feature": "image",
+  "corr_window": 15,
+  "corr_tau": 0.02,
+  "corr_block_k": 9,
+  "corr_block_transport": "bilinear",
+  "per_object_state": null
+ },
+ "min_obj_score_logits": -1.0,
+ "pred_obj_scores": true,
+ "samurai_mode": false,
+ "freeze_image_encoder_all_frozen": true,
+ "trainable_modules": [
+  "temporal_mamba_adapter"
+ ]
+}
