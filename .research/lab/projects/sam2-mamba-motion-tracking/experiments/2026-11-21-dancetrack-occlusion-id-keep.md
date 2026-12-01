@@ -45,3 +45,31 @@ tags: [experiment, analysis, mot, dancetrack, sam2mot, occlusion, id-switch]
 
 - [Codex のアーキテクチャ調査（11/21）](../../../../secretary/notes/brainstorm/2026-11-21-sam2-mot-mamba-architecture-survey.md)：第一候補は「15フレームより古い object pointer を ID ごとの小さな Mamba state に持たせ、再出現時に検出と照合する」
 - [MOSE での再出現の解析](2026-11-20-long-clip-state-usage.md)
+
+## 追記（2026-11-27）：SAM2 そのもの・SAMURAI・手法1・手法2 の出力でも集計した
+
+MTG 資料の手直しの中で，SAM2MOT ではなく SAM2 そのものでも長く隠れた後に ID を失うかを見るため，手法1の評価のときの既存の出力と，11/26 の手法2の DanceTrack 評価の出力に，同じスクリプト（`mot_occlusion_idkeep.py`，変更なし）をかけた．GPU は使っていない．出力：[mot_occlusion_idkeep_out_20261127.txt](figures/2026-11-21-dancetrack-occlusion-id-keep/mot_occlusion_idkeep_out_20261127.txt)
+
+- GT：`SAM2-Animal-Tracking/data/dancetrack/val`（25系列の `gt/gt.txt`）
+- 追跡出力（すべて DanceTrack val 25系列）
+    - `SAM2_tiny`：`TrackEval/data/trackers/dancetrack/val/my_sam2_model/data`（SAM2.1 Hiera-tiny，追加学習なし．ポスターの SAM2 HOTA 51.27 と同じ出力）
+    - `SAMURAI_tiny`：同 `my_samurai_model/data`（HOTA 54.11）
+    - `M1_state`：同 `sam2_stateful_minimal_20260723T_sam2_minimal_25seq_epoch100/data`（手法1，HOTA 55.52）
+    - `F0_small`・`Ab_small`：`2025_03_aburatani_sam2_dt/results/m2_dancetrack_20261125/{F0,Ab}/sam2_small/` と `{F0,Ab}_pro4500/sam2_small/` を1つのフォルダにまとめたもの（Hiera-small，MOSE で追加学習．Mamba なし／手法2 A-b）
+    - `S4`：上と同じ SAM2MOT 再現（11/21 の値が再現した）
+- 上の5条件のうち S4 以外は，各人物が最初に出てくるフレームで正解の box を与えて追跡を始め，新しい人の追加はない．物体スコアの閾値はすべて −1
+
+同じ ID に戻った割合（%，[95%区間]，系列単位の cluster bootstrap）
+
+| 隠れていた長さ | SAM2（tiny） | SAMURAI | 手法1 | Mamba なし（small） | 手法2（small） | S4 |
+|---|---|---|---|---|---|---|
+| 隠れていない | 87.3 [82.6, 91.5] | 87.7 | 89.2 | 90.0 | 92.4 | 98.5 |
+| 7〜15 | 75.7 | 77.7 | 77.6 | 81.2 | 84.3 | 92.4 |
+| 16〜40 | 60.6 | 68.3 | 69.0 | 71.8 | 76.1 | 85.8 |
+| 41以上 | 52.2 [41.9, 62.3] | 53.9 | 58.0 | 59.0 [48.6, 69.3] | 67.5 [58.6, 76.4] | 69.6 |
+
+- SAM2（tiny）の41以上の内訳：同じ ID 52.2%，別の ID 19.6% [14.6, 25.2]，見失い 28.2%（316件，24系列）
+- 読み
+    - SAM2 そのもの（正解の box から開始）でも，長く隠れるほど同じ ID に戻らなくなる．S4 だけの現象ではない
+    - 正解の box から始める条件は，隠れていない場面でも別の ID に付く割合が 7〜11% あり（S4 は 1.1%），見失いも多い（新しい人を追加しないため）
+    - 手法2はどの長さでも Mamba なしより同じ ID に戻る割合が高く，差は長く隠れるほど大きく見える（隠れていない +2.4 → 41以上 +8.5 ポイント）．ただし区間は条件ごとのもので，同じ出来事を対にした比較ではない．「長い遮蔽に特に効く」かは，対にした比較をしないと言えない
