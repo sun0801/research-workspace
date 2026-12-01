@@ -1,7 +1,7 @@
-"""11/27 MTG資料用：16フレームの学習の結果と、物体スコアの閾値 −1 → 0 の影響。
-値は実験ログ（2026-11-20-long-clip-state-usage.md、2026-11-24-objscore-threshold.md）、
-experiments/figures/2026-11-20-long-clip-state-usage/r_summary_out.txt、
-SAM2 repo runs/2026-11-24-objscore-threshold/paired_out2.txt の値をそのまま描く（新しい計算なし）。
+"""11/27 MTG資料用：16フレームの学習の結果と，物体スコアの閾値 −1 → 0 の影響．
+値は実験ログ（2026-11-20-long-clip-state-usage.md，2026-11-24-objscore-threshold.md），
+experiments/figures/2026-11-20-long-clip-state-usage/r_summary_out.txt，
+SAM2 repo runs/2026-11-24-objscore-threshold/paired_out2.txt の値をそのまま描く（新しい計算なし）．
 """
 import matplotlib
 matplotlib.use("Agg")
@@ -46,7 +46,7 @@ ax.axvline(0, color=TEXT2, ls="--", lw=1)
 ax.set_xlim(-1.3, 3.2)
 ax.set_ylim(-0.6, 1.6)
 ax.set_xticks([-1, 0, 1, 2])
-ax.set_xlabel("stateの寄与（持ち越す − 毎フレーム0に戻す、J&F の差 pp）\n点が平均、線が95%区間", color=TEXT2)
+ax.set_xlabel("stateの寄与（持ち越す − 毎フレーム0に戻す，J&F の差 pp）\n点が平均，線が95%区間", color=TEXT2)
 ax.set_title("学習区間ごとの state の寄与（閾値 −1 で評価）", loc="left", fontsize=12, color=TEXT)
 style(ax, "x")
 ax.spines["left"].set_visible(False)
@@ -73,7 +73,7 @@ ax.text(0, 76.9, "Mambaなし 77.01・毎フレーム0に戻す 77.00\n（2点�
 ax.set_xlim(-0.45, 2.3)
 ax.set_ylim(76.8, 78.3)
 ax.set_xticks([0, 1], ["閾値 −1\n（これまで）", "閾値 0\n（公式と同じ）"])
-ax.set_ylabel("J&F（%、125動画の平均）", color=TEXT2)
+ax.set_ylabel("J&F（%，125動画の平均）", color=TEXT2)
 ax.set_title("閾値を 0 に直したときの J&F", loc="left", fontsize=12, color=TEXT)
 style(ax, "y")
 ax.spines["bottom"].set_bounds(-0.45, 1.05)
@@ -98,7 +98,7 @@ ax.set_yticks([])
 ax.set_xlim(-1.6, 4.4)
 ax.set_ylim(-0.45, 1.75)
 ax.set_xticks([-1, 0, 1, 2])
-ax.set_xlabel("J&F の差（pp、同じ125動画の対で比べた値）。点が平均、線が95%区間", color=TEXT2)
+ax.set_xlabel("J&F の差（pp，同じ125動画の対で比べた値）．点が平均，線が95%区間", color=TEXT2)
 ax.set_title("閾値を 0 に直したときの差", loc="left", fontsize=12, color=TEXT)
 style(ax, "x")
 ax.spines["left"].set_visible(False)
