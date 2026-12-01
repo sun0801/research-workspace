@@ -2,7 +2,7 @@
 date: 2026-11-26
 project: sam2-mamba-motion-tracking
 type: experiment
-status: running
+status: done
 spec: ../specs/2026-11-26-method2-tiny-retrain-spec.md
 tags: [experiment, temporal-mamba, sam2, dancetrack, view-poster]
 ---
@@ -47,6 +47,7 @@ tags: [experiment, temporal-mamba, sam2, dancetrack, view-poster]
 
 - 残り22系列を A4000 4枚に1列ずつ（142 の GPU 0、141 の GPU 0〜2。ID×フレームが各 5.0〜5.4 万）。tmux `tiny_tab_142`（142）、`tiny_tab_141g{0,1,2}`（141）。手法2は ID ごとの state を GPU に持つので、1枚の GPU に1プロセスにした。
 - dancetrack0041・0094 は RTX PRO 4500 で、T-Ab（`tiny_pro1`）と T-0（`tiny_pro2`）を回す。T-Ab 2つが同時に載らないよう、T-Ab は1列で順に回す。出力は `{T0,TAb}_pro4500/`。
+- 11/27 07:22 に全列が終了。T-Ab 23系列（0043 を含む）は RTX A4000、0041・0094 は T-Ab・T-0 とも RTX PRO 4500 Blackwell で、すべて最後のフレームまで（`_run.json` の `last_yielded`）。ログのエラーは SAM2 の拡張モジュールの既知の警告だけ。tmux は閉じた。
 
 ## 基準 T-0 の評価（11/26 19:24 開始）
 
@@ -54,3 +55,47 @@ tags: [experiment, temporal-mamba, sam2, dancetrack, view-poster]
 - 23系列を 142 の A4000（GPU 0）と 141 の A4000（GPU 2）に2列ずつ、計4列で回す（`lane_T0_{142a,142b,141a,141b}.txt`、ID×フレームが各 5.1〜5.4 万）。tmux `tiny_142a`・`tiny_142b`（142）、`tiny_141a`・`tiny_141b`（141）。Claude が起動。
 - dancetrack0041・0094 は、手法2と同じ RTX PRO 4500 で、学習が終わってから回す（`lane_T0_pro.txt`）。
 - 4列とも 11/26 20:23〜20:34 に終了（1時間ほど）。23系列すべて最後のフレームまで（`_run.json` の `last_yielded`）、すべて RTX A4000（142 に12系列、141 に11系列）。tmux は閉じた。
+
+## 結果（11/27）
+
+141 の出力を 142 の `results/m2_tiny_20261126/from141/` に複製し（ファイル名の重なりなし）、25系列を `trackeval25/tiny_{T0,TAb}/data/` にリンクで揃えた（0041・0094 は `*_pro4500` から）。TrackEval（`.trackeval_env`、HOTA・CLEAR・Identity、閾値 0.5、11/25 の予備評価と同じ設定）。
+
+| DanceTrack val 25系列 | HOTA | DetA | AssA | IDF1 | IDSW |
+|---|---|---|---|---|---|
+| T-0（tiny の SAM2、Mamba なし） | 53.51 | 48.09 | 59.92 | 61.15 | 1580 |
+| T-Ab（手法2、A-b-tiny） | 53.26 | 47.63 | 59.85 | 60.98 | 1510 |
+| 差 | −0.25 | −0.45 | −0.07 | −0.17 | −70 |
+
+系列ごとの差の平均（T-Ab − T-0、paired bootstrap 10,000回・seed 123、95%区間、25系列。`trackeval25/paired_boot.txt`）：
+
+- HOTA −0.28 [−2.44, +1.81]（25系列中13系列で上）
+- DetA −0.30 [−2.70, +2.05]（12系列で上）
+- AssA −0.34 [−3.43, +2.78]（13系列で上）
+- IDF1 −0.20 [−2.36, +1.87]（13系列で上）
+- IDSW −2.8 [−8.8, +3.1]（14系列で減、8系列で増、3系列で同じ）
+- 系列ごとの HOTA の差は −9.99（0010）〜 +8.15（0026）
+
+読み取り：
+
+- tiny の SAM2（追加学習なし）を固定して MOSE で学習した手法2を DanceTrack にそのまま当てた結果（単一 seed）では、HOTA は上がらなかった（−0.25、区間は0を含む）。どの指標も区間が0を含み、差は見えない。
+- 同じ手順の small（F0 の上、11/25 の予備評価）では HOTA +2.30（系列平均 +2.01 [+0.18, +3.81]）だった。違いは SAM2 の大きさと MOSE での追加学習の有無の2つが同時に変わっているので、どちらが効いたかはこの結果からは分けられない。
+- MOSE の val-25 でも、tiny は学習前 0.700 → 最後 0.714（+1.4pt）、small は 0.781 → 0.782 で、MOSE の上では tiny の方が上がっている。MOSE での伸びが DanceTrack に移らなかった理由は未確認。
+- ポスターの「SAM2 51.27」（tiny、fp16）に対し、今回の T-0 は 53.51（+2.24）。spec どおりポスターの値は使わず、参考として記録する。差の原因（autocast の違い、10/12 に見つかった出力の不一致など）は調べていない。
+
+## 追記：ポスター・原稿の「SAM2 51.27」との食い違いの診断（11/27、dancetrack0004 の1系列だけ）
+
+ユーザーの質問（原稿・ポスターの SAM2 の値と今回の T-0 が食い違っていないか）を受けた読み取りと再推論。SAM2 repo は編集していない（4月のコードは `git archive 5cd7ef8` で scratchpad に展開し、診断用のラッパーで設定を差し替えた）。すべて 142 の RTX A4000。
+
+- ポスター・原稿の SAM2 の行（HOTA 51.27）の出力は `TrackEval/data/trackers/dancetrack/val/my_sam2_model/data`（4/16 作成）。このときの SAM2 repo は `5cd7ef8`（4/14）。SAMURAI の行（`my_samurai_model`）は 5/20、手法1 は 7/23 の出力。
+- `5cd7ef8` の `sam2_base.py` は `samurai_mode: bool = True` が初期値で、`configs/sam2.1/sam2.1_hiera_t.yaml` は `samurai_mode` を書いていない（`configs/samurai/` は true）。予測器は `obj_id` を渡しているので、`--mode sam2` でも SAMURAI のカルマンフィルタによる候補の選び直しが動く。4/22 の `e5e4306` で初期値が False になった。
+- dancetrack0004 での照合（4,696〜4,801 行。行は「ID × フレーム」の出力）：
+
+| 出力 | 4月の出力との一致 | 今のコード（閾値 −1・fp16）との一致 |
+|---|---|---|
+| 4月のコードそのまま | 行の集合が一致（4月の出力が欠いていた 105 行も同じく欠く）、箱 4,030/4,696 が同じ | — |
+| 4月のコード、`samurai_mode` だけ False | 105 行多い、箱 1,168/4,694 | 行数ほぼ同じ（4,799 vs 4,801）、箱 4,720/4,799 が同じ |
+| 今回の T-0（閾値 −1・bf16） | 105 行多い、箱 1,044/4,696 | — |
+
+- 読み取り（1系列での確認）：ポスター・原稿の「SAM2」の行は、SAMURAI の候補の選び直し（4月の固定値：kf_score_weight 0.5・stable_frames 3・stable_ious 0.5）が入った状態で出していた可能性が高い。`samurai_mode` を切ると、4月のコードの出力は今のコードの SAM2 の出力とほぼ同じになる。25系列で HOTA を出し直してはいない。
+- 物体スコアの閾値（4月は実質 0、5/19 以降 −1）だけを 0 にした今のコードでは、4月の出力の欠けは再現しなかった（行 4,799）。fp16/bf16 の違いは箱の一部を変えるだけで、行の集合は変えない。
+- 参考：同じ tiny の SAM2 の出力でも、7/23 の `results/sam2/sam2_tiny`（閾値 −1・fp16）は 52.71、今回の T-0（閾値 −1・bf16）は 53.51。

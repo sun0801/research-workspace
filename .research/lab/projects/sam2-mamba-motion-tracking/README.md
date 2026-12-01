@@ -1,9 +1,9 @@
 ---
 project: sam2-mamba-motion-tracking
 status: active
-summary: 11/26 手法2（A-b、MOSEで学習）をDanceTrack val 25系列にそのまま当てた予備評価で、同じSAM2（Hiera-small・Mambaなし）よりHOTA 57.51→59.81（系列平均の差 +2.01 [+0.18, +3.81]）、IDSW 1501→1303。ViEWポスター（11/26締切）への掲載は検討中。本線は手法2（A-b）に学習ベースの動きの対応ヘッドを入れる（11/17 specの改訂、未承認）。
+summary: 11/27 手法2（A-b）をDanceTrack val 25系列にそのまま当てた予備評価：Hiera-small・MOSE追加学習のSAM2上ではHOTA 57.51→59.81（系列平均の差 +2.01 [+0.18, +3.81]）、ポスターと揃えたHiera-tiny・追加学習なしのSAM2上では学習し直しても53.51→53.26（−0.28 [−2.44, +1.81]、差なし）。今後の実験はsmallを基準にする方針（MTGで確認）。本線は手法2に学習ベースの動きの対応ヘッドを入れる（11/17 specの改訂、未承認）。
 created: 2026-07-07
-last_updated: 2026-11-26
+last_updated: 2026-11-27
 ---
 
 # Mambaによる動き予測を用いたSAM2ベースの物体追跡
@@ -90,6 +90,8 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 **再現実装 `sam2mot_repro/`（2026-09-08〜）**：同リポジトリ内に、承認済みspec [`specs/2026-09-08-sam2mot-reproduction-spec.md`](specs/2026-09-08-sam2mot-reproduction-spec.md) に基づく再現実装を新規に作成した（`sam2mot_lite/` は変更禁止・読み取り専用）。検出器はCo-DINO-L、セグメンタはSAM2.1-large per-instance。S0〜S4完了（2026-10-03）。段階実装のプロトコルは同リポジトリの `CLAUDE.md`、結果は [`experiments/2026-09-27-sam2mot-s0-s2-results.md`](experiments/2026-09-27-sam2mot-s0-s2-results.md)、[`experiments/2026-09-28-sam2mot-s3-coi-results.md`](experiments/2026-09-28-sam2mot-s3-coi-results.md) を参照。
 
 ## 現在の状況
+
+**11/26〜11/27：手法2を Hiera-tiny で学習し直して DanceTrack で評価**（[spec](specs/2026-11-26-method2-tiny-retrain-spec.md)、11/26 承認。ポスターの表（すべて tiny・追加学習なし）と並べるため）：公式の SAM2.1 Hiera-tiny を固定して A-b を MOSE で学習し（142 の PRO 4500、22 epoch、checkpoint_22）、DanceTrack val 25系列で同じ tiny の SAM2（Mamba なし）と比べた。HOTA 53.51 → 53.26、IDF1 61.15 → 60.98、IDSW 1580 → 1510。系列ごとの差の平均は HOTA −0.28 [−2.44, +1.81]（13/25系列で上）で、どの指標も区間は0を含む。単一 seed。small（F0 の上）での +2.01 [+0.18, +3.81] と違い、tiny では効きが見えない（SAM2 の大きさと MOSE での追加学習の有無が同時に違うので、原因は分けられない）。MOSE の val-25 では tiny も 0.700 → 0.714 と上がっていた。T-0 はポスターの 51.27 より 2.24 高い（ポスターの SAM2 の出力は4月のコードの初期値で SAMURAI の候補の選び直しが入っていた可能性が高い。1系列で確認）。今後の実験は small を基準にする方針（11/26 のチャット、MTG で先生に確認）（[実験ログ](experiments/2026-11-26-method2-tiny-retrain.md)）。
 
 **11/25〜11/26：手法2のDanceTrackでの予備評価**（[spec](specs/2026-11-25-method2-dancetrack-prelim-eval-spec.md)、11/25 承認。ViEWポスターに載せられるかを見るため）：MOSE で学習した A-b（checkpoint_22）を DanceTrack val 25系列にそのまま当て、同じ SAM2（Hiera-small、MOSE で追加学習した F0、Mambaなし）と比べた。HOTA 57.51 → 59.81、IDF1 66.48 → 68.65、IDSW 1501 → 1303。系列ごとの差の平均は HOTA +2.01 [+0.18, +3.81]（17/25系列で上）、AssA は区間が0を含む。単一 seed。推論は ID ごとに Mamba の状態を持つよう直した（SAM2 repo worktree `2025_03_aburatani_sam2_dt`、ブランチ `feat/method2-dancetrack-eval`、未コミット）。23系列は RTX A4000、ID の多い2系列（22・25人、1人あたり状態 0.58 GB で 16 GB に載らない）は PRO 4500。ポスターの表（Hiera-tiny）とはモデルが違うので直接比べられない（[実験ログ](experiments/2026-11-25-method2-dancetrack-prelim-eval.md)）。
 
@@ -256,6 +258,7 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 
 | 日付 | 内容 |
 |------|--------|
+| 2026-11-27 | 手法2を Hiera-tiny（追加学習なし）の SAM2 上で学習し直し、DanceTrack val 25系列で評価：HOTA 53.51 → 53.26（系列平均の差 −0.28 [−2.44, +1.81]）で差は見えない。small での +2.01 とは異なる（[実験ログ](experiments/2026-11-26-method2-tiny-retrain.md)）。 |
 | 2026-11-24 | 物体スコアの閾値：5/19以降のMOSEの学習・評価はすべて −1（SAMURAI由来、公式は0）で動いていたと確認。閾値0にするとF0は +1.06pp [+0.18, +1.95]、A16は変化なし（+0.00pp）。これまでの「adapter − F0」の比較は、F0だけが損をしていた可能性がある。A4000で揃えると、閾値0ではF0 +0.84pp・A16-reset1 +0.99pp・A16 +0.00ppで、A16 − F0 は +0.94 → +0.11pp、stateの寄与R(A16)は +0.95 → −0.04pp とほぼ0になった。これまでの「adapter − F0」「R」は閾値 −1 の条件つきの値（[実験ログ](experiments/2026-11-24-objscore-threshold.md)）。今後の閾値はユーザーが決める。 |
 | 2026-11-24 | 16フレームの学習（A16・A8）を判定：8フレームより寄与は増えたが、正の寄与は確認できない。11/20 MTGの方針どおり学習区間は設定扱い（アブレーション）とし、段階B（Ab16）は行わない。11/20に「stateの単位の見直し・Codexの調査待ち」として保留していた理由は、MTGの方針とずれていたため取り消した。 |
 | 2026-11-24 | マイルストーンを整理：実績のある12件とユーザー確認の2件を完了・引き継ぎに、旧ライン（YOLO＋Mamba／P4aの探索、9/18 MTGで保留）の9件と役目を終えた1件を見送りにした（日付ごとのTODOの整理と同じ基準）。 |
