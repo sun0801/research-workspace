@@ -1,0 +1,166 @@
+[93mSAMURAI mode: False, motion_model_type: kalman[0m
+[93mSAMURAI mode: False, motion_model_type: kalman[0m
+{
+ "C_vs_TAb_run": {
+  "trainer.model.min_obj_score_logits": [
+   "<none>",
+   -1.0
+  ],
+  "trainer.model.trainable_modules[1]": [
+   "<none>",
+   "sam_mask_decoder"
+  ],
+  "trainer.short_clip.condition": [
+   "A_corr_tiny",
+   "C_corr_decoder_tiny"
+  ],
+  "trainer.short_clip.spec": [
+   "research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/specs/2026-11-26-method2-tiny-retrain-spec.md",
+   "research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/specs/2026-12-01-view-tiny-decoder-ft-spec.md"
+  ]
+ },
+ "B_vs_B_decoder_now": {
+  "trainer.checkpoint.model_weight_initializer.state_dict.checkpoint_path": [
+   "runs/mose_temporal_mamba_20260930/F0_step_002789.pt",
+   "checkpoints/sam2.1_hiera_tiny.pt"
+  ],
+  "trainer.model.image_encoder.trunk.global_att_blocks[0]": [
+   7,
+   5
+  ],
+  "trainer.model.image_encoder.trunk.global_att_blocks[1]": [
+   10,
+   7
+  ],
+  "trainer.model.image_encoder.trunk.global_att_blocks[2]": [
+   13,
+   9
+  ],
+  "trainer.model.image_encoder.trunk.stages[2]": [
+   11,
+   7
+  ],
+  "trainer.model.min_obj_score_logits": [
+   "<none>",
+   -1.0
+  ],
+  "trainer.short_clip.condition": [
+   "B",
+   "B_decoder_tiny"
+  ],
+  "trainer.short_clip.spec": [
+   "research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/specs/2026-10-27-temporal-mamba-short-clip-official-trainer-spec.md",
+   "research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/specs/2026-12-01-view-tiny-decoder-ft-spec.md"
+  ]
+ },
+ "B150_vs_B": {
+  "dataset.gt_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations"
+  ],
+  "dataset.img_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages"
+  ],
+  "trainer.data.train.datasets[0].dataset.datasets[0].video_dataset.gt_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations"
+  ],
+  "trainer.data.train.datasets[0].dataset.datasets[0].video_dataset.img_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages"
+  ],
+  "trainer.short_clip.val.data_root": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release"
+  ],
+  "trainer.short_clip.val.tuning_index": [
+   "runs/mose_temporal_mamba_20260930/tuning_trajectories.json",
+   "runs/mose_temporal_mamba_20260930/tuning_trajectories_150.json"
+  ]
+ },
+ "C150_vs_C": {
+  "dataset.gt_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations"
+  ],
+  "dataset.img_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages"
+  ],
+  "trainer.data.train.datasets[0].dataset.datasets[0].video_dataset.gt_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/Annotations"
+  ],
+  "trainer.data.train.datasets[0].dataset.datasets[0].video_dataset.img_folder": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release/train/JPEGImages"
+  ],
+  "trainer.short_clip.val.data_root": [
+   "/mnt/HDD10TB-2/aburatani/dataset/MOSE-v1-data/MOSE_release",
+   "/mnt/SSD4TB/aburatani/dataset/MOSE-v1-data/MOSE_release"
+  ],
+  "trainer.short_clip.val.tuning_index": [
+   "runs/mose_temporal_mamba_20260930/tuning_trajectories.json",
+   "runs/mose_temporal_mamba_20260930/tuning_trajectories_150.json"
+  ]
+ },
+ "pilotB_vs_B150": {
+  "trainer.short_clip.stop_after_steps": [
+   null,
+   30
+  ]
+ },
+ "pilotC_vs_C150": {
+  "trainer.short_clip.stop_after_steps": [
+   null,
+   30
+  ]
+ },
+ "B_decoder_tiny": {
+  "missing": 0,
+  "missing_non_adapter": [],
+  "unexpected": [],
+  "trainable": 131,
+  "decoder": 131,
+  "decoder_numel": 4215109,
+  "adapter": 0,
+  "adapter_match_TAb": null,
+  "other_trainable": [],
+  "trainable_modules": [
+   "sam_mask_decoder"
+  ],
+  "min_obj_score_logits": -1.0,
+  "samurai_mode": false,
+  "image_encoder_frozen": true,
+  "hiera_M": 26.849,
+  "adapter_cfg": null,
+  "adapter_ckpting": null
+ },
+ "C_corr_decoder_tiny_nockpt": {
+  "missing": 46,
+  "missing_non_adapter": [],
+  "unexpected": [],
+  "trainable": 177,
+  "decoder": 131,
+  "decoder_numel": 4215109,
+  "adapter": 46,
+  "adapter_match_TAb": true,
+  "other_trainable": [],
+  "trainable_modules": [
+   "temporal_mamba_adapter",
+   "sam_mask_decoder"
+  ],
+  "min_obj_score_logits": -1.0,
+  "samurai_mode": false,
+  "image_encoder_frozen": true,
+  "hiera_M": 26.849,
+  "adapter_cfg": {
+   "corr_method": "softmax",
+   "corr_feature": "image",
+   "corr_window": 15,
+   "corr_tau": 0.02
+  },
+  "adapter_ckpting": "None"
+ }
+}
