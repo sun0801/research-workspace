@@ -2,14 +2,14 @@
 date: 2026-12-01
 project: sam2-mamba-motion-tracking
 type: experiment
-status: in-progress
+status: done
 spec: ../specs/2026-11-17-alignment-correspondence-adapter-spec.md
 tags: [experiment, temporal-mamba, sam2, dancetrack, view-poster, blockshift, alignment]
 ---
 
 # 基準案（blockshift）を Hiera-tiny で学習し、DanceTrack で評価する（ViEW 用） 実験ログ
 
-[spec](../specs/2026-11-17-alignment-correspondence-adapter-spec.md) の「段階1-ViEW」（12/1 改訂案、[独立レビュー](../specs/2026-12-01-view-blockshift-tiny-spec-review.md)を反映済み、spec は未承認）。公式の SAM2.1 Hiera-tiny を固定し、T-Ab（[tiny の A-b](2026-11-26-method2-tiny-retrain.md)）と対応付けだけを替えた T-BS を学習して、DanceTrack val 25系列で T-0・T-Ab と比べる。SAM2 は tiny、フルファインチューン版は ViEW の後（12/1 ユーザー決定）。
+[spec](../specs/2026-11-17-alignment-correspondence-adapter-spec.md) の「段階1-ViEW」（12/1 改訂、[独立レビュー](../specs/2026-12-01-view-blockshift-tiny-spec-review.md)を反映済み、12/1 14時ごろ承認）。公式の SAM2.1 Hiera-tiny を固定し、T-Ab（[tiny の A-b](2026-11-26-method2-tiny-retrain.md)）と対応付けだけを替えた T-BS を学習して、DanceTrack val 25系列で T-0・T-Ab と比べる。SAM2 は tiny、フルファインチューン版は ViEW の後（12/1 ユーザー決定）。
 
 ## 準備（2026-12-01、Claude）
 
@@ -84,3 +84,80 @@ SAM2 repo のコードは編集していない。新しく作ったのは `2025_
 | 組んだ予測器（T-Ab の重みで） | `samurai_mode` 偽、`min_obj_score_logits` −1 |
 
 判定：合格。11/27 の T-0・T-Ab の出力をそのまま使う（T-Ab の dancetrack0043 の回し直しはしない）。
+
+## 本学習の終了（12/2 00:02）
+
+- 12/2 00:02 に終了（9時間35分。T-Ab は 9時間23分）。`check_run_done.py` で正常終了（全 24,662 更新の loss が有限、最後の checkpoint、最後の val-25、固定したパラメータが変わっていない）。
+- `compare_samples.py`：全 24,662 更新で、動画・物体・フレーム・プロンプトの種類と点・修正するフレーム・画像の和が T-Ab と一致。manifest の初期の重み・train list・固定した重みの sha256、`resumed_at_step`、学習するパラメータの名前と数、固定したパラメータの数、optimizer の群、weight decay を外すパラメータ、予定の更新数も一致。loss が一致したのは 1 更新だけ（step 0。合格条件にしない）。
+- loss：epoch ごとの中央値 1.43〜1.71 で横ばい（T-Ab は 1.45〜1.71）。100 を超える更新が 98 回（T-Ab は 99 回）、最大 9,873（step 6,183。T-Ab の最大は 5,130）。
+- val-25 の J&F（学習前 0.700）：0.729 → 0.694 → 0.670 → 0.695 → 0.688 → 0.712 → 0.717 → 0.718 → 0.709 → 0.709 → 最後 0.709（2 epoch ごと）。T-Ab は最後 0.714。
+- 使う重み：`checkpoint_22.pt`（sha256 `3c2da62b068d8703663d56bf0fe5a8c52ce4e505a26b621491d2d82a02f4fb86`）。141 の同じパスへ `manifest.json`・`config_resolved.yaml` と一緒に複製し、3つの sha256 の一致を確認した（00:02）。
+
+## V3（12/2 00:02〜00:07、`chain_tbs.sh`）
+
+- 検証用のラッパー（`v3_check_tbs.py`、142・141 の A4000 とも合格。`v3_check_tbs_{142,141}.json`）：
+
+| 項目 | 結果 |
+|---|---|
+| adapter | `CorrespondencePyramidAdapter`（ローダーの判定 `v3_corr`）、`blockshift`・image・窓15・k=9・bilinear、`corr_override` なし、3段（64・128・256）、`per_object_state=True`、state を CPU に置く設定なし、eval モード。46 テンソル・570,563 要素 |
+| SAM2 の部分 | 471 個がすべて公式の tiny と一致（欠け・余りなし） |
+| 閾値など | `min_obj_score_logits` −1、`pred_obj_scores` 真、`samurai_mode` 偽 |
+
+- dancetrack0043 を本番と同じスクリプト（`run_lane_tbs.sh`、142 の A4000、4分）：183 フレームの最後まで（`last_yielded` 182）、14 ID、各 ID の Mamba の更新回数は T-Ab の `_run.json` とすべて同じ（初出 0 の 9 ID は 183 回）。`_run.json` に blockshift・k=9・bilinear・bf16・`sam2.1_hiera_t.yaml`・上の sha256 が入る。エラー・NaN なし。この出力を本番に使う。
+- 0043 の出力は 1,813 行で、T-Ab（1,965 行）・T-0（1,966 行）より 152 行少ない（物体スコアが閾値を下回って出力しない ID×フレームが増えた）。T-Ab と共通の行もほとんどが違う値。
+
+## 手法2 T-BS の評価（12/2 00:07 開始）
+
+- `chain_tbs.sh` が tmux で5列を起動した：142 の A4000（`tbs_142`）、141 の A4000 GPU 0・1・2（`tbs_141g0`・`tbs_141g1`・`tbs_141g2`。GPU 0・1 は起動の時点で空いていた）、142 の PRO 4500 で 0094・0041（`tbs_pro`、学習の終了の後）。
+- 全列が 12/2 01:42 に終了（1時間35分）。列ごとのログはすべて `exit 0 complete`。T-Ab の同じ列とほぼ同じ時間だった。tmux はすべて閉じている。
+- 141 の出力を 142 の `results/m2_tiny_20261126/from141/TBS/sam2_tiny/` に複製した（md5 で 34 ファイルの一致、142 の `TBS/` とファイル名の重なりなし）。列のログも `from141/` に複製。
+
+完走の照合（集計の前、25系列すべて満たした）：
+
+| 項目 | 結果 |
+|---|---|
+| 系列 | val の 25 系列がそれぞれちょうど1つの出力先にある（142 の `TBS/` 6、`from141/TBS/` 17、`TBS_pro4500/` 2） |
+| 終了コード | すべて 0（列のログ） |
+| 最後のフレームまで | すべて `last_yielded == num_frames − 1` |
+| checkpoint | すべて sha256 `3c2da62b…`（上の checkpoint_22） |
+| 方式 | すべて blockshift・k=9・bilinear、bf16、`sam2.1_hiera_t.yaml`、state を CPU に置く設定なし |
+| GPU | 23 系列が RTX A4000、0041・0094 が RTX PRO 4500 Blackwell（T-0・T-Ab と同じ割り当て） |
+| ログ | Traceback・OOM なし |
+
+## 結果（12/2）
+
+25系列を `trackeval25/tiny_TBS/data/` にリンクでそろえ（0041・0094 は `TBS_pro4500` から）、TrackEval を 11/27 と同じ設定で回した（`.trackeval_env`、HOTA・CLEAR・Identity、閾値 0.5。`trackeval_TBS.log` の Eval Config は 11/27 の `trackeval.log` と、評価する tracker の名前のほかは同じ）。T-0・T-Ab は 11/27 の出力のまま。
+
+| DanceTrack val 25系列（tiny の SAM2 を固定、閾値 −1、単一 seed） | HOTA | DetA | AssA | IDF1 | IDSW |
+|---|---|---|---|---|---|
+| T-0（tiny の SAM2、Mamba なし） | 53.51 | 48.09 | 59.92 | 61.15 | 1580 |
+| T-Ab（手法2、softmax の対応付け） | 53.26 | 47.63 | 59.85 | 60.98 | 1510 |
+| T-BS（手法2、基準案の位置合わせ） | 55.16 | 49.98 | 61.16 | 63.48 | 1384 |
+| 差 T-BS − T-Ab（主な比較） | +1.90 | +2.35 | +1.31 | +2.50 | −126 |
+| 差 T-BS − T-0（手法全体） | +1.65 | +1.89 | +1.23 | +2.34 | −196 |
+
+系列ごとの差の平均（系列を等しく重み付け）、paired bootstrap 10,000回・seed 123、95%区間、25系列（3条件で同じ引き直し。`trackeval25/paired_boot3.py`、出力 `paired_boot_TBS.txt`）：
+
+| 系列平均の差 | HOTA | DetA | AssA | IDF1 | IDSW |
+|---|---|---|---|---|---|
+| T-BS − T-Ab | +1.68 [−0.08, +3.46]（13系列で上、12系列で下） | +2.05 [−0.40, +4.53]（16で上） | +1.16 [−0.45, +2.91]（14で上） | +2.25 [+0.36, +4.18]（15で上） | −5.0 [−10.2, −0.4]（15で減、8で増） |
+| T-BS − T-0 | +1.40 [−0.23, +2.99]（15で上、10で下） | +1.75 [−0.26, +3.86]（15で上） | +0.82 [−1.57, +3.36]（10で上） | +2.06 [+0.27, +3.87]（17で上） | −7.8 [−13.8, −3.0]（15で減、6で増） |
+| T-Ab − T-0（11/27 の再掲） | −0.28 [−2.44, +1.81]（13で上） | −0.30 [−2.70, +2.05] | −0.34 [−3.43, +2.78] | −0.20 [−2.36, +1.87] | −2.8 [−8.8, +3.1] |
+
+- 系列ごとの HOTA の差（T-BS − T-Ab）は −7.67（0035）〜 +11.10（0010）。T-BS − T-0 は −6.89（0047）〜 +9.98（0030）。
+- 検出の数（TrackEval の CLEAR、閾値 0.5）：
+
+| | 出力の数 | TP | FN | FP | DetRe | DetPr |
+|---|---|---|---|---|---|---|
+| T-0 | 240,973 | 158,468 | 66,680 | 82,505 | 65.79 | 61.47 |
+| T-Ab | 232,864 | 155,594 | 69,554 | 77,270 | 64.36 | 62.23 |
+| T-BS | 228,051 | 159,332 | 65,816 | 68,719 | 65.77 | 64.93 |
+
+読み取り：
+
+- tiny の SAM2（追加学習なし）を固定し、基準案の位置合わせで MOSE で学習した手法2を DanceTrack にそのまま当てた結果（単一 seed、閾値 −1）では、HOTA は softmax の対応付けの T-Ab より +1.90（まとめた値）、系列平均で +1.68 [−0.08, +3.46] 上がった。区間の下限はわずかに0を下回り、上がった系列は25中13で、系列の間のばらつきが大きい。区間は1つの学習 seed での系列間のばらつきだけを表す。
+- 同じ条件で、Mamba なしの T-0 と比べても HOTA +1.65（系列平均 +1.40 [−0.23, +2.99]、15系列で上）。T-Ab では T-0 から上がらなかった（−0.25）。
+- 区間が0を含まないのは、IDF1（T-BS − T-Ab +2.25 [+0.36, +4.18]、T-BS − T-0 +2.06 [+0.27, +3.87]）と IDSW（それぞれ −5.0、−7.8）。これらは主な比較ではないので探索的に読む。
+- 出力の数は T-0 より 12,922 少ないが、TP は 864 多く、FP は 13,786 少ない（DetRe は T-0 とほぼ同じ 65.77、DetPr は +3.46）。HOTA の伸びは、取りこぼしを増やさずに誤った出力が減った分が大きい。出力が減ったのは物体スコアが閾値 −1 を下回る ID×フレームが増えたため（0043 でも 152 行減）と見ている（未確認。物体スコアの分布は見ていない）。
+- MOSE の val-25 の J&F は T-BS が最後 0.709、T-Ab が 0.714 で、MOSE の上では差が見えない。DanceTrack での差がどこから来るか（位置合わせで state の運び方が変わったことか、物体スコアの変化か）は、この結果からは分けられない。
+- ポスターの「SAM2 51.27」とは比べない（spec の書き方）。ポスターに書く場合は、tiny の T-0 53.51・T-Ab 53.26 と一組で、条件（tiny の SAM2 を固定・MOSE で Mamba だけ学習・DanceTrack では学習していない・単一 seed・閾値 −1）を同じ行に書く。ポスターに書くかはユーザーが決める。
