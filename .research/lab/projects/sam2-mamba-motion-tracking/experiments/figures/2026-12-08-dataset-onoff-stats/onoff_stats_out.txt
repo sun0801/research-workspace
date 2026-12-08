@@ -1,0 +1,198 @@
+
+######## DanceTrack: 65 seqs, fps [20.0], frames 67304
+
+=== DanceTrack / level=full
+IDs 692, ID span frames median 842, span/seq-length median 1.00
+[off-gap] events 2873 | frames q50/75/90/99 [4.0, 10.0, 24.0, 88.0] | sec q50/75/90/99 [0.2, 0.5, 1.2, 4.4]
+  frame bins (share of events %): 1-2: 29.3, 3-6: 34.7, 7-15: 20.3, 16-40: 10.9, 41-: 4.8
+  sec bins   (share of events %): 0-0.25s: 58.2, 0.25-0.5s: 18.9, 0.5-1.0s: 11.0, 1.0-2.0s: 7.0, 2.0-s: 4.8
+  gaps >=  7 frames: 36.0% [31.3, 41.2]
+  gaps >=  9 frames: 27.8% [23.2, 33.2]
+  gaps >= 16 frames: 15.7% [12.0, 20.4]
+  gaps >= 41 frames: 4.8% [2.9, 7.2]
+  gaps >= 1 s: 12.4% [9.0, 16.5]
+  gaps >= 2 s: 5.0% [3.0, 7.4]
+  edge gaps (box before/after touches border): 3.1% | interior gaps 2783: frames q50/90 [4.0, 22.0], >=16f 14.7%, >=41f 4.4% | edge gaps >=16f 47.8%
+[on-run] runs 3565 | frames q50/75/90/99 [43.0, 191.0, 516.0, 1203.0] | sec q50/75/90/99 [2.15, 9.55, 25.8, 60.15] | uncensored sec q50/90 [1.0, 11.2] | censored 29.2%
+  on-runs >=   8 frames: 81.6%  (share of on-frames in such runs: 99.5%)
+  on-runs >=  16 frames: 66.3%  (share of on-frames in such runs: 98.5%)
+  on-runs >=  64 frames: 43.4%  (share of on-frames in such runs: 93.6%)
+  on-runs >= 200 frames: 24.2%  (share of on-frames in such runs: 79.4%)
+[per-ID] off-gaps per ID: mean 4.15, median 2, max 48 | IDs with 0: 30.2%, 1: 13.9%, 2-4: 22.8%, >=5: 33.1%
+  off-gaps per minute of ID span: median 2.99, mean 6.86
+  IDs with at least one gap >= 16 frames: 31.8% [23.7, 40.1]
+  IDs with >= 2 off-gaps (on/off repeats): 55.9% [45.3, 66.5]
+[cycle] consecutive off-onset intervals 2390 | frames q50/75/90 [32.0, 98.0, 231.0999999999999] | <= 8 frames: 11.8% | <= 16: 30.8%
+
+=== DanceTrack / level=half
+IDs 688, ID span frames median 833, span/seq-length median 0.98
+[off-gap] events 15338 | frames q50/75/90/99 [5.0, 13.0, 33.0, 125.6299999999992] | sec q50/75/90/99 [0.25, 0.65, 1.65, 6.28]
+  frame bins (share of events %): 1-2: 28.4, 3-6: 27.9, 7-15: 22.7, 16-40: 13.1, 41-: 7.9
+  sec bins   (share of events %): 0-0.25s: 50.9, 0.25-0.5s: 19.1, 0.5-1.0s: 13.8, 1.0-2.0s: 8.3, 2.0-s: 7.9
+  gaps >=  7 frames: 43.7% [41.6, 45.7]
+  gaps >=  9 frames: 35.5% [33.3, 37.8]
+  gaps >= 16 frames: 21.0% [18.8, 23.1]
+  gaps >= 41 frames: 7.9% [6.5, 9.3]
+  gaps >= 1 s: 17.0% [14.9, 19.0]
+  gaps >= 2 s: 8.1% [6.7, 9.5]
+  edge gaps (box before/after touches border): 3.1% | interior gaps 14867: frames q50/90 [5.0, 32.0], >=16f 20.7%, >=41f 7.6% | edge gaps >=16f 31.8%
+[on-run] runs 16026 | frames q50/75/90/99 [6.0, 20.0, 61.0, 248.0] | sec q50/75/90/99 [0.3, 1.0, 3.05, 12.4] | uncensored sec q50/90 [0.3, 2.77] | censored 4.4%
+  on-runs >=   8 frames: 46.0%  (share of on-frames in such runs: 93.0%)
+  on-runs >=  16 frames: 29.7%  (share of on-frames in such runs: 85.4%)
+  on-runs >=  64 frames: 9.7%  (share of on-frames in such runs: 58.1%)
+  on-runs >= 200 frames: 1.7%  (share of on-frames in such runs: 21.2%)
+[per-ID] off-gaps per ID: mean 22.29, median 20, max 81 | IDs with 0: 2.0%, 1: 1.2%, 2-4: 2.9%, >=5: 93.9%
+  off-gaps per minute of ID span: median 30.79, mean 32.83
+  IDs with at least one gap >= 16 frames: 91.4% [86.9, 95.3]
+  IDs with >= 2 off-gaps (on/off repeats): 96.8% [94.5, 98.6]
+[cycle] consecutive off-onset intervals 14664 | frames q50/75/90 [17.0, 39.0, 86.0] | <= 8 frames: 27.1% | <= 16: 49.4%
+
+######## MOT17: 7 seqs, fps [14.0, 25.0, 30.0], frames 5316
+
+=== MOT17 / level=full
+IDs 536, ID span frames median 106, span/seq-length median 0.13
+[off-gap] events 489 | frames q50/75/90/99 [9.0, 20.0, 41.0, 145.72000000000003] | sec q50/75/90/99 [0.4, 0.77, 1.44, 5.07]
+  frame bins (share of events %): 1-2: 20.2, 3-6: 20.9, 7-15: 25.6, 16-40: 23.1, 41-: 10.2
+  sec bins   (share of events %): 0-0.25s: 38.2, 0.25-0.5s: 22.9, 0.5-1.0s: 23.3, 1.0-2.0s: 9.4, 2.0-s: 6.1
+  gaps >=  7 frames: 58.9% [40.0, 77.4]
+  gaps >=  9 frames: 51.7% [31.9, 72.1]
+  gaps >= 16 frames: 33.3% [13.3, 53.5]
+  gaps >= 41 frames: 10.2% [3.7, 16.9]
+  gaps >= 1 s: 17.0% [9.0, 25.1]
+  gaps >= 2 s: 6.5% [2.3, 10.7]
+  edge gaps (box before/after touches border): 6.5% | interior gaps 457: frames q50/90 [9.0, 41.0], >=16f 34.1%, >=41f 10.5% | edge gaps >=16f 21.9%
+[on-run] runs 1025 | frames q50/75/90/99 [31.0, 108.0, 241.0000000000001, 1050.0] | sec q50/75/90/99 [1.3, 3.96, 8.47, 35.0] | uncensored sec q50/90 [0.93, 5.64] | censored 23.5%
+  on-runs >=   8 frames: 78.6%  (share of on-frames in such runs: 99.3%)
+  on-runs >=  16 frames: 64.2%  (share of on-frames in such runs: 97.6%)
+  on-runs >=  64 frames: 34.4%  (share of on-frames in such runs: 87.2%)
+  on-runs >= 200 frames: 12.8%  (share of on-frames in such runs: 61.4%)
+[per-ID] off-gaps per ID: mean 0.91, median 0, max 15 | IDs with 0: 63.8%, 1: 15.9%, 2-4: 14.9%, >=5: 5.4%
+  off-gaps per minute of ID span: median 0.00, mean 9.53
+  IDs with at least one gap >= 16 frames: 15.9% [6.3, 33.7]
+  IDs with >= 2 off-gaps (on/off repeats): 20.3% [10.8, 35.0]
+[cycle] consecutive off-onset intervals 295 | frames q50/75/90 [30.0, 55.5, 108.60000000000002] | <= 8 frames: 14.9% | <= 16: 31.2%
+
+=== MOT17 / level=half
+IDs 481, ID span frames median 88, span/seq-length median 0.11
+[off-gap] events 749 | frames q50/75/90/99 [10.0, 25.0, 53.0, 202.4399999999996] | sec q50/75/90/99 [0.4, 0.97, 2.07, 7.41]
+  frame bins (share of events %): 1-2: 24.0, 3-6: 16.3, 7-15: 19.5, 16-40: 25.8, 41-: 14.4
+  sec bins   (share of events %): 0-0.25s: 39.5, 0.25-0.5s: 16.4, 0.5-1.0s: 20.0, 1.0-2.0s: 13.8, 2.0-s: 10.3
+  gaps >=  7 frames: 59.7% [48.7, 77.6]
+  gaps >=  9 frames: 54.2% [42.6, 73.8]
+  gaps >= 16 frames: 40.2% [28.3, 58.3]
+  gaps >= 41 frames: 14.4% [7.1, 25.6]
+  gaps >= 1 s: 24.7% [15.1, 40.7]
+  gaps >= 2 s: 10.3% [5.3, 19.2]
+  edge gaps (box before/after touches border): 9.9% | interior gaps 675: frames q50/90 [10.0, 56.60000000000002], >=16f 41.2%, >=41f 15.3% | edge gaps >=16f 31.1%
+[on-run] runs 1230 | frames q50/75/90/99 [14.0, 54.0, 137.10000000000014, 540.0400000000009] | sec q50/75/90/99 [0.63, 2.12, 4.87, 18.3] | uncensored sec q50/90 [0.47, 3.92] | censored 14.4%
+  on-runs >=   8 frames: 63.1%  (share of on-frames in such runs: 98.1%)
+  on-runs >=  16 frames: 48.4%  (share of on-frames in such runs: 95.0%)
+  on-runs >=  64 frames: 22.7%  (share of on-frames in such runs: 79.1%)
+  on-runs >= 200 frames: 5.8%  (share of on-frames in such runs: 43.5%)
+[per-ID] off-gaps per ID: mean 1.56, median 1, max 17 | IDs with 0: 43.0%, 1: 19.8%, 2-4: 27.0%, >=5: 10.2%
+  off-gaps per minute of ID span: median 7.26, mean 20.36
+  IDs with at least one gap >= 16 frames: 35.8% [25.6, 49.0]
+  IDs with >= 2 off-gaps (on/off repeats): 37.2% [28.6, 46.9]
+[cycle] consecutive off-onset intervals 475 | frames q50/75/90 [25.0, 56.0, 130.0] | <= 8 frames: 20.2% | <= 16: 39.2%
+
+######## MOT20: 4 seqs, fps [25.0], frames 8931
+
+=== MOT20 / level=full
+IDs 2208, ID span frames median 442, span/seq-length median 0.16
+[off-gap] events 1324 | frames q50/75/90/99 [7.0, 19.0, 37.0, 129.53999999999996] | sec q50/75/90/99 [0.28, 0.76, 1.48, 5.18]
+  frame bins (share of events %): 1-2: 25.6, 3-6: 22.6, 7-15: 21.8, 16-40: 21.2, 41-: 8.8
+  sec bins   (share of events %): 0-0.25s: 48.2, 0.25-0.5s: 16.7, 0.5-1.0s: 17.4, 1.0-2.0s: 11.6, 2.0-s: 6.1
+  gaps >=  7 frames: 51.8% [45.6, 57.4]
+  gaps >=  9 frames: 44.6% [39.4, 49.5]
+  gaps >= 16 frames: 30.1% [24.0, 36.2]
+  gaps >= 41 frames: 8.8% [7.1, 10.4]
+  gaps >= 1 s: 18.4% [14.2, 23.4]
+  gaps >= 2 s: 6.5% [5.3, 8.0]
+  edge gaps (box before/after touches border): 36.2% | interior gaps 845: frames q50/90 [8.0, 45.0], >=16f 35.1%, >=41f 11.8% | edge gaps >=16f 21.1%
+[on-run] runs 3532 | frames q50/75/90/99 [178.0, 482.0, 756.9000000000001, 2157.5900000000006] | sec q50/75/90/99 [7.12, 19.28, 30.28, 86.3] | uncensored sec q50/90 [5.76, 29.04] | censored 22.7%
+  on-runs >=   8 frames: 87.7%  (share of on-frames in such runs: 99.9%)
+  on-runs >=  16 frames: 81.1%  (share of on-frames in such runs: 99.6%)
+  on-runs >=  64 frames: 66.6%  (share of on-frames in such runs: 98.0%)
+  on-runs >= 200 frames: 48.2%  (share of on-frames in such runs: 90.8%)
+[per-ID] off-gaps per ID: mean 0.60, median 0, max 14 | IDs with 0: 73.4%, 1: 14.4%, 2-4: 9.0%, >=5: 3.2%
+  off-gaps per minute of ID span: median 0.00, mean 2.32
+  IDs with at least one gap >= 16 frames: 11.3% [6.7, 34.6]
+  IDs with >= 2 off-gaps (on/off repeats): 12.2% [7.3, 36.0]
+[cycle] consecutive off-onset intervals 736 | frames q50/75/90 [37.0, 110.25, 230.5] | <= 8 frames: 18.5% | <= 16: 30.6%
+
+=== MOT20 / level=half
+IDs 2089, ID span frames median 351, span/seq-length median 0.13
+[off-gap] events 6426 | frames q50/75/90/99 [18.0, 50.0, 123.0, 403.0] | sec q50/75/90/99 [0.72, 2.0, 4.92, 16.12]
+  frame bins (share of events %): 1-2: 20.6, 3-6: 9.6, 7-15: 16.7, 16-40: 23.4, 41-: 29.6
+  sec bins   (share of events %): 0-0.25s: 30.2, 0.25-0.5s: 11.5, 0.5-1.0s: 16.9, 1.0-2.0s: 16.4, 2.0-s: 25.0
+  gaps >=  7 frames: 69.8% [56.6, 80.1]
+  gaps >=  9 frames: 65.8% [52.4, 76.0]
+  gaps >= 16 frames: 53.1% [40.8, 61.7]
+  gaps >= 41 frames: 29.6% [22.2, 33.0]
+  gaps >= 1 s: 42.3% [32.8, 47.8]
+  gaps >= 2 s: 25.3% [18.5, 28.3]
+  edge gaps (box before/after touches border): 24.8% | interior gaps 4835: frames q50/90 [18.0, 120.60000000000036], >=16f 54.0%, >=41f 30.2% | edge gaps >=16f 50.2%
+[on-run] runs 8515 | frames q50/75/90/99 [31.0, 91.0, 198.0, 527.7200000000012] | sec q50/75/90/99 [1.24, 3.64, 7.92, 21.11] | uncensored sec q50/90 [1.16, 7.56] | censored 5.7%
+  on-runs >=   8 frames: 74.4%  (share of on-frames in such runs: 99.1%)
+  on-runs >=  16 frames: 63.9%  (share of on-frames in such runs: 97.4%)
+  on-runs >=  64 frames: 33.5%  (share of on-frames in such runs: 82.8%)
+  on-runs >= 200 frames: 9.9%  (share of on-frames in such runs: 45.7%)
+[per-ID] off-gaps per ID: mean 3.08, median 2, max 23 | IDs with 0: 22.9%, 1: 16.0%, 2-4: 37.7%, >=5: 23.4%
+  off-gaps per minute of ID span: median 8.77, mean 12.23
+  IDs with at least one gap >= 16 frames: 66.8% [55.0, 76.5]
+  IDs with >= 2 off-gaps (on/off repeats): 61.1% [51.8, 67.2]
+[cycle] consecutive off-onset intervals 4815 | frames q50/75/90 [56.0, 128.0, 236.0] | <= 8 frames: 17.1% | <= 16: 23.7%
+
+######## SportsMOT: 90 seqs, fps [25.0], frames 55544
+
+=== SportsMOT / level=full
+IDs 1280, ID span frames median 500, span/seq-length median 0.99
+[off-gap] events 906 | frames q50/75/90/99 [67.0, 125.75, 207.0, 466.9000000000001] | sec q50/75/90/99 [2.68, 5.03, 8.28, 18.68]
+  frame bins (share of events %): 1-2: 8.8, 3-6: 2.0, 7-15: 4.2, 16-40: 17.3, 41-: 67.7
+  sec bins   (share of events %): 0-0.25s: 10.8, 0.25-0.5s: 3.1, 0.5-1.0s: 6.8, 1.0-2.0s: 19.2, 2.0-s: 60.0
+  gaps >=  7 frames: 89.2% [84.6, 93.0]
+  gaps >=  9 frames: 88.4% [83.9, 92.3]
+  gaps >= 16 frames: 85.0% [80.6, 89.1]
+  gaps >= 41 frames: 67.7% [63.2, 71.6]
+  gaps >= 1 s: 80.2% [75.8, 84.4]
+  gaps >= 2 s: 61.1% [56.8, 65.0]
+  edge gaps (box before/after touches border): 91.3% | interior gaps 79: frames q50/90 [1.0, 10.400000000000006], >=16f 6.3%, >=41f 2.5% | edge gaps >=16f 92.5%
+[on-run] runs 2186 | frames q50/75/90/99 [227.0, 402.5, 583.5, 1062.4000000000033] | sec q50/75/90/99 [9.08, 16.1, 23.34, 42.5] | uncensored sec q50/90 [5.44, 16.73] | censored 68.0%
+  on-runs >=   8 frames: 96.9%  (share of on-frames in such runs: 100.0%)
+  on-runs >=  16 frames: 95.0%  (share of on-frames in such runs: 99.9%)
+  on-runs >=  64 frames: 83.7%  (share of on-frames in such runs: 98.2%)
+  on-runs >= 200 frames: 54.8%  (share of on-frames in such runs: 84.9%)
+[per-ID] off-gaps per ID: mean 0.71, median 0, max 8 | IDs with 0: 52.5%, 1: 31.5%, 2-4: 15.6%, >=5: 0.4%
+  off-gaps per minute of ID span: median 0.00, mean 1.80
+  IDs with at least one gap >= 16 frames: 44.1% [38.0, 50.4]
+  IDs with >= 2 off-gaps (on/off repeats): 16.0% [11.8, 20.6]
+[cycle] consecutive off-onset intervals 298 | frames q50/75/90 [208.5, 346.0, 498.4000000000001] | <= 8 frames: 4.7% | <= 16: 7.7%
+  [basketball] seqs 30, gaps 245, >=16f 80.4%, >=41f 64.9%, gaps/ID 0.82
+  [football] seqs 30, gaps 585, >=16f 86.7%, >=41f 72.3%, gaps/ID 0.94
+  [volleyball] seqs 30, gaps 76, >=16f 86.8%, >=41f 40.8%, gaps/ID 0.21
+
+=== SportsMOT / level=half
+IDs 1280, ID span frames median 500, span/seq-length median 0.97
+[off-gap] events 8801 | frames q50/75/90/99 [6.0, 15.0, 40.0, 212.0] | sec q50/75/90/99 [0.24, 0.6, 1.6, 8.48]
+  frame bins (share of events %): 1-2: 24.5, 3-6: 27.2, 7-15: 24.4, 16-40: 13.9, 41-: 10.0
+  sec bins   (share of events %): 0-0.25s: 51.8, 0.25-0.5s: 19.3, 0.5-1.0s: 13.4, 1.0-2.0s: 7.6, 2.0-s: 7.9
+  gaps >=  7 frames: 48.2% [46.7, 49.8]
+  gaps >=  9 frames: 39.6% [38.0, 41.3]
+  gaps >= 16 frames: 23.8% [22.3, 25.5]
+  gaps >= 41 frames: 10.0% [8.5, 11.7]
+  gaps >= 1 s: 16.3% [14.7, 18.1]
+  gaps >= 2 s: 8.1% [6.8, 9.7]
+  edge gaps (box before/after touches border): 11.6% | interior gaps 7780: frames q50/90 [5.0, 23.0], >=16f 16.7%, >=41f 3.3% | edge gaps >=16f 78.2%
+[on-run] runs 10081 | frames q50/75/90/99 [19.0, 65.0, 144.0, 398.2000000000007] | sec q50/75/90/99 [0.76, 2.6, 5.76, 15.93] | uncensored sec q50/90 [0.56, 4.52] | censored 15.5%
+  on-runs >=   8 frames: 65.4%  (share of on-frames in such runs: 98.1%)
+  on-runs >=  16 frames: 53.8%  (share of on-frames in such runs: 95.6%)
+  on-runs >=  64 frames: 25.7%  (share of on-frames in such runs: 76.4%)
+  on-runs >= 200 frames: 5.6%  (share of on-frames in such runs: 33.1%)
+[per-ID] off-gaps per ID: mean 6.88, median 4, max 75 | IDs with 0: 10.5%, 1: 13.4%, 2-4: 28.4%, >=5: 47.7%
+  off-gaps per minute of ID span: median 14.27, mean 17.64
+  IDs with at least one gap >= 16 frames: 70.2% [65.1, 75.5]
+  IDs with >= 2 off-gaps (on/off repeats): 76.2% [70.8, 81.5]
+[cycle] consecutive off-onset intervals 7655 | frames q50/75/90 [26.0, 63.0, 133.0] | <= 8 frames: 20.8% | <= 16: 37.9%
+  [basketball] seqs 30, gaps 4818, >=16f 21.0%, >=41f 6.2%, gaps/ID 16.06
+  [football] seqs 30, gaps 2303, >=16f 29.6%, >=41f 19.0%, gaps/ID 3.71
+  [volleyball] seqs 30, gaps 1680, >=16f 24.0%, >=41f 8.2%, gaps/ID 4.67
