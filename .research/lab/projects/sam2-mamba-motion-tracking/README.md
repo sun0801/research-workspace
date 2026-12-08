@@ -267,6 +267,7 @@ SAMURAI forkをベースにSAM2部分のみを残し、`sam2mot_lite/`を自作�
 
 | 日付 | 内容 |
 |------|--------|
+| 2026-12-08 | ViEW（12/3・12/4）の参加報告を記録：ポスターで受けた質問8件（Mambaの必然性、LSTM・GRUとの違い、SAM3との関係、固定パッチの state の妥当性、手法1＋2の併用、応用先、sliding window が多い理由、何フレーム記憶できるか）と、聴講した関連発表4件の知見。ChatGPT の整理を手元の記録と照合し、手法2の結果の欠落、MOTA の定義、11/27 MTG の方針（入れ込み方のアブレーションで正当化）との食い違いを注記した（[報告](papers/2026-view-poster/2026-12-08-view-conference-report.md)）。 |
 | 2026-12-08 | 長い遮蔽後の再出現の先行研究（11/27 MTG の宿題）：Deep Research と本文の照合で、「ID ごとの Mamba state ＋信頼度が低い間は書き込まない」は SambaMOTR（MaskObs）・MeMOTR にすでにあると確認した。手元の記録では、別の人に乗っている長い区間でも SAM の予測 IoU は 0.5 を超える枠が 99.6% で、信頼度のゲートでは止まらない。差分の候補は「別の人を本人と思い込む」汚染（[レポート](papers/2026-12-08-deep-research-long-occlusion-reappearance.md)、[分析](experiments/2026-12-08-wrong-person-confidence.md)）。 |
 | 2026-12-08 | データセットの傾向分析（11/27 MTG の宿題）：DanceTrack・MOT17・MOT20・SportsMOT の GT で、ID ごとの見える・見えないを数えた。16フレーム以上（object pointer の外）隠れてから戻る区間は、半分以上隠れる区間で 21〜53%、そうした遮蔽を1回以上経験する ID は DanceTrack 91%・MOT20 67%・SportsMOT 70%・MOT17 36%。SportsMOT の長い消失は9割が画面外から戻るもの。on/off の1周期は中央値 17〜56 フレーム（[実験ログ](experiments/2026-12-08-dataset-onoff-stats.md)）。 |
 | 2026-12-08 | 候補マスクの分析（手法2の動機）：手法1の評価run（DanceTrack val・tiny・閾値 −1）の候補の記録をGTと突き合わせた。外れた枠の92〜93%は3候補のどれにも正解がなく、完璧に選んでも正解の枠は +3〜4 ポイント（手法1で61.8% → 65.0%）。100フレーム以上外れる区間では候補に正解が入る枠は2.8%（[実験ログ](experiments/2026-12-08-candidate-gt-coverage.md)）。 |
