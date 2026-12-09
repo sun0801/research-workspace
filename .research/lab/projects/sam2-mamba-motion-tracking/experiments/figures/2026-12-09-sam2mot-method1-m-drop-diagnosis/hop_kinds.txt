@@ -1,0 +1,26 @@
+| 系列 | run | 種類 | 件数(対応なし, stay≥20) | stay 合計 | 例 (p a→b @f, gap, stay) |
+|---|---|---|---|---|---|
+| dancetrack0014 | K | crossing | 2 | 325 | p12 2→11 @88 gap7 stay304; p8 6→5 @1038 gap129 stay21 |
+| dancetrack0014 | K | absent | 2 | 714 | p3 2→8 @716 gap13 stay421; p14 3→7 @855 gap29 stay293 |
+| dancetrack0014 | K | visible_apart | 4 | 1030 | p9 6→9 @476 gap2 stay638; p7 4→6 @910 gap18 stay284; p8 5→3 @1133 gap27 stay69; p8 10→3 @765 gap137 stay39 |
+| dancetrack0014 | M | crossing | 5 | 1438 | p2 3→5 @324 gap16 stay490; p10 1→8 @848 gap5 stay349; p7 11→1 @856 gap9 stay348; p14 8→3 @566 gap1 stay203 |
+| dancetrack0014 | M | absent | 3 | 486 | p14 3→5 @862 gap33 stay327; p3 2→8 @642 gap3 stay128; p10 2→8 @734 gap31 stay31 |
+| dancetrack0014 | M | visible_apart | 2 | 545 | p15 1→11 @867 gap18 stay333; p6 3→1 @620 gap111 stay212 |
+| dancetrack0063 | K | crossing | 3 | 887 | p8 3→2 @700 gap2 stay301; p5 7→3 @657 gap1 stay301; p11 7→5 @695 gap1 stay285 |
+| dancetrack0063 | K | absent | 0 | 0 |  |
+| dancetrack0063 | K | visible_apart | 0 | 0 |  |
+| dancetrack0063 | M | crossing | 2 | 566 | p3 2→1 @695 gap1 stay295; p5 5→3 @728 gap1 stay271 |
+| dancetrack0063 | M | absent | 1 | 279 | p1 6→2 @115 gap20 stay279 |
+| dancetrack0063 | M | visible_apart | 4 | 968 | p9 6→7 @710 gap4 stay291; p6 7→6 @707 gap22 stay268; p10 7→5 @750 gap47 stay250; p1 0→2 @428 gap1 stay159 |
+| dancetrack0004 | K | crossing | 6 | 907 | p2 2→1 @824 gap15 stay375; p3 2→0 @843 gap24 stay361; p3 2→1 @688 gap1 stay64; p3 0→1 @609 gap1 stay60 |
+| dancetrack0004 | K | absent | 0 | 0 |  |
+| dancetrack0004 | K | visible_apart | 1 | 40 | p2 1→0 @683 gap1 stay40 |
+| dancetrack0004 | M | crossing | 4 | 483 | p3 0→1 @328 gap1 stay245; p3 2→3 @1030 gap187 stay173; p2 2→0 @689 gap2 stay34; p2 0→2 @754 gap1 stay31 |
+| dancetrack0004 | M | absent | 2 | 72 | p3 1→2 @796 gap13 stay45; p2 0→1 @295 gap4 stay27 |
+| dancetrack0004 | M | visible_apart | 2 | 729 | p4 0→1 @839 gap26 stay365; p2 1→0 @839 gap1 stay364 |
+| dancetrack0073 | K | crossing | 1 | 187 | p6 5→6 @517 gap137 stay187 |
+| dancetrack0073 | K | absent | 0 | 0 |  |
+| dancetrack0073 | K | visible_apart | 1 | 323 | p2 12→5 @381 gap89 stay323 |
+| dancetrack0073 | M | crossing | 3 | 693 | p2 6→5 @233 gap1 stay471; p6 7→6 @284 gap4 stay197; p6 5→6 @233 gap16 stay25 |
+| dancetrack0073 | M | absent | 0 | 0 |  |
+| dancetrack0073 | M | visible_apart | 0 | 0 |  |
