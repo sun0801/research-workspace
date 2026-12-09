@@ -1,0 +1,18 @@
+2026-12-08 20:43:22 GPU 1: NVIDIA RTX PRO 4500 Blackwell
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2026-12-08 20:43:25 torch から見た GPU: NVIDIA RTX PRO 4500 Blackwell
+2026-12-08 20:43:25 start: python=/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/bin/python PYTHONPATH=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2:/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2mot_repro runner=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2mot_repro/scripts/s4_run_qr.py out=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r1_e441e77_venvsam2 tracker=sam2mot_repro_sam2switch_r1 flags: --qr-as-refinement
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro/scripts/env_probe.py", line 102, in <module>
+    main()
+  File "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro/scripts/env_probe.py", line 73, in main
+    import sam2.sam2_video_predictor as vp
+  File "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2/sam2/sam2_video_predictor.py", line 14, in <module>
+    from sam2.modeling.sam2_base import NO_OBJ_SCORE, SAM2Base
+  File "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2/sam2/modeling/sam2_base.py", line 7, in <module>
+    from loguru import logger
+ModuleNotFoundError: No module named 'loguru'
+2026-12-08 20:43:27 env_probe が失敗

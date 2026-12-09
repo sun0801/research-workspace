@@ -2,7 +2,7 @@
 date: 2026-12-08
 project: sam2-mamba-motion-tracking
 source: brainstorm
-status: approved
+status: completed
 tags: [spec, sam2mot, integration, reproduction]
 ---
 

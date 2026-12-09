@@ -1,0 +1,54 @@
+2026-12-08 17:13:24 GPU 1: NVIDIA RTX PRO 4500 Blackwell
+2026-12-08 17:13:26 torch から見た GPU: NVIDIA RTX PRO 4500 Blackwell
+2026-12-08 17:13:26 start: python=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/.venv-sam2mot/bin/python PYTHONPATH=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2mot_repro runner=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2mot_repro/scripts/s4_run_qr.py out=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r0_e441e77 tracker=sam2mot_repro_sam2switch_r0 flags: --qr-as-refinement
+[93mSAMURAI mode: False[0m
+{"sam2_file": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2/sam2/__init__.py", "sam2mot_tracker_file": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/sam2mot_repro/sam2mot/tracker.py", "sam2_C": {"loaded": false, "error": "ModuleNotFoundError: No module named 'sam2._C'"}, "fill_hole_area_after_build": 8, "torch": "2.12.0+cu130"}
+2026-12-08 17:19:23 dancetrack0004 exited 0
+2026-12-08 17:24:22 dancetrack0005 exited 1
+2026-12-08 17:31:56 dancetrack0007 exited 1
+2026-12-08 17:38:01 dancetrack0010 exited 1
+2026-12-08 17:51:22 dancetrack0014 exited 1
+2026-12-08 17:53:51 dancetrack0018 exited 1
+2026-12-08 18:09:26 dancetrack0019 exited 1
+2026-12-08 18:14:15 dancetrack0025 exited 1
+2026-12-08 18:17:31 dancetrack0026 exited 1
+2026-12-08 18:24:15 dancetrack0030 exited 1
+2026-12-08 18:33:41 dancetrack0034 exited 1
+2026-12-08 18:38:43 dancetrack0035 exited 1
+2026-12-08 18:53:33 dancetrack0041 exited 1
+2026-12-08 18:55:01 dancetrack0043 exited 1
+2026-12-08 19:02:54 dancetrack0047 exited 1
+2026-12-08 19:13:19 dancetrack0058 exited 1
+2026-12-08 19:21:38 dancetrack0063 exited 1
+2026-12-08 19:25:21 dancetrack0065 exited 1
+2026-12-08 19:32:18 dancetrack0073 exited 1
+2026-12-08 19:41:20 dancetrack0077 exited 1
+2026-12-08 19:53:56 dancetrack0079 exited 1
+2026-12-08 20:06:20 dancetrack0081 exited 1
+2026-12-08 20:16:50 dancetrack0090 exited 1
+2026-12-08 20:26:59 dancetrack0094 exited 1
+2026-12-08 20:31:37 dancetrack0097 exited 1
+2026-12-08 20:31:37 validate exited 0
+2026-12-08 20:31:55 trackeval exited 0
+{
+ "run_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r0_e441e77",
+ "ref": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/s4_o365",
+ "n_seqs": 25,
+ "complete": true,
+ "problems": [],
+ "validate_pass": true,
+ "eval_ok": true,
+ "md5_match": 25,
+ "md5_mismatch": [],
+ "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+ "combined": {
+  "HOTA": 69.29353561213938,
+  "DetA": 72.431691600273,
+  "AssA": 66.45849340660544,
+  "MOTA": 77.67068772540728,
+  "IDF1": 77.12381308964574,
+  "IDSW": 914.0
+ }
+}
+2026-12-08 20:31:55 check exited 0
+2026-12-08 20:31:55 done

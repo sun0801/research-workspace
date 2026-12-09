@@ -1,0 +1,197 @@
+{
+ "run_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r0_e441e77",
+ "ref": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/s4_o365",
+ "n_seqs": 25,
+ "complete": true,
+ "problems": [],
+ "validate_pass": true,
+ "eval_ok": true,
+ "md5_match": 25,
+ "md5_mismatch": [],
+ "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+ "per_seq": [
+  {
+   "seq": "dancetrack0004",
+   "complete": true,
+   "md5": "2a9edc88a5a168dd1ccf27ce1930dcd2",
+   "ref_md5": "2a9edc88a5a168dd1ccf27ce1930dcd2",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0005",
+   "complete": true,
+   "md5": "3ed443fb9446fd012cdcb80315f9ac77",
+   "ref_md5": "3ed443fb9446fd012cdcb80315f9ac77",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0007",
+   "complete": true,
+   "md5": "d1a8e76e022b9b938ed18aa0eec8448e",
+   "ref_md5": "d1a8e76e022b9b938ed18aa0eec8448e",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0010",
+   "complete": true,
+   "md5": "e70795204e457cd1a77b0c9a550459ba",
+   "ref_md5": "e70795204e457cd1a77b0c9a550459ba",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0014",
+   "complete": true,
+   "md5": "60dc781e45614f5881ee451cf22e4d9d",
+   "ref_md5": "60dc781e45614f5881ee451cf22e4d9d",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0018",
+   "complete": true,
+   "md5": "7e41017a621f9bd9627e04dd6e65d3c5",
+   "ref_md5": "7e41017a621f9bd9627e04dd6e65d3c5",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0019",
+   "complete": true,
+   "md5": "1151e22ee1c95923e0de787d84687d97",
+   "ref_md5": "1151e22ee1c95923e0de787d84687d97",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0025",
+   "complete": true,
+   "md5": "b01bb5f6a773d62981a5fb1b3b0378fd",
+   "ref_md5": "b01bb5f6a773d62981a5fb1b3b0378fd",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0026",
+   "complete": true,
+   "md5": "a3849c3f933a2a8b3db7e47ce30deebb",
+   "ref_md5": "a3849c3f933a2a8b3db7e47ce30deebb",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0030",
+   "complete": true,
+   "md5": "bd3dfadec63cfd1b217bf0223f69c6ec",
+   "ref_md5": "bd3dfadec63cfd1b217bf0223f69c6ec",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0034",
+   "complete": true,
+   "md5": "2135a5f4c635edee4a62d9f5d08ea8a4",
+   "ref_md5": "2135a5f4c635edee4a62d9f5d08ea8a4",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0035",
+   "complete": true,
+   "md5": "77a3325a8c76e9cfc3036fae954abd42",
+   "ref_md5": "77a3325a8c76e9cfc3036fae954abd42",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0041",
+   "complete": true,
+   "md5": "10ef5836e6964458f08dee2752826934",
+   "ref_md5": "10ef5836e6964458f08dee2752826934",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0043",
+   "complete": true,
+   "md5": "4c19d50e15310ababa6603d886d848a5",
+   "ref_md5": "4c19d50e15310ababa6603d886d848a5",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0047",
+   "complete": true,
+   "md5": "84ee322997ad68321416ef6344b0f131",
+   "ref_md5": "84ee322997ad68321416ef6344b0f131",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0058",
+   "complete": true,
+   "md5": "2fa244216383936d47a206818350f116",
+   "ref_md5": "2fa244216383936d47a206818350f116",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0063",
+   "complete": true,
+   "md5": "d04ac16f49762d9e1e7b59dfeffc0b2e",
+   "ref_md5": "d04ac16f49762d9e1e7b59dfeffc0b2e",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0065",
+   "complete": true,
+   "md5": "2ab35fa8f67c6349339fe56bd5be1d3e",
+   "ref_md5": "2ab35fa8f67c6349339fe56bd5be1d3e",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0073",
+   "complete": true,
+   "md5": "291a6045907f7d8ef64b87ff98139bf6",
+   "ref_md5": "291a6045907f7d8ef64b87ff98139bf6",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0077",
+   "complete": true,
+   "md5": "132159bc9025bf996f7b2ee3aa3e0a5f",
+   "ref_md5": "132159bc9025bf996f7b2ee3aa3e0a5f",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0079",
+   "complete": true,
+   "md5": "d6f7a2b863906920b29220fe2901f105",
+   "ref_md5": "d6f7a2b863906920b29220fe2901f105",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0081",
+   "complete": true,
+   "md5": "52b922c7436e84e87f8eeadfd8d9c931",
+   "ref_md5": "52b922c7436e84e87f8eeadfd8d9c931",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0090",
+   "complete": true,
+   "md5": "cc2d6a5538326a552ecd1437c6e472ba",
+   "ref_md5": "cc2d6a5538326a552ecd1437c6e472ba",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0094",
+   "complete": true,
+   "md5": "b6ab72a7c96439564ffa1f9a4e5093b6",
+   "ref_md5": "b6ab72a7c96439564ffa1f9a4e5093b6",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0097",
+   "complete": true,
+   "md5": "e4350ca6060f295803fd0cdbfd746b9f",
+   "ref_md5": "e4350ca6060f295803fd0cdbfd746b9f",
+   "md5_match": true
+  }
+ ],
+ "combined": {
+  "HOTA": 69.29353561213938,
+  "DetA": 72.431691600273,
+  "AssA": 66.45849340660544,
+  "MOTA": 77.67068772540728,
+  "IDF1": 77.12381308964574,
+  "IDSW": 914.0
+ }
+}
