@@ -2,13 +2,15 @@
 date: 2026-12-09
 project: sam2-mamba-motion-tracking
 source: brainstorm
-status: approved
+status: completed
 tags: [spec, sam2mot, method1, motion, dancetrack]
 ---
 
 # SAM2MOT に手法1（動き予測の Mamba）を入れる Spec
 
 > 2026-12-09 第2版をユーザーが承認。実行は研究ws に任せる（「作業の任せ方」）。
+>
+> 2026-12-09 完了：G・smoke-K・smoke-M 合格、K・M 完走。K（KF）は R2 より HOTA +1.20 で改善、M（Mamba）は R2 との差・K との差とも揺れと区別できない。`feat/method1-motion` を `dev` にマージ（`00d2412`）。結果は[実験ログ](../experiments/2026-12-09-sam2mot-method1-motion.md)。
 >
 > 第2版：[独立レビュー](2026-12-09-sam2mot-method1-motion-spec-review.md)（第1回）を反映した。主な変更は、Q-R の補正エントリを K・M でも記憶に使えるようにしたこと（ユーザー決定）、smoke-M で Mamba が実際に予測に使われたことを確かめること、G・smoke・K・M の合否を起動スクリプトの終了コードに頼らず明示すること、判定表を対称にしたこと、マージ条件に両 smoke の合格を入れたこと。
 >

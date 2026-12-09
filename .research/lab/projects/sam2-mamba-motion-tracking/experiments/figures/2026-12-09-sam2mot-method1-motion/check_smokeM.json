@@ -1,0 +1,23 @@
+{
+ "run_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/method1_smokeM_3694539",
+ "ref": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r2_59cd3ea_pin3409907",
+ "n_seqs": 1,
+ "complete": true,
+ "problems": [],
+ "validate_pass": true,
+ "eval_ok": null,
+ "md5_match": 0,
+ "md5_mismatch": [
+  "dancetrack0026"
+ ],
+ "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+ "per_seq": [
+  {
+   "seq": "dancetrack0026",
+   "complete": true,
+   "md5": "9ecb3ad58237e84be08632d86cc5c234",
+   "ref_md5": "f74c125b6bb814308c0911416e243e08",
+   "md5_match": false
+  }
+ ]
+}

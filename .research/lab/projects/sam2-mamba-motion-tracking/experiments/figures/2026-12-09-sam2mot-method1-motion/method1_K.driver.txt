@@ -1,0 +1,84 @@
+2026-12-09 17:43:40 GPU 1: NVIDIA RTX PRO 4500 Blackwell
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2026-12-09 17:43:42 torch から見た GPU: NVIDIA RTX PRO 4500 Blackwell
+2026-12-09 17:43:42 start: python=/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/bin/python PYTHONPATH=/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_sam2mot_pin:/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro runner=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro/scripts/s4_run_qr.py out=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/method1_K_3694539 tracker=sam2mot_repro_method1_K flags: --qr-as-refinement --motion kf
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[93mSAMURAI mode: False, motion_model_type: kalman[0m
+{"sam2_file": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_sam2mot_pin/sam2/__init__.py", "sam2mot_tracker_file": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro/sam2mot/tracker.py", "sam2_C": {"loaded": true, "file": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so"}, "fill_hole_area_after_build": 8, "torch": "2.10.0+cu128"}
+2026-12-09 17:49:30 dancetrack0004 exited 0 status=ok
+2026-12-09 17:54:40 dancetrack0005 exited 1 status=ok
+2026-12-09 18:02:20 dancetrack0007 exited 1 status=ok
+2026-12-09 18:08:37 dancetrack0010 exited 1 status=ok
+2026-12-09 18:20:27 dancetrack0014 exited 1 status=ok
+2026-12-09 18:23:03 dancetrack0018 exited 1 status=ok
+2026-12-09 18:36:48 dancetrack0019 exited 1 status=ok
+2026-12-09 18:42:25 dancetrack0025 exited 1 status=ok
+2026-12-09 18:46:06 dancetrack0026 exited 1 status=ok
+2026-12-09 18:53:01 dancetrack0030 exited 1 status=ok
+2026-12-09 19:02:52 dancetrack0034 exited 1 status=ok
+2026-12-09 19:08:07 dancetrack0035 exited 1 status=ok
+2026-12-09 19:21:44 dancetrack0041 exited 1 status=ok
+2026-12-09 19:23:20 dancetrack0043 exited 1 status=ok
+2026-12-09 19:31:18 dancetrack0047 exited 1 status=ok
+2026-12-09 19:40:57 dancetrack0058 exited 1 status=ok
+2026-12-09 19:50:16 dancetrack0063 exited 1 status=ok
+2026-12-09 19:53:40 dancetrack0065 exited 1 status=ok
+2026-12-09 20:00:19 dancetrack0073 exited 1 status=ok
+2026-12-09 20:09:42 dancetrack0077 exited 1 status=ok
+2026-12-09 20:22:11 dancetrack0079 exited 1 status=ok
+2026-12-09 20:35:45 dancetrack0081 exited 1 status=ok
+2026-12-09 20:45:56 dancetrack0090 exited 1 status=ok
+2026-12-09 20:55:31 dancetrack0094 exited 1 status=ok
+2026-12-09 21:00:20 dancetrack0097 exited 1 status=ok
+2026-12-09 21:00:21 validate exited 0
+2026-12-09 21:00:38 trackeval exited 0
+{
+ "run_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/method1_K_3694539",
+ "ref": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r2_59cd3ea_pin3409907",
+ "n_seqs": 25,
+ "complete": true,
+ "problems": [],
+ "validate_pass": true,
+ "eval_ok": true,
+ "md5_match": 0,
+ "md5_mismatch": [
+  "dancetrack0004",
+  "dancetrack0005",
+  "dancetrack0007",
+  "dancetrack0010",
+  "dancetrack0014",
+  "dancetrack0018",
+  "dancetrack0019",
+  "dancetrack0025",
+  "dancetrack0026",
+  "dancetrack0030",
+  "dancetrack0034",
+  "dancetrack0035",
+  "dancetrack0041",
+  "dancetrack0043",
+  "dancetrack0047",
+  "dancetrack0058",
+  "dancetrack0063",
+  "dancetrack0065",
+  "dancetrack0073",
+  "dancetrack0077",
+  "dancetrack0079",
+  "dancetrack0081",
+  "dancetrack0090",
+  "dancetrack0094",
+  "dancetrack0097"
+ ],
+ "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+ "combined": {
+  "HOTA": 70.0631458094766,
+  "DetA": 72.98019110528618,
+  "AssA": 67.417320015591,
+  "MOTA": 78.00691100964698,
+  "IDF1": 78.27246346500745,
+  "IDSW": 867.0
+ }
+}
+2026-12-09 21:00:38 check exited 1
+2026-12-09 21:00:38 done

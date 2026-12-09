@@ -1,0 +1,29 @@
+2026-12-09 16:59:37 GPU 1: NVIDIA RTX PRO 4500 Blackwell
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2026-12-09 16:59:39 torch から見た GPU: NVIDIA RTX PRO 4500 Blackwell
+2026-12-09 16:59:39 start: python=/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/bin/python PYTHONPATH=/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_sam2mot_pin:/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro runner=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro/scripts/s4_run_qr.py out=/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/method1_G_3694539 tracker=sam2mot_repro_method1_G flags: --qr-as-refinement
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[93mSAMURAI mode: False, motion_model_type: kalman[0m
+{"sam2_file": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_sam2mot_pin/sam2/__init__.py", "sam2mot_tracker_file": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot_switch/sam2mot_repro/sam2mot/tracker.py", "sam2_C": {"loaded": true, "file": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so"}, "fill_hole_area_after_build": 8, "torch": "2.10.0+cu128"}
+2026-12-09 17:02:44 dancetrack0026 exited 0 status=ok
+2026-12-09 17:15:10 dancetrack0019 exited 1 status=ok
+2026-12-09 17:23:49 dancetrack0058 exited 1 status=ok
+2026-12-09 17:28:56 dancetrack0004 exited 1 status=ok
+2026-12-09 17:38:59 dancetrack0014 exited 1 status=ok
+2026-12-09 17:38:59 validate exited 0
+{
+ "run_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/method1_G_3694539",
+ "ref": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r2_59cd3ea_pin3409907",
+ "n_seqs": 5,
+ "complete": true,
+ "problems": [],
+ "validate_pass": true,
+ "eval_ok": null,
+ "md5_match": 5,
+ "md5_mismatch": [],
+ "gpu_name": "NVIDIA RTX PRO 4500 Blackwell"
+}
+2026-12-09 17:39:00 check exited 0
+2026-12-09 17:39:00 done

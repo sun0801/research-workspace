@@ -1,0 +1,49 @@
+{
+ "run_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/method1_G_3694539",
+ "ref": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/sam2switch_r2_59cd3ea_pin3409907",
+ "n_seqs": 5,
+ "complete": true,
+ "problems": [],
+ "validate_pass": true,
+ "eval_ok": null,
+ "md5_match": 5,
+ "md5_mismatch": [],
+ "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+ "per_seq": [
+  {
+   "seq": "dancetrack0026",
+   "complete": true,
+   "md5": "f74c125b6bb814308c0911416e243e08",
+   "ref_md5": "f74c125b6bb814308c0911416e243e08",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0019",
+   "complete": true,
+   "md5": "6e448a36a70734da86e0742ad692be8a",
+   "ref_md5": "6e448a36a70734da86e0742ad692be8a",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0058",
+   "complete": true,
+   "md5": "ed6f4f1ea8cce0dfd436a0b442497b38",
+   "ref_md5": "ed6f4f1ea8cce0dfd436a0b442497b38",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0004",
+   "complete": true,
+   "md5": "506348f9adfbbe482aa511da5905bb34",
+   "ref_md5": "506348f9adfbbe482aa511da5905bb34",
+   "md5_match": true
+  },
+  {
+   "seq": "dancetrack0014",
+   "complete": true,
+   "md5": "5b5eecb64fac088617a753589379698b",
+   "ref_md5": "5b5eecb64fac088617a753589379698b",
+   "md5_match": true
+  }
+ ]
+}
