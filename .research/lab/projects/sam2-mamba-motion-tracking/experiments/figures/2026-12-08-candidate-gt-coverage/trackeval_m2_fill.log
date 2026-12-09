@@ -1,0 +1,1227 @@
+
+Eval Config:
+USE_PARALLEL         : False                         
+NUM_PARALLEL_CORES   : 8                             
+BREAK_ON_ERROR       : True                          
+RETURN_ON_ERROR      : False                         
+LOG_ON_ERROR         : /mnt/HDD10TB-2/aburatani/TrackEval/error_log.txt
+PRINT_RESULTS        : True                          
+PRINT_ONLY_COMBINED  : False                         
+PRINT_CONFIG         : True                          
+TIME_PROGRESS        : True                          
+DISPLAY_LESS_PROGRESS : False                         
+OUTPUT_SUMMARY       : True                          
+OUTPUT_EMPTY_CLASSES : True                          
+OUTPUT_DETAILED      : True                          
+PLOT_CURVES          : True                          
+
+MotChallenge2DBox Config:
+PRINT_CONFIG         : True                          
+GT_FOLDER            : data/gt/dancetrack/val        
+TRACKERS_FOLDER      : /mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_dt/results/m2_tiny_20261209_fill/trackeval
+OUTPUT_FOLDER        : None                          
+TRACKERS_TO_EVAL     : ['T0_fill', 'TBS_fill', 'T0_thr0', 'TBS_thr0']
+CLASSES_TO_EVAL      : ['pedestrian']                
+BENCHMARK            : dancetrack                    
+SPLIT_TO_EVAL        : val                           
+INPUT_AS_ZIP         : False                         
+DO_PREPROC           : False                         
+TRACKER_SUB_FOLDER   : data                          
+OUTPUT_SUB_FOLDER    :                               
+TRACKER_DISPLAY_NAMES : None                          
+SEQMAP_FOLDER        : None                          
+SEQMAP_FILE          : None                          
+SEQ_INFO             : None                          
+GT_LOC_FORMAT        : {gt_folder}/{seq}/gt/gt.txt   
+SKIP_SPLIT_FOL       : True                          
+
+CLEAR Config:
+METRICS              : ['HOTA', 'CLEAR', 'Identity'] 
+THRESHOLD            : 0.5                           
+PRINT_CONFIG         : True                          
+
+Identity Config:
+METRICS              : ['HOTA', 'CLEAR', 'Identity'] 
+THRESHOLD            : 0.5                           
+PRINT_CONFIG         : True                          
+
+Evaluating 4 tracker(s) on 25 sequence(s) for 1 class(es) on MotChallenge2DBox dataset using the following metrics: HOTA, CLEAR, Identity, Count
+
+
+Evaluating T0_fill
+
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0004)            0.1234 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1904 sec
+    HOTA.eval_sequence()                                                   0.3889 sec
+    CLEAR.eval_sequence()                                                  0.0687 sec
+    Identity.eval_sequence()                                               0.0127 sec
+    Count.eval_sequence()                                                  0.0000 sec
+1 eval_sequence(dancetrack0004, T0_fill)                                 0.7862 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0005)            0.1126 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1889 sec
+    HOTA.eval_sequence()                                                   0.3929 sec
+    CLEAR.eval_sequence()                                                  0.0709 sec
+    Identity.eval_sequence()                                               0.0127 sec
+    Count.eval_sequence()                                                  0.0000 sec
+2 eval_sequence(dancetrack0005, T0_fill)                                 0.7812 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0007)            0.1410 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1955 sec
+    HOTA.eval_sequence()                                                   0.4068 sec
+    CLEAR.eval_sequence()                                                  0.0763 sec
+    Identity.eval_sequence()                                               0.0139 sec
+    Count.eval_sequence()                                                  0.0000 sec
+3 eval_sequence(dancetrack0007, T0_fill)                                 0.8364 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0010)            0.1252 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1903 sec
+    HOTA.eval_sequence()                                                   0.4011 sec
+    CLEAR.eval_sequence()                                                  0.0696 sec
+    Identity.eval_sequence()                                               0.0136 sec
+    Count.eval_sequence()                                                  0.0000 sec
+4 eval_sequence(dancetrack0010, T0_fill)                                 0.8019 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0014)            0.1665 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2005 sec
+    HOTA.eval_sequence()                                                   0.4180 sec
+    CLEAR.eval_sequence()                                                  0.0746 sec
+    Identity.eval_sequence()                                               0.0141 sec
+    Count.eval_sequence()                                                  0.0000 sec
+5 eval_sequence(dancetrack0014, T0_fill)                                 0.8764 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0018)            0.0663 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0806 sec
+    HOTA.eval_sequence()                                                   0.1678 sec
+    CLEAR.eval_sequence()                                                  0.0294 sec
+    Identity.eval_sequence()                                               0.0057 sec
+    Count.eval_sequence()                                                  0.0000 sec
+6 eval_sequence(dancetrack0018, T0_fill)                                 0.3511 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0019)            0.2959 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.3855 sec
+    HOTA.eval_sequence()                                                   0.7870 sec
+    CLEAR.eval_sequence()                                                  0.1393 sec
+    Identity.eval_sequence()                                               0.0272 sec
+    Count.eval_sequence()                                                  0.0000 sec
+7 eval_sequence(dancetrack0019, T0_fill)                                 1.6395 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0025)            0.0939 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1293 sec
+    HOTA.eval_sequence()                                                   0.2741 sec
+    CLEAR.eval_sequence()                                                  0.0481 sec
+    Identity.eval_sequence()                                               0.0093 sec
+    Count.eval_sequence()                                                  0.0000 sec
+8 eval_sequence(dancetrack0025, T0_fill)                                 0.5565 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0026)            0.0457 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0557 sec
+    HOTA.eval_sequence()                                                   0.1082 sec
+    CLEAR.eval_sequence()                                                  0.0201 sec
+    Identity.eval_sequence()                                               0.0039 sec
+    Count.eval_sequence()                                                  0.0000 sec
+9 eval_sequence(dancetrack0026, T0_fill)                                 0.2347 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0030)            0.1341 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2021 sec
+    HOTA.eval_sequence()                                                   0.4189 sec
+    CLEAR.eval_sequence()                                                  0.0740 sec
+    Identity.eval_sequence()                                               0.0143 sec
+    Count.eval_sequence()                                                  0.0000 sec
+10 eval_sequence(dancetrack0030, T0_fill)                                 0.8462 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0034)            0.1518 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1533 sec
+    HOTA.eval_sequence()                                                   0.3277 sec
+    CLEAR.eval_sequence()                                                  0.0593 sec
+    Identity.eval_sequence()                                               0.0113 sec
+    Count.eval_sequence()                                                  0.0000 sec
+11 eval_sequence(dancetrack0034, T0_fill)                                 0.7071 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0035)            0.0776 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1133 sec
+    HOTA.eval_sequence()                                                   0.2340 sec
+    CLEAR.eval_sequence()                                                  0.0429 sec
+    Identity.eval_sequence()                                               0.0086 sec
+    Count.eval_sequence()                                                  0.0000 sec
+12 eval_sequence(dancetrack0035, T0_fill)                                 0.4780 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0041)            0.1663 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1718 sec
+    HOTA.eval_sequence()                                                   0.3549 sec
+    CLEAR.eval_sequence()                                                  0.0696 sec
+    Identity.eval_sequence()                                               0.0127 sec
+    Count.eval_sequence()                                                  0.0000 sec
+13 eval_sequence(dancetrack0041, T0_fill)                                 0.7775 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0043)            0.0218 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0301 sec
+    HOTA.eval_sequence()                                                   0.0626 sec
+    CLEAR.eval_sequence()                                                  0.0113 sec
+    Identity.eval_sequence()                                               0.0023 sec
+    Count.eval_sequence()                                                  0.0000 sec
+14 eval_sequence(dancetrack0043, T0_fill)                                 0.1287 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0047)            0.1393 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1922 sec
+    HOTA.eval_sequence()                                                   0.4058 sec
+    CLEAR.eval_sequence()                                                  0.0718 sec
+    Identity.eval_sequence()                                               0.0137 sec
+    Count.eval_sequence()                                                  0.0000 sec
+15 eval_sequence(dancetrack0047, T0_fill)                                 0.8252 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0058)            0.1979 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2534 sec
+    HOTA.eval_sequence()                                                   0.5401 sec
+    CLEAR.eval_sequence()                                                  0.0953 sec
+    Identity.eval_sequence()                                               0.0182 sec
+    Count.eval_sequence()                                                  0.0000 sec
+16 eval_sequence(dancetrack0058, T0_fill)                                 1.1100 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0063)            0.1147 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1608 sec
+    HOTA.eval_sequence()                                                   0.3307 sec
+    CLEAR.eval_sequence()                                                  0.0612 sec
+    Identity.eval_sequence()                                               0.0114 sec
+    Count.eval_sequence()                                                  0.0000 sec
+17 eval_sequence(dancetrack0063, T0_fill)                                 0.6813 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0065)            0.0669 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1112 sec
+    HOTA.eval_sequence()                                                   0.2328 sec
+    CLEAR.eval_sequence()                                                  0.0400 sec
+    Identity.eval_sequence()                                               0.0075 sec
+    Count.eval_sequence()                                                  0.0000 sec
+18 eval_sequence(dancetrack0065, T0_fill)                                 0.4597 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0073)            0.0980 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1160 sec
+    HOTA.eval_sequence()                                                   0.2464 sec
+    CLEAR.eval_sequence()                                                  0.0439 sec
+    Identity.eval_sequence()                                               0.0088 sec
+    Count.eval_sequence()                                                  0.0000 sec
+19 eval_sequence(dancetrack0073, T0_fill)                                 0.5147 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0077)            0.1470 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1956 sec
+    HOTA.eval_sequence()                                                   0.4081 sec
+    CLEAR.eval_sequence()                                                  0.0709 sec
+    Identity.eval_sequence()                                               0.0139 sec
+    Count.eval_sequence()                                                  0.0000 sec
+20 eval_sequence(dancetrack0077, T0_fill)                                 0.8373 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0079)            0.2006 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2025 sec
+    HOTA.eval_sequence()                                                   0.4287 sec
+    CLEAR.eval_sequence()                                                  0.0796 sec
+    Identity.eval_sequence()                                               0.0147 sec
+    Count.eval_sequence()                                                  0.0000 sec
+21 eval_sequence(dancetrack0079, T0_fill)                                 0.9286 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0081)            0.1926 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1742 sec
+    HOTA.eval_sequence()                                                   0.3612 sec
+    CLEAR.eval_sequence()                                                  0.0654 sec
+    Identity.eval_sequence()                                               0.0132 sec
+    Count.eval_sequence()                                                  0.0000 sec
+22 eval_sequence(dancetrack0081, T0_fill)                                 0.8092 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0090)            0.1686 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1651 sec
+    HOTA.eval_sequence()                                                   0.3538 sec
+    CLEAR.eval_sequence()                                                  0.0627 sec
+    Identity.eval_sequence()                                               0.0123 sec
+    Count.eval_sequence()                                                  0.0000 sec
+23 eval_sequence(dancetrack0090, T0_fill)                                 0.7648 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0094)            0.1219 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1047 sec
+    HOTA.eval_sequence()                                                   0.2304 sec
+    CLEAR.eval_sequence()                                                  0.0416 sec
+    Identity.eval_sequence()                                               0.0085 sec
+    Count.eval_sequence()                                                  0.0000 sec
+24 eval_sequence(dancetrack0094, T0_fill)                                 0.5087 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_fill, dancetrack0097)            0.1177 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1924 sec
+    HOTA.eval_sequence()                                                   0.3915 sec
+    CLEAR.eval_sequence()                                                  0.0687 sec
+    Identity.eval_sequence()                                               0.0123 sec
+    Count.eval_sequence()                                                  0.0000 sec
+25 eval_sequence(dancetrack0097, T0_fill)                                 0.7849 sec
+
+All sequences for T0_fill finished in 18.03 seconds
+
+HOTA: T0_fill-pedestrian           HOTA      DetA      AssA      DetRe     DetPr     AssRe     AssPr     LocA      OWTA      HOTA(0)   LocA(0)   HOTALocA(0)
+dancetrack0004                     45.484    44.452    46.798    61.883    59.136    56.265    55.586    87.859    53.761    55.022    77.722    42.764    
+dancetrack0005                     47.102    36.857    60.989    53.516    52.77     69.85     69.71     88.323    56.913    55.488    73.743    40.919    
+dancetrack0007                     64.564    61.429    67.868    75.855    74.649    77.417    76.335    91.346    71.728    75.054    87.268    65.499    
+dancetrack0010                     75.809    69.419    82.838    82.062    80.225    88.894    87.528    91.681    82.42     88.745    85.416    75.802    
+dancetrack0014                     33.343    34.923    32.028    54.09     47.512    47.778    42.956    85.179    41.581    43.993    71.877    31.621    
+dancetrack0018                     72.614    59.556    88.893    86.054    64.811    93.641    91.228    91.706    87.416    80.425    87.176    70.111    
+dancetrack0019                     43.32     43.242    43.458    60.073    59.568    53.923    54.1      90.326    51.078    50.708    82.794    41.983    
+dancetrack0025                     69.178    62.314    77        75.81     74.257    84.657    83.221    88.044    76.399    85.768    81.632    70.014    
+dancetrack0026                     28.535    31.214    26.717    53.036    40.523    40.318    33.462    81.63     37.409    37.764    67.215    25.383    
+dancetrack0030                     68.249    62.518    74.56     75.251    75.191    82.16     82.09     88.282    74.881    84.672    81.713    69.188    
+dancetrack0034                     43.407    46.128    41.003    62.062    61.215    54.902    53.579    86.44     50.436    59.138    74.213    43.888    
+dancetrack0035                     60.463    57.091    64.105    72.989    68.389    75.711    72.095    86.331    68.389    80.975    77.567    62.81     
+dancetrack0041                     34.026    35.677    32.722    47.838    54.282    44.3      44.554    82.796    39.509    46.239    69.106    31.954    
+dancetrack0043                     48.38     44.893    53.656    62.998    54.197    67.743    62.249    79.405    57.798    69.892    66.419    46.422    
+dancetrack0047                     55.087    50.18     60.784    65.71     64.249    71.23     70.539    85.905    63.165    74.418    73.726    54.865    
+dancetrack0058                     87.064    86.022    88.122    91.913    92.021    92.834    92.682    93.959    89.972    95.009    92.433    87.819    
+dancetrack0063                     36.036    29.777    43.923    45.562    43.386    55.291    53.744    81.96     44.677    49.948    67.119    33.524    
+dancetrack0065                     79.386    77.365    81.461    86.305    86.182    87.947    87.808    91.985    83.789    90.586    89.778    81.326    
+dancetrack0073                     53.959    43.889    67.012    60.399    56.823    74.99     73.698    82.598    63.513    73.878    68.985    50.964    
+dancetrack0077                     77.034    82.366    72.057    87.292    87.292    78.951    78.951    87.906    79.238    93.212    85.45     79.649    
+dancetrack0079                     56.622    52.782    60.887    74.504    62.278    78.307    67.254    88.233    67.347    74.382    77.699    57.794    
+dancetrack0081                     44.206    37.813    51.986    54.268    51.967    63.404    61.423    83.226    53.071    60.684    69.895    42.415    
+dancetrack0090                     40.709    36.167    46.571    53.481    50.036    58.948    56.651    84.577    49.738    54.383    69.021    37.536    
+dancetrack0094                     46.265    38.171    57.083    61.02     48.575    70.327    64.305    86.316    58.774    59.106    70.586    41.72     
+dancetrack0097                     87.567    87.455    87.682    93.106    91.345    93.235    91.505    92.507    90.301    97.328    91.206    88.769    
+COMBINED                           53.9      48.275    60.504    65.55     62.118    70.939    68.696    87.353    62.94     67.372    77.39     52.139    
+
+CLEAR: T0_fill-pedestrian          MOTA      MOTP      MODA      CLR_Re    CLR_Pr    MTR       PTR       MLR       sMOTA     CLR_TP    CLR_FN    CLR_FP    IDSW      MT        PT        ML        Frag      
+dancetrack0004                     28.216    87.057    28.849    66.747    63.784    50        50        0         19.577    3061      1525      1738      29        2         2         0         60        
+dancetrack0005                     5.7818    89.995    6.1616    53.788    53.038    50        0         50        0.40059   2549      2190      2257      18        2         0         2         29        
+dancetrack0007                     60.954    90.375    61.282    81.449    80.154    62.5      37.5      0         53.115    7714      1757      1910      31        5         3         0         90        
+dancetrack0010                     66.539    92.119    66.752    84.521    82.629    83.333    16.667    0         59.877    5941      1088      1249      15        5         1         0         99        
+dancetrack0014                     3.1924    84.715    4.0379    58.941    51.773    16.667    75        8.3333    -5.8169   7459      5196      6948      107       2         9         1         178       
+dancetrack0018                     47.973    91.271    48.007    90.392    68.078    62.5      25        12.5      40.082    2653      282       1244      1         5         2         1         22        
+dancetrack0019                     25.115    90.24     25.63     63.239    62.707    42.857    42.857    14.286    18.943    10437     6067      6207      85        3         3         1         165       
+dancetrack0025                     63.936    87.099    64.204    83.147    81.445    77.778    11.111    11.111    53.209    5886      1193      1341      19        7         1         1         85        
+dancetrack0026                     -17.606   80.721    -13.423   58.728    44.872    31.579    52.632    15.789    -28.928   2345      1648      2881      167       6         10        3         185       
+dancetrack0030                     64.501    87.166    64.739    82.409    82.344    83.333    16.667    0         53.924    6240      1332      1338      18        5         1         0         54        
+dancetrack0034                     31.484    86.213    32.041    66.712    65.802    28.571    71.429    0         22.287    7433      3709      3863      62        4         10        0         223       
+dancetrack0035                     53.924    85.372    54.513    80.619    75.539    50        50        0         42.13     4243      1020      1374      31        4         4         0         94        
+dancetrack0041                     17.123    82.573    17.941    53.035    60.179    27.273    63.636    9.0909    7.8804    8877      7861      5874      137       6         14        2         327       
+dancetrack0043                     26.269    77.495    28.239    72.239    62.147    50        35.714    14.286    10.012    1210      465       737       33        7         5         2         52        
+dancetrack0047                     35.728    86.196    36.174    69.224    67.685    50        37.5      12.5      26.172    6514      2896      3110      42        4         3         1         97        
+dancetrack0058                     91.086    93.43     91.104    95.493    95.606    85.714    14.286    0         84.812    10552     498       485       2         6         1         0         80        
+dancetrack0063                     -3.835    80.385    -2.5742   51.221    48.774    37.5      25        37.5      -13.882   3900      3714      4096      96        3         2         3         150       
+dancetrack0065                     83.195    91.086    83.31     91.726    91.595    80        20        0         75.019    3215      290       295       4         4         1         0         37        
+dancetrack0073                     23.825    82.433    24.357    65.325    61.457    50        21.429    28.571    12.35     5533      2937      3470      45        7         3         4         120       
+dancetrack0077                     97.266    86.051    97.303    98.652    98.652    100       0         0         83.505    10681     146       146       4         9         0         0         60        
+dancetrack0079                     34.593    88.708    35.02     77.326    64.637    72.222    16.667    11.111    25.861    11230     3293      6144      62        13        3         2         183       
+dancetrack0081                     12.095    83.087    12.973    58.701    56.211    50        25        25        2.167     11041     7768      8601      165       10        5         5         294       
+dancetrack0090                     4.0329    85.03     5.1666    56.026    52.417    35.714    50        14.286    -4.3542   7363      5779      6684      149       5         7         2         206       
+dancetrack0094                     0.88518   86.657    2.2555    63.937    50.898    40        40        20        -7.6457   7512      4237      7247      161       10        10        5         255       
+dancetrack0097                     95.03     91.77     95.073    98.5      96.637    100       0         0         86.923    4598      70        160       2         4         0         0         42        
+COMBINED                           34.334    87.07     34.994    70.259    66.581    50.549    36.63     12.821    25.25     158187    66961     79399     1485      138       100       35        3187      
+
+Identity: T0_fill-pedestrian       IDF1      IDR       IDP       IDTP      IDFN      IDFP      
+dancetrack0004                     51.529    52.726    50.385    2418      2168      2381      
+dancetrack0005                     53.138    53.513    52.767    2536      2203      2270      
+dancetrack0007                     74.993    75.599    74.397    7160      2311      2464      
+dancetrack0010                     83.199    84.151    82.267    5915      1114      1275      
+dancetrack0014                     42.857    45.824    40.251    5799      6856      8608      
+dancetrack0018                     77.225    89.881    67.693    2638      297       1259      
+dancetrack0019                     49.125    49.333    48.919    8142      8362      8502      
+dancetrack0025                     81.183    82.031    80.351    5807      1272      1420      
+dancetrack0026                     34.082    39.344    30.061    1571      2422      3655      
+dancetrack0030                     81.281    81.313    81.248    6157      1415      1421      
+dancetrack0034                     52.367    52.728    52.01     5875      5267      5421      
+dancetrack0035                     75.882    78.434    73.491    4128      1135      1489      
+dancetrack0041                     42.726    40.19     45.604    6727      10011     8024      
+dancetrack0043                     61.016    65.97     56.754    1105      570       842       
+dancetrack0047                     62.835    63.549    62.136    5980      3430      3644      
+dancetrack0058                     95.54     95.484    95.597    10551     499       486       
+dancetrack0063                     45.253    46.388    44.172    3532      4082      4464      
+dancetrack0065                     91.49     91.555    91.425    3209      296       301       
+dancetrack0073                     60.264    62.161    58.481    5265      3205      3738      
+dancetrack0077                     91.493    91.493    91.493    9906      921       921       
+dancetrack0079                     67.047    73.628    61.546    10693     3830      6681      
+dancetrack0081                     53.346    54.527    52.215    10256     8553      9386      
+dancetrack0090                     47.637    49.277    46.102    6476      6666      7571      
+dancetrack0094                     50.166    56.592    45.05     6649      5100      8110      
+dancetrack0097                     97.539    98.479    96.616    4597      71        161       
+COMBINED                           61.846    63.555    60.227    143092    82056     94494     
+
+Count: T0_fill-pedestrian          Dets      GT_Dets   IDs       GT_IDs    
+dancetrack0004                     4799      4586      4         4         
+dancetrack0005                     4806      4739      4         4         
+dancetrack0007                     9624      9471      8         8         
+dancetrack0010                     7190      7029      6         6         
+dancetrack0014                     14407     12655     12        12        
+dancetrack0018                     3897      2935      8         8         
+dancetrack0019                     16644     16504     7         7         
+dancetrack0025                     7227      7079      9         9         
+dancetrack0026                     5226      3993      19        19        
+dancetrack0030                     7578      7572      6         6         
+dancetrack0034                     11296     11142     14        14        
+dancetrack0035                     5617      5263      8         8         
+dancetrack0041                     14751     16738     22        22        
+dancetrack0043                     1947      1675      14        14        
+dancetrack0047                     9624      9410      8         8         
+dancetrack0058                     11037     11050     7         7         
+dancetrack0063                     7996      7614      8         8         
+dancetrack0065                     3510      3505      5         5         
+dancetrack0073                     9003      8470      14        14        
+dancetrack0077                     10827     10827     9         9         
+dancetrack0079                     17374     14523     18        18        
+dancetrack0081                     19642     18809     20        20        
+dancetrack0090                     14047     13142     14        14        
+dancetrack0094                     14759     11749     25        25        
+dancetrack0097                     4758      4668      4         4         
+COMBINED                           237586    225148    273       273       
+
+Evaluating TBS_fill
+
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0004)           0.1159 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1930 sec
+    HOTA.eval_sequence()                                                   0.3928 sec
+    CLEAR.eval_sequence()                                                  0.0690 sec
+    Identity.eval_sequence()                                               0.0127 sec
+    Count.eval_sequence()                                                  0.0000 sec
+26 eval_sequence(dancetrack0004, TBS_fill)                                0.7851 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0005)           0.1125 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1884 sec
+    HOTA.eval_sequence()                                                   0.3974 sec
+    CLEAR.eval_sequence()                                                  0.0694 sec
+    Identity.eval_sequence()                                               0.0126 sec
+    Count.eval_sequence()                                                  0.0000 sec
+27 eval_sequence(dancetrack0005, TBS_fill)                                0.7830 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0007)           0.1418 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1971 sec
+    HOTA.eval_sequence()                                                   0.4073 sec
+    CLEAR.eval_sequence()                                                  0.0716 sec
+    Identity.eval_sequence()                                               0.0138 sec
+    Count.eval_sequence()                                                  0.0000 sec
+28 eval_sequence(dancetrack0007, TBS_fill)                                0.8340 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0010)           0.1575 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1908 sec
+    HOTA.eval_sequence()                                                   0.4075 sec
+    CLEAR.eval_sequence()                                                  0.0704 sec
+    Identity.eval_sequence()                                               0.0137 sec
+    Count.eval_sequence()                                                  0.0000 sec
+29 eval_sequence(dancetrack0010, TBS_fill)                                0.8423 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0014)           0.1705 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2018 sec
+    HOTA.eval_sequence()                                                   0.4250 sec
+    CLEAR.eval_sequence()                                                  0.0741 sec
+    Identity.eval_sequence()                                               0.0142 sec
+    Count.eval_sequence()                                                  0.0000 sec
+30 eval_sequence(dancetrack0014, TBS_fill)                                0.8889 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0018)           0.0533 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0806 sec
+    HOTA.eval_sequence()                                                   0.1686 sec
+    CLEAR.eval_sequence()                                                  0.0298 sec
+    Identity.eval_sequence()                                               0.0057 sec
+    Count.eval_sequence()                                                  0.0000 sec
+31 eval_sequence(dancetrack0018, TBS_fill)                                0.3393 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0019)           0.2935 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.3861 sec
+    HOTA.eval_sequence()                                                   0.8135 sec
+    CLEAR.eval_sequence()                                                  0.1422 sec
+    Identity.eval_sequence()                                               0.0274 sec
+    Count.eval_sequence()                                                  0.0000 sec
+32 eval_sequence(dancetrack0019, TBS_fill)                                1.6674 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0025)           0.1193 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1309 sec
+    HOTA.eval_sequence()                                                   0.2794 sec
+    CLEAR.eval_sequence()                                                  0.0506 sec
+    Identity.eval_sequence()                                               0.0097 sec
+    Count.eval_sequence()                                                  0.0000 sec
+33 eval_sequence(dancetrack0025, TBS_fill)                                0.5926 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0026)           0.0475 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0516 sec
+    HOTA.eval_sequence()                                                   0.1086 sec
+    CLEAR.eval_sequence()                                                  0.0197 sec
+    Identity.eval_sequence()                                               0.0040 sec
+    Count.eval_sequence()                                                  0.0000 sec
+34 eval_sequence(dancetrack0026, TBS_fill)                                0.2322 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0030)           0.1340 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2017 sec
+    HOTA.eval_sequence()                                                   0.4183 sec
+    CLEAR.eval_sequence()                                                  0.0735 sec
+    Identity.eval_sequence()                                               0.0141 sec
+    Count.eval_sequence()                                                  0.0000 sec
+35 eval_sequence(dancetrack0030, TBS_fill)                                0.8441 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0034)           0.1208 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1525 sec
+    HOTA.eval_sequence()                                                   0.3237 sec
+    CLEAR.eval_sequence()                                                  0.0574 sec
+    Identity.eval_sequence()                                               0.0109 sec
+    Count.eval_sequence()                                                  0.0000 sec
+36 eval_sequence(dancetrack0034, TBS_fill)                                0.6674 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0035)           0.0775 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1175 sec
+    HOTA.eval_sequence()                                                   0.2402 sec
+    CLEAR.eval_sequence()                                                  0.0473 sec
+    Identity.eval_sequence()                                               0.0093 sec
+    Count.eval_sequence()                                                  0.0000 sec
+37 eval_sequence(dancetrack0035, TBS_fill)                                0.4941 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0041)           0.2334 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2017 sec
+    HOTA.eval_sequence()                                                   0.3910 sec
+    CLEAR.eval_sequence()                                                  0.0750 sec
+    Identity.eval_sequence()                                               0.0137 sec
+    Count.eval_sequence()                                                  0.0000 sec
+38 eval_sequence(dancetrack0041, TBS_fill)                                0.9183 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0043)           0.0235 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0337 sec
+    HOTA.eval_sequence()                                                   0.0717 sec
+    CLEAR.eval_sequence()                                                  0.0129 sec
+    Identity.eval_sequence()                                               0.0025 sec
+    Count.eval_sequence()                                                  0.0000 sec
+39 eval_sequence(dancetrack0043, TBS_fill)                                0.1451 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0047)           0.1665 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1957 sec
+    HOTA.eval_sequence()                                                   0.4119 sec
+    CLEAR.eval_sequence()                                                  0.0725 sec
+    Identity.eval_sequence()                                               0.0139 sec
+    Count.eval_sequence()                                                  0.0000 sec
+40 eval_sequence(dancetrack0047, TBS_fill)                                0.8633 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0058)           0.1820 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2539 sec
+    HOTA.eval_sequence()                                                   0.5379 sec
+    CLEAR.eval_sequence()                                                  0.0936 sec
+    Identity.eval_sequence()                                               0.0177 sec
+    Count.eval_sequence()                                                  0.0000 sec
+41 eval_sequence(dancetrack0058, TBS_fill)                                1.0883 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0063)           0.1132 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1622 sec
+    HOTA.eval_sequence()                                                   0.3305 sec
+    CLEAR.eval_sequence()                                                  0.0597 sec
+    Identity.eval_sequence()                                               0.0116 sec
+    Count.eval_sequence()                                                  0.0000 sec
+42 eval_sequence(dancetrack0063, TBS_fill)                                0.6793 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0065)           0.0670 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1110 sec
+    HOTA.eval_sequence()                                                   0.2354 sec
+    CLEAR.eval_sequence()                                                  0.0403 sec
+    Identity.eval_sequence()                                               0.0075 sec
+    Count.eval_sequence()                                                  0.0000 sec
+43 eval_sequence(dancetrack0065, TBS_fill)                                0.4624 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0073)           0.1192 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1224 sec
+    HOTA.eval_sequence()                                                   0.2507 sec
+    CLEAR.eval_sequence()                                                  0.0489 sec
+    Identity.eval_sequence()                                               0.0089 sec
+    Count.eval_sequence()                                                  0.0000 sec
+44 eval_sequence(dancetrack0073, TBS_fill)                                0.5529 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0077)           0.1508 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1962 sec
+    HOTA.eval_sequence()                                                   0.4075 sec
+    CLEAR.eval_sequence()                                                  0.0738 sec
+    Identity.eval_sequence()                                               0.0138 sec
+    Count.eval_sequence()                                                  0.0000 sec
+45 eval_sequence(dancetrack0077, TBS_fill)                                0.8447 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0079)           0.1705 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2006 sec
+    HOTA.eval_sequence()                                                   0.4218 sec
+    CLEAR.eval_sequence()                                                  0.0768 sec
+    Identity.eval_sequence()                                               0.0143 sec
+    Count.eval_sequence()                                                  0.0000 sec
+46 eval_sequence(dancetrack0079, TBS_fill)                                0.8866 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0081)           0.2363 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1727 sec
+    HOTA.eval_sequence()                                                   0.3727 sec
+    CLEAR.eval_sequence()                                                  0.0699 sec
+    Identity.eval_sequence()                                               0.0129 sec
+    Count.eval_sequence()                                                  0.0000 sec
+47 eval_sequence(dancetrack0081, TBS_fill)                                0.8670 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0090)           0.1509 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1665 sec
+    HOTA.eval_sequence()                                                   0.3601 sec
+    CLEAR.eval_sequence()                                                  0.0641 sec
+    Identity.eval_sequence()                                               0.0124 sec
+    Count.eval_sequence()                                                  0.0000 sec
+48 eval_sequence(dancetrack0090, TBS_fill)                                0.7563 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0094)           0.1185 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1046 sec
+    HOTA.eval_sequence()                                                   0.2295 sec
+    CLEAR.eval_sequence()                                                  0.0442 sec
+    Identity.eval_sequence()                                               0.0089 sec
+    Count.eval_sequence()                                                  0.0000 sec
+49 eval_sequence(dancetrack0094, TBS_fill)                                0.5071 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_fill, dancetrack0097)           0.1131 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1893 sec
+    HOTA.eval_sequence()                                                   0.3987 sec
+    CLEAR.eval_sequence()                                                  0.0696 sec
+    Identity.eval_sequence()                                               0.0123 sec
+    Count.eval_sequence()                                                  0.0000 sec
+50 eval_sequence(dancetrack0097, TBS_fill)                                0.7851 sec
+
+All sequences for TBS_fill finished in 18.33 seconds
+
+HOTA: TBS_fill-pedestrian          HOTA      DetA      AssA      DetRe     DetPr     AssRe     AssPr     LocA      OWTA      HOTA(0)   LocA(0)   HOTALocA(0)
+dancetrack0004                     46.733    44.153    49.731    61.549    58.805    60.171    58.539    87.665    55.27     58.781    75.204    44.206    
+dancetrack0005                     33.649    31.452    36.773    45.345    49.185    46.462    58.185    87.89     40.568    40.313    69.22     27.905    
+dancetrack0007                     62.49     59.952    65.179    74.782    73.601    74.705    73.786    91.432    69.799    73.032    85.142    62.181    
+dancetrack0010                     87.526    87.125    87.93     93.658    91.205    93.866    91.684    93.264    90.711    97.421    91.375    89.019    
+dancetrack0014                     35.943    36.72     35.33     55.458    50.148    49.62     48.311    86.438    44.24     47.432    73.55     34.886    
+dancetrack0018                     72.333    59.601    88.05     86.719    64.534    93.303    90.563    92.129    87.356    79.222    89.441    70.857    
+dancetrack0019                     38.524    42.874    34.697    56.637    62.545    46.933    49.453    90.229    44.309    46.484    79.398    36.907    
+dancetrack0025                     73.491    67.028    80.752    79.279    77.655    87.42     85.978    88.499    80.008    89.526    83.283    74.56     
+dancetrack0026                     25.65     31.731    21.486    53.636    40.562    36.451    29.502    80.399    33.595    36.131    65.375    23.621    
+dancetrack0030                     78.223    78.482    77.986    85.975    85.907    85.466    85.404    89.137    81.832    97.093    84.556    82.098    
+dancetrack0034                     50.521    43.575    58.694    52.017    69.678    66.543    77.631    87.575    55.25     64.954    77.98     50.651    
+dancetrack0035                     59.764    56.816    62.895    72.679    68.087    75.31     71.506    85.99     67.574    81.663    77.353    63.169    
+dancetrack0041                     39.352    35.218    44.265    47.815    53.656    55.378    55.614    83.581    45.953    51.988    70.506    36.654    
+dancetrack0043                     52.204    48.476    58.143    61.122    61.415    69.472    69.119    79.811    59.205    74.314    66.48     49.404    
+dancetrack0047                     54.735    52.978    56.684    67.872    66.363    67.793    67.047    85.59     62.019    76.086    74.32     56.548    
+dancetrack0058                     85.09     83.695    86.511    88.987    92.477    90.548    93.16     94.353    87.719    91.99     93.012    85.562    
+dancetrack0063                     35.27     38.082    32.838    51.549    55.258    44.211    43.446    83.144    41.125    49.184    69.941    34.4      
+dancetrack0065                     71.808    68.986    74.745    80.939    80.823    83.241    83.09     92.104    77.733    81.833    89.287    73.067    
+dancetrack0073                     58.955    49.438    70.592    61.79     65.469    79.142    76.79     83.518    66.015    82.286    72.981    60.053    
+dancetrack0077                     74.264    77.584    71.11     84.38     84.38     77.954    77.954    87.094    77.4      92.826    82.897    76.95     
+dancetrack0079                     65.799    59.004    73.446    71.019    75.165    81.921    81.397    89.311    72.217    82.806    81.689    67.644    
+dancetrack0081                     44.884    41.592    48.643    58.187    55.654    59.986    58.444    83.95     53.183    61.209    72.008    44.076    
+dancetrack0090                     40.143    38.274    43.021    55.141    52.856    55.431    53.85     85.254    48.453    52.045    69.712    36.282    
+dancetrack0094                     45.813    37.264    56.928    58.538    49.295    68.695    64.846    88.05     57.586    56.132    74.948    42.07     
+dancetrack0097                     87.121    86.959    87.284    92.223    92.104    92.44     92.281    93.146    89.674    95.405    92.122    87.889    
+COMBINED                           55.401    50.192    61.419    65.512    65.581    70.907    70.768    87.849    63.41     68.945    78.543    54.152    
+
+CLEAR: TBS_fill-pedestrian         MOTA      MOTP      MODA      CLR_Re    CLR_Pr    MTR       PTR       MLR       sMOTA     CLR_TP    CLR_FN    CLR_FP    IDSW      MT        PT        ML        Frag      
+dancetrack0004                     24.88     87.833    25.556    65.111    62.208    25        75        0         16.958    2986      1600      1814      31        1         3         0         70        
+dancetrack0005                     -3.4395   90.3      -3.2707   44.461    48.226    25        25        50        -7.7522   2107      2632      2262      8         1         1         2         16        
+dancetrack0007                     55.686    91.038    56.055    78.83     77.585    75        12.5      12.5      48.621    7466      2005      2157      35        6         1         1         84        
+dancetrack0010                     91.45     93.033    91.478    97.084    94.541    100       0         0         84.686    6824      205       394       2         6         0         0         60        
+dancetrack0014                     6.7957    86.435    7.6729    59.131    53.469    16.667    75        8.3333    -1.2256   7483      5172      6512      111       2         9         1         169       
+dancetrack0018                     50.119    91.064    50.153    92.266    68.661    62.5      37.5      0         41.874    2708      227       1236      1         5         3         0         16        
+dancetrack0019                     27.824    90.638    28.193    59.373    65.567    42.857    57.143    0         22.265    9799      6705      5146      61        3         4         0         136       
+dancetrack0025                     70.476    87.423    70.702    86.396    84.627    88.889    0         11.111    59.61     6116      963       1111      16        8         0         1         82        
+dancetrack0026                     -14.125   78.169    -9.6168   61.307    46.364    21.053    78.947    0         -27.509   2448      1545      2832      180       4         15        0         225       
+dancetrack0030                     88.656    87.774    88.774    94.427    94.352    100       0         0         77.111    7150      422       428       9         6         0         0         73        
+dancetrack0034                     36.825    87.141    37.175    55.915    74.898    28.571    57.143    14.286    29.634    6230      4912      2088      39        4         8         2         166       
+dancetrack0035                     51.568    85.203    52.29     79.517    74.493    62.5      37.5      0         39.802    4185      1078      1433      38        5         3         0         116       
+dancetrack0041                     15.39     83.533    16.179    52.647    59.078    18.182    63.636    18.182    6.7207    8812      7926      6104      132       4         14        4         308       
+dancetrack0043                     36.119    78.659    37.194    68.358    68.686    42.857    50        7.1429    21.531    1145      530       522       18        6         7         1         43        
+dancetrack0047                     50.383    84.528    50.903    76.589    74.886    62.5      37.5      0         38.533    7207      2203      2417      49        5         3         0         122       
+dancetrack0058                     88.344    93.798    88.371    92.299    95.918    71.429    28.571    0         82.62     10199     851       434       3         5         2         0         56        
+dancetrack0063                     20.83     81.794    21.946    57.618    61.763    37.5      50        12.5      10.34     4387      3227      2716      85        3         4         1         168       
+dancetrack0065                     70.813    91.31     71.041    85.592    85.47     60        40        0         63.376    3000      505       510       8         3         2         0         29        
+dancetrack0073                     41.027    82.489    41.393    67.887    71.929    50        21.429    28.571    29.139    5750      2720      2244      31        7         3         4         120       
+dancetrack0077                     89.138    85.471    89.175    94.588    94.588    88.889    11.111    0         75.396    10241     586       586       4         8         1         0         86        
+dancetrack0079                     54.81     89.126    55.223    74.854    79.223    77.778    0         22.222    46.67     10871     3652      2851      60        14        0         4         155       
+dancetrack0081                     23.218    82.959    24.047    64.299    61.5      45        40        15        12.26     12094     6715      7571      156       9         8         3         314       
+dancetrack0090                     10.265    85.058    11.322    57.822    55.427    42.857    35.714    21.429    1.6252    7599      5543      6111      139       6         5         3         207       
+dancetrack0094                     4.2046    88.108    5.277     62.014    52.222    36        44        20        -3.1702   7286      4463      6666      126       9         11        5         173       
+dancetrack0097                     94.045    92.423    94.087    97.108    96.983    100       0         0         86.687    4533      135       141       2         4         0         0         24        
+COMBINED                           40.416    87.347    41.013    70.454    70.528    49.084    39.194    11.722    31.502    158626    66522     66286     1344      134       107       32        3018      
+
+Identity: TBS_fill-pedestrian      IDF1      IDR       IDP       IDTP      IDFN      IDFP      
+dancetrack0004                     50.607    51.788    49.479    2375      2211      2425      
+dancetrack0005                     46.157    44.355    48.112    2102      2637      2267      
+dancetrack0007                     70.431    70.996    69.874    6724      2747      2899      
+dancetrack0010                     95.796    97.084    94.541    6824      205       394       
+dancetrack0014                     46.176    48.621    43.966    6153      6502      7842      
+dancetrack0018                     78.471    91.959    68.433    2699      236       1245      
+dancetrack0019                     46.094    43.917    48.498    7248      9256      7697      
+dancetrack0025                     85.195    86.086    84.323    6094      985       1133      
+dancetrack0026                     33.797    39.244    29.678    1567      2426      3713      
+dancetrack0030                     93.135    93.172    93.098    7055      517       523       
+dancetrack0034                     61.747    53.922    72.229    6008      5134      2310      
+dancetrack0035                     75.673    78.225    73.282    4117      1146      1501      
+dancetrack0041                     45.34     42.873    48.109    7176      9562      7740      
+dancetrack0043                     64.213    64.06     64.367    1073      602       594       
+dancetrack0047                     66.344    67.099    65.607    6314      3096      3310      
+dancetrack0058                     94.046    92.271    95.89     10196     854       437       
+dancetrack0063                     43.474    42.015    45.037    3199      4415      3904      
+dancetrack0065                     85.331    85.392    85.271    2993      512       517       
+dancetrack0073                     68.003    66.092    70.028    5598      2872      2396      
+dancetrack0077                     87.439    87.439    87.439    9467      1360      1360      
+dancetrack0079                     75.291    73.215    77.489    10633     3890      3089      
+dancetrack0081                     55.362    56.622    54.157    10650     8159      9015      
+dancetrack0090                     45.755    46.743    44.807    6143      6999      7567      
+dancetrack0094                     50.792    55.554    46.782    6527      5222      7425      
+dancetrack0097                     97.024    97.087    96.962    4532      136       142       
+COMBINED                           63.755    63.721    63.788    143467    81681     81445     
+
+Count: TBS_fill-pedestrian         Dets      GT_Dets   IDs       GT_IDs    
+dancetrack0004                     4800      4586      4         4         
+dancetrack0005                     4369      4739      4         4         
+dancetrack0007                     9623      9471      8         8         
+dancetrack0010                     7218      7029      6         6         
+dancetrack0014                     13995     12655     12        12        
+dancetrack0018                     3944      2935      8         8         
+dancetrack0019                     14945     16504     7         7         
+dancetrack0025                     7227      7079      9         9         
+dancetrack0026                     5280      3993      19        19        
+dancetrack0030                     7578      7572      6         6         
+dancetrack0034                     8318      11142     14        14        
+dancetrack0035                     5618      5263      8         8         
+dancetrack0041                     14916     16738     22        22        
+dancetrack0043                     1667      1675      14        14        
+dancetrack0047                     9624      9410      8         8         
+dancetrack0058                     10633     11050     7         7         
+dancetrack0063                     7103      7614      8         8         
+dancetrack0065                     3510      3505      5         5         
+dancetrack0073                     7994      8470      14        14        
+dancetrack0077                     10827     10827     9         9         
+dancetrack0079                     13722     14523     18        18        
+dancetrack0081                     19665     18809     20        20        
+dancetrack0090                     13710     13142     14        14        
+dancetrack0094                     13952     11749     25        25        
+dancetrack0097                     4674      4668      4         4         
+COMBINED                           224912    225148    273       273       
+
+Evaluating T0_thr0
+
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0004)            0.1446 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1898 sec
+    HOTA.eval_sequence()                                                   0.3976 sec
+    CLEAR.eval_sequence()                                                  0.0693 sec
+    Identity.eval_sequence()                                               0.0128 sec
+    Count.eval_sequence()                                                  0.0000 sec
+51 eval_sequence(dancetrack0004, T0_thr0)                                 0.8160 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0005)            0.1148 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1897 sec
+    HOTA.eval_sequence()                                                   0.3910 sec
+    CLEAR.eval_sequence()                                                  0.0689 sec
+    Identity.eval_sequence()                                               0.0125 sec
+    Count.eval_sequence()                                                  0.0000 sec
+52 eval_sequence(dancetrack0005, T0_thr0)                                 0.7786 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0007)            0.1427 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1942 sec
+    HOTA.eval_sequence()                                                   0.4267 sec
+    CLEAR.eval_sequence()                                                  0.0723 sec
+    Identity.eval_sequence()                                               0.0137 sec
+    Count.eval_sequence()                                                  0.0000 sec
+53 eval_sequence(dancetrack0007, T0_thr0)                                 0.8523 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0010)            0.1277 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1917 sec
+    HOTA.eval_sequence()                                                   0.4050 sec
+    CLEAR.eval_sequence()                                                  0.0703 sec
+    Identity.eval_sequence()                                               0.0136 sec
+    Count.eval_sequence()                                                  0.0000 sec
+54 eval_sequence(dancetrack0010, T0_thr0)                                 0.8107 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0014)            0.1662 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1955 sec
+    HOTA.eval_sequence()                                                   0.4164 sec
+    CLEAR.eval_sequence()                                                  0.0744 sec
+    Identity.eval_sequence()                                               0.0144 sec
+    Count.eval_sequence()                                                  0.0000 sec
+55 eval_sequence(dancetrack0014, T0_thr0)                                 0.8695 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0018)            0.0752 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0819 sec
+    HOTA.eval_sequence()                                                   0.1689 sec
+    CLEAR.eval_sequence()                                                  0.0299 sec
+    Identity.eval_sequence()                                               0.0057 sec
+    Count.eval_sequence()                                                  0.0000 sec
+56 eval_sequence(dancetrack0018, T0_thr0)                                 0.3629 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0019)            0.2991 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.3896 sec
+    HOTA.eval_sequence()                                                   0.8167 sec
+    CLEAR.eval_sequence()                                                  0.1409 sec
+    Identity.eval_sequence()                                               0.0272 sec
+    Count.eval_sequence()                                                  0.0000 sec
+57 eval_sequence(dancetrack0019, T0_thr0)                                 1.6795 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0025)            0.0972 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1295 sec
+    HOTA.eval_sequence()                                                   0.2773 sec
+    CLEAR.eval_sequence()                                                  0.0489 sec
+    Identity.eval_sequence()                                               0.0093 sec
+    Count.eval_sequence()                                                  0.0000 sec
+58 eval_sequence(dancetrack0025, T0_thr0)                                 0.5637 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0026)            0.0472 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0515 sec
+    HOTA.eval_sequence()                                                   0.1086 sec
+    CLEAR.eval_sequence()                                                  0.0202 sec
+    Identity.eval_sequence()                                               0.0040 sec
+    Count.eval_sequence()                                                  0.0000 sec
+59 eval_sequence(dancetrack0026, T0_thr0)                                 0.2323 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0030)            0.1349 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2083 sec
+    HOTA.eval_sequence()                                                   0.4145 sec
+    CLEAR.eval_sequence()                                                  0.0731 sec
+    Identity.eval_sequence()                                               0.0141 sec
+    Count.eval_sequence()                                                  0.0000 sec
+60 eval_sequence(dancetrack0030, T0_thr0)                                 0.8475 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0034)            0.1568 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1530 sec
+    HOTA.eval_sequence()                                                   0.3280 sec
+    CLEAR.eval_sequence()                                                  0.0585 sec
+    Identity.eval_sequence()                                               0.0112 sec
+    Count.eval_sequence()                                                  0.0000 sec
+61 eval_sequence(dancetrack0034, T0_thr0)                                 0.7096 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0035)            0.0790 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1127 sec
+    HOTA.eval_sequence()                                                   0.2367 sec
+    CLEAR.eval_sequence()                                                  0.0419 sec
+    Identity.eval_sequence()                                               0.0081 sec
+    Count.eval_sequence()                                                  0.0000 sec
+62 eval_sequence(dancetrack0035, T0_thr0)                                 0.4801 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0041)            0.1662 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1686 sec
+    HOTA.eval_sequence()                                                   0.3597 sec
+    CLEAR.eval_sequence()                                                  0.0666 sec
+    Identity.eval_sequence()                                               0.0124 sec
+    Count.eval_sequence()                                                  0.0000 sec
+63 eval_sequence(dancetrack0041, T0_thr0)                                 0.7760 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0043)            0.0219 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0303 sec
+    HOTA.eval_sequence()                                                   0.0640 sec
+    CLEAR.eval_sequence()                                                  0.0114 sec
+    Identity.eval_sequence()                                               0.0023 sec
+    Count.eval_sequence()                                                  0.0000 sec
+64 eval_sequence(dancetrack0043, T0_thr0)                                 0.1306 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0047)            0.1455 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2037 sec
+    HOTA.eval_sequence()                                                   0.4075 sec
+    CLEAR.eval_sequence()                                                  0.0721 sec
+    Identity.eval_sequence()                                               0.0137 sec
+    Count.eval_sequence()                                                  0.0000 sec
+65 eval_sequence(dancetrack0047, T0_thr0)                                 0.8466 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0058)            0.2154 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2579 sec
+    HOTA.eval_sequence()                                                   0.5419 sec
+    CLEAR.eval_sequence()                                                  0.0937 sec
+    Identity.eval_sequence()                                               0.0181 sec
+    Count.eval_sequence()                                                  0.0000 sec
+66 eval_sequence(dancetrack0058, T0_thr0)                                 1.1303 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0063)            0.1141 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1608 sec
+    HOTA.eval_sequence()                                                   0.3449 sec
+    CLEAR.eval_sequence()                                                  0.0594 sec
+    Identity.eval_sequence()                                               0.0115 sec
+    Count.eval_sequence()                                                  0.0000 sec
+67 eval_sequence(dancetrack0063, T0_thr0)                                 0.6929 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0065)            0.0664 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1114 sec
+    HOTA.eval_sequence()                                                   0.2338 sec
+    CLEAR.eval_sequence()                                                  0.0406 sec
+    Identity.eval_sequence()                                               0.0075 sec
+    Count.eval_sequence()                                                  0.0000 sec
+68 eval_sequence(dancetrack0065, T0_thr0)                                 0.4608 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0073)            0.1005 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1166 sec
+    HOTA.eval_sequence()                                                   0.2493 sec
+    CLEAR.eval_sequence()                                                  0.0443 sec
+    Identity.eval_sequence()                                               0.0085 sec
+    Count.eval_sequence()                                                  0.0000 sec
+69 eval_sequence(dancetrack0073, T0_thr0)                                 0.5210 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0077)            0.1492 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1955 sec
+    HOTA.eval_sequence()                                                   0.4105 sec
+    CLEAR.eval_sequence()                                                  0.0733 sec
+    Identity.eval_sequence()                                               0.0138 sec
+    Count.eval_sequence()                                                  0.0000 sec
+70 eval_sequence(dancetrack0077, T0_thr0)                                 0.8449 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0079)            0.2042 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2011 sec
+    HOTA.eval_sequence()                                                   0.4352 sec
+    CLEAR.eval_sequence()                                                  0.0757 sec
+    Identity.eval_sequence()                                               0.0145 sec
+    Count.eval_sequence()                                                  0.0000 sec
+71 eval_sequence(dancetrack0079, T0_thr0)                                 0.9342 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0081)            0.1906 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1724 sec
+    HOTA.eval_sequence()                                                   0.3681 sec
+    CLEAR.eval_sequence()                                                  0.0679 sec
+    Identity.eval_sequence()                                               0.0129 sec
+    Count.eval_sequence()                                                  0.0000 sec
+72 eval_sequence(dancetrack0081, T0_thr0)                                 0.8144 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0090)            0.1781 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1693 sec
+    HOTA.eval_sequence()                                                   0.3601 sec
+    CLEAR.eval_sequence()                                                  0.0643 sec
+    Identity.eval_sequence()                                               0.0123 sec
+    Count.eval_sequence()                                                  0.0000 sec
+73 eval_sequence(dancetrack0090, T0_thr0)                                 0.7867 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0094)            0.1223 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1057 sec
+    HOTA.eval_sequence()                                                   0.2337 sec
+    CLEAR.eval_sequence()                                                  0.0421 sec
+    Identity.eval_sequence()                                               0.0090 sec
+    Count.eval_sequence()                                                  0.0000 sec
+74 eval_sequence(dancetrack0094, T0_thr0)                                 0.5145 sec
+    MotChallenge2DBox.get_raw_seq_data(T0_thr0, dancetrack0097)            0.1137 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1905 sec
+    HOTA.eval_sequence()                                                   0.3907 sec
+    CLEAR.eval_sequence()                                                  0.0685 sec
+    Identity.eval_sequence()                                               0.0124 sec
+    Count.eval_sequence()                                                  0.0000 sec
+75 eval_sequence(dancetrack0097, T0_thr0)                                 0.7781 sec
+
+All sequences for T0_thr0 finished in 18.24 seconds
+
+HOTA: T0_thr0-pedestrian           HOTA      DetA      AssA      DetRe     DetPr     AssRe     AssPr     LocA      OWTA      HOTA(0)   LocA(0)   HOTALocA(0)
+dancetrack0004                     45.911    44.107    48.066    61.532    58.801    58.254    57.525    87.72     54.326    56.097    76.913    43.146    
+dancetrack0005                     50.224    36.845    69.396    53.493    52.748    76.714    76.572    88.283    60.687    59.04     73.707    43.517    
+dancetrack0007                     64.358    61.433    67.429    75.859    74.653    77.066    75.986    91.358    71.497    74.82     87.29     65.31     
+dancetrack0010                     75.804    69.431    82.817    82.069    80.22     88.876    87.501    91.636    82.413    88.76     85.389    75.792    
+dancetrack0014                     33.776    34.605    33.117    53.752    47.216    49.246    44.251    85.261    42.166    44.794    72.821    32.62     
+dancetrack0018                     72.484    59.437    88.75     85.955    64.704    93.603    91.155    91.623    87.296    80.518    86.898    69.968    
+dancetrack0019                     42.758    42.905    42.715    59.719    59.217    52.774    52.971    90.091    50.478    50.155    80.818    40.534    
+dancetrack0025                     69.178    62.314    77        75.81     74.257    84.657    83.221    88.044    76.399    85.768    81.632    70.014    
+dancetrack0026                     22.441    28.966    17.996    49.77     38.152    31.262    24.926    80.41     29.628    31.266    63.266    19.781    
+dancetrack0030                     68.244    62.506    74.564    75.245    75.185    82.161    82.091    88.285    74.879    84.672    81.701    69.178    
+dancetrack0034                     43.227    46.093    40.693    62.026    61.18     54.634    53.314    86.431    50.231    58.951    74.207    43.746    
+dancetrack0035                     60.412    57.036    64.057    72.961    68.363    75.655    72.059    86.36     68.349    80.975    77.539    62.787    
+dancetrack0041                     33.918    35.676    32.511    47.838    54.282    44.024    44.288    82.798    39.383    46.116    69.115    31.873    
+dancetrack0043                     48.428    44.955    53.657    63.076    54.181    67.76     62.182    79.313    57.848    70.121    66.305    46.494    
+dancetrack0047                     56.251    51.997    61.273    67.142    65.684    71.437    70.731    85.787    64.089    76.144    73.544    56        
+dancetrack0058                     87.128    86.087    88.186    91.953    92.062    92.874    92.721    93.976    90.025    95.009    92.469    87.854    
+dancetrack0063                     37.372    32.179    43.658    48.302    45.994    55.38     53.807    82.249    45.877    52.175    67.951    35.453    
+dancetrack0065                     75.85     74.397    77.332    84.403    84.283    85.185    85.042    91.683    80.737    89.8      87.875    78.911    
+dancetrack0073                     54.164    44.032    67.32     60.542    56.964    75.175    73.909    82.638    63.729    73.837    69.119    51.036    
+dancetrack0077                     77.088    82.427    72.105    87.331    87.331    78.984    78.984    87.925    79.282    93.212    85.489    79.686    
+dancetrack0079                     57.17     53.901    60.777    74.061    64.234    78.17     67.17     88.381    67.085    73.349    78.89     57.865    
+dancetrack0081                     44.202    37.812    51.982    54.27     51.969    63.409    61.428    83.242    53.07     60.638    69.916    42.396    
+dancetrack0090                     38.968    37.821    40.99     54.909    51.765    53.051    51.073    84.367    47.227    52.384    68.293    35.775    
+dancetrack0094                     46.05     37.862    57.036    60.537    48.46     69.406    64.519    86.511    58.502    58.037    70.855    41.122    
+dancetrack0097                     87.608    87.498    87.72     93.119    91.357    93.242    91.511    92.502    90.326    97.328    91.231    88.793    
+COMBINED                           53.852    48.473    60.17     65.599    62.384    70.545    68.385    87.318    62.786    67.277    77.257    51.976    
+
+CLEAR: T0_thr0-pedestrian          MOTA      MOTP      MODA      CLR_Re    CLR_Pr    MTR       PTR       MLR       sMOTA     CLR_TP    CLR_FN    CLR_FP    IDSW      MT        PT        ML        Frag      
+dancetrack0004                     26.297    87.226    27.017    65.831    62.909    50        50        0         17.888    3019      1567      1780      33        2         2         0         55        
+dancetrack0005                     5.8873    89.99     6.2038    53.809    53.059    50        0         50        0.50105   2550      2189      2256      15        2         0         2         30        
+dancetrack0007                     61.018    90.34     61.387    81.501    80.206    62.5      37.5      0         53.145    7719      1752      1905      35        5         3         0         87        
+dancetrack0010                     66.496    92.081    66.709    84.507    82.603    83.333    16.667    0         59.804    5940      1089      1251      15        5         1         0         94        
+dancetrack0014                     3.8957    84.885    4.8123    59.328    52.114    16.667    83.333    0         -5.0716   7508      5147      6899      116       2         10        0         177       
+dancetrack0018                     47.291    91.306    47.325    90.085    67.812    62.5      25        12.5      39.459    2644      291       1255      1         5         2         1         20        
+dancetrack0019                     23.673    90.317    24.079    62.464    61.938    28.571    57.143    14.286    17.625    10309     6195      6335      67        2         4         1         163       
+dancetrack0025                     63.936    87.099    64.204    83.147    81.445    77.778    11.111    11.111    53.209    5886      1193      1341      19        7         1         1         85        
+dancetrack0026                     -24.768   79.525    -20.361   55.046    42.196    26.316    57.895    15.789    -36.039   2198      1795      3011      176       5         11        3         185       
+dancetrack0030                     64.474    87.164    64.739    82.409    82.344    83.333    16.667    0         53.897    6240      1332      1338      20        5         1         0         55        
+dancetrack0034                     31.404    86.19     32.023    66.703    65.793    28.571    71.429    0         22.192    7432      3710      3864      69        4         10        0         224       
+dancetrack0035                     53.563    85.451    54.171    80.448    75.378    50        50        0         41.858    4234      1029      1383      32        4         4         0         94        
+dancetrack0041                     17.147    82.567    17.965    53.047    60.193    27.273    63.636    9.0909    7.8988    8879      7859      5872      137       6         14        2         329       
+dancetrack0043                     24.836    77.566    26.866    71.642    61.538    50        35.714    14.286    8.7634    1200      475       750       34        7         5         2         56        
+dancetrack0047                     37.194    86.09     37.694    69.957    68.437    50        37.5      12.5      27.463    6583      2827      3036      47        4         3         1         116       
+dancetrack0058                     91.195    93.44     91.195    95.538    95.651    85.714    14.286    0         84.927    10557     493       480       0         6         1         0         76        
+dancetrack0063                     1.9175    80.772    3.2572    54.137    51.551    37.5      37.5      25        -8.4922   4122      3492      3874      102       3         3         2         155       
+dancetrack0065                     80.314    91.065    80.456    90.3      90.171    80        20        0         72.245    3165      340       345       5         4         1         0         36        
+dancetrack0073                     24.286    82.416    24.723    65.502    61.631    50        21.429    28.571    12.768    5548      2922      3454      37        7         3         4         116       
+dancetrack0077                     97.303    86.081    97.34     98.67     98.67     100       0         0         83.569    10683     144       144       4         9         0         0         59        
+dancetrack0079                     38.346    88.698    38.773    77.036    66.814    72.222    16.667    11.111    29.639    11188     3335      5557      62        13        3         2         186       
+dancetrack0081                     12.069    83.139    12.941    58.685    56.196    50        25        25        2.1741    11038     7771      8604      164       10        5         5         291       
+dancetrack0090                     7.8375    84.649    8.9941    57.533    54.24     35.714    50        14.286    -0.99452  7561      5581      6379      152       5         7         2         231       
+dancetrack0094                     0.0085114 86.96     1.2852    63.103    50.514    36        40        24        -8.2203   7414      4335      7263      150       9         10        6         241       
+dancetrack0097                     95.33     91.724    95.373    98.65     96.784    100       0         0         87.166    4605      63        153       2         4         0         0         40        
+COMBINED                           34.732    87.062    35.396    70.275    66.831    49.451    38.095    12.454    25.64     158222    66926     78529     1494      135       104       34        3201      
+
+Identity: T0_thr0-pedestrian       IDF1      IDR       IDP       IDTP      IDFN      IDFP      
+dancetrack0004                     51.934    53.14     50.781    2437      2149      2362      
+dancetrack0005                     53.096    53.471    52.726    2534      2205      2272      
+dancetrack0007                     75.025    75.631    74.429    7163      2308      2461      
+dancetrack0010                     83.179    84.137    82.242    5914      1115      1277      
+dancetrack0014                     42.872    45.84     40.265    5801      6854      8606      
+dancetrack0018                     77.173    89.847    67.633    2637      298       1262      
+dancetrack0019                     45.927    46.122    45.734    7612      8892      9032      
+dancetrack0025                     81.183    82.031    80.351    5807      1272      1420      
+dancetrack0026                     30.211    34.811    26.685    1390      2603      3819      
+dancetrack0030                     81.254    81.286    81.222    6155      1417      1423      
+dancetrack0034                     52.429    52.791    52.072    5882      5260      5414      
+dancetrack0035                     75.717    78.263    73.331    4119      1144      1498      
+dancetrack0041                     42.72     40.184    45.597    6726      10012     8025      
+dancetrack0043                     60.745    65.731    56.462    1101      574       849       
+dancetrack0047                     63.934    64.644    63.239    6083      3327      3536      
+dancetrack0058                     95.595    95.538    95.651    10557     493       480       
+dancetrack0063                     48.533    49.75     47.374    3788      3826      4208      
+dancetrack0065                     88.411    88.474    88.348    3101      404       409       
+dancetrack0073                     60.737    62.645    58.942    5306      3164      3696      
+dancetrack0077                     91.512    91.512    91.512    9908      919       919       
+dancetrack0079                     68.05     73.256    63.535    10639     3884      6106      
+dancetrack0081                     53.346    54.527    52.215    10256     8553      9386      
+dancetrack0090                     48.431    49.901    47.044    6558      6584      7382      
+dancetrack0094                     49.709    55.903    44.75     6568      5181      8109      
+dancetrack0097                     97.687    98.629    96.763    4604      64        154       
+COMBINED                           61.765    63.357    60.251    142646    82502     94105     
+
+Count: T0_thr0-pedestrian          Dets      GT_Dets   IDs       GT_IDs    
+dancetrack0004                     4799      4586      4         4         
+dancetrack0005                     4806      4739      4         4         
+dancetrack0007                     9624      9471      8         8         
+dancetrack0010                     7191      7029      6         6         
+dancetrack0014                     14407     12655     12        12        
+dancetrack0018                     3899      2935      8         8         
+dancetrack0019                     16644     16504     7         7         
+dancetrack0025                     7227      7079      9         9         
+dancetrack0026                     5209      3993      19        19        
+dancetrack0030                     7578      7572      6         6         
+dancetrack0034                     11296     11142     14        14        
+dancetrack0035                     5617      5263      8         8         
+dancetrack0041                     14751     16738     22        22        
+dancetrack0043                     1950      1675      14        14        
+dancetrack0047                     9619      9410      8         8         
+dancetrack0058                     11037     11050     7         7         
+dancetrack0063                     7996      7614      8         8         
+dancetrack0065                     3510      3505      5         5         
+dancetrack0073                     9002      8470      14        14        
+dancetrack0077                     10827     10827     9         9         
+dancetrack0079                     16745     14523     18        18        
+dancetrack0081                     19642     18809     20        20        
+dancetrack0090                     13940     13142     14        14        
+dancetrack0094                     14677     11749     25        25        
+dancetrack0097                     4758      4668      4         4         
+COMBINED                           236751    225148    273       273       
+
+Evaluating TBS_thr0
+
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0004)           0.1137 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1899 sec
+    HOTA.eval_sequence()                                                   0.3915 sec
+    CLEAR.eval_sequence()                                                  0.0689 sec
+    Identity.eval_sequence()                                               0.0127 sec
+    Count.eval_sequence()                                                  0.0000 sec
+76 eval_sequence(dancetrack0004, TBS_thr0)                                0.7784 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0005)           0.1135 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1903 sec
+    HOTA.eval_sequence()                                                   0.3950 sec
+    CLEAR.eval_sequence()                                                  0.0720 sec
+    Identity.eval_sequence()                                               0.0138 sec
+    Count.eval_sequence()                                                  0.0000 sec
+77 eval_sequence(dancetrack0005, TBS_thr0)                                0.7870 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0007)           0.1706 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1965 sec
+    HOTA.eval_sequence()                                                   0.4056 sec
+    CLEAR.eval_sequence()                                                  0.0719 sec
+    Identity.eval_sequence()                                               0.0136 sec
+    Count.eval_sequence()                                                  0.0000 sec
+78 eval_sequence(dancetrack0007, TBS_thr0)                                0.8611 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0010)           0.1270 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1918 sec
+    HOTA.eval_sequence()                                                   0.4040 sec
+    CLEAR.eval_sequence()                                                  0.0700 sec
+    Identity.eval_sequence()                                               0.0135 sec
+    Count.eval_sequence()                                                  0.0000 sec
+79 eval_sequence(dancetrack0010, TBS_thr0)                                0.8089 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0014)           0.1669 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1980 sec
+    HOTA.eval_sequence()                                                   0.4230 sec
+    CLEAR.eval_sequence()                                                  0.0748 sec
+    Identity.eval_sequence()                                               0.0143 sec
+    Count.eval_sequence()                                                  0.0000 sec
+80 eval_sequence(dancetrack0014, TBS_thr0)                                0.8798 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0018)           0.0520 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0811 sec
+    HOTA.eval_sequence()                                                   0.1697 sec
+    CLEAR.eval_sequence()                                                  0.0297 sec
+    Identity.eval_sequence()                                               0.0056 sec
+    Count.eval_sequence()                                                  0.0000 sec
+81 eval_sequence(dancetrack0018, TBS_thr0)                                0.3396 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0019)           0.3137 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.3869 sec
+    HOTA.eval_sequence()                                                   0.8071 sec
+    CLEAR.eval_sequence()                                                  0.1435 sec
+    Identity.eval_sequence()                                               0.0273 sec
+    Count.eval_sequence()                                                  0.0000 sec
+82 eval_sequence(dancetrack0019, TBS_thr0)                                1.6835 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0025)           0.0953 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1307 sec
+    HOTA.eval_sequence()                                                   0.2856 sec
+    CLEAR.eval_sequence()                                                  0.0487 sec
+    Identity.eval_sequence()                                               0.0094 sec
+    Count.eval_sequence()                                                  0.0000 sec
+83 eval_sequence(dancetrack0025, TBS_thr0)                                0.5721 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0026)           0.0487 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0520 sec
+    HOTA.eval_sequence()                                                   0.1083 sec
+    CLEAR.eval_sequence()                                                  0.0198 sec
+    Identity.eval_sequence()                                               0.0039 sec
+    Count.eval_sequence()                                                  0.0000 sec
+84 eval_sequence(dancetrack0026, TBS_thr0)                                0.2336 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0030)           0.1364 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2018 sec
+    HOTA.eval_sequence()                                                   0.4163 sec
+    CLEAR.eval_sequence()                                                  0.0724 sec
+    Identity.eval_sequence()                                               0.0140 sec
+    Count.eval_sequence()                                                  0.0000 sec
+85 eval_sequence(dancetrack0030, TBS_thr0)                                0.8429 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0034)           0.1222 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1522 sec
+    HOTA.eval_sequence()                                                   0.3196 sec
+    CLEAR.eval_sequence()                                                  0.0575 sec
+    Identity.eval_sequence()                                               0.0110 sec
+    Count.eval_sequence()                                                  0.0000 sec
+86 eval_sequence(dancetrack0034, TBS_thr0)                                0.6645 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0035)           0.0784 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1134 sec
+    HOTA.eval_sequence()                                                   0.2370 sec
+    CLEAR.eval_sequence()                                                  0.0421 sec
+    Identity.eval_sequence()                                               0.0080 sec
+    Count.eval_sequence()                                                  0.0000 sec
+87 eval_sequence(dancetrack0035, TBS_thr0)                                0.4805 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0041)           0.1968 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1699 sec
+    HOTA.eval_sequence()                                                   0.3620 sec
+    CLEAR.eval_sequence()                                                  0.0690 sec
+    Identity.eval_sequence()                                               0.0126 sec
+    Count.eval_sequence()                                                  0.0000 sec
+88 eval_sequence(dancetrack0041, TBS_thr0)                                0.8127 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0043)           0.0211 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.0302 sec
+    HOTA.eval_sequence()                                                   0.0635 sec
+    CLEAR.eval_sequence()                                                  0.0113 sec
+    Identity.eval_sequence()                                               0.0022 sec
+    Count.eval_sequence()                                                  0.0000 sec
+89 eval_sequence(dancetrack0043, TBS_thr0)                                0.1290 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0047)           0.1407 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1942 sec
+    HOTA.eval_sequence()                                                   0.4011 sec
+    CLEAR.eval_sequence()                                                  0.0724 sec
+    Identity.eval_sequence()                                               0.0139 sec
+    Count.eval_sequence()                                                  0.0000 sec
+90 eval_sequence(dancetrack0047, TBS_thr0)                                0.8249 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0058)           0.1832 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.2555 sec
+    HOTA.eval_sequence()                                                   0.5502 sec
+    CLEAR.eval_sequence()                                                  0.0955 sec
+    Identity.eval_sequence()                                               0.0182 sec
+    Count.eval_sequence()                                                  0.0000 sec
+91 eval_sequence(dancetrack0058, TBS_thr0)                                1.1090 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0063)           0.1152 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1609 sec
+    HOTA.eval_sequence()                                                   0.3303 sec
+    CLEAR.eval_sequence()                                                  0.0600 sec
+    Identity.eval_sequence()                                               0.0115 sec
+    Count.eval_sequence()                                                  0.0000 sec
+92 eval_sequence(dancetrack0063, TBS_thr0)                                0.6802 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0065)           0.0954 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1126 sec
+    HOTA.eval_sequence()                                                   0.2315 sec
+    CLEAR.eval_sequence()                                                  0.0411 sec
+    Identity.eval_sequence()                                               0.0075 sec
+    Count.eval_sequence()                                                  0.0000 sec
+93 eval_sequence(dancetrack0065, TBS_thr0)                                0.4894 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0073)           0.0978 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1166 sec
+    HOTA.eval_sequence()                                                   0.2482 sec
+    CLEAR.eval_sequence()                                                  0.0442 sec
+    Identity.eval_sequence()                                               0.0085 sec
+    Count.eval_sequence()                                                  0.0000 sec
+94 eval_sequence(dancetrack0073, TBS_thr0)                                0.5170 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0077)           0.1494 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1947 sec
+    HOTA.eval_sequence()                                                   0.4105 sec
+    CLEAR.eval_sequence()                                                  0.0740 sec
+    Identity.eval_sequence()                                               0.0138 sec
+    Count.eval_sequence()                                                  0.0000 sec
+95 eval_sequence(dancetrack0077, TBS_thr0)                                0.8454 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0079)           0.1715 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1994 sec
+    HOTA.eval_sequence()                                                   0.4210 sec
+    CLEAR.eval_sequence()                                                  0.0749 sec
+    Identity.eval_sequence()                                               0.0142 sec
+    Count.eval_sequence()                                                  0.0000 sec
+96 eval_sequence(dancetrack0079, TBS_thr0)                                0.8837 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0081)           0.2147 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1726 sec
+    HOTA.eval_sequence()                                                   0.3726 sec
+    CLEAR.eval_sequence()                                                  0.0664 sec
+    Identity.eval_sequence()                                               0.0129 sec
+    Count.eval_sequence()                                                  0.0000 sec
+97 eval_sequence(dancetrack0081, TBS_thr0)                                0.8412 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0090)           0.1527 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1667 sec
+    HOTA.eval_sequence()                                                   0.3660 sec
+    CLEAR.eval_sequence()                                                  0.0642 sec
+    Identity.eval_sequence()                                               0.0123 sec
+    Count.eval_sequence()                                                  0.0000 sec
+98 eval_sequence(dancetrack0090, TBS_thr0)                                0.7652 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0094)           0.1253 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1060 sec
+    HOTA.eval_sequence()                                                   0.2315 sec
+    CLEAR.eval_sequence()                                                  0.0437 sec
+    Identity.eval_sequence()                                               0.0087 sec
+    Count.eval_sequence()                                                  0.0000 sec
+99 eval_sequence(dancetrack0094, TBS_thr0)                                0.5168 sec
+    MotChallenge2DBox.get_raw_seq_data(TBS_thr0, dancetrack0097)           0.1363 sec
+    MotChallenge2DBox.get_preprocessed_seq_data(pedestrian)                0.1903 sec
+    HOTA.eval_sequence()                                                   0.3935 sec
+    CLEAR.eval_sequence()                                                  0.0689 sec
+    Identity.eval_sequence()                                               0.0124 sec
+    Count.eval_sequence()                                                  0.0000 sec
+100 eval_sequence(dancetrack0097, TBS_thr0)                                0.8039 sec
+
+All sequences for TBS_thr0 finished in 18.15 seconds
+
+HOTA: TBS_thr0-pedestrian          HOTA      DetA      AssA      DetRe     DetPr     AssRe     AssPr     LocA      OWTA      HOTA(0)   LocA(0)   HOTALocA(0)
+dancetrack0004                     50.856    54.67     47.404    71.077    67.908    58.548    57.133    88.882    58.032    61.077    82.531    50.408    
+dancetrack0005                     33.829    31.433    37.191    45.323    49.161    47.003    58.732    87.87     40.787    40.559    69.189    28.062    
+dancetrack0007                     62.768    59.926    65.788    74.762    73.581    75.224    74.302    91.419    70.114    73.379    85.115    62.457    
+dancetrack0010                     87.511    87.097    87.93     93.634    91.182    93.852    91.677    93.234    90.7      97.421    91.353    88.997    
+dancetrack0014                     33.454    36.507    30.787    55.248    49.958    44.548    43.527    86.534    41.219    43.495    74.48     32.395    
+dancetrack0018                     72.334    59.542    88.144    86.667    64.495    93.354    90.631    92.113    87.375    79.249    89.324    70.789    
+dancetrack0019                     38.154    42.41     34.397    56.208    62.084    46.395    48.995    90.232    43.952    46.492    79.221    36.831    
+dancetrack0025                     73.451    66.971    80.733    79.228    77.606    87.402    85.962    88.467    79.974    89.546    83.231    74.531    
+dancetrack0026                     25.971    30.14     23.125    51.817    38.943    38.499    31.065    80.304    34.289    36.658    64.715    23.723    
+dancetrack0030                     78.223    78.482    77.986    85.975    85.907    85.466    85.404    89.137    81.832    97.093    84.556    82.098    
+dancetrack0034                     48.599    41.995    56.367    50.608    67.79     64.52     76.041    86.983    53.408    64.924    75.969    49.322    
+dancetrack0035                     59.798    56.886    62.891    72.73     68.134    75.3      71.495    85.981    67.596    81.684    77.33     63.166    
+dancetrack0041                     39.28     35.229    44.092    47.825    53.67     55.235    55.451    83.588    45.867    51.871    70.495    36.566    
+dancetrack0043                     51.914    47.582    58.601    60.867    60.22     69.931    69.663    79.758    59.303    73.722    66.111    48.738    
+dancetrack0047                     49.309    43.529    56.215    59.677    58.35     67.009    66.202    85.452    57.874    67.174    71.163    47.803    
+dancetrack0058                     85.072    83.676    86.495    88.973    92.462    90.536    93.144    94.338    87.704    91.99     92.991    85.542    
+dancetrack0063                     39.671    38.141    41.395    51.592    55.304    52.451    51.146    83.084    46.195    55.189    70.334    38.817    
+dancetrack0065                     71.839    69.011    74.785    80.951    80.835    83.256    83.106    92.107    77.759    81.833    89.311    73.086    
+dancetrack0073                     57.97     48.534    69.732    60.845    64.46     77.956    76.115    82.858    65.08     80.689    71.574    57.753    
+dancetrack0077                     74.037    77.192    71.04     84.105    84.105    77.851    77.851    86.976    77.239    92.826    82.643    76.714    
+dancetrack0079                     62.003    54.047    71.242    67.196    71.119    79.878    79.317    89.141    69.184    77.437    80.06     61.996    
+dancetrack0081                     44.646    41.615    48.107    58.21     55.677    59.471    57.94     83.956    52.9      60.864    71.995    43.819    
+dancetrack0090                     42.127    41.933    43.173    58.82     56.129    55.984    54.188    85.03     50.177    55.224    70.532    38.951    
+dancetrack0094                     44.458    34.623    57.809    55.445    46.687    68.936    65.413    87.655    56.434    53.905    74.069    39.927    
+dancetrack0097                     87.06     86.893    87.229    92.174    92.056    92.399    92.244    93.121    89.623    95.405    92.085    87.854    
+COMBINED                           54.882    49.56     61.056    64.974    65.008    70.502    70.396    87.771    62.959    68.188    78.333    53.414    
+
+CLEAR: TBS_thr0-pedestrian         MOTA      MOTP      MODA      CLR_Re    CLR_Pr    MTR       PTR       MLR       sMOTA     CLR_TP    CLR_FN    CLR_FP    IDSW      MT        PT        ML        Frag      
+dancetrack0004                     48.713    87.849    49.455    77.061    73.625    50        50        0         39.35     3534      1052      1266      34        2         2         0         68        
+dancetrack0005                     -3.5451   90.302    -3.3129   44.44     48.203    25        25        50        -7.8546   2106      2633      2263      11        1         1         2         16        
+dancetrack0007                     55.665    91.017    56.076    78.841    77.595    75        12.5      12.5      48.582    7467      2004      2156      39        6         1         1         86        
+dancetrack0010                     91.62     92.958    91.649    97.169    94.625    100       0         0         84.778    6830      199       388       2         6         0         0         66        
+dancetrack0014                     6.6693    86.45     7.5148    59.052    53.398    16.667    75        8.3333    -1.3325   7473      5182      6522      107       2         9         1         175       
+dancetrack0018                     49.779    91.104    49.813    92.095    68.534    62.5      37.5      0         41.586    2703      232       1241      1         5         3         0         18        
+dancetrack0019                     26.824    90.631    27.157    58.846    64.998    42.857    57.143    0         21.311    9712      6792      5230      55        3         4         0         132       
+dancetrack0025                     70.42     87.398    70.646    86.368    84.599    88.889    0         11.111    59.536    6114      965       1113      16        8         0         1         84        
+dancetrack0026                     -18.658   78.667    -14.25    59.404    44.645    26.316    73.684    0         -31.33    2372      1621      2941      176       5         14        0         210       
+dancetrack0030                     88.656    87.774    88.774    94.427    94.352    100       0         0         77.111    7150      422       428       9         6         0         0         73        
+dancetrack0034                     33.809    86.691    34.213    54.434    72.914    21.429    64.286    14.286    26.564    6065      5077      2253      45        3         9         2         160       
+dancetrack0035                     51.853    85.162    52.518    79.631    74.6      62.5      37.5      0         40.036    4191      1072      1427      35        5         3         0         115       
+dancetrack0041                     15.456    83.538    16.209    52.659    59.095    18.182    63.636    18.182    6.7873    8814      7924      6101      126       4         14        4         306       
+dancetrack0043                     34.985    78.609    36        68.537    67.809    42.857    50        7.1429    20.324    1148      527       545       17        6         7         1         44        
+dancetrack0047                     28.746    85.225    29.224    65.749    64.287    62.5      12.5      25        19.031    6187      3223      3437      45        5         1         2         103       
+dancetrack0058                     88.308    93.785    88.335    92.281    95.9      71.429    28.571    0         82.572    10197     853       436       3         5         2         0         56        
+dancetrack0063                     22.117    81.332    23.181    58.235    62.424    50        25        25        11.246    4434      3180      2669      81        4         2         2         165       
+dancetrack0065                     70.899    91.31     71.098    85.621    85.499    60        40        0         63.458    3001      504       509       7         3         2         0         29        
+dancetrack0073                     37.568    82.021    38.076    66.234    70.169    50        14.286    35.714    25.659    5610      2860      2385      43        7         2         5         108       
+dancetrack0077                     88.455    85.366    88.492    94.246    94.246    88.889    11.111    0         74.663    10204     623       623       4         8         1         0         86        
+dancetrack0079                     46.024    89.105    46.464    70.474    74.588    72.222    0         27.778    38.345    10235     4288      3487      64        13        0         5         152       
+dancetrack0081                     23.207    82.964    24.09     64.32     61.52     45        40        15        12.249    12098     6711      7567      166       9         8         3         322       
+dancetrack0090                     19        84.557    20.119    62.456    59.599    42.857    35.714    21.429    9.3549    8208      4934      5564      147       6         5         3         229       
+dancetrack0094                     -2.1278   87.653    -1.0469   58.856    49.559    32        44        24        -9.3946   6915      4834      7038      127       8         11        6         179       
+dancetrack0097                     94.002    92.395    94.045    97.087    96.962    100       0         0         86.619    4532      136       142       2         4         0         0         25        
+COMBINED                           39.177    87.282    39.782    69.865    69.901    49.084    36.996    13.919    30.292    157300    67848     67731     1362      134       101       38        3007      
+
+Identity: TBS_thr0-pedestrian      IDF1      IDR       IDP       IDTP      IDFN      IDFP      
+dancetrack0004                     61.624    63.061    60.25     2892      1694      1908      
+dancetrack0005                     46.135    44.334    48.089    2101      2638      2268      
+dancetrack0007                     70.451    71.017    69.895    6726      2745      2897      
+dancetrack0010                     95.88     97.169    94.625    6830      199       388       
+dancetrack0014                     44.27     46.614    42.151    5899      6756      8096      
+dancetrack0018                     78.325    91.789    68.306    2694      241       1250      
+dancetrack0019                     45.952    43.777    48.354    7225      9279      7717      
+dancetrack0025                     85.167    86.057    84.295    6092      987       1135      
+dancetrack0026                     33.097    38.567    28.986    1540      2453      3773      
+dancetrack0030                     93.135    93.172    93.098    7055      517       523       
+dancetrack0034                     59.486    51.948    69.584    5788      5354      2530      
+dancetrack0035                     75.747    78.301    73.354    4121      1142      1497      
+dancetrack0041                     45.329    42.861    48.099    7174      9564      7741      
+dancetrack0043                     63.599    63.94     63.26     1071      604       622       
+dancetrack0047                     56.856    57.503    56.224    5411      3999      4213      
+dancetrack0058                     94.028    92.253    95.871    10194     856       439       
+dancetrack0063                     46.001    44.458    47.656    3385      4229      3718      
+dancetrack0065                     85.417    85.478    85.356    2996      509       514       
+dancetrack0073                     66.468    64.604    68.443    5472      2998      2523      
+dancetrack0077                     87.097    87.097    87.097    9430      1397      1397      
+dancetrack0079                     70.767    68.815    72.832    9994      4529      3728      
+dancetrack0081                     55.279    56.537    54.076    10634     8175      9031      
+dancetrack0090                     50.554    51.765    49.397    6803      6339      6969      
+dancetrack0094                     47.903    52.396    44.12     6156      5593      7797      
+dancetrack0097                     97.003    97.065    96.941    4531      137       143       
+COMBINED                           63.181    63.165    63.198    142214    82934     82817     
+
+Count: TBS_thr0-pedestrian         Dets      GT_Dets   IDs       GT_IDs    
+dancetrack0004                     4800      4586      4         4         
+dancetrack0005                     4369      4739      4         4         
+dancetrack0007                     9623      9471      8         8         
+dancetrack0010                     7218      7029      6         6         
+dancetrack0014                     13995     12655     12        12        
+dancetrack0018                     3944      2935      8         8         
+dancetrack0019                     14942     16504     7         7         
+dancetrack0025                     7227      7079      9         9         
+dancetrack0026                     5313      3993      19        19        
+dancetrack0030                     7578      7572      6         6         
+dancetrack0034                     8318      11142     14        14        
+dancetrack0035                     5618      5263      8         8         
+dancetrack0041                     14915     16738     22        22        
+dancetrack0043                     1693      1675      14        14        
+dancetrack0047                     9624      9410      8         8         
+dancetrack0058                     10633     11050     7         7         
+dancetrack0063                     7103      7614      8         8         
+dancetrack0065                     3510      3505      5         5         
+dancetrack0073                     7995      8470      14        14        
+dancetrack0077                     10827     10827     9         9         
+dancetrack0079                     13722     14523     18        18        
+dancetrack0081                     19665     18809     20        20        
+dancetrack0090                     13772     13142     14        14        
+dancetrack0094                     13953     11749     25        25        
+dancetrack0097                     4674      4668      4         4         
+COMBINED                           225031    225148    273       273       
+
+Timing analysis:
+MotChallenge2DBox.get_raw_seq_data                                     13.3881 sec
+MotChallenge2DBox.get_preprocessed_seq_data                            16.6835 sec
+HOTA.eval_sequence                                                     35.0059 sec
+CLEAR.eval_sequence                                                    6.2369 sec
+Identity.eval_sequence                                                 1.1868 sec
+Count.eval_sequence                                                    0.0002 sec
+eval_sequence                                                          72.7371 sec
+Evaluator.evaluate                                                     74.1591 sec

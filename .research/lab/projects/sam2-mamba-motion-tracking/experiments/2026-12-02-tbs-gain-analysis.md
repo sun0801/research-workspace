@@ -10,6 +10,8 @@ tags: [experiment, analysis, temporal-mamba, dancetrack, blockshift, object-scor
 
 [T-BS の実験ログ](2026-12-01-view-blockshift-tiny.md)で、T-BS（基準案の位置合わせ）は DanceTrack val 25系列で HOTA 55.16 になった。T-0（53.51）より +1.65、T-Ab（53.26）より +1.90 高い。その理由を論文向けに分析する（12/2 ユーザー依頼）。読み取りだけの分析で、出力は 11/27・12/2 の評価のもの（閾値 −1）をそのまま使う。
 
+> 注（12/09 追記）：このログの run（閾値 −1・0 とも）は、`sam2/_C.so` が読めず SAM2 の穴埋めの後処理なしで動いていた（9/01〜12/09 の run すべて）。後処理ありで閾値 0 の T-0・T-BS を回し直すと HOTA 53.90・55.40（後処理なしは 53.85・54.88）。詳細は[候補マスクの分析ログ](2026-12-08-candidate-gt-coverage.md)の 12/09 の節。
+
 - スクリプトと出力: [figures/2026-12-02-tbs-gain-analysis/](figures/2026-12-02-tbs-gain-analysis/)（`decompose.py` → `decompose.txt`、`decompose2.py` → `decompose2.txt`）
 
 ## 方法
