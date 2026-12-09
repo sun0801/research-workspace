@@ -16,7 +16,7 @@ tags: [experiment, analysis, method1, motivation, dancetrack, multimask]
 
 ## 対象
 
-DanceTrack val 25系列、SAM2.1 Hiera-tiny（追加学習なし）、物体スコアの閾値 −1（当時の設定）。各手法で候補の記録が残っていた既存 run を使用した。SAMURAI の行は ViEW ポスター掲載の run と異なる（「限界・注意」参照）。
+DanceTrack val 25系列、SAM2.1 Hiera-tiny（追加学習なし）、物体スコアの閾値 −1（当時の設定）。各手法で候補の記録が残っていた既存 run を使用した。SAMURAI の行は ViEW ポスター掲載の run と異なる（「限界・注意」参照）。12/08 に今のコードで SAMURAI を回し直した行（`results/samurai_rerun_20261208/samurai_tiny`）も足した。
 
 | 名前 | 候補の選び方 | run |
 |---|---|---|
@@ -49,6 +49,7 @@ GT ありの 224,875 枠（IoU≥0.5）。GT ありの枠に対する割合（�
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | SAM2 | 57.7%<br>（129,743） | 3.1%<br>（7,080） | 39.2%<br>（88,052） | 28.8%<br>（64,712） | 93%<br>（88,052 / 95,132） | 60.8%<br>（136,823） |
 | SAMURAI(KF) | 53.2%<br>（119,586） | 3.7%<br>（8,298） | 43.1%<br>（96,991） | 36.5%<br>（82,012） | 92%<br>（96,991 / 105,289） | 56.9%<br>（127,884） |
+| SAMURAI(KF)<br>12/08 再実行 | 60.6%<br>（136,330） | 3.1%<br>（7,022） | 36.3%<br>（81,523） | 30.2%<br>（67,812） | 92%<br>（81,523 / 88,545） | 63.7%<br>（143,352） |
 | Mamba-window | 59.8%<br>（134,372） | 3.3%<br>（7,525） | 36.9%<br>（82,978） | 30.4%<br>（68,272） | 92%<br>（82,978 / 90,503） | 63.1%<br>（141,897） |
 | Mamba-state（手法1） | 61.8%<br>（139,036） | 3.2%<br>（7,192） | 35.0%<br>（78,647） | 28.9%<br>（64,959） | 92%<br>（78,647 / 85,839） | 65.0%<br>（146,228） |
 
@@ -160,5 +161,23 @@ GT ありの 224,875 枠（IoU≥0.5）。GT ありの枠に対する割合（�
 - **box の IoU で測った**。DanceTrack にはマスクの GT がない。候補は粒度の違うマスク（全身・一部）なので、GT の box と粒度が合わないと IoU が下がる。2人が重なる場面では、どちらに乗っているかを box で見分けられない（3節）。
 - **手法ごとに候補そのものが違う（12/08 追記）**。手法1は候補の選び方だけでなく、記憶に入れるフレームの選び方（SAMURAI 型。[sam2_base.py:898](../../../../../2025_03_aburatani_sam2/sam2/modeling/sam2_base.py) 付近：SAM の予測 IoU>0.5・物体スコア>0・motion score>0 のフレームだけを記憶に入れる。SAM2 は直近のフレームを無条件に使う）も変えるので、同じ動画でも候補が SAM2 とずれる。候補の3つの box が SAM2 と完全に同じ行は、SAMURAI 2.8%、Mamba-window 26.2%、手法1 25.7%。選んだ候補の番号が SAM2 と同じままで候補だけ先にずれた ID は、手法1で 273 中 132、SAMURAI で 273 中 241。ずれ始めは追跡の3フレーム目が中央値（`divergence.py`・`divergence2.py`）。1節の表の C の割合が手法ごとに違うのはこのため。SAMURAI がとくに早くずれる理由は確かめていない（run の日付も 5/20 で、コードが違う可能性がある）。
 - **SAMURAI の行の run は、ポスター・原稿の SAMURAI（HOTA 54.11）とは別の run（12/08 追記）**。候補の記録がある `results/samurai/samurai_tiny`（5/20 19:20 書き出し）を TrackEval（ここまでと同じ設定）で評価すると HOTA 48.75・AssA 52.63・IDSW 1,928 で、同じ表の SAM2（`results/sam2/sam2_tiny`）の 52.71・59.22・1,509 より低い（`trackeval_sam2_samurai.log`）。1節の「選んだ候補が正解」の順（SAM2 57.7% > SAMURAI 53.2%）と合う。ポスターの SAMURAI は `TrackEval/.../my_samurai_model`（5/20 17:06 書き出し）で、出力は大半の行が違う（dancetrack0004 で 4,801 行中 4,348 行）。2つの run の条件の違いは記録がなく、分かっていない（その日のコミットの設定は今と同じ：重み 0.25・stable_frames 1・閾値 −1）。
+- **SAMURAI を今のコードで回し直した（12/08 追記）**。`dev` `3409907` と同じ推論コード、`--mode samurai --model_name tiny`（fp16・閾値 −1）、`--save_candidate_debug`、全25系列 RTX A4000（142 と 141 で分担。141 の出力は md5 を照合して写した）。出力は `results/samurai_rerun_20261208/samurai_tiny`、TrackEval は同じフォルダの `trackeval/trackeval.log`（このフォルダの `trackeval_samurai_rerun.log` に写し）。
+
+  | run | HOTA | AssA | DetA | IDF1 | IDSW |
+  |---|:---:|:---:|:---:|:---:|:---:|
+  | 12/08 再実行（今のコード） | 54.07 | 61.98 | 47.46 | 62.61 | 1,523 |
+  | ポスターの SAMURAI（`my_samurai_model`、5/20 17:06） | 54.11 | 61.48 | 47.89 | 62.33 | 1,517 |
+  | 表の旧行（`samurai/samurai_tiny`、5/20 19:20） | 48.75 | 52.63 | 45.43 | 56.50 | 1,928 |
+
+  - 今のコードはポスターの値をほぼ再現する（HOTA −0.04）。5/20 19:20 の run だけが外れていた。出力が完全に一致しないのは、今の環境で `sam2/_C.so` が読めず穴埋めの後処理がないためと考えられる（確かめていない）。
+  - 候補の表（1節の「12/08 再実行」の行）では、選んだ候補が正解 60.6% で、SAM2（57.7%）より高く、手法1（61.8%）より低い。HOTA の順（SAM2 52.71 < SAMURAI 54.07）とも合う。前に見えていた「SAM2 > SAMURAI」は旧 run のせいだった。
+  - 外れた枠のうち候補に正解がない割合は 92% で、結論は変わらない。100フレーム以上外れる区間で候補に正解がある枠は 2.5%（1,521 / 60,146）。
+  - SAM2・手法1の run は 7/23 の書き出しで、SAMURAI の再実行とは環境（`_C.so` の有無など）が同じとは限らない。
+  - 集計は `analyze_samurai_rerun.py` → `summary_samurai_rerun.md`。
+- **9/01〜12/09 の run は穴埋めの後処理なし（12/09 追記）**。
+  - 原因：`sam2/_C.so`（穴埋めの後処理に使う CUDA 拡張）は 5/19 に当時の torch 向けにビルドしたもの。9/01 に `.venv-sam2` の torch を 2.10.0+cu128 に上げた（PRO 4500 対応と考えられる）ため、`undefined symbol` で読めなくなった。読めないと警告だけ出して後処理を飛ばすので、気づかなかった。
+  - 範囲：7/23 のログには警告がなく、9/04 以降のログに「Skipping the post-processing」が出る。後処理ありは表の SAM2・手法1（7/23）とポスターの SAMURAI（5/20）。後処理なしは手法2の T-0・T-BS（12/02、HOTA 53.85・54.88）、上の SAMURAI 再実行（12/08）など。後処理は8画素以下の穴を埋めるだけで差は小さいはずだが、前後の run を数値で比べるときは条件が違う。
+  - 対処（12/09）：今の torch 向けに作り直して差し替えた（142・141 の `2025_03_aburatani_sam2/sam2/`、元のものは `*.so.bak-20261209`）。`_dt` から `PYTHONPATH` で回す場合も同じファイルを読む。A4000・PRO 4500 の両方で、連結成分の計算が scipy と一致し（80/80）、`fill_holes_in_mask_scores` が警告なしで穴を埋めるのを確かめた。これ以降の run は後処理あり。後処理なしの run と比べる必要があれば、相手側を回し直す。
+  - ビルド方法：サーバーには CUDA 13.5 しかなく、torch（cu128）と主版が合わないので、conda で CUDA 12.8 の nvcc を別に入れた（`conda create --solver classic -p <dir> -c conda-forge --override-channels cuda-nvcc=12.8 cuda-cudart-dev=12.8 cuda-cccl=12.8`）。`CUDA_HOME=<dir>`、`CPATH` に `<dir>/targets/x86_64-linux/include` と venv の `nvidia/{cusparse,cublas,cusolver,curand,cufft}/include`、`TORCH_CUDA_ARCH_LIST="8.6;12.0"` を与え、`sam2/csrc/connected_components.cu` だけを `build_ext --inplace` した。torch を上げたら作り直しが要る。
 - **閉ループの集計**。各手法の候補は、その手法がそれまでに選んだ結果（記憶）に依存する。「手法1が外れたのは候補のせい」という因果ではなく、「手法1の推論の中で、外れた枠に正解の候補がなかった」という事実。
 - Hiera-tiny・DanceTrack val だけ。本線の small や MOSE では見ていない。
