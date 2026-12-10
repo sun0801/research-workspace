@@ -2,17 +2,19 @@
 date: 2026-12-09
 project: sam2-mamba-motion-tracking
 type: experiment
-status: in-progress
+status: done
 tags: [sam2mot, dancetrack, method1, mamba, diagnosis]
 ---
 
-# SAM2MOT の手法1：M が K より大きく下がった系列の診断（読み取りだけ、途中で停止）
+# SAM2MOT の手法1：M が K より大きく下がった系列の診断
 
 依頼：SAM2MOT セッション経由（ユーザー承認 12/9「Aから進めて」）。前の実験：[2026-12-09-sam2mot-method1-motion](2026-12-09-sam2mot-method1-motion.md)。
 対象は M − K の HOTA の系列差が大きい 0014（−10.65）・0063（−7.00）・0004（−4.75）。対照として M が K より上がった 0073（+2.54）も見た。
 既存の出力（R2・K・M）と GT だけを読んだ。追跡コード・SAM2 は変えていない。GPU も使っていない。
 
-**状態：止まる条件に当たったため停止（2026-12-09）**。仮説 H1〜H4 のどれが原因かを決めるには、乗り移りの前後のフレームの Mamba・KF の予測 box と候補の選び直しの記録が要る。この記録は SAM2 の中では作られている（`candidate_debug`）が、ファイルには残していない。記録だけを足して4系列を回し直す案を下に書いた（実装開始ゲートが要る）。
+**12/09：止まる条件に当たったため停止**（下の「止まった理由と回し直しの案」）。**12/10：記録を足す spec（[2026-12-10-sam2mot-motion-trace-spec](../specs/2026-12-10-sam2mot-motion-trace-spec.md)、第3版）で回し直し、乗り移りの始まりを分類した**（末尾の「12/10 の続き」）。12/09 の時点の記述は残す。
+
+12/09 の時点の状態：仮説 H1〜H4 のどれが原因かを決めるには、乗り移りの前後のフレームの Mamba・KF の予測 box と候補の選び直しの記録が要る。この記録は SAM2 の中では作られている（`candidate_debug`）が、ファイルには残していない。記録だけを足して4系列を回し直す案を下に書いた（実装開始ゲートが要る）。
 
 ## 分かったこと（既存の出力と GT から）
 
@@ -78,7 +80,7 @@ K と M の乗り移りを ±15 フレーム・同じ2人の組で突き合わ�
 - 乗り移った時のトラックの年齢は最小 74 フレーム（4系列・K・M とも）。途中追加の直後（Mamba が 5 観測に達する前）に乗り移った例はない。
 - 乗り移り直前の GT a の速さ（box の高さあたりの中心の移動、5 フレーム平均）の中央値は 0.008〜0.028。系列全体の GT の速さ（中央値 0.014〜0.016、90% 点 0.040〜0.050）と比べて特に速くない。出力 box の前のフレームとの IoU も中央値 0.74〜0.91 で、飛ぶように移った例は少ない（M の相手の run になし 28 件中 4 件が 0.5 未満）。
 
-## 仮説ごとの判定（今の時点）
+## 仮説ごとの判定（12/09 の時点）
 
 | 仮説 | 判定 | 根拠 |
 |---|---|---|
@@ -101,6 +103,69 @@ H1・H2・H4 を分けるには、乗り移りの前後で「Mamba・KF の予�
 - **GPU と時間**：RTX PRO 4500（`CUDA_DEVICE_ORDER=PCI_BUS_ID`、開始時にデバイス名を確認）。K・M を並走。前回の4系列の処理時間は K 29 分、M 30 分なので、記録の書き出しを含めて約 40 分の見込み。記録の大きさは 1 run あたり 20 MB 程度の見込み。
 - **その後の解析**：今回の乗り移り（相手の run になしの M 28 件、対照に K 20 件）ごとに、前 30 フレームの予測 box と GT a・b の IoU、候補の選び直しの有無、Q-R・CoI の直後かを並べて H1／H2／H4 に分類し、件数と AssA の損失への寄与でまとめる。
 
+## 12/10 の続き：動き予測の記録で乗り移りの始まりを分類した
+
+spec：[2026-12-10-sam2mot-motion-trace-spec](../specs/2026-12-10-sam2mot-motion-trace-spec.md)（第3版、ユーザー承認 12/10）。分類の規則・閾値・判断表は spec に固定したものをそのまま使った。実行の事実は再現リポジトリの `sam2mot_repro/logs/motion_trace.md`（`feat/motion-trace` の `30c74ba`）。
+
+### 記録の正しさ（すべて通った）
+
+| run | 内容 | 結果 |
+|---|---|---|
+| P | M、0073 の先頭 100 フレーム、記録あり、runner を直接 | 100 フレームまで到達。P 自身の manifest と行数がすべて一致（通常 936、Q-R 26、CoI 1 など）。配列の問題なし |
+| O-K | K、0073、記録なし | `complete`・`validate_pass` が真、`method1_K_3694539` と md5 一致、`trace/` は作られない |
+| T-K | K、0014・0063・0004・0073、記録あり | 4系列とも `method1_K_3694539` と md5 一致、完走、形式検証 PASS。記録は4系列そろい `.partial` なし |
+| T-M | M、同じ4系列、記録あり | 4系列とも `method1_M_3694539` と md5 一致、完走、形式検証 PASS。記録は4系列そろい `.partial` なし |
+
+- **行数**：T-K・T-M の8組すべてで、前回の manifest の `normal_steps`・`candidate_rows`・`reselected`・`predicted_rows`・`qr_triggered`・`coi_memory_excluded`・`coi_skipped_cond_frame`・Q-R の補正エントリの読み取り（f+1・f+2 以降・pointer）と一致した。配列の長さ・`weighted_scores` の argmax と `selected_idx` の一致・キーの重なりにも問題なし（[check_trace_TK.txt](figures/2026-12-10-sam2mot-motion-trace/check_trace_TK.txt)・[check_trace_TM.txt](figures/2026-12-10-sam2mot-motion-trace/check_trace_TM.txt)）。
+- **座標の整合**：
+  - ① `mot_frame` は全行で 1 以上・系列の長さ以下で、`frame_idx + 1` と一致。
+  - ② MOT にも出た通常の行は 93〜99%（MOT の行数は manifest の `rows_written` と一致）。
+  - ③ 選ばれた候補を直した box と MOT の box の IoU の中央値は 0.987〜0.994 で、±1 フレームの MOT の box との中央値（0.85〜0.93）より高い。IoU 0.9 未満の行は 0.9〜3.5% で、spec の 1% を超える系列がある。内訳（[coord_low_iou_breakdown.txt](figures/2026-12-10-sam2mot-motion-trace/coord_low_iou_breakdown.txt)）では、小さい box・画像の端は少数。±1 フレームの方が 0.95 以上で合う行は 1系列 7〜57 行にとどまり、系統的なフレームのずれは見えない。残りは候補の box（1024 の高解像度マスク）と MOT の box（出力のマスク）の二値化の違いと見ている（未確認）。止まる条件（中央値 0.9 未満、±1 フレームの方が系統的に高い）には当たらない。
+
+### 分類（主の集計＝0014・0063・0004、τ = 0.3）
+
+| run | N | 判定不能 | a 不可視・b と重なる | 候補なし | 動き主導 | SAM 主導 | 中立から b | p | L | U | 始まりに帰属できる N / J | p（帰属できる例） | p（stay 重み） |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| K | 18 | 2 | 2 | 5 | **0** | 9 | 0 | 0.00 | 0.00 | 0.22 | 14 / 12 | 0.00 | 0.00 |
+| M | 25 | 0 | 8 | 6 | **0** | 11 | 0 | 0.00 | 0.00 | 0.32 | 18 / 11 | 0.00 | 0.00 |
+
+- 用語：「動き主導」＝ SAM の第1候補は元の人（a）側なのに、動き予測で別の人（b）側の候補を選んだ。「SAM 主導」＝ SAM の第1候補がすでに b 側。「候補なし」＝ a・b が両方見えていて、3候補に a 側が1つもない。
+- **動き主導は M・K とも 0 件**。SAM 主導の 20 件はすべて第1候補をそのまま選んでいて、「b の中の付け替え」も 0 件。a 不可視の M 8 件・K 2 件も、すべて第1候補をそのまま選んでいた（[per_hop_base.txt](figures/2026-12-10-sam2mot-motion-trace/per_hop_base.txt)）。
+- 付帯の印（予測の先行・b 側の観測の取り込み・Q-R の後に予測が追いつかない・CoI の先行）は、動き主導と中立から b にだけ付ける規則なので、対象が 0 件。
+- 判定不能と a 不可視の合計は M 8/25、K 4/18 で、どちらも N の半数以下（止まる条件に当たらない）。
+- 系列ごとの内訳（M）：0014 は a 不可視 4・候補なし 3・SAM 主導 3、0063 は a 不可視 1・候補なし 1・SAM 主導 5、0004 は a 不可視 3・候補なし 2・SAM 主導 3。
+- **対照の 0073**：K 2 件（候補なし 2）、M 3 件（候補なし 2・SAM 主導 1）。動き主導は 0。
+- **感度**（参考）：τ = 0.2・0.5、予測の先行の窓 `f−10`〜`f−1`、各 run の stay 最長の1件を除く、のどれでも動き主導は 0 件（[classify_hops.txt](figures/2026-12-10-sam2mot-motion-trace/classify_hops.txt)）。
+- 直前 5 フレームに Q-R・CoI がある通常の行の割合は、トラック全体で 0.085〜0.300（系列・run による）。
+
+### 判断表
+
+spec の判断表では **「上のどれにも当たらない → 保留（ユーザー判断）」** に当たった。
+
+- 共通の条件（`p_M ≥ 0.5` など）は満たさない（`p_M = p_K = 0`）。
+- 「`U_M < 0.30`」の行にも当たらない。`U_M = 0.32` で、a 不可視の 8 件を全部「動き主導」と仮定したときの上限が 0.30 をわずかに超えるため。ただしその 8 件も、記録では SAM の第1候補をそのまま選んでいる。
+
+### 補足（分類には使っていない）
+
+- **乗り移りのフレームでの予測 box の向き**（主の集計、予測 box があり a・b が両方見えるもの）：
+
+| run | 分類 | 件数 | 予測が a に近い | 予測が b に近い |
+|---|---|---|---|---|
+| M | SAM 主導 | 9 | 6 | 3 |
+| M | 候補なし | 6 | 3 | 3 |
+| K | SAM 主導 | 9 | 7 | 2 |
+| K | 候補なし | 3 | 0 | 3 |
+
+  SAM 主導では、予測 box が元の人の方を指していたのに、重み 0.15 では SAM の順位が覆らずに b 側を選んだ例が多い（M 6/9、K 7/9）。重みを上げれば防げたかは、この記録からは分からない（未確認）。
+- **区間の外の、動き予測による b 側への選び直し**：`f_prev−30`〜`t*` に「第1候補が a 側なのに b 側を選んだ」フレームがある乗り移りは、M で 25 件中 2 件（延べ 2 フレーム）、K で 0 件。例：M の 0014 の出力 14（GT 8→3）は、565（`f_prev`）の2フレーム前の 563 で一度 b 側を選び、564・565 で a 側に戻り、566 で SAM の第1候補が b 側になって移った（[representative_and_pred.txt](figures/2026-12-10-sam2mot-motion-trace/representative_and_pred.txt)、[ref_motion_reversal_before.txt](figures/2026-12-10-sam2mot-motion-trace/ref_motion_reversal_before.txt)）。
+- 代表例（SAM 主導・候補なし・a 不可視）の前後のフレームの候補・予測・GT の IoU は [representative_and_pred.txt](figures/2026-12-10-sam2mot-motion-trace/representative_and_pred.txt)。`f − diverge` と、`f` の前 30 フレームに読まれた Q-R の補正エントリは [classify_hops.json](figures/2026-12-10-sam2mot-motion-trace/classify_hops.json) にある。
+
+### 読み
+
+- 下がった3系列で M にしかない乗り移りは、動き予測が SAM の判断を覆して始まったものではなかった。始まりのフレームでは、SAM 自身の第1候補が別の人に移っていた（SAM 主導 11）。3候補がすでに別の人だった例（候補なし 6）と、元の人が見えなくなった後に移った例（a 不可視 8）もある。spec の対立仮説の側。
+- M と K の違いは、始まり方の種類より件数の方に出ている。とくに a 不可視（M 8、K 2）が多い。なぜ M の方が SAM の候補が別の人に移る場面に入りやすいのかは、記憶の選び方の違いや、一度ずれた後の追跡の分かれ方（H4）かもしれない。今回の記録の範囲（決めたこと4）では分からない（未確認）。
+- B1（信頼できない枠で状態を更新しない）・B2（Q-R の box で状態を直す）が対象とする「動き予測が乗り移りを始めさせる」場面は、この 25 件には見つからなかった。
+
 ## 成果物
 
 - [figures/2026-12-09-sam2mot-method1-m-drop-diagnosis/](figures/2026-12-09-sam2mot-method1-m-drop-diagnosis/)
@@ -108,3 +173,10 @@ H1・H2・H4 を分けるには、乗り移りの前後で「Mamba・KF の予�
   - `assa_decomp.json`・`assa_decomp.txt`：再現リポジトリの `diag_coi_assa.py` での AssA の損失の分解
   - `hops.py`・`hops.json`・`hops.txt`：出力トラックの乗り移り（K・M）
   - `summary_hops.txt`・`hop_kinds.txt`：乗り移りの状況の集計と分類
+- [figures/2026-12-10-sam2mot-motion-trace/](figures/2026-12-10-sam2mot-motion-trace/)（12/10 の続き）
+  - `check_trace.py`・`check_trace_{P,TK,TM}.{json,txt}`：記録の正しさ（行数・配列・座標の整合）
+  - `coord_low_iou_breakdown.txt`：座標の整合で IoU 0.9 未満の行の内訳
+  - `classify_hops.py`・`classify_hops.json`・`classify_hops.txt`：分類・集計・判断表・感度
+  - `per_hop_base.txt`：乗り移りごとの判定と生の値
+  - `representative_and_pred.txt`・`ref_motion_reversal_before.txt`：代表例と補足
+  - `motiontrace_{OK,K,M}.driver.txt`・`motiontrace_P.run.out`：起動ログ

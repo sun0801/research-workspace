@@ -1,0 +1,4070 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[93mSAMURAI mode: True, motion_model_type: mamba_stateful[0m
+[INFO] Loaded exact MambaStateful checkpoint: /mnt/HDD10TB-2/aburatani/2025_09_aburatani_Mamba_Trackers/ssm_tracker/saved_ckpts/mamba_stateful_dancetrack/epoch100.pth
+SAM2 loaded | 1 sequences | share_features=True | out /mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/motiontrace_P_b348d0e
+frame loading (JPEG):   0%|          | 0/703 [00:00<?, ?it/s]frame loading (JPEG):   0%|          | 3/703 [00:00<00:33, 20.85it/s]frame loading (JPEG):   1%|          | 6/703 [00:00<00:32, 21.60it/s]frame loading (JPEG):   1%|▏         | 9/703 [00:00<00:31, 21.80it/s]frame loading (JPEG):   2%|▏         | 12/703 [00:00<00:31, 22.01it/s]frame loading (JPEG):   2%|▏         | 15/703 [00:00<00:31, 22.13it/s]frame loading (JPEG):   3%|▎         | 18/703 [00:00<00:30, 22.23it/s]frame loading (JPEG):   3%|▎         | 21/703 [00:00<00:30, 22.29it/s]frame loading (JPEG):   3%|▎         | 24/703 [00:01<00:30, 22.13it/s]frame loading (JPEG):   4%|▍         | 27/703 [00:01<00:30, 22.19it/s]frame loading (JPEG):   4%|▍         | 30/703 [00:01<00:30, 22.23it/s]frame loading (JPEG):   5%|▍         | 33/703 [00:01<00:30, 22.27it/s]frame loading (JPEG):   5%|▌         | 36/703 [00:01<00:29, 22.27it/s]frame loading (JPEG):   6%|▌         | 39/703 [00:01<00:29, 22.27it/s]frame loading (JPEG):   6%|▌         | 42/703 [00:01<00:29, 22.24it/s]frame loading (JPEG):   6%|▋         | 45/703 [00:02<00:29, 22.26it/s]frame loading (JPEG):   7%|▋         | 48/703 [00:02<00:29, 22.11it/s]frame loading (JPEG):   7%|▋         | 51/703 [00:02<00:29, 22.16it/s]frame loading (JPEG):   8%|▊         | 54/703 [00:02<00:29, 22.23it/s]frame loading (JPEG):   8%|▊         | 57/703 [00:02<00:29, 22.25it/s]frame loading (JPEG):   9%|▊         | 60/703 [00:02<00:28, 22.28it/s]frame loading (JPEG):   9%|▉         | 63/703 [00:02<00:28, 22.28it/s]frame loading (JPEG):   9%|▉         | 66/703 [00:02<00:28, 22.28it/s]frame loading (JPEG):  10%|▉         | 69/703 [00:03<00:28, 22.25it/s]frame loading (JPEG):  10%|█         | 72/703 [00:03<00:28, 22.24it/s]frame loading (JPEG):  11%|█         | 75/703 [00:03<00:28, 22.24it/s]frame loading (JPEG):  11%|█         | 78/703 [00:03<00:28, 22.28it/s]frame loading (JPEG):  12%|█▏        | 81/703 [00:03<00:27, 22.27it/s]frame loading (JPEG):  12%|█▏        | 84/703 [00:03<00:27, 22.26it/s]frame loading (JPEG):  12%|█▏        | 87/703 [00:03<00:27, 22.22it/s]frame loading (JPEG):  13%|█▎        | 90/703 [00:04<00:27, 22.18it/s]frame loading (JPEG):  13%|█▎        | 93/703 [00:04<00:27, 22.20it/s]frame loading (JPEG):  14%|█▎        | 96/703 [00:04<00:27, 22.23it/s]frame loading (JPEG):  14%|█▍        | 99/703 [00:04<00:27, 21.97it/s]frame loading (JPEG):  15%|█▍        | 102/703 [00:04<00:27, 21.91it/s]frame loading (JPEG):  15%|█▍        | 105/703 [00:04<00:27, 22.06it/s]frame loading (JPEG):  15%|█▌        | 108/703 [00:04<00:27, 21.95it/s]frame loading (JPEG):  16%|█▌        | 111/703 [00:05<00:26, 22.04it/s]frame loading (JPEG):  16%|█▌        | 114/703 [00:05<00:26, 22.10it/s]frame loading (JPEG):  17%|█▋        | 117/703 [00:05<00:26, 21.82it/s]frame loading (JPEG):  17%|█▋        | 120/703 [00:05<00:26, 21.83it/s]frame loading (JPEG):  17%|█▋        | 123/703 [00:05<00:26, 21.96it/s]frame loading (JPEG):  18%|█▊        | 126/703 [00:05<00:26, 22.09it/s]frame loading (JPEG):  18%|█▊        | 129/703 [00:05<00:26, 21.98it/s]frame loading (JPEG):  19%|█▉        | 132/703 [00:05<00:25, 22.03it/s]frame loading (JPEG):  19%|█▉        | 135/703 [00:06<00:25, 22.06it/s]frame loading (JPEG):  20%|█▉        | 138/703 [00:06<00:25, 22.16it/s]frame loading (JPEG):  20%|██        | 141/703 [00:06<00:25, 22.22it/s]frame loading (JPEG):  20%|██        | 144/703 [00:06<00:25, 22.26it/s]frame loading (JPEG):  21%|██        | 147/703 [00:06<00:24, 22.30it/s]frame loading (JPEG):  21%|██▏       | 150/703 [00:06<00:24, 22.28it/s]frame loading (JPEG):  22%|██▏       | 153/703 [00:06<00:24, 22.29it/s]frame loading (JPEG):  22%|██▏       | 156/703 [00:07<00:24, 22.30it/s]frame loading (JPEG):  23%|██▎       | 159/703 [00:07<00:24, 22.09it/s]frame loading (JPEG):  23%|██▎       | 162/703 [00:07<00:24, 22.13it/s]frame loading (JPEG):  23%|██▎       | 165/703 [00:07<00:24, 22.19it/s]frame loading (JPEG):  24%|██▍       | 168/703 [00:07<00:24, 22.20it/s]frame loading (JPEG):  24%|██▍       | 171/703 [00:07<00:23, 22.20it/s]frame loading (JPEG):  25%|██▍       | 174/703 [00:07<00:23, 22.20it/s]frame loading (JPEG):  25%|██▌       | 177/703 [00:07<00:23, 22.23it/s]frame loading (JPEG):  26%|██▌       | 180/703 [00:08<00:23, 22.21it/s]frame loading (JPEG):  26%|██▌       | 183/703 [00:08<00:23, 22.19it/s]frame loading (JPEG):  26%|██▋       | 186/703 [00:08<00:23, 22.19it/s]frame loading (JPEG):  27%|██▋       | 189/703 [00:08<00:23, 22.04it/s]frame loading (JPEG):  27%|██▋       | 192/703 [00:08<00:23, 22.11it/s]frame loading (JPEG):  28%|██▊       | 195/703 [00:08<00:22, 22.14it/s]frame loading (JPEG):  28%|██▊       | 198/703 [00:08<00:22, 22.18it/s]frame loading (JPEG):  29%|██▊       | 201/703 [00:09<00:22, 22.19it/s]frame loading (JPEG):  29%|██▉       | 204/703 [00:09<00:22, 22.15it/s]frame loading (JPEG):  29%|██▉       | 207/703 [00:09<00:22, 22.17it/s]frame loading (JPEG):  30%|██▉       | 210/703 [00:09<00:22, 22.14it/s]frame loading (JPEG):  30%|███       | 213/703 [00:09<00:22, 22.16it/s]frame loading (JPEG):  31%|███       | 216/703 [00:09<00:21, 22.22it/s]frame loading (JPEG):  31%|███       | 219/703 [00:09<00:21, 22.19it/s]frame loading (JPEG):  32%|███▏      | 222/703 [00:10<00:21, 22.23it/s]frame loading (JPEG):  32%|███▏      | 225/703 [00:10<00:21, 22.21it/s]frame loading (JPEG):  32%|███▏      | 228/703 [00:10<00:21, 22.25it/s]frame loading (JPEG):  33%|███▎      | 231/703 [00:10<00:21, 22.07it/s]frame loading (JPEG):  33%|███▎      | 234/703 [00:10<00:21, 22.05it/s]frame loading (JPEG):  34%|███▎      | 237/703 [00:10<00:21, 22.10it/s]frame loading (JPEG):  34%|███▍      | 240/703 [00:10<00:20, 22.15it/s]frame loading (JPEG):  35%|███▍      | 243/703 [00:10<00:20, 22.16it/s]frame loading (JPEG):  35%|███▍      | 246/703 [00:11<00:20, 22.15it/s]frame loading (JPEG):  35%|███▌      | 249/703 [00:11<00:20, 22.13it/s]frame loading (JPEG):  36%|███▌      | 252/703 [00:11<00:20, 22.12it/s]frame loading (JPEG):  36%|███▋      | 255/703 [00:11<00:20, 22.08it/s]frame loading (JPEG):  37%|███▋      | 258/703 [00:11<00:20, 22.05it/s]frame loading (JPEG):  37%|███▋      | 261/703 [00:11<00:20, 22.00it/s]frame loading (JPEG):  38%|███▊      | 264/703 [00:11<00:19, 21.99it/s]frame loading (JPEG):  38%|███▊      | 267/703 [00:12<00:19, 21.98it/s]frame loading (JPEG):  38%|███▊      | 270/703 [00:12<00:19, 21.98it/s]frame loading (JPEG):  39%|███▉      | 273/703 [00:12<00:19, 21.94it/s]frame loading (JPEG):  39%|███▉      | 276/703 [00:12<00:19, 21.72it/s]frame loading (JPEG):  40%|███▉      | 279/703 [00:12<00:19, 21.78it/s]frame loading (JPEG):  40%|████      | 282/703 [00:12<00:19, 21.83it/s]frame loading (JPEG):  41%|████      | 285/703 [00:12<00:19, 21.84it/s]frame loading (JPEG):  41%|████      | 288/703 [00:13<00:18, 21.89it/s]frame loading (JPEG):  41%|████▏     | 291/703 [00:13<00:18, 21.90it/s]frame loading (JPEG):  42%|████▏     | 294/703 [00:13<00:18, 21.95it/s]frame loading (JPEG):  42%|████▏     | 297/703 [00:13<00:18, 22.04it/s]frame loading (JPEG):  43%|████▎     | 300/703 [00:13<00:18, 22.07it/s]frame loading (JPEG):  43%|████▎     | 303/703 [00:13<00:18, 21.92it/s]frame loading (JPEG):  44%|████▎     | 306/703 [00:13<00:18, 22.04it/s]frame loading (JPEG):  44%|████▍     | 309/703 [00:13<00:17, 22.13it/s]frame loading (JPEG):  44%|████▍     | 312/703 [00:14<00:17, 22.13it/s]frame loading (JPEG):  45%|████▍     | 315/703 [00:14<00:17, 22.17it/s]frame loading (JPEG):  45%|████▌     | 318/703 [00:14<00:17, 22.23it/s]frame loading (JPEG):  46%|████▌     | 321/703 [00:14<00:17, 22.26it/s]frame loading (JPEG):  46%|████▌     | 324/703 [00:14<00:16, 22.30it/s]frame loading (JPEG):  47%|████▋     | 327/703 [00:14<00:16, 22.33it/s]frame loading (JPEG):  47%|████▋     | 330/703 [00:14<00:16, 22.16it/s]frame loading (JPEG):  47%|████▋     | 333/703 [00:15<00:16, 22.03it/s]frame loading (JPEG):  48%|████▊     | 336/703 [00:15<00:16, 22.13it/s]frame loading (JPEG):  48%|████▊     | 339/703 [00:15<00:16, 22.21it/s]frame loading (JPEG):  49%|████▊     | 342/703 [00:15<00:16, 22.25it/s]frame loading (JPEG):  49%|████▉     | 345/703 [00:15<00:16, 22.06it/s]frame loading (JPEG):  50%|████▉     | 348/703 [00:15<00:16, 22.15it/s]frame loading (JPEG):  50%|████▉     | 351/703 [00:15<00:15, 22.19it/s]frame loading (JPEG):  50%|█████     | 354/703 [00:16<00:15, 22.18it/s]frame loading (JPEG):  51%|█████     | 357/703 [00:16<00:15, 22.21it/s]frame loading (JPEG):  51%|█████     | 360/703 [00:16<00:15, 22.23it/s]frame loading (JPEG):  52%|█████▏    | 363/703 [00:16<00:15, 22.17it/s]frame loading (JPEG):  52%|█████▏    | 366/703 [00:16<00:15, 22.22it/s]frame loading (JPEG):  52%|█████▏    | 369/703 [00:16<00:15, 22.25it/s]frame loading (JPEG):  53%|█████▎    | 372/703 [00:16<00:14, 22.27it/s]frame loading (JPEG):  53%|█████▎    | 375/703 [00:16<00:14, 22.27it/s]frame loading (JPEG):  54%|█████▍    | 378/703 [00:17<00:14, 22.28it/s]frame loading (JPEG):  54%|█████▍    | 381/703 [00:17<00:14, 22.29it/s]frame loading (JPEG):  55%|█████▍    | 384/703 [00:17<00:14, 22.29it/s]frame loading (JPEG):  55%|█████▌    | 387/703 [00:17<00:14, 22.31it/s]frame loading (JPEG):  55%|█████▌    | 390/703 [00:17<00:14, 22.29it/s]frame loading (JPEG):  56%|█████▌    | 393/703 [00:17<00:13, 22.27it/s]frame loading (JPEG):  56%|█████▋    | 396/703 [00:17<00:13, 22.28it/s]frame loading (JPEG):  57%|█████▋    | 399/703 [00:18<00:13, 22.29it/s]frame loading (JPEG):  57%|█████▋    | 402/703 [00:18<00:13, 22.27it/s]frame loading (JPEG):  58%|█████▊    | 405/703 [00:18<00:13, 22.26it/s]frame loading (JPEG):  58%|█████▊    | 408/703 [00:18<00:13, 22.30it/s]frame loading (JPEG):  58%|█████▊    | 411/703 [00:18<00:13, 22.29it/s]frame loading (JPEG):  59%|█████▉    | 414/703 [00:18<00:12, 22.34it/s]frame loading (JPEG):  59%|█████▉    | 417/703 [00:18<00:12, 22.36it/s]frame loading (JPEG):  60%|█████▉    | 420/703 [00:18<00:12, 22.37it/s]frame loading (JPEG):  60%|██████    | 423/703 [00:19<00:12, 22.35it/s]frame loading (JPEG):  61%|██████    | 426/703 [00:19<00:12, 22.34it/s]frame loading (JPEG):  61%|██████    | 429/703 [00:19<00:12, 22.31it/s]frame loading (JPEG):  61%|██████▏   | 432/703 [00:19<00:12, 22.30it/s]frame loading (JPEG):  62%|██████▏   | 435/703 [00:19<00:12, 22.30it/s]frame loading (JPEG):  62%|██████▏   | 438/703 [00:19<00:11, 22.21it/s]frame loading (JPEG):  63%|██████▎   | 441/703 [00:19<00:11, 22.16it/s]frame loading (JPEG):  63%|██████▎   | 444/703 [00:20<00:11, 22.16it/s]frame loading (JPEG):  64%|██████▎   | 447/703 [00:20<00:11, 21.94it/s]frame loading (JPEG):  64%|██████▍   | 450/703 [00:20<00:11, 22.01it/s]frame loading (JPEG):  64%|██████▍   | 453/703 [00:20<00:11, 22.06it/s]frame loading (JPEG):  65%|██████▍   | 456/703 [00:20<00:11, 22.00it/s]frame loading (JPEG):  65%|██████▌   | 459/703 [00:20<00:11, 21.86it/s]frame loading (JPEG):  66%|██████▌   | 462/703 [00:20<00:10, 21.95it/s]frame loading (JPEG):  66%|██████▌   | 465/703 [00:20<00:10, 22.03it/s]frame loading (JPEG):  67%|██████▋   | 468/703 [00:21<00:10, 22.09it/s]frame loading (JPEG):  67%|██████▋   | 471/703 [00:21<00:10, 22.11it/s]frame loading (JPEG):  67%|██████▋   | 474/703 [00:21<00:10, 22.12it/s]frame loading (JPEG):  68%|██████▊   | 477/703 [00:21<00:10, 21.93it/s]frame loading (JPEG):  68%|██████▊   | 480/703 [00:21<00:10, 21.99it/s]frame loading (JPEG):  69%|██████▊   | 483/703 [00:21<00:09, 22.00it/s]frame loading (JPEG):  69%|██████▉   | 486/703 [00:21<00:09, 22.05it/s]frame loading (JPEG):  70%|██████▉   | 489/703 [00:22<00:09, 22.08it/s]frame loading (JPEG):  70%|██████▉   | 492/703 [00:22<00:09, 22.09it/s]frame loading (JPEG):  70%|███████   | 495/703 [00:22<00:09, 22.10it/s]frame loading (JPEG):  71%|███████   | 498/703 [00:22<00:09, 22.13it/s]frame loading (JPEG):  71%|███████▏  | 501/703 [00:22<00:09, 22.07it/s]frame loading (JPEG):  72%|███████▏  | 504/703 [00:22<00:08, 22.14it/s]frame loading (JPEG):  72%|███████▏  | 507/703 [00:22<00:09, 21.74it/s]frame loading (JPEG):  73%|███████▎  | 510/703 [00:23<00:08, 21.89it/s]frame loading (JPEG):  73%|███████▎  | 513/703 [00:23<00:08, 22.00it/s]frame loading (JPEG):  73%|███████▎  | 516/703 [00:23<00:08, 22.03it/s]frame loading (JPEG):  74%|███████▍  | 519/703 [00:23<00:08, 21.96it/s]frame loading (JPEG):  74%|███████▍  | 522/703 [00:23<00:08, 22.01it/s]frame loading (JPEG):  75%|███████▍  | 525/703 [00:23<00:08, 21.98it/s]frame loading (JPEG):  75%|███████▌  | 528/703 [00:23<00:07, 21.90it/s]frame loading (JPEG):  76%|███████▌  | 531/703 [00:23<00:07, 21.85it/s]frame loading (JPEG):  76%|███████▌  | 534/703 [00:24<00:07, 21.91it/s]frame loading (JPEG):  76%|███████▋  | 537/703 [00:24<00:07, 21.92it/s]frame loading (JPEG):  77%|███████▋  | 540/703 [00:24<00:07, 21.90it/s]frame loading (JPEG):  77%|███████▋  | 543/703 [00:24<00:07, 21.91it/s]frame loading (JPEG):  78%|███████▊  | 546/703 [00:24<00:07, 21.89it/s]frame loading (JPEG):  78%|███████▊  | 549/703 [00:24<00:07, 21.12it/s]frame loading (JPEG):  79%|███████▊  | 552/703 [00:24<00:07, 21.28it/s]frame loading (JPEG):  79%|███████▉  | 555/703 [00:25<00:06, 21.40it/s]frame loading (JPEG):  79%|███████▉  | 558/703 [00:25<00:06, 21.53it/s]frame loading (JPEG):  80%|███████▉  | 561/703 [00:25<00:06, 21.68it/s]frame loading (JPEG):  80%|████████  | 564/703 [00:25<00:06, 21.66it/s]frame loading (JPEG):  81%|████████  | 567/703 [00:25<00:06, 21.74it/s]frame loading (JPEG):  81%|████████  | 570/703 [00:25<00:06, 21.69it/s]frame loading (JPEG):  82%|████████▏ | 573/703 [00:25<00:05, 21.73it/s]frame loading (JPEG):  82%|████████▏ | 576/703 [00:26<00:05, 21.83it/s]frame loading (JPEG):  82%|████████▏ | 579/703 [00:26<00:05, 21.93it/s]frame loading (JPEG):  83%|████████▎ | 582/703 [00:26<00:05, 21.99it/s]frame loading (JPEG):  83%|████████▎ | 585/703 [00:26<00:05, 21.98it/s]frame loading (JPEG):  84%|████████▎ | 588/703 [00:26<00:05, 22.01it/s]frame loading (JPEG):  84%|████████▍ | 591/703 [00:26<00:05, 21.93it/s]frame loading (JPEG):  84%|████████▍ | 594/703 [00:26<00:04, 21.95it/s]frame loading (JPEG):  85%|████████▍ | 597/703 [00:27<00:04, 21.94it/s]frame loading (JPEG):  85%|████████▌ | 600/703 [00:27<00:04, 21.97it/s]frame loading (JPEG):  86%|████████▌ | 603/703 [00:27<00:04, 21.98it/s]frame loading (JPEG):  86%|████████▌ | 606/703 [00:27<00:04, 21.96it/s]frame loading (JPEG):  87%|████████▋ | 609/703 [00:27<00:04, 21.96it/s]frame loading (JPEG):  87%|████████▋ | 612/703 [00:27<00:04, 21.83it/s]frame loading (JPEG):  87%|████████▋ | 615/703 [00:27<00:04, 21.87it/s]frame loading (JPEG):  88%|████████▊ | 618/703 [00:27<00:03, 21.83it/s]frame loading (JPEG):  88%|████████▊ | 621/703 [00:28<00:03, 21.84it/s]frame loading (JPEG):  89%|████████▉ | 624/703 [00:28<00:03, 21.88it/s]frame loading (JPEG):  89%|████████▉ | 627/703 [00:28<00:03, 21.86it/s]frame loading (JPEG):  90%|████████▉ | 630/703 [00:28<00:03, 21.93it/s]frame loading (JPEG):  90%|█████████ | 633/703 [00:28<00:03, 21.93it/s]frame loading (JPEG):  90%|█████████ | 636/703 [00:28<00:03, 21.87it/s]frame loading (JPEG):  91%|█████████ | 639/703 [00:28<00:02, 21.90it/s]frame loading (JPEG):  91%|█████████▏| 642/703 [00:29<00:02, 21.90it/s]frame loading (JPEG):  92%|█████████▏| 645/703 [00:29<00:02, 21.90it/s]frame loading (JPEG):  92%|█████████▏| 648/703 [00:29<00:02, 21.89it/s]frame loading (JPEG):  93%|█████████▎| 651/703 [00:29<00:02, 21.91it/s]frame loading (JPEG):  93%|█████████▎| 654/703 [00:29<00:02, 21.93it/s]frame loading (JPEG):  93%|█████████▎| 657/703 [00:29<00:02, 21.89it/s]frame loading (JPEG):  94%|█████████▍| 660/703 [00:29<00:01, 21.87it/s]frame loading (JPEG):  94%|█████████▍| 663/703 [00:30<00:01, 21.84it/s]frame loading (JPEG):  95%|█████████▍| 666/703 [00:30<00:01, 21.90it/s]frame loading (JPEG):  95%|█████████▌| 669/703 [00:30<00:01, 21.90it/s]frame loading (JPEG):  96%|█████████▌| 672/703 [00:30<00:01, 21.91it/s]frame loading (JPEG):  96%|█████████▌| 675/703 [00:30<00:01, 21.92it/s]frame loading (JPEG):  96%|█████████▋| 678/703 [00:30<00:01, 21.94it/s]frame loading (JPEG):  97%|█████████▋| 681/703 [00:30<00:01, 21.81it/s]frame loading (JPEG):  97%|█████████▋| 684/703 [00:31<00:00, 21.86it/s]frame loading (JPEG):  98%|█████████▊| 687/703 [00:31<00:00, 21.89it/s]frame loading (JPEG):  98%|█████████▊| 690/703 [00:31<00:00, 21.88it/s]frame loading (JPEG):  99%|█████████▊| 693/703 [00:31<00:00, 21.92it/s]frame loading (JPEG):  99%|█████████▉| 696/703 [00:31<00:00, 21.93it/s]frame loading (JPEG):  99%|█████████▉| 699/703 [00:31<00:00, 21.95it/s]frame loading (JPEG): 100%|█████████▉| 702/703 [00:31<00:00, 21.93it/s]frame loading (JPEG): 100%|██████████| 703/703 [00:31<00:00, 22.06it/s]
+propagate in video:   0%|          | 0/100 [00:00<?, ?it/s]
+propagate in video:   0%|          | 0/100 [00:00<?, ?it/s][A
+
+propagate in video:   0%|          | 0/100 [00:00<?, ?it/s][A[A
+
+
+propagate in video:   0%|          | 0/100 [00:00<?, ?it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/100 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:   0%|          | 0/100 [00:00<?, ?it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   0%|          | 0/100 [00:00<?, ?it/s][A[A[A[A[A[Apropagate in video:   1%|          | 1/100 [00:00<00:29,  3.31it/s]
+propagate in video:   1%|          | 1/100 [00:00<00:31,  3.13it/s][A
+
+propagate in video:   1%|          | 1/100 [00:00<00:32,  3.00it/s][A[A
+
+
+propagate in video:   1%|          | 1/100 [00:00<00:34,  2.87it/s][A[A[A
+
+
+
+propagate in video:   1%|          | 1/100 [00:00<00:36,  2.74it/s][A[A[A[A
+
+
+
+
+propagate in video:   1%|          | 1/100 [00:00<00:37,  2.62it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   1%|          | 1/100 [00:00<00:39,  2.51it/s][A[A[A[A[A[Apropagate in video:   2%|▏         | 2/100 [00:00<00:27,  3.62it/s]
+propagate in video:   2%|▏         | 2/100 [00:00<00:27,  3.58it/s][A
+
+propagate in video:   2%|▏         | 2/100 [00:00<00:27,  3.50it/s][A[A
+
+
+propagate in video:   2%|▏         | 2/100 [00:00<00:28,  3.45it/s][A[A[A
+
+
+
+propagate in video:   2%|▏         | 2/100 [00:00<00:28,  3.41it/s][A[A[A[A
+
+
+
+
+propagate in video:   2%|▏         | 2/100 [00:00<00:29,  3.32it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   2%|▏         | 2/100 [00:00<00:30,  3.24it/s][A[A[A[A[A[Apropagate in video:   3%|▎         | 3/100 [00:00<00:25,  3.82it/s]
+propagate in video:   3%|▎         | 3/100 [00:00<00:25,  3.79it/s][A
+
+propagate in video:   3%|▎         | 3/100 [00:00<00:25,  3.75it/s][A[A
+
+
+propagate in video:   3%|▎         | 3/100 [00:00<00:26,  3.71it/s][A[A[A
+
+
+
+propagate in video:   3%|▎         | 3/100 [00:00<00:26,  3.68it/s][A[A[A[A
+
+
+
+
+propagate in video:   3%|▎         | 3/100 [00:00<00:26,  3.64it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   3%|▎         | 3/100 [00:00<00:27,  3.58it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   0%|          | 0/97 [00:00<?, ?it/s][A[A[A[A[A[A[Apropagate in video:   4%|▍         | 4/100 [00:01<00:25,  3.76it/s]
+propagate in video:   4%|▍         | 4/100 [00:01<00:25,  3.75it/s][A
+
+propagate in video:   4%|▍         | 4/100 [00:01<00:25,  3.72it/s][A[A
+
+
+propagate in video:   4%|▍         | 4/100 [00:01<00:25,  3.70it/s][A[A[A
+
+
+
+propagate in video:   4%|▍         | 4/100 [00:01<00:26,  3.68it/s][A[A[A[A
+
+
+
+
+propagate in video:   4%|▍         | 4/100 [00:01<00:26,  3.64it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   4%|▍         | 4/100 [00:01<00:26,  3.60it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   1%|          | 1/97 [00:00<00:24,  3.95it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/96 [00:00<?, ?it/s][A[A[A[A[A[A[A[Apropagate in video:   1%|          | 1/97 [00:00<00:29,  3.20it/s]
+propagate in video:   5%|▌         | 5/100 [00:01<00:27,  3.45it/s]
+propagate in video:   5%|▌         | 5/100 [00:01<00:28,  3.31it/s][A
+
+propagate in video:   5%|▌         | 5/100 [00:01<00:29,  3.26it/s][A[A
+
+
+propagate in video:   5%|▌         | 5/100 [00:01<00:29,  3.23it/s][A[A[A
+
+
+
+propagate in video:   5%|▌         | 5/100 [00:01<00:29,  3.21it/s][A[A[A[A
+
+
+
+
+propagate in video:   5%|▌         | 5/100 [00:01<00:29,  3.18it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   5%|▌         | 5/100 [00:01<00:30,  3.16it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   0%|          | 0/95 [00:00<?, ?it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   1%|          | 1/96 [00:00<00:34,  2.72it/s][A[A[A[A[A[A[A[Apropagate in video:   6%|▌         | 6/100 [00:01<00:29,  3.17it/s]
+propagate in video:   6%|▌         | 6/100 [00:02<01:03,  1.48it/s][A
+
+propagate in video:   6%|▌         | 6/100 [00:02<01:03,  1.47it/s][A[A
+
+
+propagate in video:   6%|▌         | 6/100 [00:02<01:03,  1.47it/s][A[A[A
+
+
+
+propagate in video:   6%|▌         | 6/100 [00:02<01:03,  1.47it/s][A[A[A[A
+
+
+
+
+propagate in video:   6%|▌         | 6/100 [00:02<01:04,  1.47it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   6%|▌         | 6/100 [00:02<01:04,  1.46it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   1%|          | 1/95 [00:01<02:11,  1.39s/it][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   2%|▏         | 2/96 [00:01<01:31,  1.03it/s][A[A[A[A[A[A[A[Apropagate in video:   7%|▋         | 7/100 [00:03<01:02,  1.50it/s]
+propagate in video:   7%|▋         | 7/100 [00:03<00:52,  1.78it/s][A
+
+propagate in video:   7%|▋         | 7/100 [00:03<00:52,  1.78it/s][A[A
+
+
+propagate in video:   7%|▋         | 7/100 [00:03<00:52,  1.77it/s][A[A[A
+
+
+
+propagate in video:   7%|▋         | 7/100 [00:03<00:52,  1.77it/s][A[A[A[A
+
+
+
+
+propagate in video:   7%|▋         | 7/100 [00:03<00:52,  1.77it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   7%|▋         | 7/100 [00:03<00:52,  1.77it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   2%|▏         | 2/95 [00:01<01:11,  1.31it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   3%|▎         | 3/96 [00:02<01:02,  1.48it/s][A[A[A[A[A[A[A[Apropagate in video:   8%|▊         | 8/100 [00:03<00:51,  1.79it/s]
+propagate in video:   8%|▊         | 8/100 [00:03<00:44,  2.06it/s][A
+
+propagate in video:   8%|▊         | 8/100 [00:03<00:44,  2.06it/s][A[A
+
+
+propagate in video:   8%|▊         | 8/100 [00:03<00:44,  2.06it/s][A[A[A
+
+
+
+propagate in video:   8%|▊         | 8/100 [00:03<00:44,  2.05it/s][A[A[A[A
+
+
+
+
+propagate in video:   8%|▊         | 8/100 [00:03<00:44,  2.05it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   8%|▊         | 8/100 [00:03<00:45,  2.04it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   3%|▎         | 3/95 [00:02<00:52,  1.77it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   4%|▍         | 4/96 [00:02<00:49,  1.85it/s][A[A[A[A[A[A[A[Apropagate in video:   9%|▉         | 9/100 [00:03<00:44,  2.05it/s]
+propagate in video:   9%|▉         | 9/100 [00:03<00:39,  2.28it/s][A
+
+propagate in video:   9%|▉         | 9/100 [00:03<00:39,  2.28it/s][A[A
+
+
+propagate in video:   9%|▉         | 9/100 [00:03<00:39,  2.28it/s][A[A[A
+
+
+
+propagate in video:   9%|▉         | 9/100 [00:03<00:39,  2.28it/s][A[A[A[A
+
+
+
+
+propagate in video:   9%|▉         | 9/100 [00:03<00:39,  2.28it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:   9%|▉         | 9/100 [00:03<00:39,  2.28it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   4%|▍         | 4/95 [00:02<00:42,  2.12it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   5%|▌         | 5/96 [00:02<00:42,  2.16it/s][A[A[A[A[A[A[A[Apropagate in video:  10%|█         | 10/100 [00:04<00:39,  2.28it/s]
+propagate in video:  10%|█         | 10/100 [00:04<00:36,  2.48it/s][A
+
+propagate in video:  10%|█         | 10/100 [00:04<00:36,  2.48it/s][A[A
+
+
+propagate in video:  10%|█         | 10/100 [00:04<00:36,  2.47it/s][A[A[A
+
+
+
+propagate in video:  10%|█         | 10/100 [00:04<00:36,  2.47it/s][A[A[A[A
+
+
+
+
+propagate in video:  10%|█         | 10/100 [00:04<00:36,  2.47it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  10%|█         | 10/100 [00:04<00:36,  2.47it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   5%|▌         | 5/95 [00:02<00:37,  2.38it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   6%|▋         | 6/96 [00:03<00:37,  2.40it/s][A[A[A[A[A[A[A[Apropagate in video:  11%|█         | 11/100 [00:04<00:36,  2.47it/s]
+propagate in video:  11%|█         | 11/100 [00:04<00:33,  2.63it/s][A
+
+propagate in video:  11%|█         | 11/100 [00:04<00:33,  2.62it/s][A[A
+
+
+propagate in video:  11%|█         | 11/100 [00:04<00:33,  2.62it/s][A[A[A
+
+
+
+propagate in video:  11%|█         | 11/100 [00:04<00:33,  2.62it/s][A[A[A[A
+
+
+
+
+propagate in video:  11%|█         | 11/100 [00:04<00:33,  2.62it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  11%|█         | 11/100 [00:04<00:33,  2.62it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   6%|▋         | 6/95 [00:03<00:34,  2.57it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   7%|▋         | 7/96 [00:03<00:34,  2.58it/s][A[A[A[A[A[A[A[Apropagate in video:  12%|█▏        | 12/100 [00:04<00:33,  2.62it/s]
+propagate in video:  12%|█▏        | 12/100 [00:04<00:32,  2.74it/s][A
+
+propagate in video:  12%|█▏        | 12/100 [00:04<00:32,  2.74it/s][A[A
+
+
+propagate in video:  12%|█▏        | 12/100 [00:04<00:32,  2.74it/s][A[A[A
+
+
+
+propagate in video:  12%|█▏        | 12/100 [00:04<00:32,  2.74it/s][A[A[A[A
+
+
+
+
+propagate in video:  12%|█▏        | 12/100 [00:04<00:32,  2.74it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  12%|█▏        | 12/100 [00:04<00:32,  2.73it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   7%|▋         | 7/95 [00:03<00:32,  2.71it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   8%|▊         | 8/96 [00:03<00:32,  2.71it/s][A[A[A[A[A[A[A[Apropagate in video:  13%|█▎        | 13/100 [00:05<00:31,  2.73it/s]
+propagate in video:  13%|█▎        | 13/100 [00:05<00:30,  2.83it/s][A
+
+propagate in video:  13%|█▎        | 13/100 [00:05<00:30,  2.82it/s][A[A
+
+
+propagate in video:  13%|█▎        | 13/100 [00:05<00:30,  2.82it/s][A[A[A
+
+
+
+propagate in video:  13%|█▎        | 13/100 [00:05<00:30,  2.81it/s][A[A[A[A
+
+
+
+
+propagate in video:  13%|█▎        | 13/100 [00:05<00:30,  2.81it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  13%|█▎        | 13/100 [00:05<00:30,  2.81it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   8%|▊         | 8/95 [00:03<00:31,  2.80it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:   9%|▉         | 9/96 [00:04<00:31,  2.79it/s][A[A[A[A[A[A[A[Apropagate in video:  14%|█▍        | 14/100 [00:05<00:30,  2.81it/s]
+propagate in video:  14%|█▍        | 14/100 [00:05<00:29,  2.87it/s][A
+
+propagate in video:  14%|█▍        | 14/100 [00:05<00:29,  2.87it/s][A[A
+
+
+propagate in video:  14%|█▍        | 14/100 [00:05<00:29,  2.87it/s][A[A[A
+
+
+
+propagate in video:  14%|█▍        | 14/100 [00:05<00:29,  2.87it/s][A[A[A[A
+
+
+
+
+propagate in video:  14%|█▍        | 14/100 [00:05<00:29,  2.87it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  14%|█▍        | 14/100 [00:05<00:29,  2.87it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   9%|▉         | 9/95 [00:04<00:30,  2.86it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  10%|█         | 10/96 [00:04<00:30,  2.86it/s][A[A[A[A[A[A[A[Apropagate in video:  15%|█▌        | 15/100 [00:05<00:29,  2.87it/s]
+propagate in video:  15%|█▌        | 15/100 [00:05<00:29,  2.92it/s][A
+
+propagate in video:  15%|█▌        | 15/100 [00:05<00:29,  2.92it/s][A[A
+
+
+propagate in video:  15%|█▌        | 15/100 [00:05<00:29,  2.92it/s][A[A[A
+
+
+
+propagate in video:  15%|█▌        | 15/100 [00:05<00:29,  2.92it/s][A[A[A[A
+
+
+
+
+propagate in video:  15%|█▌        | 15/100 [00:05<00:29,  2.92it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  15%|█▌        | 15/100 [00:05<00:29,  2.92it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  11%|█         | 10/95 [00:04<00:29,  2.92it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  11%|█▏        | 11/96 [00:04<00:29,  2.91it/s][A[A[A[A[A[A[A[Apropagate in video:  16%|█▌        | 16/100 [00:06<00:28,  2.92it/s]
+propagate in video:  16%|█▌        | 16/100 [00:06<00:28,  2.96it/s][A
+
+propagate in video:  16%|█▌        | 16/100 [00:06<00:28,  2.95it/s][A[A
+
+
+propagate in video:  16%|█▌        | 16/100 [00:06<00:28,  2.95it/s][A[A[A
+
+
+
+propagate in video:  16%|█▌        | 16/100 [00:06<00:28,  2.95it/s][A[A[A[A
+
+
+
+
+propagate in video:  16%|█▌        | 16/100 [00:06<00:28,  2.95it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  16%|█▌        | 16/100 [00:06<00:28,  2.95it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  12%|█▏        | 11/95 [00:04<00:28,  2.95it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  12%|█▎        | 12/96 [00:05<00:28,  2.95it/s][A[A[A[A[A[A[A[Apropagate in video:  17%|█▋        | 17/100 [00:06<00:28,  2.95it/s]
+propagate in video:  17%|█▋        | 17/100 [00:06<00:27,  2.97it/s][A
+
+propagate in video:  17%|█▋        | 17/100 [00:06<00:27,  2.97it/s][A[A
+
+
+propagate in video:  17%|█▋        | 17/100 [00:06<00:27,  2.97it/s][A[A[A
+
+
+
+propagate in video:  17%|█▋        | 17/100 [00:06<00:27,  2.97it/s][A[A[A[A
+
+
+
+
+propagate in video:  17%|█▋        | 17/100 [00:06<00:27,  2.97it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  17%|█▋        | 17/100 [00:06<00:27,  2.97it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  13%|█▎        | 12/95 [00:05<00:27,  2.97it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  14%|█▎        | 13/96 [00:05<00:27,  2.97it/s][A[A[A[A[A[A[A[Apropagate in video:  18%|█▊        | 18/100 [00:06<00:27,  2.97it/s]
+propagate in video:  18%|█▊        | 18/100 [00:06<00:27,  2.98it/s][A
+
+propagate in video:  18%|█▊        | 18/100 [00:06<00:27,  2.98it/s][A[A
+
+
+propagate in video:  18%|█▊        | 18/100 [00:06<00:27,  2.98it/s][A[A[A
+
+
+
+propagate in video:  18%|█▊        | 18/100 [00:06<00:27,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  18%|█▊        | 18/100 [00:06<00:27,  2.98it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  18%|█▊        | 18/100 [00:06<00:27,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  14%|█▎        | 13/95 [00:05<00:27,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  15%|█▍        | 14/96 [00:05<00:27,  2.97it/s][A[A[A[A[A[A[A[Apropagate in video:  19%|█▉        | 19/100 [00:07<00:27,  2.98it/s]
+propagate in video:  19%|█▉        | 19/100 [00:07<00:27,  2.99it/s][A
+
+propagate in video:  19%|█▉        | 19/100 [00:07<00:31,  2.60it/s][A[A
+
+
+propagate in video:  19%|█▉        | 19/100 [00:07<00:31,  2.59it/s][A[A[A
+
+
+
+propagate in video:  19%|█▉        | 19/100 [00:07<00:32,  2.52it/s][A[A[A[A
+
+
+
+
+propagate in video:  19%|█▉        | 19/100 [00:07<00:32,  2.51it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  19%|█▉        | 19/100 [00:07<00:32,  2.51it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  15%|█▍        | 14/95 [00:05<00:32,  2.50it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  16%|█▌        | 15/96 [00:06<00:32,  2.50it/s][A[A[A[A[A[A[A[Apropagate in video:  20%|██        | 20/100 [00:07<00:31,  2.51it/s]
+propagate in video:  20%|██        | 20/100 [00:07<00:31,  2.51it/s][A
+
+propagate in video:  20%|██        | 20/100 [00:07<00:30,  2.61it/s][A[A
+
+
+propagate in video:  20%|██        | 20/100 [00:07<00:30,  2.61it/s][A[A[A
+
+
+
+propagate in video:  20%|██        | 20/100 [00:07<00:30,  2.64it/s][A[A[A[A
+
+
+
+
+propagate in video:  20%|██        | 20/100 [00:07<00:30,  2.64it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  20%|██        | 20/100 [00:07<00:30,  2.64it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  16%|█▌        | 15/95 [00:06<00:30,  2.64it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  17%|█▋        | 16/96 [00:06<00:30,  2.64it/s][A[A[A[A[A[A[A[Apropagate in video:  21%|██        | 21/100 [00:08<00:29,  2.64it/s]
+propagate in video:  21%|██        | 21/100 [00:08<00:29,  2.65it/s][A
+
+propagate in video:  21%|██        | 21/100 [00:08<00:28,  2.72it/s][A[A
+
+
+propagate in video:  21%|██        | 21/100 [00:08<00:28,  2.73it/s][A[A[A
+
+
+
+propagate in video:  21%|██        | 21/100 [00:08<00:28,  2.75it/s][A[A[A[A
+
+
+
+
+propagate in video:  21%|██        | 21/100 [00:08<00:28,  2.75it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  21%|██        | 21/100 [00:08<00:28,  2.75it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  17%|█▋        | 16/95 [00:06<00:28,  2.75it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  18%|█▊        | 17/96 [00:06<00:28,  2.74it/s][A[A[A[A[A[A[A[Apropagate in video:  22%|██▏       | 22/100 [00:08<00:28,  2.75it/s]
+propagate in video:  22%|██▏       | 22/100 [00:08<00:28,  2.75it/s][A
+
+propagate in video:  22%|██▏       | 22/100 [00:08<00:27,  2.81it/s][A[A
+
+
+propagate in video:  22%|██▏       | 22/100 [00:08<00:27,  2.81it/s][A[A[A
+
+
+
+propagate in video:  22%|██▏       | 22/100 [00:08<00:27,  2.82it/s][A[A[A[A
+
+
+
+
+propagate in video:  22%|██▏       | 22/100 [00:08<00:27,  2.82it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  22%|██▏       | 22/100 [00:08<00:27,  2.82it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  18%|█▊        | 17/95 [00:06<00:27,  2.82it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  19%|█▉        | 18/96 [00:07<00:27,  2.80it/s][A[A[A[A[A[A[A[Apropagate in video:  23%|██▎       | 23/100 [00:08<00:27,  2.79it/s]
+propagate in video:  23%|██▎       | 23/100 [00:08<00:27,  2.79it/s][A
+
+propagate in video:  23%|██▎       | 23/100 [00:08<00:27,  2.83it/s][A[A
+
+
+propagate in video:  23%|██▎       | 23/100 [00:08<00:27,  2.83it/s][A[A[A
+
+
+
+propagate in video:  23%|██▎       | 23/100 [00:08<00:27,  2.84it/s][A[A[A[A
+
+
+
+
+propagate in video:  23%|██▎       | 23/100 [00:08<00:27,  2.84it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  23%|██▎       | 23/100 [00:08<00:27,  2.84it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  19%|█▉        | 18/95 [00:07<00:27,  2.84it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  20%|█▉        | 19/96 [00:07<00:27,  2.84it/s][A[A[A[A[A[A[A[Apropagate in video:  24%|██▍       | 24/100 [00:09<00:26,  2.85it/s]
+propagate in video:  24%|██▍       | 24/100 [00:09<00:26,  2.85it/s][A
+
+propagate in video:  24%|██▍       | 24/100 [00:09<00:26,  2.88it/s][A[A
+
+
+propagate in video:  24%|██▍       | 24/100 [00:09<00:26,  2.88it/s][A[A[A
+
+
+
+propagate in video:  24%|██▍       | 24/100 [00:09<00:26,  2.89it/s][A[A[A[A
+
+
+
+
+propagate in video:  24%|██▍       | 24/100 [00:09<00:26,  2.89it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  24%|██▍       | 24/100 [00:09<00:26,  2.89it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  20%|██        | 19/95 [00:07<00:26,  2.89it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  21%|██        | 20/96 [00:07<00:26,  2.90it/s][A[A[A[A[A[A[A[Apropagate in video:  25%|██▌       | 25/100 [00:09<00:25,  2.90it/s]
+propagate in video:  25%|██▌       | 25/100 [00:09<00:25,  2.90it/s][A
+
+propagate in video:  25%|██▌       | 25/100 [00:09<00:25,  2.92it/s][A[A
+
+
+propagate in video:  25%|██▌       | 25/100 [00:09<00:25,  2.93it/s][A[A[A
+
+
+
+propagate in video:  25%|██▌       | 25/100 [00:09<00:25,  2.93it/s][A[A[A[A
+
+
+
+
+propagate in video:  25%|██▌       | 25/100 [00:09<00:25,  2.93it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  25%|██▌       | 25/100 [00:09<00:25,  2.93it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  21%|██        | 20/95 [00:07<00:25,  2.93it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  22%|██▏       | 21/96 [00:08<00:25,  2.93it/s][A[A[A[A[A[A[A[Apropagate in video:  26%|██▌       | 26/100 [00:09<00:25,  2.93it/s]
+propagate in video:  26%|██▌       | 26/100 [00:09<00:25,  2.93it/s][A
+
+propagate in video:  26%|██▌       | 26/100 [00:09<00:25,  2.95it/s][A[A
+
+
+propagate in video:  26%|██▌       | 26/100 [00:09<00:25,  2.95it/s][A[A[A
+
+
+
+propagate in video:  26%|██▌       | 26/100 [00:09<00:25,  2.95it/s][A[A[A[A
+
+
+
+
+propagate in video:  26%|██▌       | 26/100 [00:09<00:25,  2.95it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  26%|██▌       | 26/100 [00:09<00:25,  2.96it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  22%|██▏       | 21/95 [00:08<00:25,  2.96it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  23%|██▎       | 22/96 [00:08<00:25,  2.96it/s][A[A[A[A[A[A[A[Apropagate in video:  27%|██▋       | 27/100 [00:10<00:24,  2.96it/s]
+propagate in video:  27%|██▋       | 27/100 [00:10<00:24,  2.96it/s][A
+
+propagate in video:  27%|██▋       | 27/100 [00:10<00:24,  2.97it/s][A[A
+
+
+propagate in video:  27%|██▋       | 27/100 [00:10<00:24,  2.97it/s][A[A[A
+
+
+
+propagate in video:  27%|██▋       | 27/100 [00:10<00:24,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  27%|██▋       | 27/100 [00:10<00:24,  2.97it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  27%|██▋       | 27/100 [00:10<00:24,  2.97it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  23%|██▎       | 22/95 [00:08<00:24,  2.97it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  24%|██▍       | 23/96 [00:08<00:24,  2.97it/s][A[A[A[A[A[A[A[Apropagate in video:  28%|██▊       | 28/100 [00:10<00:24,  2.97it/s]
+propagate in video:  28%|██▊       | 28/100 [00:10<00:24,  2.97it/s][A
+
+propagate in video:  28%|██▊       | 28/100 [00:10<00:24,  2.98it/s][A[A
+
+
+propagate in video:  28%|██▊       | 28/100 [00:10<00:24,  2.98it/s][A[A[A
+
+
+
+propagate in video:  28%|██▊       | 28/100 [00:10<00:24,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  28%|██▊       | 28/100 [00:10<00:24,  2.98it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  28%|██▊       | 28/100 [00:10<00:24,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  24%|██▍       | 23/95 [00:08<00:24,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  25%|██▌       | 24/96 [00:09<00:24,  2.99it/s][A[A[A[A[A[A[A[Apropagate in video:  29%|██▉       | 29/100 [00:10<00:23,  2.98it/s]
+propagate in video:  29%|██▉       | 29/100 [00:10<00:23,  2.99it/s][A
+
+propagate in video:  29%|██▉       | 29/100 [00:10<00:23,  2.99it/s][A[A
+
+
+propagate in video:  29%|██▉       | 29/100 [00:10<00:23,  2.99it/s][A[A[A
+
+
+
+propagate in video:  29%|██▉       | 29/100 [00:10<00:23,  2.99it/s][A[A[A[A
+
+
+
+
+propagate in video:  29%|██▉       | 29/100 [00:10<00:23,  2.99it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  29%|██▉       | 29/100 [00:10<00:23,  2.99it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  25%|██▌       | 24/95 [00:09<00:23,  2.99it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  26%|██▌       | 25/96 [00:09<00:23,  2.99it/s][A[A[A[A[A[A[A[Apropagate in video:  30%|███       | 30/100 [00:11<00:23,  2.99it/s]
+propagate in video:  30%|███       | 30/100 [00:11<00:23,  2.99it/s][A
+
+propagate in video:  30%|███       | 30/100 [00:11<00:23,  3.00it/s][A[A
+
+
+propagate in video:  30%|███       | 30/100 [00:11<00:23,  3.00it/s][A[A[A
+
+
+
+propagate in video:  30%|███       | 30/100 [00:11<00:23,  3.00it/s][A[A[A[A
+
+
+
+
+propagate in video:  30%|███       | 30/100 [00:11<00:23,  3.00it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  30%|███       | 30/100 [00:11<00:23,  3.00it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  26%|██▋       | 25/95 [00:09<00:23,  2.99it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  27%|██▋       | 26/96 [00:09<00:23,  2.99it/s][A[A[A[A[A[A[A[Apropagate in video:  31%|███       | 31/100 [00:11<00:23,  2.99it/s]
+propagate in video:  31%|███       | 31/100 [00:11<00:23,  2.99it/s][A
+
+propagate in video:  31%|███       | 31/100 [00:11<00:23,  3.00it/s][A[A
+
+
+propagate in video:  31%|███       | 31/100 [00:11<00:23,  3.00it/s][A[A[A
+
+
+
+propagate in video:  31%|███       | 31/100 [00:11<00:23,  3.00it/s][A[A[A[A
+
+
+
+
+propagate in video:  31%|███       | 31/100 [00:11<00:22,  3.00it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  31%|███       | 31/100 [00:11<00:23,  3.00it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  27%|██▋       | 26/95 [00:09<00:22,  3.00it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  28%|██▊       | 27/96 [00:10<00:22,  3.00it/s][A[A[A[A[A[A[A[Apropagate in video:  32%|███▏      | 32/100 [00:11<00:22,  3.00it/s]
+propagate in video:  32%|███▏      | 32/100 [00:11<00:22,  3.00it/s][A
+
+propagate in video:  32%|███▏      | 32/100 [00:11<00:22,  2.99it/s][A[A
+
+
+propagate in video:  32%|███▏      | 32/100 [00:11<00:22,  2.99it/s][A[A[A
+
+
+
+propagate in video:  32%|███▏      | 32/100 [00:11<00:22,  3.00it/s][A[A[A[A
+
+
+
+
+propagate in video:  32%|███▏      | 32/100 [00:11<00:22,  2.99it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  32%|███▏      | 32/100 [00:11<00:22,  3.00it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  28%|██▊       | 27/95 [00:10<00:22,  3.00it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  29%|██▉       | 28/96 [00:10<00:22,  3.00it/s][A[A[A[A[A[A[A[Apropagate in video:  33%|███▎      | 33/100 [00:12<00:22,  2.99it/s]
+propagate in video:  33%|███▎      | 33/100 [00:12<00:22,  2.99it/s][A
+
+propagate in video:  33%|███▎      | 33/100 [00:12<00:22,  3.00it/s][A[A
+
+
+propagate in video:  33%|███▎      | 33/100 [00:12<00:22,  3.00it/s][A[A[A
+
+
+
+propagate in video:  33%|███▎      | 33/100 [00:12<00:22,  2.99it/s][A[A[A[A
+
+
+
+
+propagate in video:  33%|███▎      | 33/100 [00:12<00:22,  3.00it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  33%|███▎      | 33/100 [00:12<00:22,  2.99it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  29%|██▉       | 28/95 [00:10<00:22,  3.00it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  30%|███       | 29/96 [00:10<00:22,  3.00it/s][A[A[A[A[A[A[A[Apropagate in video:  34%|███▍      | 34/100 [00:12<00:22,  2.99it/s]
+propagate in video:  34%|███▍      | 34/100 [00:12<00:22,  2.99it/s][A
+
+propagate in video:  34%|███▍      | 34/100 [00:12<00:22,  3.00it/s][A[A
+
+
+propagate in video:  34%|███▍      | 34/100 [00:12<00:22,  2.99it/s][A[A[A
+
+
+
+propagate in video:  34%|███▍      | 34/100 [00:12<00:22,  2.99it/s][A[A[A[A
+
+
+
+
+propagate in video:  34%|███▍      | 34/100 [00:12<00:22,  2.99it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  34%|███▍      | 34/100 [00:12<00:22,  2.99it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  31%|███       | 29/95 [00:10<00:22,  2.99it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  31%|███▏      | 30/96 [00:11<00:22,  2.99it/s][A[A[A[A[A[A[A[Apropagate in video:  35%|███▌      | 35/100 [00:12<00:21,  2.98it/s]
+propagate in video:  35%|███▌      | 35/100 [00:12<00:21,  2.99it/s][A
+
+propagate in video:  35%|███▌      | 35/100 [00:12<00:21,  2.99it/s][A[A
+
+
+propagate in video:  35%|███▌      | 35/100 [00:12<00:21,  2.99it/s][A[A[A
+
+
+
+propagate in video:  35%|███▌      | 35/100 [00:12<00:21,  2.99it/s][A[A[A[A
+
+
+
+
+propagate in video:  35%|███▌      | 35/100 [00:12<00:21,  2.99it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  35%|███▌      | 35/100 [00:12<00:21,  2.99it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  32%|███▏      | 30/95 [00:11<00:21,  2.99it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  32%|███▏      | 31/96 [00:11<00:21,  2.99it/s][A[A[A[A[A[A[A[Apropagate in video:  36%|███▌      | 36/100 [00:13<00:21,  2.99it/s]
+propagate in video:  36%|███▌      | 36/100 [00:13<00:21,  2.98it/s][A
+
+propagate in video:  36%|███▌      | 36/100 [00:13<00:21,  2.99it/s][A[A
+
+
+propagate in video:  36%|███▌      | 36/100 [00:13<00:21,  2.99it/s][A[A[A
+
+
+
+propagate in video:  36%|███▌      | 36/100 [00:13<00:21,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  36%|███▌      | 36/100 [00:13<00:21,  2.98it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  36%|███▌      | 36/100 [00:13<00:21,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  33%|███▎      | 31/95 [00:11<00:21,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  33%|███▎      | 32/96 [00:11<00:21,  2.98it/s][A[A[A[A[A[A[A[Apropagate in video:  37%|███▋      | 37/100 [00:13<00:21,  2.97it/s]
+propagate in video:  37%|███▋      | 37/100 [00:13<00:21,  2.97it/s][A
+
+propagate in video:  37%|███▋      | 37/100 [00:13<00:21,  2.97it/s][A[A
+
+
+propagate in video:  37%|███▋      | 37/100 [00:13<00:21,  2.97it/s][A[A[A
+
+
+
+propagate in video:  37%|███▋      | 37/100 [00:13<00:21,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  37%|███▋      | 37/100 [00:13<00:21,  2.97it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  37%|███▋      | 37/100 [00:13<00:21,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  34%|███▎      | 32/95 [00:11<00:21,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  34%|███▍      | 33/96 [00:12<00:21,  2.97it/s][A[A[A[A[A[A[A[Apropagate in video:  38%|███▊      | 38/100 [00:13<00:20,  2.98it/s]
+propagate in video:  38%|███▊      | 38/100 [00:13<00:20,  2.98it/s][A
+
+propagate in video:  38%|███▊      | 38/100 [00:13<00:20,  2.98it/s][A[A
+
+
+propagate in video:  38%|███▊      | 38/100 [00:13<00:20,  2.98it/s][A[A[A
+
+
+
+propagate in video:  38%|███▊      | 38/100 [00:13<00:20,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  38%|███▊      | 38/100 [00:13<00:20,  2.98it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  38%|███▊      | 38/100 [00:13<00:20,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  35%|███▍      | 33/95 [00:12<00:20,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  35%|███▌      | 34/96 [00:12<00:20,  2.98it/s][A[A[A[A[A[A[A[Apropagate in video:  39%|███▉      | 39/100 [00:14<00:20,  2.98it/s]
+propagate in video:  39%|███▉      | 39/100 [00:14<00:20,  2.98it/s][A
+
+propagate in video:  39%|███▉      | 39/100 [00:14<00:20,  2.98it/s][A[A
+
+
+propagate in video:  39%|███▉      | 39/100 [00:14<00:20,  2.98it/s][A[A[A
+
+
+
+propagate in video:  39%|███▉      | 39/100 [00:14<00:20,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  39%|███▉      | 39/100 [00:14<00:20,  2.98it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  39%|███▉      | 39/100 [00:14<00:20,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  36%|███▌      | 34/95 [00:12<00:20,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  36%|███▋      | 35/96 [00:12<00:20,  2.98it/s][A[A[A[A[A[A[A[Apropagate in video:  40%|████      | 40/100 [00:14<00:20,  2.98it/s]
+propagate in video:  40%|████      | 40/100 [00:14<00:20,  2.98it/s][A
+
+propagate in video:  40%|████      | 40/100 [00:14<00:20,  2.98it/s][A[A
+
+
+propagate in video:  40%|████      | 40/100 [00:14<00:20,  2.98it/s][A[A[A
+
+
+
+propagate in video:  40%|████      | 40/100 [00:14<00:20,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  40%|████      | 40/100 [00:14<00:20,  2.98it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  40%|████      | 40/100 [00:14<00:20,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  37%|███▋      | 35/95 [00:12<00:20,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  38%|███▊      | 36/96 [00:13<00:20,  2.98it/s][A[A[A[A[A[A[A[Apropagate in video:  41%|████      | 41/100 [00:14<00:19,  2.98it/s]
+propagate in video:  41%|████      | 41/100 [00:14<00:19,  2.98it/s][A
+
+propagate in video:  41%|████      | 41/100 [00:14<00:19,  2.98it/s][A[A
+
+
+propagate in video:  41%|████      | 41/100 [00:14<00:19,  2.98it/s][A[A[A
+
+
+
+propagate in video:  41%|████      | 41/100 [00:14<00:19,  2.98it/s][A[A[A[A
+
+
+
+
+propagate in video:  41%|████      | 41/100 [00:14<00:19,  2.97it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  41%|████      | 41/100 [00:14<00:19,  2.97it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  38%|███▊      | 36/95 [00:13<00:19,  2.97it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  39%|███▊      | 37/96 [00:13<00:19,  2.98it/s][A[A[A[A[A[A[A[Apropagate in video:  42%|████▏     | 42/100 [00:15<00:19,  2.97it/s]
+propagate in video:  42%|████▏     | 42/100 [00:15<00:19,  2.97it/s][A
+
+propagate in video:  42%|████▏     | 42/100 [00:15<00:19,  2.97it/s][A[A
+
+
+propagate in video:  42%|████▏     | 42/100 [00:15<00:19,  2.97it/s][A[A[A
+
+
+
+propagate in video:  42%|████▏     | 42/100 [00:15<00:19,  2.97it/s][A[A[A[A
+
+
+
+
+propagate in video:  42%|████▏     | 42/100 [00:15<00:19,  2.97it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  42%|████▏     | 42/100 [00:15<00:19,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  39%|███▉      | 37/95 [00:13<00:19,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  40%|███▉      | 38/96 [00:13<00:19,  2.97it/s][A[A[A[A[A[A[A[Apropagate in video:  43%|████▎     | 43/100 [00:15<00:19,  2.98it/s]
+propagate in video:  43%|████▎     | 43/100 [00:15<00:19,  2.98it/s][A
+
+propagate in video:  43%|████▎     | 43/100 [00:15<00:19,  2.98it/s][A[A
+
+
+propagate in video:  43%|████▎     | 43/100 [00:15<00:19,  2.98it/s][A[A[A
+
+
+
+propagate in video:  43%|████▎     | 43/100 [00:15<00:19,  2.97it/s][A[A[A[A
+
+
+
+
+propagate in video:  43%|████▎     | 43/100 [00:15<00:19,  2.98it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  43%|████▎     | 43/100 [00:15<00:19,  2.98it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  40%|████      | 38/95 [00:13<00:19,  2.98it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  41%|████      | 39/96 [00:14<00:19,  2.98it/s][A[A[A[A[A[A[A[Apropagate in video:  40%|████      | 38/95 [00:13<00:20,  2.72it/s]
+propagate in video:  44%|████▍     | 44/100 [00:15<00:19,  2.90it/s]
+propagate in video:  44%|████▍     | 44/100 [00:15<00:19,  2.90it/s][A
+
+propagate in video:  44%|████▍     | 44/100 [00:15<00:19,  2.90it/s][A[A
+
+
+propagate in video:  44%|████▍     | 44/100 [00:15<00:19,  2.90it/s][A[A[A
+
+
+
+propagate in video:  44%|████▍     | 44/100 [00:15<00:19,  2.90it/s][A[A[A[A
+
+
+
+
+propagate in video:  44%|████▍     | 44/100 [00:15<00:19,  2.90it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  44%|████▍     | 44/100 [00:15<00:19,  2.90it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   0%|          | 0/56 [00:00<?, ?it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  42%|████▏     | 40/96 [00:14<00:19,  2.90it/s][A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/56 [00:00<?, ?it/s]
+propagate in video:  45%|████▌     | 45/100 [00:16<00:19,  2.86it/s]
+propagate in video:  45%|████▌     | 45/100 [00:16<00:19,  2.86it/s][A
+
+propagate in video:  45%|████▌     | 45/100 [00:16<00:19,  2.86it/s][A[A
+
+
+propagate in video:  45%|████▌     | 45/100 [00:16<00:19,  2.86it/s][A[A[A
+
+
+
+propagate in video:  45%|████▌     | 45/100 [00:16<00:19,  2.86it/s][A[A[A[A
+
+
+
+
+propagate in video:  45%|████▌     | 45/100 [00:16<00:19,  2.86it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  45%|████▌     | 45/100 [00:16<00:19,  2.86it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   0%|          | 0/55 [00:00<?, ?it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  43%|████▎     | 41/96 [00:15<00:19,  2.86it/s][A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/55 [00:00<?, ?it/s]
+propagate in video:  46%|████▌     | 46/100 [00:16<00:19,  2.82it/s]
+propagate in video:  46%|████▌     | 46/100 [00:16<00:19,  2.82it/s][A
+
+propagate in video:  46%|████▌     | 46/100 [00:16<00:19,  2.82it/s][A[A
+
+
+propagate in video:  46%|████▌     | 46/100 [00:16<00:19,  2.82it/s][A[A[A
+
+
+
+propagate in video:  46%|████▌     | 46/100 [00:16<00:19,  2.82it/s][A[A[A[A
+
+
+
+
+propagate in video:  46%|████▌     | 46/100 [00:16<00:19,  2.82it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  46%|████▌     | 46/100 [00:16<00:19,  2.82it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   0%|          | 0/54 [00:00<?, ?it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  44%|████▍     | 42/96 [00:15<00:19,  2.82it/s][A[A[A[A[A[A[A[Apropagate in video:  47%|████▋     | 47/100 [00:16<00:18,  2.86it/s]
+propagate in video:  47%|████▋     | 47/100 [00:16<00:18,  2.86it/s][A
+
+propagate in video:  47%|████▋     | 47/100 [00:16<00:18,  2.87it/s][A[A
+
+
+propagate in video:  47%|████▋     | 47/100 [00:16<00:18,  2.86it/s][A[A[A
+
+
+
+propagate in video:  47%|████▋     | 47/100 [00:16<00:18,  2.87it/s][A[A[A[A
+
+
+
+
+propagate in video:  47%|████▋     | 47/100 [00:16<00:18,  2.87it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  47%|████▋     | 47/100 [00:16<00:18,  2.87it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   2%|▏         | 1/54 [00:00<00:17,  2.99it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  45%|████▍     | 43/96 [00:15<00:18,  2.87it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/53 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:  48%|████▊     | 48/100 [00:17<00:18,  2.83it/s]
+propagate in video:  48%|████▊     | 48/100 [00:17<00:18,  2.83it/s][A
+
+propagate in video:  48%|████▊     | 48/100 [00:17<00:18,  2.83it/s][A[A
+
+
+propagate in video:  48%|████▊     | 48/100 [00:17<00:18,  2.83it/s][A[A[A
+
+
+
+propagate in video:  48%|████▊     | 48/100 [00:17<00:18,  2.83it/s][A[A[A[A
+
+
+
+
+propagate in video:  48%|████▊     | 48/100 [00:17<00:18,  2.83it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  48%|████▊     | 48/100 [00:17<00:18,  2.83it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   4%|▎         | 2/54 [00:00<00:18,  2.85it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  46%|████▌     | 44/96 [00:16<00:18,  2.83it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   2%|▏         | 1/53 [00:00<00:17,  2.93it/s][A[A[A[A[A[A[A[A[Apropagate in video:  49%|████▉     | 49/100 [00:17<00:18,  2.80it/s]
+propagate in video:  49%|████▉     | 49/100 [00:17<00:18,  2.80it/s][A
+
+propagate in video:  49%|████▉     | 49/100 [00:17<00:18,  2.79it/s][A[A
+
+
+propagate in video:  49%|████▉     | 49/100 [00:17<00:18,  2.79it/s][A[A[A
+
+
+
+propagate in video:  49%|████▉     | 49/100 [00:17<00:18,  2.79it/s][A[A[A[A
+
+
+
+
+propagate in video:  49%|████▉     | 49/100 [00:17<00:18,  2.79it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  49%|████▉     | 49/100 [00:17<00:18,  2.80it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   6%|▌         | 3/54 [00:01<00:18,  2.78it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  47%|████▋     | 45/96 [00:16<00:18,  2.80it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   4%|▍         | 2/53 [00:00<00:18,  2.80it/s][A[A[A[A[A[A[A[A[Apropagate in video:  50%|█████     | 50/100 [00:17<00:17,  2.78it/s]
+propagate in video:  50%|█████     | 50/100 [00:17<00:17,  2.78it/s][A
+
+propagate in video:  50%|█████     | 50/100 [00:17<00:17,  2.78it/s][A[A
+
+
+propagate in video:  50%|█████     | 50/100 [00:17<00:18,  2.77it/s][A[A[A
+
+
+
+propagate in video:  50%|█████     | 50/100 [00:17<00:18,  2.77it/s][A[A[A[A
+
+
+
+
+propagate in video:  50%|█████     | 50/100 [00:17<00:18,  2.77it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  50%|█████     | 50/100 [00:17<00:18,  2.77it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   7%|▋         | 4/54 [00:01<00:18,  2.76it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  48%|████▊     | 46/96 [00:16<00:18,  2.77it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   6%|▌         | 3/53 [00:01<00:18,  2.77it/s][A[A[A[A[A[A[A[A[Apropagate in video:  51%|█████     | 51/100 [00:18<00:17,  2.76it/s]
+propagate in video:  51%|█████     | 51/100 [00:18<00:17,  2.76it/s][A
+
+propagate in video:  51%|█████     | 51/100 [00:18<00:17,  2.76it/s][A[A
+
+
+propagate in video:  51%|█████     | 51/100 [00:18<00:17,  2.76it/s][A[A[A
+
+
+
+propagate in video:  51%|█████     | 51/100 [00:18<00:17,  2.77it/s][A[A[A[A
+
+
+
+
+propagate in video:  51%|█████     | 51/100 [00:18<00:17,  2.77it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  51%|█████     | 51/100 [00:18<00:17,  2.76it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:   9%|▉         | 5/54 [00:01<00:17,  2.76it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  49%|████▉     | 47/96 [00:17<00:17,  2.76it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   8%|▊         | 4/53 [00:01<00:17,  2.76it/s][A[A[A[A[A[A[A[A[Apropagate in video:  52%|█████▏    | 52/100 [00:18<00:17,  2.76it/s]
+propagate in video:  52%|█████▏    | 52/100 [00:18<00:17,  2.76it/s][A
+
+propagate in video:  52%|█████▏    | 52/100 [00:18<00:17,  2.76it/s][A[A
+
+
+propagate in video:  52%|█████▏    | 52/100 [00:18<00:17,  2.76it/s][A[A[A
+
+
+
+propagate in video:  52%|█████▏    | 52/100 [00:18<00:17,  2.76it/s][A[A[A[A
+
+
+
+
+propagate in video:  52%|█████▏    | 52/100 [00:18<00:17,  2.76it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  52%|█████▏    | 52/100 [00:18<00:17,  2.76it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  11%|█         | 6/54 [00:02<00:17,  2.75it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  50%|█████     | 48/96 [00:17<00:17,  2.76it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   9%|▉         | 5/53 [00:01<00:17,  2.75it/s][A[A[A[A[A[A[A[A[Apropagate in video:  53%|█████▎    | 53/100 [00:18<00:17,  2.74it/s]
+propagate in video:  53%|█████▎    | 53/100 [00:19<00:17,  2.74it/s][A
+
+propagate in video:  53%|█████▎    | 53/100 [00:19<00:17,  2.74it/s][A[A
+
+
+propagate in video:  53%|█████▎    | 53/100 [00:19<00:17,  2.74it/s][A[A[A
+
+
+
+propagate in video:  53%|█████▎    | 53/100 [00:19<00:17,  2.74it/s][A[A[A[A
+
+
+
+
+propagate in video:  53%|█████▎    | 53/100 [00:19<00:17,  2.74it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  53%|█████▎    | 53/100 [00:19<00:17,  2.74it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  13%|█▎        | 7/54 [00:02<00:17,  2.73it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  51%|█████     | 49/96 [00:17<00:17,  2.74it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  11%|█▏        | 6/53 [00:02<00:17,  2.73it/s][A[A[A[A[A[A[A[A[Apropagate in video:  54%|█████▍    | 54/100 [00:19<00:16,  2.73it/s]
+propagate in video:  54%|█████▍    | 54/100 [00:19<00:16,  2.73it/s][A
+
+propagate in video:  54%|█████▍    | 54/100 [00:19<00:16,  2.73it/s][A[A
+
+
+propagate in video:  54%|█████▍    | 54/100 [00:19<00:16,  2.73it/s][A[A[A
+
+
+
+propagate in video:  54%|█████▍    | 54/100 [00:19<00:16,  2.73it/s][A[A[A[A
+
+
+
+
+propagate in video:  54%|█████▍    | 54/100 [00:19<00:16,  2.73it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  54%|█████▍    | 54/100 [00:19<00:16,  2.72it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  15%|█▍        | 8/54 [00:02<00:16,  2.72it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  52%|█████▏    | 50/96 [00:18<00:16,  2.72it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  13%|█▎        | 7/53 [00:02<00:16,  2.72it/s][A[A[A[A[A[A[A[A[Apropagate in video:  55%|█████▌    | 55/100 [00:19<00:16,  2.72it/s]
+propagate in video:  55%|█████▌    | 55/100 [00:19<00:16,  2.72it/s][A
+
+propagate in video:  55%|█████▌    | 55/100 [00:19<00:16,  2.72it/s][A[A
+
+
+propagate in video:  55%|█████▌    | 55/100 [00:19<00:16,  2.72it/s][A[A[A
+
+
+
+propagate in video:  55%|█████▌    | 55/100 [00:19<00:16,  2.72it/s][A[A[A[A
+
+
+
+
+propagate in video:  55%|█████▌    | 55/100 [00:19<00:16,  2.72it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  55%|█████▌    | 55/100 [00:19<00:16,  2.72it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  17%|█▋        | 9/54 [00:03<00:16,  2.72it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  53%|█████▎    | 51/96 [00:18<00:16,  2.72it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  15%|█▌        | 8/53 [00:02<00:16,  2.72it/s][A[A[A[A[A[A[A[A[Apropagate in video:  56%|█████▌    | 56/100 [00:20<00:16,  2.72it/s]
+propagate in video:  56%|█████▌    | 56/100 [00:20<00:16,  2.72it/s][A
+
+propagate in video:  56%|█████▌    | 56/100 [00:20<00:16,  2.72it/s][A[A
+
+
+propagate in video:  56%|█████▌    | 56/100 [00:20<00:16,  2.72it/s][A[A[A
+
+
+
+propagate in video:  56%|█████▌    | 56/100 [00:20<00:16,  2.72it/s][A[A[A[A
+
+
+
+
+propagate in video:  56%|█████▌    | 56/100 [00:20<00:16,  2.71it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  56%|█████▌    | 56/100 [00:20<00:16,  2.70it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  19%|█▊        | 10/54 [00:03<00:16,  2.69it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  54%|█████▍    | 52/96 [00:19<00:16,  2.70it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  17%|█▋        | 9/53 [00:03<00:16,  2.69it/s][A[A[A[A[A[A[A[A[Apropagate in video:  57%|█████▋    | 57/100 [00:20<00:15,  2.69it/s]
+propagate in video:  57%|█████▋    | 57/100 [00:20<00:15,  2.69it/s][A
+
+propagate in video:  57%|█████▋    | 57/100 [00:20<00:15,  2.69it/s][A[A
+
+
+propagate in video:  57%|█████▋    | 57/100 [00:20<00:15,  2.69it/s][A[A[A
+
+
+
+propagate in video:  57%|█████▋    | 57/100 [00:20<00:15,  2.69it/s][A[A[A[A
+
+
+
+
+propagate in video:  57%|█████▋    | 57/100 [00:20<00:15,  2.69it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  57%|█████▋    | 57/100 [00:20<00:15,  2.70it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  20%|██        | 11/54 [00:04<00:15,  2.70it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  55%|█████▌    | 53/96 [00:19<00:15,  2.71it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  19%|█▉        | 10/53 [00:03<00:15,  2.71it/s][A[A[A[A[A[A[A[A[Apropagate in video:  58%|█████▊    | 58/100 [00:20<00:15,  2.70it/s]
+propagate in video:  58%|█████▊    | 58/100 [00:20<00:15,  2.71it/s][A
+
+propagate in video:  58%|█████▊    | 58/100 [00:20<00:15,  2.70it/s][A[A
+
+
+propagate in video:  58%|█████▊    | 58/100 [00:20<00:15,  2.71it/s][A[A[A
+
+
+
+propagate in video:  58%|█████▊    | 58/100 [00:20<00:15,  2.71it/s][A[A[A[A
+
+
+
+
+propagate in video:  58%|█████▊    | 58/100 [00:20<00:15,  2.71it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  58%|█████▊    | 58/100 [00:20<00:15,  2.71it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  22%|██▏       | 12/54 [00:04<00:15,  2.71it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  56%|█████▋    | 54/96 [00:19<00:15,  2.72it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  21%|██        | 11/53 [00:04<00:15,  2.71it/s][A[A[A[A[A[A[A[A[Apropagate in video:  59%|█████▉    | 59/100 [00:21<00:15,  2.70it/s]
+propagate in video:  59%|█████▉    | 59/100 [00:21<00:15,  2.69it/s][A
+
+propagate in video:  59%|█████▉    | 59/100 [00:21<00:15,  2.69it/s][A[A
+
+
+propagate in video:  59%|█████▉    | 59/100 [00:21<00:15,  2.69it/s][A[A[A
+
+
+
+propagate in video:  59%|█████▉    | 59/100 [00:21<00:15,  2.68it/s][A[A[A[A
+
+
+
+
+propagate in video:  59%|█████▉    | 59/100 [00:21<00:15,  2.69it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  59%|█████▉    | 59/100 [00:21<00:15,  2.69it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  24%|██▍       | 13/54 [00:04<00:15,  2.69it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  57%|█████▋    | 55/96 [00:20<00:15,  2.70it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  23%|██▎       | 12/53 [00:04<00:15,  2.70it/s][A[A[A[A[A[A[A[A[Apropagate in video:  60%|██████    | 60/100 [00:21<00:14,  2.71it/s]
+propagate in video:  60%|██████    | 60/100 [00:21<00:14,  2.71it/s][A
+
+propagate in video:  60%|██████    | 60/100 [00:21<00:14,  2.71it/s][A[A
+
+
+propagate in video:  60%|██████    | 60/100 [00:21<00:14,  2.71it/s][A[A[A
+
+
+
+propagate in video:  60%|██████    | 60/100 [00:21<00:14,  2.71it/s][A[A[A[A
+
+
+
+
+propagate in video:  60%|██████    | 60/100 [00:21<00:14,  2.71it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  60%|██████    | 60/100 [00:21<00:14,  2.71it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  26%|██▌       | 14/54 [00:05<00:14,  2.71it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  58%|█████▊    | 56/96 [00:20<00:14,  2.72it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  25%|██▍       | 13/53 [00:04<00:14,  2.72it/s][A[A[A[A[A[A[A[A[Apropagate in video:  61%|██████    | 61/100 [00:21<00:14,  2.73it/s]
+propagate in video:  61%|██████    | 61/100 [00:21<00:14,  2.73it/s][A
+
+propagate in video:  61%|██████    | 61/100 [00:21<00:14,  2.73it/s][A[A
+
+
+propagate in video:  61%|██████    | 61/100 [00:21<00:14,  2.73it/s][A[A[A
+
+
+
+propagate in video:  61%|██████    | 61/100 [00:22<00:14,  2.73it/s][A[A[A[A
+
+
+
+
+propagate in video:  61%|██████    | 61/100 [00:22<00:14,  2.73it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  61%|██████    | 61/100 [00:22<00:14,  2.73it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  28%|██▊       | 15/54 [00:05<00:14,  2.73it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  59%|█████▉    | 57/96 [00:20<00:14,  2.74it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  26%|██▋       | 14/53 [00:05<00:14,  2.74it/s][A[A[A[A[A[A[A[A[Apropagate in video:  62%|██████▏   | 62/100 [00:22<00:13,  2.73it/s]
+propagate in video:  62%|██████▏   | 62/100 [00:22<00:13,  2.74it/s][A
+
+propagate in video:  62%|██████▏   | 62/100 [00:22<00:13,  2.73it/s][A[A
+
+
+propagate in video:  62%|██████▏   | 62/100 [00:22<00:13,  2.74it/s][A[A[A
+
+
+
+propagate in video:  62%|██████▏   | 62/100 [00:22<00:13,  2.74it/s][A[A[A[A
+
+
+
+
+propagate in video:  62%|██████▏   | 62/100 [00:22<00:13,  2.74it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  62%|██████▏   | 62/100 [00:22<00:13,  2.74it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  30%|██▉       | 16/54 [00:05<00:13,  2.74it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  60%|██████    | 58/96 [00:21<00:13,  2.74it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  28%|██▊       | 15/53 [00:05<00:13,  2.74it/s][A[A[A[A[A[A[A[A[Apropagate in video:  28%|██▊       | 15/53 [00:05<00:13,  2.71it/s]
+propagate in video:  63%|██████▎   | 63/100 [00:22<00:13,  2.67it/s]
+propagate in video:  63%|██████▎   | 63/100 [00:22<00:13,  2.67it/s][A
+
+propagate in video:  63%|██████▎   | 63/100 [00:22<00:13,  2.67it/s][A[A
+
+
+propagate in video:  63%|██████▎   | 63/100 [00:22<00:13,  2.67it/s][A[A[A
+
+
+
+propagate in video:  63%|██████▎   | 63/100 [00:22<00:13,  2.67it/s][A[A[A[A
+
+
+
+
+propagate in video:  63%|██████▎   | 63/100 [00:22<00:13,  2.67it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  63%|██████▎   | 63/100 [00:22<00:13,  2.67it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  31%|███▏      | 17/54 [00:06<00:13,  2.67it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  61%|██████▏   | 59/96 [00:21<00:13,  2.68it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/37 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/37 [00:00<?, ?it/s]
+propagate in video:  64%|██████▍   | 64/100 [00:23<00:13,  2.65it/s]
+propagate in video:  64%|██████▍   | 64/100 [00:23<00:13,  2.65it/s][A
+
+propagate in video:  64%|██████▍   | 64/100 [00:23<00:13,  2.65it/s][A[A
+
+
+propagate in video:  64%|██████▍   | 64/100 [00:23<00:13,  2.65it/s][A[A[A
+
+
+
+propagate in video:  64%|██████▍   | 64/100 [00:23<00:13,  2.65it/s][A[A[A[A
+
+
+
+
+propagate in video:  64%|██████▍   | 64/100 [00:23<00:13,  2.65it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  64%|██████▍   | 64/100 [00:23<00:13,  2.65it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  33%|███▎      | 18/54 [00:06<00:13,  2.65it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  62%|██████▎   | 60/96 [00:22<00:13,  2.65it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/36 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:  65%|██████▌   | 65/100 [00:23<00:13,  2.68it/s]
+propagate in video:  65%|██████▌   | 65/100 [00:23<00:13,  2.68it/s][A
+
+propagate in video:  65%|██████▌   | 65/100 [00:23<00:13,  2.68it/s][A[A
+
+
+propagate in video:  65%|██████▌   | 65/100 [00:23<00:13,  2.68it/s][A[A[A
+
+
+
+propagate in video:  65%|██████▌   | 65/100 [00:23<00:13,  2.68it/s][A[A[A[A
+
+
+
+
+propagate in video:  65%|██████▌   | 65/100 [00:23<00:13,  2.68it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  65%|██████▌   | 65/100 [00:23<00:13,  2.68it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  35%|███▌      | 19/54 [00:06<00:13,  2.68it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  64%|██████▎   | 61/96 [00:22<00:13,  2.67it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   3%|▎         | 1/36 [00:00<00:12,  2.75it/s][A[A[A[A[A[A[A[A[Apropagate in video:  66%|██████▌   | 66/100 [00:23<00:12,  2.69it/s]
+propagate in video:  66%|██████▌   | 66/100 [00:23<00:12,  2.69it/s][A
+
+propagate in video:  66%|██████▌   | 66/100 [00:23<00:12,  2.68it/s][A[A
+
+
+propagate in video:  66%|██████▌   | 66/100 [00:23<00:12,  2.68it/s][A[A[A
+
+
+
+propagate in video:  66%|██████▌   | 66/100 [00:23<00:12,  2.68it/s][A[A[A[A
+
+
+
+
+propagate in video:  66%|██████▌   | 66/100 [00:23<00:12,  2.68it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  66%|██████▌   | 66/100 [00:23<00:12,  2.68it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  37%|███▋      | 20/54 [00:07<00:12,  2.68it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  65%|██████▍   | 62/96 [00:22<00:12,  2.67it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   6%|▌         | 2/36 [00:00<00:12,  2.70it/s][A[A[A[A[A[A[A[A[Apropagate in video:   6%|▌         | 2/36 [00:00<00:13,  2.57it/s]
+propagate in video:  67%|██████▋   | 67/100 [00:24<00:12,  2.63it/s]
+propagate in video:  67%|██████▋   | 67/100 [00:24<00:12,  2.63it/s][A
+
+propagate in video:  67%|██████▋   | 67/100 [00:24<00:12,  2.64it/s][A[A
+
+
+propagate in video:  67%|██████▋   | 67/100 [00:24<00:12,  2.63it/s][A[A[A
+
+
+
+propagate in video:  67%|██████▋   | 67/100 [00:24<00:12,  2.64it/s][A[A[A[A
+
+
+
+
+propagate in video:  67%|██████▋   | 67/100 [00:24<00:12,  2.64it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  67%|██████▋   | 67/100 [00:24<00:12,  2.64it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  39%|███▉      | 21/54 [00:07<00:12,  2.64it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  66%|██████▌   | 63/96 [00:23<00:12,  2.63it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/33 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:  68%|██████▊   | 68/100 [00:24<00:12,  2.65it/s]
+propagate in video:  68%|██████▊   | 68/100 [00:24<00:12,  2.65it/s][A
+
+propagate in video:  68%|██████▊   | 68/100 [00:24<00:12,  2.64it/s][A[A
+
+
+propagate in video:  68%|██████▊   | 68/100 [00:24<00:12,  2.64it/s][A[A[A
+
+
+
+propagate in video:  68%|██████▊   | 68/100 [00:24<00:12,  2.64it/s][A[A[A[A
+
+
+
+
+propagate in video:  68%|██████▊   | 68/100 [00:24<00:12,  2.64it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  68%|██████▊   | 68/100 [00:24<00:12,  2.64it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  41%|████      | 22/54 [00:08<00:12,  2.64it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  67%|██████▋   | 64/96 [00:23<00:12,  2.64it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   3%|▎         | 1/33 [00:00<00:11,  2.67it/s][A[A[A[A[A[A[A[A[Apropagate in video:   3%|▎         | 1/33 [00:00<00:13,  2.44it/s]
+propagate in video:  69%|██████▉   | 69/100 [00:24<00:11,  2.62it/s]
+propagate in video:  69%|██████▉   | 69/100 [00:24<00:11,  2.62it/s][A
+
+propagate in video:  69%|██████▉   | 69/100 [00:25<00:11,  2.62it/s][A[A
+
+
+propagate in video:  69%|██████▉   | 69/100 [00:25<00:11,  2.62it/s][A[A[A
+
+
+
+propagate in video:  69%|██████▉   | 69/100 [00:25<00:11,  2.62it/s][A[A[A[A
+
+
+
+
+propagate in video:  69%|██████▉   | 69/100 [00:25<00:11,  2.62it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  69%|██████▉   | 69/100 [00:25<00:11,  2.62it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  43%|████▎     | 23/54 [00:08<00:11,  2.62it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  68%|██████▊   | 65/96 [00:23<00:11,  2.62it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/31 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/31 [00:00<?, ?it/s]
+propagate in video:  69%|██████▉   | 69/100 [00:25<00:11,  2.73it/s]
+propagate in video:  70%|███████   | 70/100 [00:25<00:11,  2.55it/s]
+propagate in video:  70%|███████   | 70/100 [00:25<00:11,  2.55it/s][A
+
+propagate in video:  70%|███████   | 70/100 [00:25<00:11,  2.55it/s][A[A
+
+
+propagate in video:  70%|███████   | 70/100 [00:25<00:11,  2.55it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/30 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  70%|███████   | 70/100 [00:25<00:11,  2.55it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  70%|███████   | 70/100 [00:25<00:11,  2.55it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  44%|████▍     | 24/54 [00:08<00:11,  2.56it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  69%|██████▉   | 66/96 [00:24<00:11,  2.55it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/30 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/30 [00:00<?, ?it/s]
+propagate in video:   0%|          | 0/30 [00:00<?, ?it/s]
+propagate in video:  71%|███████   | 71/100 [00:25<00:11,  2.50it/s]
+propagate in video:  71%|███████   | 71/100 [00:25<00:11,  2.50it/s][A
+
+propagate in video:  71%|███████   | 71/100 [00:25<00:11,  2.50it/s][A[A
+
+
+propagate in video:  71%|███████   | 71/100 [00:25<00:11,  2.50it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/29 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  71%|███████   | 71/100 [00:25<00:11,  2.50it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  71%|███████   | 71/100 [00:25<00:11,  2.50it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  46%|████▋     | 25/54 [00:09<00:11,  2.50it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  70%|██████▉   | 67/96 [00:24<00:11,  2.50it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/29 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/29 [00:00<?, ?it/s]
+propagate in video:  72%|███████▏  | 72/100 [00:26<00:11,  2.51it/s]
+propagate in video:  72%|███████▏  | 72/100 [00:26<00:11,  2.51it/s][A
+
+propagate in video:  72%|███████▏  | 72/100 [00:26<00:11,  2.51it/s][A[A
+
+
+propagate in video:  72%|███████▏  | 72/100 [00:26<00:11,  2.51it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/28 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  72%|███████▏  | 72/100 [00:26<00:11,  2.51it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  72%|███████▏  | 72/100 [00:26<00:11,  2.51it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  48%|████▊     | 26/54 [00:09<00:11,  2.51it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  71%|███████   | 68/96 [00:25<00:11,  2.50it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   3%|▎         | 1/29 [00:00<00:11,  2.50it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/28 [00:00<?, ?it/s]
+propagate in video:  73%|███████▎  | 73/100 [00:26<00:10,  2.52it/s]
+propagate in video:  73%|███████▎  | 73/100 [00:26<00:10,  2.52it/s][A
+
+propagate in video:  73%|███████▎  | 73/100 [00:26<00:10,  2.52it/s][A[A
+
+
+propagate in video:  73%|███████▎  | 73/100 [00:26<00:10,  2.52it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/27 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  73%|███████▎  | 73/100 [00:26<00:10,  2.52it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  73%|███████▎  | 73/100 [00:26<00:10,  2.52it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  50%|█████     | 27/54 [00:10<00:10,  2.52it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  72%|███████▏  | 69/96 [00:25<00:10,  2.51it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   7%|▋         | 2/29 [00:00<00:10,  2.53it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/27 [00:00<?, ?it/s]
+propagate in video:  74%|███████▍  | 74/100 [00:27<00:10,  2.52it/s]
+propagate in video:  74%|███████▍  | 74/100 [00:27<00:10,  2.52it/s][A
+
+propagate in video:  74%|███████▍  | 74/100 [00:27<00:10,  2.52it/s][A[A
+
+
+propagate in video:  74%|███████▍  | 74/100 [00:27<00:10,  2.52it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/26 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  74%|███████▍  | 74/100 [00:27<00:10,  2.53it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  74%|███████▍  | 74/100 [00:27<00:10,  2.53it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  52%|█████▏    | 28/54 [00:10<00:10,  2.53it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  73%|███████▎  | 70/96 [00:25<00:10,  2.52it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  10%|█         | 3/29 [00:01<00:10,  2.52it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/26 [00:00<?, ?it/s]
+propagate in video:  75%|███████▌  | 75/100 [00:27<00:09,  2.52it/s]
+propagate in video:  75%|███████▌  | 75/100 [00:27<00:09,  2.52it/s][A
+
+propagate in video:  75%|███████▌  | 75/100 [00:27<00:09,  2.52it/s][A[A
+
+
+propagate in video:  75%|███████▌  | 75/100 [00:27<00:09,  2.52it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/25 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  75%|███████▌  | 75/100 [00:27<00:09,  2.52it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  75%|███████▌  | 75/100 [00:27<00:09,  2.52it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  54%|█████▎    | 29/54 [00:10<00:09,  2.52it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  74%|███████▍  | 71/96 [00:26<00:09,  2.51it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  14%|█▍        | 4/29 [00:01<00:09,  2.52it/s][A[A[A[A[A[A[A[A[Apropagate in video:  76%|███████▌  | 76/100 [00:27<00:09,  2.57it/s]
+propagate in video:  76%|███████▌  | 76/100 [00:27<00:09,  2.57it/s][A
+
+propagate in video:  76%|███████▌  | 76/100 [00:27<00:09,  2.57it/s][A[A
+
+
+propagate in video:  76%|███████▌  | 76/100 [00:27<00:09,  2.57it/s][A[A[A
+
+
+
+propagate in video:   4%|▍         | 1/25 [00:00<00:08,  2.69it/s][A[A[A[A
+
+
+
+
+propagate in video:  76%|███████▌  | 76/100 [00:27<00:09,  2.57it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  76%|███████▌  | 76/100 [00:27<00:09,  2.57it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  56%|█████▌    | 30/54 [00:11<00:09,  2.57it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  75%|███████▌  | 72/96 [00:26<00:09,  2.57it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  17%|█▋        | 5/29 [00:01<00:09,  2.59it/s][A[A[A[A[A[A[A[A[Apropagate in video:   4%|▍         | 1/25 [00:00<00:13,  1.76it/s]
+propagate in video:  77%|███████▋  | 77/100 [00:28<00:08,  2.56it/s]
+propagate in video:  77%|███████▋  | 77/100 [00:28<00:08,  2.56it/s][A
+
+propagate in video:  77%|███████▋  | 77/100 [00:28<00:08,  2.56it/s][A[A
+
+
+propagate in video:  77%|███████▋  | 77/100 [00:28<00:08,  2.56it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/23 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  77%|███████▋  | 77/100 [00:28<00:08,  2.56it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  77%|███████▋  | 77/100 [00:28<00:08,  2.56it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  57%|█████▋    | 31/54 [00:11<00:08,  2.56it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  76%|███████▌  | 73/96 [00:27<00:08,  2.56it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  21%|██        | 6/29 [00:02<00:08,  2.57it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/23 [00:00<?, ?it/s]
+propagate in video:  78%|███████▊  | 78/100 [00:28<00:08,  2.55it/s]
+propagate in video:  78%|███████▊  | 78/100 [00:28<00:08,  2.55it/s][A
+
+propagate in video:  78%|███████▊  | 78/100 [00:28<00:08,  2.55it/s][A[A
+
+
+propagate in video:  78%|███████▊  | 78/100 [00:28<00:08,  2.56it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/22 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  78%|███████▊  | 78/100 [00:28<00:08,  2.56it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  78%|███████▊  | 78/100 [00:28<00:08,  2.56it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  59%|█████▉    | 32/54 [00:12<00:08,  2.56it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  77%|███████▋  | 74/96 [00:27<00:08,  2.55it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  24%|██▍       | 7/29 [00:02<00:08,  2.56it/s][A[A[A[A[A[A[A[A[Apropagate in video:  24%|██▍       | 7/29 [00:02<00:08,  2.51it/s]
+propagate in video:  79%|███████▉  | 79/100 [00:28<00:08,  2.54it/s]
+propagate in video:  79%|███████▉  | 79/100 [00:28<00:08,  2.54it/s][A
+
+propagate in video:  79%|███████▉  | 79/100 [00:28<00:08,  2.54it/s][A[A
+
+
+propagate in video:  79%|███████▉  | 79/100 [00:29<00:08,  2.54it/s][A[A[A
+
+
+
+propagate in video:   5%|▍         | 1/22 [00:00<00:08,  2.51it/s][A[A[A[A
+
+
+
+
+propagate in video:  79%|███████▉  | 79/100 [00:29<00:08,  2.54it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  79%|███████▉  | 79/100 [00:29<00:08,  2.54it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  61%|██████    | 33/54 [00:12<00:08,  2.54it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  78%|███████▊  | 75/96 [00:27<00:08,  2.54it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/21 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:  80%|████████  | 80/100 [00:29<00:07,  2.59it/s]
+propagate in video:  80%|████████  | 80/100 [00:29<00:07,  2.59it/s][A
+
+propagate in video:  80%|████████  | 80/100 [00:29<00:07,  2.59it/s][A[A
+
+
+propagate in video:  80%|████████  | 80/100 [00:29<00:07,  2.59it/s][A[A[A
+
+
+
+propagate in video:   9%|▉         | 2/22 [00:00<00:07,  2.63it/s][A[A[A[A
+
+
+
+
+propagate in video:  80%|████████  | 80/100 [00:29<00:07,  2.59it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  80%|████████  | 80/100 [00:29<00:07,  2.59it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  63%|██████▎   | 34/54 [00:12<00:07,  2.59it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  79%|███████▉  | 76/96 [00:28<00:07,  2.59it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   5%|▍         | 1/21 [00:00<00:07,  2.73it/s][A[A[A[A[A[A[A[A[Apropagate in video:  81%|████████  | 81/100 [00:29<00:07,  2.63it/s]
+propagate in video:  81%|████████  | 81/100 [00:29<00:07,  2.63it/s][A
+
+propagate in video:  81%|████████  | 81/100 [00:29<00:07,  2.63it/s][A[A
+
+
+propagate in video:  81%|████████  | 81/100 [00:29<00:07,  2.63it/s][A[A[A
+
+
+
+propagate in video:  14%|█▎        | 3/22 [00:01<00:07,  2.67it/s][A[A[A[A
+
+
+
+
+propagate in video:  81%|████████  | 81/100 [00:29<00:07,  2.63it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  81%|████████  | 81/100 [00:29<00:07,  2.63it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  65%|██████▍   | 35/54 [00:13<00:07,  2.63it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  80%|████████  | 77/96 [00:28<00:07,  2.63it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  10%|▉         | 2/21 [00:00<00:07,  2.71it/s][A[A[A[A[A[A[A[A[Apropagate in video:  14%|█▎        | 3/22 [00:01<00:08,  2.24it/s]
+propagate in video:  82%|████████▏ | 82/100 [00:30<00:06,  2.58it/s]
+propagate in video:  82%|████████▏ | 82/100 [00:30<00:06,  2.58it/s][A
+
+propagate in video:  82%|████████▏ | 82/100 [00:30<00:07,  2.56it/s][A[A
+
+
+propagate in video:  82%|████████▏ | 82/100 [00:30<00:07,  2.56it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/18 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  82%|████████▏ | 82/100 [00:30<00:07,  2.56it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  82%|████████▏ | 82/100 [00:30<00:07,  2.56it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  67%|██████▋   | 36/54 [00:13<00:07,  2.56it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  81%|████████▏ | 78/96 [00:29<00:07,  2.56it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  14%|█▍        | 3/21 [00:01<00:06,  2.57it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/18 [00:00<?, ?it/s]
+propagate in video:  83%|████████▎ | 83/100 [00:30<00:06,  2.52it/s]
+propagate in video:  83%|████████▎ | 83/100 [00:30<00:06,  2.52it/s][A
+
+propagate in video:  83%|████████▎ | 83/100 [00:30<00:06,  2.53it/s][A[A
+
+
+propagate in video:  83%|████████▎ | 83/100 [00:30<00:06,  2.53it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/17 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  83%|████████▎ | 83/100 [00:30<00:06,  2.53it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  83%|████████▎ | 83/100 [00:30<00:06,  2.53it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  69%|██████▊   | 37/54 [00:14<00:06,  2.53it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  82%|████████▏ | 79/96 [00:29<00:06,  2.53it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  19%|█▉        | 4/21 [00:01<00:06,  2.53it/s][A[A[A[A[A[A[A[A[Apropagate in video:  84%|████████▍ | 84/100 [00:30<00:06,  2.58it/s]
+propagate in video:  84%|████████▍ | 84/100 [00:30<00:06,  2.58it/s][A
+
+propagate in video:  84%|████████▍ | 84/100 [00:30<00:06,  2.58it/s][A[A
+
+
+propagate in video:  84%|████████▍ | 84/100 [00:30<00:06,  2.59it/s][A[A[A
+
+
+
+propagate in video:   6%|▌         | 1/17 [00:00<00:05,  2.74it/s][A[A[A[A
+
+
+
+
+propagate in video:  84%|████████▍ | 84/100 [00:30<00:06,  2.59it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  84%|████████▍ | 84/100 [00:30<00:06,  2.59it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  70%|███████   | 38/54 [00:14<00:06,  2.59it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  83%|████████▎ | 80/96 [00:29<00:06,  2.59it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  24%|██▍       | 5/21 [00:01<00:06,  2.60it/s][A[A[A[A[A[A[A[A[Apropagate in video:  85%|████████▌ | 85/100 [00:31<00:05,  2.62it/s]
+propagate in video:  85%|████████▌ | 85/100 [00:31<00:05,  2.62it/s][A
+
+propagate in video:  85%|████████▌ | 85/100 [00:31<00:05,  2.62it/s][A[A
+
+
+propagate in video:  85%|████████▌ | 85/100 [00:31<00:05,  2.62it/s][A[A[A
+
+
+
+propagate in video:  12%|█▏        | 2/17 [00:00<00:05,  2.71it/s][A[A[A[A
+
+
+
+
+propagate in video:  85%|████████▌ | 85/100 [00:31<00:05,  2.62it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  85%|████████▌ | 85/100 [00:31<00:05,  2.62it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  72%|███████▏  | 39/54 [00:14<00:05,  2.62it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  84%|████████▍ | 81/96 [00:30<00:05,  2.62it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  29%|██▊       | 6/21 [00:02<00:05,  2.63it/s][A[A[A[A[A[A[A[A[Apropagate in video:  29%|██▊       | 6/21 [00:02<00:05,  2.58it/s]
+propagate in video:  86%|████████▌ | 86/100 [00:31<00:05,  2.57it/s]
+propagate in video:  86%|████████▌ | 86/100 [00:31<00:05,  2.57it/s][A
+
+propagate in video:  86%|████████▌ | 86/100 [00:31<00:05,  2.57it/s][A[A
+
+
+propagate in video:  86%|████████▌ | 86/100 [00:31<00:05,  2.57it/s][A[A[A
+
+
+
+propagate in video:  18%|█▊        | 3/17 [00:01<00:05,  2.59it/s][A[A[A[A
+
+
+
+
+propagate in video:  86%|████████▌ | 86/100 [00:31<00:05,  2.57it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  86%|████████▌ | 86/100 [00:31<00:05,  2.57it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  74%|███████▍  | 40/54 [00:15<00:05,  2.57it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  85%|████████▌ | 82/96 [00:30<00:05,  2.57it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/14 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:  87%|████████▋ | 87/100 [00:32<00:04,  2.61it/s]
+propagate in video:  87%|████████▋ | 87/100 [00:32<00:04,  2.61it/s][A
+
+propagate in video:  87%|████████▋ | 87/100 [00:32<00:04,  2.61it/s][A[A
+
+
+propagate in video:  87%|████████▋ | 87/100 [00:32<00:04,  2.61it/s][A[A[A
+
+
+
+propagate in video:  24%|██▎       | 4/17 [00:01<00:04,  2.63it/s][A[A[A[A
+
+
+
+
+propagate in video:  87%|████████▋ | 87/100 [00:32<00:04,  2.61it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  87%|████████▋ | 87/100 [00:32<00:04,  2.61it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  76%|███████▌  | 41/54 [00:15<00:04,  2.61it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  86%|████████▋ | 83/96 [00:30<00:04,  2.61it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   7%|▋         | 1/14 [00:00<00:04,  2.70it/s][A[A[A[A[A[A[A[A[Apropagate in video:  88%|████████▊ | 88/100 [00:32<00:04,  2.64it/s]
+propagate in video:  88%|████████▊ | 88/100 [00:32<00:04,  2.64it/s][A
+
+propagate in video:  88%|████████▊ | 88/100 [00:32<00:04,  2.64it/s][A[A
+
+
+propagate in video:  88%|████████▊ | 88/100 [00:32<00:04,  2.64it/s][A[A[A
+
+
+
+propagate in video:  29%|██▉       | 5/17 [00:01<00:04,  2.66it/s][A[A[A[A
+
+
+
+
+propagate in video:  88%|████████▊ | 88/100 [00:32<00:04,  2.64it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  88%|████████▊ | 88/100 [00:32<00:04,  2.64it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  78%|███████▊  | 42/54 [00:15<00:04,  2.63it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  88%|████████▊ | 84/96 [00:31<00:04,  2.64it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  14%|█▍        | 2/14 [00:00<00:04,  2.70it/s][A[A[A[A[A[A[A[A[Apropagate in video:  14%|█▍        | 2/14 [00:00<00:04,  2.57it/s]
+propagate in video:  89%|████████▉ | 89/100 [00:32<00:04,  2.60it/s]
+propagate in video:  89%|████████▉ | 89/100 [00:32<00:04,  2.60it/s][A
+
+propagate in video:  89%|████████▉ | 89/100 [00:32<00:04,  2.60it/s][A[A
+
+
+propagate in video:  89%|████████▉ | 89/100 [00:32<00:04,  2.59it/s][A[A[A
+
+
+
+propagate in video:  35%|███▌      | 6/17 [00:02<00:04,  2.60it/s][A[A[A[A
+
+
+
+
+propagate in video:  89%|████████▉ | 89/100 [00:32<00:04,  2.59it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  89%|████████▉ | 89/100 [00:32<00:04,  2.59it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  80%|███████▉  | 43/54 [00:16<00:04,  2.59it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  89%|████████▊ | 85/96 [00:31<00:04,  2.59it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   0%|          | 0/11 [00:00<?, ?it/s][A[A[A[A[A[A[A[A[Apropagate in video:  90%|█████████ | 90/100 [00:33<00:03,  2.63it/s]
+propagate in video:  90%|█████████ | 90/100 [00:33<00:03,  2.63it/s][A
+
+propagate in video:  90%|█████████ | 90/100 [00:33<00:03,  2.63it/s][A[A
+
+
+propagate in video:  90%|█████████ | 90/100 [00:33<00:03,  2.63it/s][A[A[A
+
+
+
+propagate in video:  41%|████      | 7/17 [00:02<00:03,  2.64it/s][A[A[A[A
+
+
+
+
+propagate in video:  90%|█████████ | 90/100 [00:33<00:03,  2.63it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  90%|█████████ | 90/100 [00:33<00:03,  2.63it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  81%|████████▏ | 44/54 [00:16<00:03,  2.63it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  90%|████████▉ | 86/96 [00:32<00:03,  2.63it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:   9%|▉         | 1/11 [00:00<00:03,  2.81it/s][A[A[A[A[A[A[A[A[Apropagate in video:  91%|█████████ | 91/100 [00:33<00:03,  2.68it/s]
+propagate in video:  91%|█████████ | 91/100 [00:33<00:03,  2.68it/s][A
+
+propagate in video:  91%|█████████ | 91/100 [00:33<00:03,  2.67it/s][A[A
+
+
+propagate in video:  91%|█████████ | 91/100 [00:33<00:03,  2.67it/s][A[A[A
+
+
+
+propagate in video:  47%|████▋     | 8/17 [00:03<00:03,  2.68it/s][A[A[A[A
+
+
+
+
+propagate in video:  91%|█████████ | 91/100 [00:33<00:03,  2.67it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  91%|█████████ | 91/100 [00:33<00:03,  2.67it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  83%|████████▎ | 45/54 [00:17<00:03,  2.67it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  91%|█████████ | 87/96 [00:32<00:03,  2.67it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  18%|█▊        | 2/11 [00:00<00:03,  2.78it/s][A[A[A[A[A[A[A[A[Apropagate in video:  92%|█████████▏| 92/100 [00:33<00:02,  2.70it/s]
+propagate in video:  92%|█████████▏| 92/100 [00:33<00:02,  2.71it/s][A
+
+propagate in video:  92%|█████████▏| 92/100 [00:33<00:02,  2.71it/s][A[A
+
+
+propagate in video:  92%|█████████▏| 92/100 [00:33<00:02,  2.71it/s][A[A[A
+
+
+
+propagate in video:  53%|█████▎    | 9/17 [00:03<00:02,  2.72it/s][A[A[A[A
+
+
+
+
+propagate in video:  92%|█████████▏| 92/100 [00:33<00:02,  2.71it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  92%|█████████▏| 92/100 [00:33<00:02,  2.71it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  85%|████████▌ | 46/54 [00:17<00:02,  2.71it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  92%|█████████▏| 88/96 [00:32<00:02,  2.71it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  27%|██▋       | 3/11 [00:01<00:02,  2.80it/s][A[A[A[A[A[A[A[A[Apropagate in video:  93%|█████████▎| 93/100 [00:34<00:02,  2.73it/s]
+propagate in video:  93%|█████████▎| 93/100 [00:34<00:02,  2.72it/s][A
+
+propagate in video:  93%|█████████▎| 93/100 [00:34<00:02,  2.72it/s][A[A
+
+
+propagate in video:  93%|█████████▎| 93/100 [00:34<00:02,  2.70it/s][A[A[A
+
+
+
+propagate in video:  59%|█████▉    | 10/17 [00:03<00:02,  2.70it/s][A[A[A[A
+
+
+
+
+propagate in video:  93%|█████████▎| 93/100 [00:34<00:02,  2.69it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  93%|█████████▎| 93/100 [00:34<00:02,  2.69it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  87%|████████▋ | 47/54 [00:17<00:02,  2.69it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  93%|█████████▎| 89/96 [00:33<00:02,  2.69it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  36%|███▋      | 4/11 [00:01<00:02,  2.73it/s][A[A[A[A[A[A[A[A[Apropagate in video:  94%|█████████▍| 94/100 [00:34<00:02,  2.71it/s]
+propagate in video:  94%|█████████▍| 94/100 [00:34<00:02,  2.71it/s][A
+
+propagate in video:  94%|█████████▍| 94/100 [00:34<00:02,  2.71it/s][A[A
+
+
+propagate in video:  94%|█████████▍| 94/100 [00:34<00:02,  2.72it/s][A[A[A
+
+
+
+propagate in video:  65%|██████▍   | 11/17 [00:04<00:02,  2.72it/s][A[A[A[A
+
+
+
+
+propagate in video:  94%|█████████▍| 94/100 [00:34<00:02,  2.72it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  94%|█████████▍| 94/100 [00:34<00:02,  2.72it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  89%|████████▉ | 48/54 [00:18<00:02,  2.72it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  94%|█████████▍| 90/96 [00:33<00:02,  2.72it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  45%|████▌     | 5/11 [00:01<00:02,  2.76it/s][A[A[A[A[A[A[A[A[Apropagate in video:  65%|██████▍   | 11/17 [00:04<00:02,  2.56it/s]
+propagate in video:  95%|█████████▌| 95/100 [00:34<00:01,  2.68it/s]
+propagate in video:  95%|█████████▌| 95/100 [00:35<00:01,  2.68it/s][A
+
+propagate in video:  95%|█████████▌| 95/100 [00:35<00:01,  2.68it/s][A[A
+
+
+propagate in video:  95%|█████████▌| 95/100 [00:35<00:01,  2.69it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/5 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  95%|█████████▌| 95/100 [00:35<00:01,  2.68it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  95%|█████████▌| 95/100 [00:35<00:01,  2.68it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  91%|█████████ | 49/54 [00:18<00:01,  2.68it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  95%|█████████▍| 91/96 [00:33<00:01,  2.68it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  55%|█████▍    | 6/11 [00:02<00:01,  2.70it/s][A[A[A[A[A[A[A[A[Apropagate in video:  96%|█████████▌| 96/100 [00:35<00:01,  2.71it/s]
+propagate in video:  96%|█████████▌| 96/100 [00:35<00:01,  2.71it/s][A
+
+propagate in video:  96%|█████████▌| 96/100 [00:35<00:01,  2.71it/s][A[A
+
+
+propagate in video:  96%|█████████▌| 96/100 [00:35<00:01,  2.71it/s][A[A[A
+
+
+
+propagate in video:  20%|██        | 1/5 [00:00<00:01,  2.79it/s][A[A[A[A
+
+
+
+
+propagate in video:  96%|█████████▌| 96/100 [00:35<00:01,  2.72it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  96%|█████████▌| 96/100 [00:35<00:01,  2.72it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  93%|█████████▎| 50/54 [00:18<00:01,  2.72it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  96%|█████████▌| 92/96 [00:34<00:01,  2.72it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  64%|██████▎   | 7/11 [00:02<00:01,  2.74it/s][A[A[A[A[A[A[A[A[Apropagate in video:  97%|█████████▋| 97/100 [00:35<00:01,  2.74it/s]
+propagate in video:  97%|█████████▋| 97/100 [00:35<00:01,  2.74it/s][A
+
+propagate in video:  97%|█████████▋| 97/100 [00:35<00:01,  2.74it/s][A[A
+
+
+propagate in video:  97%|█████████▋| 97/100 [00:35<00:01,  2.74it/s][A[A[A
+
+
+
+propagate in video:  40%|████      | 2/5 [00:00<00:01,  2.80it/s][A[A[A[A
+
+
+
+
+propagate in video:  97%|█████████▋| 97/100 [00:35<00:01,  2.74it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  97%|█████████▋| 97/100 [00:35<00:01,  2.74it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  94%|█████████▍| 51/54 [00:19<00:01,  2.75it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  97%|█████████▋| 93/96 [00:34<00:01,  2.75it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  73%|███████▎  | 8/11 [00:02<00:01,  2.76it/s][A[A[A[A[A[A[A[A[Apropagate in video:  40%|████      | 2/5 [00:00<00:01,  2.22it/s]
+propagate in video:  98%|█████████▊| 98/100 [00:36<00:00,  2.70it/s]
+propagate in video:  98%|█████████▊| 98/100 [00:36<00:00,  2.70it/s][A
+
+propagate in video:  98%|█████████▊| 98/100 [00:36<00:00,  2.70it/s][A[A
+
+
+propagate in video:  98%|█████████▊| 98/100 [00:36<00:00,  2.70it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/2 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  98%|█████████▊| 98/100 [00:36<00:00,  2.69it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  98%|█████████▊| 98/100 [00:36<00:00,  2.69it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  96%|█████████▋| 52/54 [00:19<00:00,  2.69it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  98%|█████████▊| 94/96 [00:35<00:00,  2.70it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  82%|████████▏ | 9/11 [00:03<00:00,  2.69it/s][A[A[A[A[A[A[A[A[Apropagate in video:   0%|          | 0/2 [00:00<?, ?it/s]
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.65it/s]
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.65it/s][A
+
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.65it/s][A[A
+
+
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.65it/s][A[A[A
+
+
+
+propagate in video:   0%|          | 0/1 [00:00<?, ?it/s][A[A[A[A
+
+
+
+
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.65it/s][A[A[A[A[A
+
+
+
+
+
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.66it/s][A[A[A[A[A[A
+
+
+
+
+
+
+propagate in video:  98%|█████████▊| 53/54 [00:20<00:00,  2.64it/s][A[A[A[A[A[A[A
+
+
+
+
+
+
+
+propagate in video:  99%|█████████▉| 95/96 [00:35<00:00,  2.64it/s][A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+propagate in video:  91%|█████████ | 10/11 [00:03<00:00,  2.63it/s][A[A[A[A[A[A[A[A[Apropagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.69it/s]
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.69it/s]
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.69it/s]
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.69it/s]
+propagate in video:   0%|          | 0/1 [00:00<?, ?it/s]
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.69it/s]
+propagate in video:  99%|█████████▉| 99/100 [00:36<00:00,  2.69it/s]
+propagate in video:  98%|█████████▊| 53/54 [00:20<00:00,  2.63it/s]
+propagate in video:  99%|█████████▉| 95/96 [00:35<00:00,  2.68it/s]
+propagate in video:  91%|█████████ | 10/11 [00:03<00:00,  2.67it/s]
+[1/1] dancetrack0073: ok | 100f, 10 tracks (+3 added), CoI pairs 1 / excl 1, lowconf excl 0, QR 26/749, 914 rows, 2.669 fps, peak 2.13 GiB, 0.6 min | 累計 1.2 min
+
+DONE: ok 1/1, failed 0, 0.02 h
+manifest -> /mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/motiontrace_P_b348d0e/manifest_val25.json

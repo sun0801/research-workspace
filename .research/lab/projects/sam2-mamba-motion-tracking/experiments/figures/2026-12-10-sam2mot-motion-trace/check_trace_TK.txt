@@ -1,0 +1,62 @@
+== dancetrack0014: types {'normal': 15375, 'qr': 1113, 'coi': 1367}
+   normal_steps: 記録 15375 / manifest 15375 OK
+   candidate_rows: 記録 15375 / manifest 15375 OK
+   reselected: 記録 3073 / manifest 3073 OK
+   predicted_rows: 記録 15017 / manifest 15017 OK
+   qr_triggered: 記録 1113 / manifest 1113 OK
+   coi_memory_excluded: 記録 1367 / manifest 1367 OK
+   coi_skipped_cond_frame: 記録 0 / manifest 0 OK
+   qr_entry_spatial_next: 記録 1113 / manifest 1113 OK
+   qr_entry_spatial_later: 記録 6201 / manifest 6201 OK
+   qr_entry_ptr_reads: 記録 16391 / manifest 16391 OK
+   配列の問題 なし、① True
+   ② 通常の行 15375、MOT にも出た 14329（0.932）、MOT の行 14349（manifest rows_written 14349）
+   ③ n 14329、IoU 中央値 0.9873197758609834、1% 点 0.7978571298601733、0.9 未満 0.017796077884011444、前フレームの中央値 0.9176921839320411、次フレームの中央値 0.9169940856641271
+   問題: なし
+== dancetrack0063: types {'normal': 12390, 'qr': 368, 'coi': 583}
+   normal_steps: 記録 12390 / manifest 12390 OK
+   candidate_rows: 記録 12390 / manifest 12390 OK
+   reselected: 記録 1698 / manifest 1698 OK
+   predicted_rows: 記録 12039 / manifest 12039 OK
+   qr_triggered: 記録 368 / manifest 368 OK
+   coi_memory_excluded: 記録 583 / manifest 583 OK
+   coi_skipped_cond_frame: 記録 0 / manifest 0 OK
+   qr_entry_spatial_next: 記録 368 / manifest 368 OK
+   qr_entry_spatial_later: 記録 1904 / manifest 1904 OK
+   qr_entry_ptr_reads: 記録 5507 / manifest 5507 OK
+   配列の問題 なし、① True
+   ② 通常の行 12390、MOT にも出た 11976（0.967）、MOT の行 11993（manifest rows_written 11993）
+   ③ n 11976、IoU 中央値 0.9913484595880632、1% 点 0.573838330759503、0.9 未満 0.03498663994655979、前フレームの中央値 0.8548876745598057、次フレームの中央値 0.8544566247937291
+   問題: なし
+== dancetrack0004: types {'normal': 5140, 'qr': 87, 'coi': 234}
+   normal_steps: 記録 5140 / manifest 5140 OK
+   candidate_rows: 記録 5140 / manifest 5140 OK
+   reselected: 記録 1066 / manifest 1066 OK
+   predicted_rows: 記録 5093 / manifest 5093 OK
+   qr_triggered: 記録 87 / manifest 87 OK
+   coi_memory_excluded: 記録 234 / manifest 234 OK
+   coi_skipped_cond_frame: 記録 0 / manifest 0 OK
+   qr_entry_spatial_next: 記録 87 / manifest 87 OK
+   qr_entry_spatial_later: 記録 530 / manifest 530 OK
+   qr_entry_ptr_reads: 記録 1293 / manifest 1293 OK
+   配列の問題 なし、① True
+   ② 通常の行 5140、MOT にも出た 5109（0.994）、MOT の行 5114（manifest rows_written 5114）
+   ③ n 5109、IoU 中央値 0.9934842634579985、1% 点 0.9301222903573788、0.9 未満 0.008612252887062048、前フレームの中央値 0.9128108390923939、次フレームの中央値 0.9126946051455717
+   問題: なし
+== dancetrack0073: types {'normal': 8823, 'qr': 193, 'coi': 570}
+   normal_steps: 記録 8823 / manifest 8823 OK
+   candidate_rows: 記録 8823 / manifest 8823 OK
+   reselected: 記録 1589 / manifest 1589 OK
+   predicted_rows: 記録 8717 / manifest 8717 OK
+   qr_triggered: 記録 193 / manifest 193 OK
+   coi_memory_excluded: 記録 570 / manifest 570 OK
+   coi_skipped_cond_frame: 記録 0 / manifest 0 OK
+   qr_entry_spatial_next: 記録 193 / manifest 193 OK
+   qr_entry_spatial_later: 記録 1116 / manifest 1116 OK
+   qr_entry_ptr_reads: 記録 2881 / manifest 2881 OK
+   配列の問題 なし、① True
+   ② 通常の行 8823、MOT にも出た 8538（0.968）、MOT の行 8556（manifest rows_written 8556）
+   ③ n 8538、IoU 中央値 0.9933276780230675、1% 点 0.8394843823137943、0.9 未満 0.01276645584446006、前フレームの中央値 0.9260862001516204、次フレームの中央値 0.9259073129363102
+   問題: なし
+
+partial の残り: なし  /  総合: PASS

@@ -2,13 +2,15 @@
 date: 2026-12-10
 project: sam2-mamba-motion-tracking
 source: brainstorm
-status: approved
+status: completed
 tags: [spec, sam2mot, method1, mamba, diagnosis, trace]
 ---
 
 # SAM2MOT の動き予測の記録を足し、M が K より下がった系列の乗り移りの原因を分ける Spec
 
 > 2026-12-10 第3版をユーザーが承認（「全部反映して、研究wsで回しといて」）。実行は研究ws に任せる（「作業の任せ方」）。
+>
+> 2026-12-10 完了：記録の正しさの条件（P・O-K・T-K・T-M の md5・行数・座標の整合）をすべて満たし、`feat/motion-trace` を `dev` にマージ（`9111ed1`）。動き主導は M・K とも 0 件（感度の条件でも 0 件）で、乗り移りはすべて SAM の候補自体が別の人に移って始まっていた。判断表は「保留」（`U_M` = 0.32 で `U_M < 0.30` にわずかに届かない）。結果は[診断の実験ログ](../experiments/2026-12-09-sam2mot-method1-m-drop-diagnosis.md)。
 >
 > 第3版：[独立レビュー](2026-12-10-sam2mot-motion-trace-spec-review.md)の第2回を全部反映した。主な変更は、観測を取り込んだかを当該行の状態（M は `last_update_reliable`、K は `stable`）で読むこと、乗り移りの始まりに帰属できる条件を足したこと、分類の判定の順番を固定したこと、座標の整合を MOT にも出た行だけで見ること、判断表の分岐と欠測の上限・下限を決めたこと、`REF`・P・O-K の確かめ方を直したこと。
 >

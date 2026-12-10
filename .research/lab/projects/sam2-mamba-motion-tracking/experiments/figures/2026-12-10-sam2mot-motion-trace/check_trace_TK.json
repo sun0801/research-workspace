@@ -1,0 +1,329 @@
+{
+ "trace_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/motiontrace_K_b348d0e/trace",
+ "manifest": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/method1_K_3694539/manifest_val25.json",
+ "mot_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/motiontrace_K_b348d0e",
+ "seqs": {
+  "dancetrack0014": {
+   "problems": [],
+   "types": {
+    "normal": 15375,
+    "qr": 1113,
+    "coi": 1367
+   },
+   "counts": {
+    "normal_steps": {
+     "trace": 15375,
+     "manifest": 15375,
+     "ok": true
+    },
+    "candidate_rows": {
+     "trace": 15375,
+     "manifest": 15375,
+     "ok": true
+    },
+    "reselected": {
+     "trace": 3073,
+     "manifest": 3073,
+     "ok": true
+    },
+    "predicted_rows": {
+     "trace": 15017,
+     "manifest": 15017,
+     "ok": true
+    },
+    "qr_triggered": {
+     "trace": 1113,
+     "manifest": 1113,
+     "ok": true
+    },
+    "coi_memory_excluded": {
+     "trace": 1367,
+     "manifest": 1367,
+     "ok": true
+    },
+    "coi_skipped_cond_frame": {
+     "trace": 0,
+     "manifest": 0,
+     "ok": true
+    },
+    "qr_entry_spatial_next": {
+     "trace": 1113,
+     "manifest": 1113,
+     "ok": true
+    },
+    "qr_entry_spatial_later": {
+     "trace": 6201,
+     "manifest": 6201,
+     "ok": true
+    },
+    "qr_entry_ptr_reads": {
+     "trace": 16391,
+     "manifest": 16391,
+     "ok": true
+    }
+   },
+   "coi_other_types": {},
+   "array_problems": {},
+   "coord1_frame_range_ok": true,
+   "coord2": {
+    "normal_rows": 15375,
+    "in_mot": 14329,
+    "frac": 0.9319674796747968,
+    "mot_rows": 14349,
+    "manifest_rows_written": 14349
+   },
+   "coord3": {
+    "n": 14329,
+    "median": 0.9873197758609834,
+    "p01": 0.7978571298601733,
+    "frac_lt_0_9": 0.017796077884011444,
+    "prev_better_frac": 0.041716580931576354,
+    "next_better_frac": 0.04276339002187566,
+    "median_prev": 0.9176921839320411,
+    "median_next": 0.9169940856641271
+   }
+  },
+  "dancetrack0063": {
+   "problems": [],
+   "types": {
+    "normal": 12390,
+    "qr": 368,
+    "coi": 583
+   },
+   "counts": {
+    "normal_steps": {
+     "trace": 12390,
+     "manifest": 12390,
+     "ok": true
+    },
+    "candidate_rows": {
+     "trace": 12390,
+     "manifest": 12390,
+     "ok": true
+    },
+    "reselected": {
+     "trace": 1698,
+     "manifest": 1698,
+     "ok": true
+    },
+    "predicted_rows": {
+     "trace": 12039,
+     "manifest": 12039,
+     "ok": true
+    },
+    "qr_triggered": {
+     "trace": 368,
+     "manifest": 368,
+     "ok": true
+    },
+    "coi_memory_excluded": {
+     "trace": 583,
+     "manifest": 583,
+     "ok": true
+    },
+    "coi_skipped_cond_frame": {
+     "trace": 0,
+     "manifest": 0,
+     "ok": true
+    },
+    "qr_entry_spatial_next": {
+     "trace": 368,
+     "manifest": 368,
+     "ok": true
+    },
+    "qr_entry_spatial_later": {
+     "trace": 1904,
+     "manifest": 1904,
+     "ok": true
+    },
+    "qr_entry_ptr_reads": {
+     "trace": 5507,
+     "manifest": 5507,
+     "ok": true
+    }
+   },
+   "coi_other_types": {},
+   "array_problems": {},
+   "coord1_frame_range_ok": true,
+   "coord2": {
+    "normal_rows": 12390,
+    "in_mot": 11976,
+    "frac": 0.9665859564164649,
+    "mot_rows": 11993,
+    "manifest_rows_written": 11993
+   },
+   "coord3": {
+    "n": 11976,
+    "median": 0.9913484595880632,
+    "p01": 0.573838330759503,
+    "frac_lt_0_9": 0.03498663994655979,
+    "prev_better_frac": 0.014402425671692075,
+    "next_better_frac": 0.013917004048582995,
+    "median_prev": 0.8548876745598057,
+    "median_next": 0.8544566247937291
+   }
+  },
+  "dancetrack0004": {
+   "problems": [],
+   "types": {
+    "normal": 5140,
+    "qr": 87,
+    "coi": 234
+   },
+   "counts": {
+    "normal_steps": {
+     "trace": 5140,
+     "manifest": 5140,
+     "ok": true
+    },
+    "candidate_rows": {
+     "trace": 5140,
+     "manifest": 5140,
+     "ok": true
+    },
+    "reselected": {
+     "trace": 1066,
+     "manifest": 1066,
+     "ok": true
+    },
+    "predicted_rows": {
+     "trace": 5093,
+     "manifest": 5093,
+     "ok": true
+    },
+    "qr_triggered": {
+     "trace": 87,
+     "manifest": 87,
+     "ok": true
+    },
+    "coi_memory_excluded": {
+     "trace": 234,
+     "manifest": 234,
+     "ok": true
+    },
+    "coi_skipped_cond_frame": {
+     "trace": 0,
+     "manifest": 0,
+     "ok": true
+    },
+    "qr_entry_spatial_next": {
+     "trace": 87,
+     "manifest": 87,
+     "ok": true
+    },
+    "qr_entry_spatial_later": {
+     "trace": 530,
+     "manifest": 530,
+     "ok": true
+    },
+    "qr_entry_ptr_reads": {
+     "trace": 1293,
+     "manifest": 1293,
+     "ok": true
+    }
+   },
+   "coi_other_types": {},
+   "array_problems": {},
+   "coord1_frame_range_ok": true,
+   "coord2": {
+    "normal_rows": 5140,
+    "in_mot": 5109,
+    "frac": 0.9939688715953308,
+    "mot_rows": 5114,
+    "manifest_rows_written": 5114
+   },
+   "coord3": {
+    "n": 5109,
+    "median": 0.9934842634579985,
+    "p01": 0.9301222903573788,
+    "frac_lt_0_9": 0.008612252887062048,
+    "prev_better_frac": 0.008232065856526851,
+    "next_better_frac": 0.006866784382970375,
+    "median_prev": 0.9128108390923939,
+    "median_next": 0.9126946051455717
+   }
+  },
+  "dancetrack0073": {
+   "problems": [],
+   "types": {
+    "normal": 8823,
+    "qr": 193,
+    "coi": 570
+   },
+   "counts": {
+    "normal_steps": {
+     "trace": 8823,
+     "manifest": 8823,
+     "ok": true
+    },
+    "candidate_rows": {
+     "trace": 8823,
+     "manifest": 8823,
+     "ok": true
+    },
+    "reselected": {
+     "trace": 1589,
+     "manifest": 1589,
+     "ok": true
+    },
+    "predicted_rows": {
+     "trace": 8717,
+     "manifest": 8717,
+     "ok": true
+    },
+    "qr_triggered": {
+     "trace": 193,
+     "manifest": 193,
+     "ok": true
+    },
+    "coi_memory_excluded": {
+     "trace": 570,
+     "manifest": 570,
+     "ok": true
+    },
+    "coi_skipped_cond_frame": {
+     "trace": 0,
+     "manifest": 0,
+     "ok": true
+    },
+    "qr_entry_spatial_next": {
+     "trace": 193,
+     "manifest": 193,
+     "ok": true
+    },
+    "qr_entry_spatial_later": {
+     "trace": 1116,
+     "manifest": 1116,
+     "ok": true
+    },
+    "qr_entry_ptr_reads": {
+     "trace": 2881,
+     "manifest": 2881,
+     "ok": true
+    }
+   },
+   "coi_other_types": {},
+   "array_problems": {},
+   "coord1_frame_range_ok": true,
+   "coord2": {
+    "normal_rows": 8823,
+    "in_mot": 8538,
+    "frac": 0.967698061883713,
+    "mot_rows": 8556,
+    "manifest_rows_written": 8556
+   },
+   "coord3": {
+    "n": 8538,
+    "median": 0.9933276780230675,
+    "p01": 0.8394843823137943,
+    "frac_lt_0_9": 0.01276645584446006,
+    "prev_better_frac": 0.010457055575138057,
+    "next_better_frac": 0.012363122571529495,
+    "median_prev": 0.9260862001516204,
+    "median_next": 0.9259073129363102
+   }
+  }
+ },
+ "partial_left": [],
+ "pass": true
+}
