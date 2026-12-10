@@ -15,7 +15,7 @@ tags: [experiment, temporal-mamba, sam2, dancetrack, view-poster]
 
 - 学習の設定：SAM2 repo（`dev`、`26268cd`、未コミット）に `sam2/configs/sam2.1_training/short_clip/A_corr_tiny_nockpt.yaml` と `pilot_A_corr_tiny_nockpt.yaml`（30更新で止める）を追加した。`A_corr_ckpt` との差は、Hiera の stages [1, 2, 7, 2]・global attention [5, 7, 9]、初期の重み `checkpoints/sam2.1_hiera_tiny.pt`、activation checkpointing なしの3点。
 - `dev` と A-b を学習したコミット `354e415` の差は blockshift の追加だけで、softmax の経路は変わっていない（差分で確認）。
-- 評価の準備：141 の worktree（`2025_03_aburatani_sam2_dt`）の推論コードを 142 に合わせた（11/26 朝に足した、state を CPU に置くオプションの分だけ違っていた。既定では使わない）。`.py` の md5 は `demo/` を除いて一致。tiny の重みを 141 の worktree に複製した（sha256 `7402e0d8…`、142 と一致）。
+- 評価の準備：141 の worktree（`2025_03_aburatani_sam2_dt`）の推論コードを 142 に合わせた（11/26 朝に足した、state を CPU に置くオプションの分だけ違っていた。既定では使わない）。`.py` の md5 は `demo/` を除いて一致。tiny の重みを 141 の worktree に複製した（sha256 `7402e0d8…`、142 と一致）。（12/10 追記：141 の `_sam2_dt` は worktree ではなく git のないコピーだった。12/10 に消し、142 にない結果は 142 の本体の `results/` へ写した。詳細は [11/25 のログ](2026-11-25-method2-dancetrack-prelim-eval.md)。）
 
 ## 検証
 

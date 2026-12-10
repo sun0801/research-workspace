@@ -114,6 +114,7 @@ spec（12/09 最終改訂。第1・第2の承認と実装開始の承認は 12/0
 - 既存の単体確認 `check_blockshift.py`（GPU が要るもの）を 142 GPU 0（A4000）で回し、(1)〜(4)・(6) が合格（`runs/latent_corr/blockshift_units/20261210_9d45d12`）。
 - 141 は別のディスクなので、141 の SAM2 repo に `git bundle` で `dev` を取り込み（`refs/remotes/from142/dev`）、worktree `/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_align` を detached で作った。`runs/mose_temporal_mamba_20260930`・`checkpoints/sam2.1_hiera_small.pt`（SHA-256 は 142 と同じ）は 141 の本体へのリンク。`PYTHONPATH` を worktree にして、`sam2`・`training` が worktree から読まれることと、`training/*.py`・`sam2/modeling/*.py` の md5 が 142 と一致することを確かめた。
 - 141 の GPU 0・1 は、12/09 23:15 の時点で別セッション（view_cli）の DanceTrack の評価が各6系列の2本目で、空くのは 12/10 01:30〜02:00 ごろの見込み（予定の 23:30 より遅い）。横取りしない。空いた GPU 2 で pilot を先に済ませ、GPU 0・1 が空いたら本学習を始める。
+- **片付け（12/10 午後）**：141 の worktree `_align`・`_align_eval` と、142 の worktree `_lj`（`feat/learned-joint`）を消した。消す前に、各 worktree の `runs/` を 142 の本体の `runs/` と checksum で照らし合わせ、142 にない記録を写した。写したのは、pilot の run 2本（`pilot_P0_none_f8_e10`・`pilot_P0_ab_f8_e10`）、`align_eval_tests`、`align_logs` の一部、141 の `comet_logs`（`runs/short_clip/align_logs/141_comet_logs/` へ）、`_lj` の単体確認の結果2件（`runs/latent_corr/learned_joint_units/`）。上の表の「141 …」のパスにあった記録は、今は 142 の本体の同じ相対パスにある。141・142 の tmux セッション `align_*` も、中で何も動いていないことを確かめてから消した。141 の本体は `dev`（`9d45d12`）に切り替えた。
 - 簡易版を `dev` に入れたのは基準案の本学習の起動の約2分後。`latent_correspondence.py` の変更は末尾への関数の追加だけで、blockshift の関数は変えていない（上の前後比較でビット単位で一致）。
 
 ## 結果

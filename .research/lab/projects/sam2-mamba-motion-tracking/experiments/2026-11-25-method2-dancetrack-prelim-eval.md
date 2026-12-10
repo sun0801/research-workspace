@@ -40,7 +40,7 @@ SAM2 repo の worktree `2025_03_aburatani_sam2_dt`（ブランチ `feat/method2-
 
 ## 本番
 
-- 出力：各ホストの `/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_dt/results/m2_dancetrack_20261125/{F0,Ab}/sam2_small/`（142 は本体の `results/` へのリンク）。系列の分け方は `seqs_{142g0,141g0,141g1,141g2}.txt`（ID×フレームが各 6.1〜6.2 万になるよう分けた）、実行は `run.sh <組> <GPU>`（ユーザーが tmux で実行。A4000 でなければ止まる）。
+- 出力：各ホストの `/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_dt/results/m2_dancetrack_20261125/{F0,Ab}/sam2_small/`（142 は本体の `results/` へのリンク）。**12/10 追記**：141 の `_sam2_dt`（git のないコピー）は消した。消す前に、141 の `results/` で 142 にないファイルを 142 の本体の `results/` へ写した（既存は上書きせず、中身の違う2件は末尾に `.141dt` を付けて並べた）。141 で回した系列の結果も、今は 142 の本体の `results/` にある。系列の分け方は `seqs_{142g0,141g0,141g1,141g2}.txt`（ID×フレームが各 6.1〜6.2 万になるよう分けた）、実行は `run.sh <組> <GPU>`（ユーザーが tmux で実行。A4000 でなければ止まる）。
 
 ### 本番の経過（2026-11-25 19:30 開始 〜 11/26 06:50 確認）
 

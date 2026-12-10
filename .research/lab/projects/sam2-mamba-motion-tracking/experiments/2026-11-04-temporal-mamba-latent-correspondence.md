@@ -214,7 +214,7 @@ specでは141のA4000で測る予定だったが、141のGPU 2と同じ機種（
 ### A'（`A_v3`、141のGPU 1）完了
 
 - 2026-11-05 12:42に正常終了（`check_run_done.py`：finished normally）。24,662更新、1更新の平均1.80秒。val-25（経過を見るためだけ）：0.7811（学習前）→ 0.7835 → … → 0.7630（step 22420）→ **0.7892（step 24662）**。元のA（RTX PRO 4500）の最後（step 24662）は0.7931（runの `val_history.jsonl`）。
-- 評価の準備：worktree `_lc`（`354e415`）から `eval.sh` で、最初の1動画・4対象で試した（`runs/latent_corr/stage1/20261105_evalsmoke/`）。そのまま（J&F 0.9061）と `--reset-levels 64`（0.9079、manifestに `reset_levels: ["64"]`）とも最後まで動いた。
+- 評価の準備（12/10 追記：141 の worktree `_lc` と、git のないコピー `_sam2_corr` は 12/10 に消した。コードはどれも git の履歴にある版で、消えた記録は `comet_logs` だけ（142 の本体の `comet_logs/` へ写した）。141 の本体の `runs/latent_corr/` は残してある）：worktree `_lc`（`354e415`）から `eval.sh` で、最初の1動画・4対象で試した（`runs/latent_corr/stage1/20261105_evalsmoke/`）。そのまま（J&F 0.9061）と `--reset-levels 64`（0.9079、manifestに `reset_levels: ["64"]`）とも最後まで動いた。
 
 ## 段階3 評価（A'の3本、2026-11-05 12:57〜、141のGPU 1）
 
