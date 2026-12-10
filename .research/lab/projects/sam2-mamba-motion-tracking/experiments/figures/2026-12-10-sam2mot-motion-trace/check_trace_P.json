@@ -1,0 +1,89 @@
+{
+ "trace_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/motiontrace_P_b348d0e/trace",
+ "manifest": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/motiontrace_P_b348d0e/manifest_val25.json",
+ "mot_dir": "/mnt/HDD10TB-2/aburatani/2026_05_aburatani_sam2mot/results/tracks/motiontrace_P_b348d0e",
+ "seqs": {
+  "dancetrack0073": {
+   "problems": [],
+   "types": {
+    "normal": 936,
+    "qr": 26,
+    "coi": 1
+   },
+   "counts": {
+    "normal_steps": {
+     "trace": 936,
+     "manifest": 936,
+     "ok": true
+    },
+    "candidate_rows": {
+     "trace": 936,
+     "manifest": 936,
+     "ok": true
+    },
+    "reselected": {
+     "trace": 162,
+     "manifest": 162,
+     "ok": true
+    },
+    "predicted_rows": {
+     "trace": 915,
+     "manifest": 915,
+     "ok": true
+    },
+    "qr_triggered": {
+     "trace": 26,
+     "manifest": 26,
+     "ok": true
+    },
+    "coi_memory_excluded": {
+     "trace": 1,
+     "manifest": 1,
+     "ok": true
+    },
+    "coi_skipped_cond_frame": {
+     "trace": 0,
+     "manifest": 0,
+     "ok": true
+    },
+    "qr_entry_spatial_next": {
+     "trace": 26,
+     "manifest": 26,
+     "ok": true
+    },
+    "qr_entry_spatial_later": {
+     "trace": 132,
+     "manifest": 132,
+     "ok": true
+    },
+    "qr_entry_ptr_reads": {
+     "trace": 348,
+     "manifest": 348,
+     "ok": true
+    }
+   },
+   "coi_other_types": {},
+   "array_problems": {},
+   "coord1_frame_range_ok": true,
+   "coord2": {
+    "normal_rows": 936,
+    "in_mot": 904,
+    "frac": 0.9658119658119658,
+    "mot_rows": 914,
+    "manifest_rows_written": 914
+   },
+   "coord3": {
+    "n": 904,
+    "median": 0.993185355087846,
+    "p01": 0.8695669197084983,
+    "frac_lt_0_9": 0.012168141592920354,
+    "prev_better_frac": 0.01662971175166297,
+    "next_better_frac": 0.01569506726457399,
+    "median_prev": 0.9303387375475791,
+    "median_next": 0.9316569048793503
+   }
+  }
+ },
+ "partial_left": [],
+ "pass": true
+}
