@@ -1,0 +1,59 @@
+root /tmp/claude-1123/-mnt-HDD10TB-2-aburatani-research-workspace/945b03ca-f506-44aa-ba37-ea21f9f3fd12/scratchpad/oracle/c143
+variants ['T0', 'd', 'e', 'de']  common sequences 25: dancetrack0004 dancetrack0005 dancetrack0007 dancetrack0010 dancetrack0014 dancetrack0018 dancetrack0019 dancetrack0025 dancetrack0026 dancetrack0030 dancetrack0034 dancetrack0035 dancetrack0041 dancetrack0043 dancetrack0047 dancetrack0058 dancetrack0063 dancetrack0065 dancetrack0073 dancetrack0077 dancetrack0079 dancetrack0081 dancetrack0090 dancetrack0094 dancetrack0097
+
+== excluded frames / switch episodes (>=5 consecutive frames on another person)
+var    frames  excl% onsets(i) frames_on_other(ii) mean_len
+T0     245291   0.00      1355               78869     58.2
+d      245291  42.08      2113               91110     43.1
+e      245291  11.91      1502               62733     41.8
+de     245291  52.94      2581               54228     21.0
+
+== outcome by gap length (frames) — all events: kept / switched / lost (n)
+var                     1-2                    3-6                   7-15                  16-40                    41-
+T0    56.5/37.6/ 5.9 (1562)  62.0/31.9/ 6.1 (1469)  56.1/34.6/ 9.2 (1233)  50.8/39.4/ 9.8 ( 746)  44.9/45.5/ 9.6 ( 510)
+d     50.3/45.3/ 4.5 (1562)  52.6/42.3/ 5.1 (1469)  48.2/45.8/ 6.0 (1233)  44.2/48.3/ 7.5 ( 746)  42.4/51.0/ 6.7 ( 510)
+e     62.7/32.8/ 4.4 (1562)  68.6/26.7/ 4.8 (1469)  63.1/29.0/ 7.9 (1233)  57.5/34.5/ 8.0 ( 746)  47.6/42.7/ 9.6 ( 510)
+de    66.0/27.3/ 6.7 (1562)  67.1/26.3/ 6.6 (1469)  61.5/30.7/ 7.9 (1233)  56.2/35.1/ 8.7 ( 746)  53.9/39.4/ 6.7 ( 510)
+
+== outcome by gap length (frames) — pre_on events only: kept / switched / lost (n)
+var                     1-2                    3-6                   7-15                  16-40                    41-
+T0    98.5/ 1.2/ 0.3 ( 862)  97.9/ 1.6/ 0.6 ( 897)  96.6/ 2.8/ 0.6 ( 680)  89.7/ 9.0/ 1.3 ( 398)  72.7/21.8/ 5.5 ( 271)
+d     98.1/ 1.7/ 0.1 ( 744)  95.6/ 3.7/ 0.7 ( 754)  93.1/ 6.6/ 0.3 ( 577)  81.8/17.6/ 0.6 ( 357)  78.2/20.9/ 0.9 ( 220)
+e     98.5/ 1.3/ 0.2 ( 957)  98.3/ 1.2/ 0.5 ( 995)  96.6/ 2.9/ 0.5 ( 764)  89.7/ 9.5/ 0.9 ( 455)  73.2/22.0/ 4.7 ( 295)
+de    98.1/ 1.6/ 0.3 ( 991)  96.6/ 2.7/ 0.7 ( 957)  92.0/ 7.7/ 0.3 ( 752)  83.5/16.2/ 0.2 ( 437)  78.6/20.3/ 1.0 ( 290)
+
+== outcome by gap length (seconds) — all events: kept / switched / lost (n)
+var                     0-1                    1-2                    2-3                     3-
+T0    58.2/34.7/ 7.1 (4500)  49.0/41.7/ 9.3 ( 504)  49.5/39.7/10.8 ( 194)  41.6/49.7/ 8.7 ( 322)
+d     50.3/44.4/ 5.2 (4500)  42.9/49.2/ 7.9 ( 504)  41.8/53.1/ 5.2 ( 194)  41.9/50.6/ 7.5 ( 322)
+e     64.6/29.6/ 5.8 (4500)  56.3/36.3/ 7.3 ( 504)  52.6/38.7/ 8.8 ( 194)  44.1/46.0/ 9.9 ( 322)
+de    64.8/28.1/ 7.2 (4500)  55.4/36.7/ 7.9 ( 504)  52.6/41.2/ 6.2 ( 194)  53.7/39.1/ 7.1 ( 322)
+
+== outcome by gap length (seconds) — pre_on events only: kept / switched / lost (n)
+var                     0-1                    1-2                    2-3                     3-
+T0    97.7/ 1.8/ 0.5 (2568)  87.2/11.3/ 1.5 ( 266)  76.4/15.5/ 8.2 ( 110)  69.5/26.8/ 3.7 ( 164)
+d     95.5/ 4.1/ 0.4 (2193)  78.8/20.8/ 0.4 ( 236)  76.2/23.8/ 0.0 (  84)  77.7/20.9/ 1.4 ( 139)
+e     97.7/ 1.9/ 0.4 (2862)  87.9/11.1/ 1.0 ( 306)  75.6/18.5/ 5.9 ( 119)  70.9/25.1/ 3.9 ( 179)
+de    95.5/ 4.1/ 0.5 (2844)  82.1/17.9/ 0.0 ( 290)  78.5/21.5/ 0.0 ( 107)  77.4/21.0/ 1.6 ( 186)
+
+== follow-up: mean fraction of the first 20 visible frames after reappearance on the own person (gaps >= 16, pre_on)
+T0   0.771 (n=669)
+d    0.732 (n=577)
+e    0.780 (n=750)
+de   0.751 (n=727)
+
+== PRIMARY (paired: the same GT events in every variant): gaps >= 16 frames, switched+lost rate; diff vs reference
+   subsets: ref_pre_on = the reference was on the own person before the gap (spec primary); all = every event
+-- ref_pre_on: T0 fail 115/669 = 17.2%
+   d    fail 264/669 = 39.5%  diff +22.3pp [+13.5, +30.8]  rescued 39/115, broken 188  -> not effective (criterion: <= -10pp, CI<0, rescued >= 1/3)
+   e    fail 117/669 = 17.5%  diff +0.3pp [-0.5, +1.2]  rescued 3/115, broken 5  -> not effective (criterion: <= -10pp, CI<0, rescued >= 1/3)
+   de   fail 185/669 = 27.7%  diff +10.5pp [+4.2, +17.2]  rescued 46/115, broken 116  -> not effective (criterion: <= -10pp, CI<0, rescued >= 1/3)
+-- all: T0 fail 648/1256 = 51.6%
+   d    fail 710/1256 = 56.5%  diff +4.9pp [-1.9, +11.1]  rescued 154, broken 216
+   e    fail 584/1256 = 46.5%  diff -5.1pp [-8.2, -2.3]  rescued 80, broken 16
+   de   fail 562/1256 = 44.7%  diff -6.8pp [-14.2, -0.3]  rescued 224, broken 138
+
+== AUROC (variant a): visible frames with a non-empty output; positive = on another person; low score = positive
+pred_iou      AUROC nan  (pos 0, neg 0)
+obj_score     AUROC nan  (pos 0, neg 0)
+ptr_cos_cond  AUROC nan  (pos 0, neg 0)
