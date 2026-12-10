@@ -200,6 +200,7 @@ MTG で使う手法2の数字をすべて「閾値 0・後処理あり」にそ�
 - 確かめ：3条件 × 25系列がそろい、全ログに「Skipping the post-processing」なし。141 の出力は md5 を照合して写した（`chain_fill2.sh`）。
 - TrackEval：5条件（T-0・T-Ab・T-BS・TB-dec・TC-dec）を同じ設定で `trackeval_all/` に出した（`trackeval_m2_fill_all.log`）。T-0・T-BS の値は上の表と同じ。
 - スクリプト：`run_lane_fill.sh`・`chain_fill2.sh`・`pro150/`（150 用の列のスクリプト、照合、Comet の差し替え）。
+- 150 のコードのコピー：12/09 20時ごろに作った（git のない単なるコピー、`/mnt/SSD4TB/aburatani/2025_03_aburatani_sam2_dt150`）。12/10 に消した。消す前に結果のファイル45個を 142 と md5 で照合し、142 になかった8個（重みのパスを書いたファイル、150 用の列のスクリプト、T-0 0041 の確認用の JSON など）は 142 の `results/m2_tiny_20261209_fill/pro150/from150_leftover/` に写した。150 の `/tmp/comet_offline_fill2`（Comet のオフライン記録）も消した。
 
 | DanceTrack val 25系列（tiny、閾値 0、後処理あり、単一 seed） | HOTA | DetA | AssA | IDF1 | IDSW | 出力 | TP | FP |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
