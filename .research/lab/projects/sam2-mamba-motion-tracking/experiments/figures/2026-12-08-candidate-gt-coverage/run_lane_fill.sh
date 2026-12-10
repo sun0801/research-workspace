@@ -6,6 +6,8 @@
 # Usage: bash run_lane_fill.sh <lane> <gpu> <A4000|PRO4500> <cond> [<cond> ...]
 # NOTE: dancetrack0041/0094 run on the RTX PRO 4500 (both conds; method-2 state does not fit 16 GB), the other 23 on
 # RTX A4000 -- same split as all T-0/T-Ab/T-BS results.
+# 12/09 evening: conds TAb (tab_ckpt.txt, as m2_tiny_20261126/run_lane.sh), TBdec (--sam2_checkpoint) and TCdec
+# (--trainer_checkpoint; both as m2_tiny_dec_20261201/run_job.sh) added, so that every MTG number uses threshold 0 + fill.
 set -u
 LANE=$1; G=$2; KIND=$3; shift 3; CONDS="$*"
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$G
@@ -37,6 +39,9 @@ for C in $CONDS; do
   case "$C" in
     T0) OPT="--sam2_checkpoint $W/checkpoints/sam2.1_hiera_tiny.pt";;
     TBS) OPT="--trainer_checkpoint $(cat $R/tbs_ckpt.txt)";;
+    TAb) OPT="--trainer_checkpoint $(cat $R/tab_ckpt.txt)";;
+    TBdec) OPT="--sam2_checkpoint $(cat $R/TBdec_ckpt.txt)";;
+    TCdec) OPT="--trainer_checkpoint $(cat $R/TCdec_ckpt.txt)";;
     *) echo "unknown cond $C"; exit 1;;
   esac
   OUT=${C}_fill${SUF}

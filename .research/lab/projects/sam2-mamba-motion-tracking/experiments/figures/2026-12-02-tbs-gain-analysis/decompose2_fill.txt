@@ -1,0 +1,15 @@
+== outputs on another person: dup (that person is also correctly covered by its own track) vs steal
+cond           swap_dup         swap_steal    ghost_other_dup  ghost_other_steal
+T0                38378              31349               5178               6659
+TAb               40278              23473               4752               3605
+TBS               32178              29730               4140               3655
+TBS-T0              -6200              -1619              -1038              -3004
+TBS-TAb              -8100              +6257               -612                +50
+TAb-T0              +1900              -7876               -426              -3054
+
+== visible slots by own speed: % ok / swap / bad / miss
+[0.00,0.01) | T0:  63.2  27.8   7.2   1.8 | TAb:  63.5  25.6   6.6   4.3 | TBS:  63.1  24.8   6.5   5.6
+[0.01,0.02) | T0:  57.6  31.2   8.6   2.7 | TAb:  58.1  28.3   8.3   5.3 | TBS:  57.6  27.3   8.2   6.9
+[0.02,0.04) | T0:  56.0  32.9   8.6   2.4 | TAb:  56.6  29.8   8.5   5.1 | TBS:  56.0  28.7   8.6   6.7
+[0.04,0.08) | T0:  55.7  34.3   8.4   1.6 | TAb:  55.3  31.5   8.5   4.7 | TBS:  53.9  31.2   8.8   6.1
+[0.08,9.00) | T0:  51.1  38.6   9.3   1.0 | TAb:  50.2  35.8   9.8   4.2 | TBS:  48.0  36.6  10.6   4.8
