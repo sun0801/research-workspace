@@ -1,0 +1,22 @@
+{
+ "P0": {
+  "carry": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0/eval/tuning/P0-thr0",
+  "reset1": null
+ },
+ "NONE": {
+  "carry": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_none_f8_e10/20261210T001350+0900_f1fa446/eval/tuning/NONE10",
+  "reset1": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_none_f8_e10/20261210T001350+0900_f1fa446/eval/tuning/NONE10-reset1"
+ },
+ "BS": {
+  "carry": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_bs_f8_e10/20261209T231210+0900_f1fa446/eval/tuning/BS10",
+  "reset1": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_bs_f8_e10/20261209T231210+0900_f1fa446/eval/tuning/BS10-reset1"
+ },
+ "LJ": {
+  "carry": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_lj_f8_e10/20261210T040827+0900_9d45d12/eval/tuning/LJ10",
+  "reset1": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_lj_f8_e10/20261210T040827+0900_9d45d12/eval/tuning/LJ10-reset1"
+ },
+ "AB": {
+  "carry": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_ab_f8_e10/20261210T001201+0900_f1fa446/eval/tuning/AB10",
+  "reset1": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/runs/short_clip/P0_ab_f8_e10/20261210T001201+0900_f1fa446/eval/tuning/AB10-reset1"
+ }
+}
