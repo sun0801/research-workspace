@@ -2,8 +2,8 @@
 date: 2026-12-02
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-11-weekly-progress-mtg-materials.md
 ---
 
 ## 位置合わせ（ブロックの平行移動）を入れた手法2を tiny の SAM2 で学習して DanceTrack で評価した

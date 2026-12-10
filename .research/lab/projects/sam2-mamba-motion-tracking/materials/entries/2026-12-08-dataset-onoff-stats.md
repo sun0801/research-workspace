@@ -2,8 +2,8 @@
 date: 2026-12-08
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-11-weekly-progress-mtg-materials.md
 ---
 
 ## データセットの傾向：16フレーム以上隠れてから戻ることは、どのデータセットでも珍しくない

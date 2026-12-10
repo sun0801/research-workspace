@@ -2,8 +2,8 @@
 date: 2026-12-08
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-11-weekly-progress-mtg-materials.md
 ---
 
 ## ViEW（12/3・12/4）の報告：ポスターで受けた質問と、相談したいこと

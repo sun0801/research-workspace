@@ -2,8 +2,8 @@
 date: 2026-12-10
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-11-weekly-progress-mtg-materials.md
 ---
 
 ## 手法2の位置合わせ：P0 の上の4本の結果（比較 1〜4 はすべて判定できなかった）

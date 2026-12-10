@@ -2,8 +2,8 @@
 date: 2026-11-13
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: null  # 11/27 MTG より前の分．12/11 の資料には入れず，使用済みとした（ユーザー判断 2026-12-10）
 ---
 
 ## 過去の議事録集の整理

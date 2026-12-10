@@ -2,8 +2,8 @@
 date: 2026-12-08
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-11-weekly-progress-mtg-materials.md
 ---
 
 ## SAM2 の候補マスクに正解はどれだけ入っているか（手法2の動機）

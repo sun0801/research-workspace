@@ -2,8 +2,8 @@
 date: 2026-12-08
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-11-weekly-progress-mtg-materials.md
 ---
 
 ## 長い遮蔽後の再出現の先行研究：「ID ごとの Mamba state ＋ 見えない間は書かない」はすでにある。差分は「別の人を本人と思い込む」汚染
