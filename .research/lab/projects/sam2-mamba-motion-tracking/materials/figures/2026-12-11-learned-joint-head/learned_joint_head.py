@@ -44,11 +44,11 @@ ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 76); ax.set_ylim(0, 84); ax.axis
 
 mkbox(ax, 10, 74, 56, 6, GRAYF, GRAYE); txt(ax, 38, 77, "今フレームと前フレームの画像の特徴（SAM2，固定）")
 mkbox(ax, 10, 61, 56, 8, GRAYF, GRAYE)
-txt(ax, 38, 66.3, "局所の類似度 C（cos）"); txt(ax, 38, 63.2, "窓 ±7マスの 225 候補 × 64×64 マス", fs=9.5, color=TEXT2)
+txt(ax, 38, 66.3, "局所の類似度 C（cos）"); txt(ax, 38, 63.2, "窓 15×15 パッチの 225 候補 × 64×64 パッチ", fs=9.5, color=TEXT2)
 line(ax, [(38, 73.6), (38, 69.4)])
 
 mkbox(ax, 2, 44, 27, 10, TEALF, TEALE)
-txt(ax, 15.5, 50.6, "基準案（学習なし）", bold=True); txt(ax, 15.5, 47.0, "9×9 マスで類似度を平均し，\n最大になる平行移動", fs=9, color=TEXT2)
+txt(ax, 15.5, 50.6, "基準案（学習なし）", bold=True); txt(ax, 15.5, 47.0, "9×9 パッチで類似度を平均し，\n最大になる平行移動", fs=9, color=TEXT2)
 mkbox(ax, 41, 44, 33, 10, GRAYF, GRAYE)
 txt(ax, 57.5, 51.2, "ヘッドへの入力（29 × 64×64）"); txt(ax, 57.5, 47.0, "$u_0$ の周り 5×5 の類似度（25）\n$u_0$（2），$u_0$ と整数の移動のずれ（2）", fs=8.8, color=TEXT2)
 line(ax, [(22, 60.6), (22, 54.4)]); line(ax, [(54, 60.6), (54, 54.4)])
@@ -61,7 +61,7 @@ ax.add_patch(Circle((38, 19), 2.6, fc="white", ec=TEXT2, lw=1.6)); txt(ax, 38, 1
 line(ax, [(15.5, 43.6), (15.5, 19), (35.3, 19)])     # u0 → ＋
 txt(ax, 13.2, 31, "$u_0$", fs=15, color=TEAL, bold=True)
 line(ax, [(57.5, 27.6), (57.5, 19), (40.7, 19)])     # Δu → ＋
-txt(ax, 61.5, 23, "Δu（±1マスまで）", fs=12, color=PUR, bold=True, ha="left")
+txt(ax, 61.5, 23, "Δu（±1パッチまで）", fs=12, color=PUR, bold=True, ha="left")
 mkbox(ax, 10, 2, 56, 10, BLUF, BLUE, lw=1.8)
 txt(ax, 38, 8.6, "u ＝ $u_0$ ＋ Δu", fs=14, bold=True); txt(ax, 38, 4.8, "前フレームの state を u の位置から引いて（双線形），temporal Mamba へ", fs=9.5, color=TEXT2)
 line(ax, [(38, 16.2), (38, 12.4)])

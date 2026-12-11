@@ -45,12 +45,12 @@ def arrow(p1, p2, ls="-", color="black", lw=4):
 # 位置合わせ（今回）
 box(1050, 40, 780, 190, BLUF, BLUE)
 ax.text(1440, 100, "位置合わせ：前フレームの state を運ぶ", fontsize=26, fontweight="bold", ha="center", va="center")
-ax.text(1440, 175, "今の各マスが，前フレームのどこから state を引くか", fontsize=19, color=TEXT2, ha="center", va="center")
+ax.text(1440, 175, "今の各パッチが，前フレームのどこから state を引くか", fontsize=19, color=TEXT2, ha="center", va="center")
 arrow((1437, 232), (1437, PAD + 124))
 ax.text(1460, 300, "運んだ state で1歩進める", fontsize=18, color=TEXT2, va="center")
 # 前フレームの state
 box(1950, 70, 470, 130, GRAYF, GRAYE, lw=3)
-ax.text(2185, 135, "前フレームの\nMamba の state（マスごと）", fontsize=19, ha="center", va="center", linespacing=1.3)
+ax.text(2185, 135, "前フレームの\nMamba の state（パッチごと）", fontsize=19, ha="center", va="center", linespacing=1.3)
 arrow((1948, 135), (1832, 135))
 # 画像の特徴（類似度に使う）
 ax.plot([650, 650], [PAD + 108, 135], color=TEXT2, lw=4, ls="--")
