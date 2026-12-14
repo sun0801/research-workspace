@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPublic銅圏以上（境界約`.733`）。Public`.737`のKirill V27（ref `381952214`）をpermissive private forkし、preview確認待ち。首位`.842`。
+summary: 目標はPublic銅圏以上（境界約`.733`）。Public`.737`のKirill V27をpermissive private fork済み。kernelは`QUEUED`、提出APIはHTTP 400でref未発行。首位`.842`。
 created: 2026-11-02
 last_updated: 2026-12-14
 ---
@@ -18,7 +18,7 @@ last_updated: 2026-12-14
 
 ## 現在の状況
 
-- **12/14**: メダル圏目標への改訂に従い、permissive保険候補をKirill V27に決定。親はPublic`.737`（ref`381952214`）。コード無改変でprivate fork `suntree0801/ntl-private-kirill-737-v27` v1をpushし、private/offline/T4/competition attachを確認。preview結果と提出refは未確認。[選定・提出ログ](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
+- **12/14**: メダル圏目標に従いpermissive保険候補Kirill V27（親ref`381952214`、Public`.737`）を無改変private fork。kernel `suntree0801/ntl-private-kirill-737-v27` v1は`QUEUED`。提出APIはHTTP 400を返しref未発行、再確認でもqueue中のため、output確認後に同じversionで再試行。[選定・提出ログ](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
 - strict GLM-free `.704`系private v3はref`59850510`で提出済み、状態`PENDING`（12/14 push前確認）。v3 sessionは1,119秒、最新artifactは3行・`id,model`・ID重複/nullなし。hidden runtimeは2倍余裕込み約4.1hの投影（実測前）。[候補・提出記録](experiments/2026-11-26-strict-704-and-submission-status.md)
 - Kozy v42 fork `suntree0801/name-that-llm-private-kozy737-atlas` v1は15:51時点で`QUEUED`。このvariant自身の`.737`は未確認のため今回の提出候補から外した。提出していない。[候補監査](experiments/2026-12-14-kozykappa-atlas-family-trial.md)
 - **permissive best**は未改変`.704` forkのref`58638747` Public`.703`。今日の提出前確認で1日5件中1件提出、4件残。GPU quotaは0/30h使用、30h残（refresh 12/19 09:00 JST）。

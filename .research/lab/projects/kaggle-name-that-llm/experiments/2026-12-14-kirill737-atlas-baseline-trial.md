@@ -41,8 +41,12 @@ Dataset metadata was readable for the two relevant policy examples: `nuridudak/n
 - Pulled the exact parent with `kaggle kernels pull .../27 --metadata`; metadata identifies V27. The notebook source was not edited. Only local `kernel-metadata.json` changed identity/title/privacy, plus a local README was added.
 - Source integrity check: **一致** — `sha256sum -c` (first 8 digits `3394f032`). The check covered `lora-glm-exact-prompt-matching-in-2-18-sets.ipynb` after preparing the fork.
 - Pulled private V1 back from Kaggle and compared its code-cell sources with the local V27 pull: all 53 cells were identical. Kaggle renamed the remote `.ipynb` filename to the private kernel slug; only the filename/metadata differ.
-- Kaggle accepted private kernel version 1: `suntree0801/ntl-private-kirill-737-v27`. Remote metadata confirms private, GPU/T4, internet disabled, competition attached, and the same dataset/model/kernel sources. No competition submission has been made from this fork yet. The immediate status query did not return state data, so the run is unconfirmed, not terminal; wait for the normal monitoring interval before the next poll.
-- Current quota before push: GPU 0/30h used; one submission today (`59850510`), four daily submissions left. Public leaderboard at the pre-push check: `.842` top. The selected candidate will be submitted as **permissive** only after its private output is verified and immediate Rules/quota/submission gates are rechecked.
+- Kaggle accepted private kernel version 1: `suntree0801/ntl-private-kirill-737-v27`. Remote metadata confirms private, GPU/T4, internet disabled, competition attached, and the same dataset/model/kernel sources. A submit request was rejected before a submission ref was created; see the API attempt below. The kernel remained queued on the latest authoritative status check.
+- Current quota before the submit attempt: GPU 0/30h used; one submission today (`59850510`), four daily submissions left. Public leaderboard at the pre-submit check: `.842` top. This candidate is intended for a **permissive** submission after its private output is ready and immediate Rules/quota/submission gates pass.
+
+### Submission API attempt
+
+The same V1 was submitted once with `kaggle competitions submit name-that-llm --file submission.parquet --kernel suntree0801/ntl-private-kirill-737-v27 --version 1` and a permissive message. The API returned HTTP 400 from `CreateCodeSubmission` without a response body or reference. Authenticated recheck showed no new submission ref; the private kernel remained `KernelWorkerStatus.QUEUED`. The cause is unconfirmed; unavailable output while queued is a plausible explanation. Do not alter code or retry until the kernel has a terminal state and its output is available. Afterward, recheck the immediate submission gates and retry this same V1.
 
 ## Alternative not selected
 
