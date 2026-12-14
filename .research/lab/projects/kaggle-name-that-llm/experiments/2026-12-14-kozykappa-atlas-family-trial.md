@@ -1,0 +1,24 @@
+---
+date: 2026-12-14
+project: kaggle-name-that-llm
+tags: [permissive-candidate, public-notebook, atlas, submission]
+---
+
+# Kozykappa `.737` ATLAS family trial
+
+## Decision
+
+(a) 試す — 11/16改訂のpublic Notebook private-fork承認内で、permissive系の候補としてLBを1回測る。独立した新規モデル学習はしないため別specは不要。Notebook titleの`.737`は上流の公開baseline/主張であり、このATLAS variantの実LB scoreではない。手元strict best `.667`より高い基準からの候補で、Public上位未満を見送り理由にはしない。
+
+## Source and audit
+
+- Source: [Kozykappa NTL `.737` ATLAS family weights](https://www.kaggle.com/code/kozykappa/ntl-lb-0-737-atlas-family-weights), current public version 42, retrieved 2026-12-14. Kaggle metadata: public, GPU enabled, internet disabled, Tesla T4. Source notebook says it is a separate experiment on a `.737` public-LB baseline and asks to submit this variant to compare; the score for this exact variant is unverified.
+- Read the full current notebook through Kaggle MCP and pulled v42 through the authenticated CLI. Version metadata attaches 13 datasets, 20 model variations and one kernel source. The notebook describes 25 inputs, a seven-hour planning horizon and a 5,400-second timeout for an optional 27B stage. It contains GLM and Kimi inference and references the OQ4 Qwen14 adapter. Classify it as **permissive**, not strict, under the 2026-11-21 two-track policy; do not select it as a final submission without user approval.
+- The upstream version 42 output log says “Public example only” and writes three placeholder rows in about 14 seconds. This is a format preview, not a full inference or runtime measurement. The configured seven-hour planning horizon with 1.25× reserve projects 8.75 hours, under the official 9-hour cap, but this remains an estimate; full hidden runtime has not been demonstrated. The full scoring run is needed to measure its actual score and runtime.
+
+## Private fork and current state
+
+- Copied upstream v42 code unchanged; changed only kernel metadata to the current account, a short unique slug and `is_private=true`. Verified metadata: `suntree0801/name-that-llm-private-kozy737-atlas`, GPU enabled, internet disabled, competition `name-that-llm` attached.
+- Kaggle kernel version 1 was accepted at 15:50 JST. CLI status at 15:51 JST: `KernelWorkerStatus.QUEUED`; MCP had not exposed outputs yet. No competition submission has been made from this candidate.
+- The first two SaveKernel attempts returned HTTP 400; the first explicitly reported title/slug mismatch and the next returned a generic 400. After shortening to a 35-character slug with matching title, private version 1 was accepted. Neither failed attempt produced a kernel or competition submission.
+- Local private-fork source checkpoint: Kaggle repository commit `1e458fc`; no Git push. Next step is to inspect this same queued run at the regular monitoring interval. If its private preview completes with valid output, submit version 1 as **permissive** after rechecking the immediate submission gates, then compare its Public score/runtime with strict ref `59850510` and the current Public leader.
