@@ -1,0 +1,49 @@
+---
+date: 2026-12-14
+project: kaggle-name-that-llm
+tags: [permissive-candidate, public-notebook, atlas, medal-baseline]
+---
+
+# Kirill V27 `.737` permissive baseline
+
+## Decision and selection
+
+Following the user-approved **目標の改訂（2026-12-14）**, the objective is the Public medal zone (copper estimate `.733`, silver `.735`), not first place. Select one permissive `.737` lineage as insurance before any strict candidate.
+
+Selected parent: [Kirill Tymchishin, “LoRA + GLM | Exact Prompt Matching in 2^18 Sets”](https://www.kaggle.com/code/kirilltym/lora-glm-exact-prompt-matching-in-2-18-sets?scriptVersionId=381952214), **V27**, scriptVersionId/ref `381952214`. Kaggle MCP reports the source version's session `COMPLETE`; the source metadata lists T4, GPU enabled, internet disabled. The source code gives V1 a hard wall-time deadline of 8.8 hours, 12 minutes below the official 9-hour cap. This is a source-configured budget, not an independently measured end-to-end runtime.
+
+Score evidence: Public BA **`.737`**, reported by the notebook author. In the author's follow-up [“Which vote changed the score?”](https://www.kaggle.com/code/kirilltym/glm-kimi-atlas-which-vote-changed-the-score), the exact V27 link is listed as the `.737` run; the narrative states adding the ATLAS pair vote moved Public BA from `.733` to `.737`. This is stronger provenance than Kozykappa V42, which describes itself as a separate experiment based on a `.737` baseline and says its own score must be measured separately. The `.737` figure remains author-reported, not our reproduction.
+
+## Rules and dependencies
+
+The 12/14 Rules page was re-read before the fork. Section 6(a) allows External Data that is publicly available, equally accessible to all participants and free; 6(b) permits external data/models unless prohibited by the Host, subject to reasonable access. Source inputs are attached Kaggle public datasets/models and one public Notebook source, with internet disabled at runtime. The 12/14 policy revision allows public competition Notebook assets with `Other` or blank license fields when they meet the public/free-access rule; therefore this is **permissive**, not strict. No paid API is called.
+
+V27 source metadata lists these 11 Dataset sources:
+
+- `teddybrown414/glm53-user-prefix-likelihood-ntl-train`
+- `lightningv08/ntl-olmo2-native24-final-inference-assets`
+- `siddhantrajhans/name-that-llm-pipeline-code`
+- `sanpier/ntl-classlm-gpt4`
+- `nuridudak/ntl-q14-lora-v4`
+- `lumibee/ntl-prefixb-full-115`
+- `nishantdahal/ntl-handwriting-blend`
+- `dhruvtibarewal/nlm-l24-adapters-v5`
+- `jinghengwu/ntl-flash-iq3xxs-segs`
+- `jinghengwu/ntl-glm53-iq3xxs-segs-a`
+- `jinghengwu/ntl-glm53-iq3xxs-segs-b`
+
+It lists 12 model variations: `alexchilton/llama-3-1-8b-base/Transformers/default/1`; six `rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p{1,2,3,4,5,6}/1`; `qwen-lm/qwen-3/Transformers/{4b-base,8b-base,14b-base}/1`; `qwen-lm/qwen-3-embedding/Transformers/8b/1`; and `qwen-lm/qwen2.5/Transformers/14b/1`. The single Notebook source is `estopadilla/ntl-glm-prefix-ab`; competition source is `name-that-llm`. The parent source does not use the network during inference.
+
+Dataset metadata was readable for the two relevant policy examples: `nuridudak/ntl-q14-lora-v4` reports license `Other` with an empty description; `lightningv08/ntl-olmo2-native24-final-inference-assets` describes its relevant artifacts as Apache 2.0. Other dataset metadata calls exposed the attached Kaggle dataset records. Under the approved 12/14 policy, the `Other`/blank field alone is not a reason to exclude a publicly accessible competition asset.
+
+## Private fork and state
+
+- Pulled the exact parent with `kaggle kernels pull .../27 --metadata`; metadata identifies V27. The notebook source was not edited. Only local `kernel-metadata.json` changed identity/title/privacy, plus a local README was added.
+- Source integrity check: **一致** — `sha256sum -c` (first 8 digits `3394f032`). The check covered `lora-glm-exact-prompt-matching-in-2-18-sets.ipynb` after preparing the fork.
+- Pulled private V1 back from Kaggle and compared its code-cell sources with the local V27 pull: all 53 cells were identical. Kaggle renamed the remote `.ipynb` filename to the private kernel slug; only the filename/metadata differ.
+- Kaggle accepted private kernel version 1: `suntree0801/ntl-private-kirill-737-v27`. Remote metadata confirms private, GPU/T4, internet disabled, competition attached, and the same dataset/model/kernel sources. No competition submission has been made from this fork yet. The immediate status query did not return state data, so the run is unconfirmed, not terminal; wait for the normal monitoring interval before the next poll.
+- Current quota before push: GPU 0/30h used; one submission today (`59850510`), four daily submissions left. Public leaderboard at the pre-push check: `.842` top. The selected candidate will be submitted as **permissive** only after its private output is verified and immediate Rules/quota/submission gates are rechecked.
+
+## Alternative not selected
+
+`kozykappa/ntl-lb-0-737-atlas-family-weights` V42 is not the first insurance candidate: its source says it is a separate experiment on a `.737` baseline and requests its own competition run; its public preview is a three-row placeholder, so the variant's own `.737` is unverified. Its already-pushed private preview `suntree0801/name-that-llm-private-kozy737-atlas` V1 was last observed `QUEUED` at 15:51 JST and has not been submitted. Keep it separate; do not treat the parent baseline score as this variant's score.

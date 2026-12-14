@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: strict Public bestはref `58884697`の`.667`。GLM-free `.704`系v3が採点中（ref `59850510`）、permissive ATLAS fork previewはQUEUED。Public首位は`.842`。
+summary: 目標はPublic銅圏以上（境界約`.733`）。Public`.737`のKirill V27（ref `381952214`）をpermissive private forkし、preview確認待ち。首位`.842`。
 created: 2026-11-02
 last_updated: 2026-12-14
 ---
@@ -18,12 +18,13 @@ last_updated: 2026-12-14
 
 ## 現在の状況
 
-- **12/14 15:34 JST**: strict Public bestはref`58884697`の`.667`。GLM-free `.704`系private v3をref`59850510`で提出し、現在`PENDING`。v3 sessionは1,119秒、最新artifactは3行・`id,model`・ID重複/nullなし。hidden runtimeは2倍余裕込み約4.1hの投影（実測前）。[候補・提出記録](experiments/2026-11-26-strict-704-and-submission-status.md)
-- **12/14 15:51 JST**: permissive candidate `kozykappa/ntl-lb-0-737-atlas-family-weights` v42をprivate fork `suntree0801/name-that-llm-private-kozy737-atlas` v1にpush。private/offline/T4を確認、preview statusは`QUEUED`。上流のv42 previewは3行placeholderのみで、このvariantのscore/runtimeは未確認。GLM/OQ4/Kimiを含むためstrictではない。[候補監査・継続](experiments/2026-12-14-kozykappa-atlas-family-trial.md)
-- **permissive best**は未改変`.704` forkのref`58638747` Public`.703`。そのほか候補の詳細は[実験ログ](experiments/)に保持。
+- **12/14**: メダル圏目標への改訂に従い、permissive保険候補をKirill V27に決定。親はPublic`.737`（ref`381952214`）。コード無改変でprivate fork `suntree0801/ntl-private-kirill-737-v27` v1をpushし、private/offline/T4/competition attachを確認。preview結果と提出refは未確認。[選定・提出ログ](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
+- strict GLM-free `.704`系private v3はref`59850510`で提出済み、状態`PENDING`（12/14 push前確認）。v3 sessionは1,119秒、最新artifactは3行・`id,model`・ID重複/nullなし。hidden runtimeは2倍余裕込み約4.1hの投影（実測前）。[候補・提出記録](experiments/2026-11-26-strict-704-and-submission-status.md)
+- Kozy v42 fork `suntree0801/name-that-llm-private-kozy737-atlas` v1は15:51時点で`QUEUED`。このvariant自身の`.737`は未確認のため今回の提出候補から外した。提出していない。[候補監査](experiments/2026-12-14-kozykappa-atlas-family-trial.md)
+- **permissive best**は未改変`.704` forkのref`58638747` Public`.703`。今日の提出前確認で1日5件中1件提出、4件残。GPU quotaは0/30h使用、30h残（refresh 12/19 09:00 JST）。
 - 完了refs: `58878374`はPublic`.661`、`58884697`はstrict Public best`.667`。Public`.682`/`.676`はスコアを保持するが、親系統に明示ライセンス未確認のtask weightsがあるためstrict bestに含めない。[提出/ライセンスログ](experiments/2026-11-26-strict-704-and-submission-status.md)
-- 公式状況（12/14 15:23 JST）: 9,456 teams、Public首位`.842`。Timelineは最終提出締切を2027-01-13 23:59 UTCと記載（競技metadataは翌日表示のため早いTimeline側を採用）。Notebook提出、offline、CPU/GPU各9時間上限、1日5件。コンペルール・最新leaderboardは同じ[候補ログ](experiments/2026-11-26-strict-704-and-submission-status.md)に記録。
-- ref`59850510`提出後、日次枠は4件残。Kaggle GPU quotaは0/30h使用、30h残、更新12/19 09:00 JST（15:45確認）。有料APIは使わない。
+- 目標はPublic銅圏以上（12/14試算`.733`、銀`.735`）。公式Leaderboard首位は`.842`。提出前に境界を再確認する。最終2件はpermissiveからユーザー承認で選ぶ。有料APIは使わない。
+- 公式Timeline最終締切は2027-01-13 23:59 UTC。Notebook提出、internet disabled、CPU/GPU各9時間上限。12/14 Rulesでは外部データは全参加者が無償で利用できる公開データ等を条件とする。
 - 資源gate（12/14 15:23 JST）: Host141 GPU 0–2は別研究で92–100%使用、MemAvailable約107.7 GiB。Host142 GPU0は研究用予約中、GPU1はKaggle利用不可。新しいローカルGPU jobは起動しない。
 - native Stage2は承認specの対象GPU/RAM gate待ち。別研究jobには触れず、Host規則・specを守る。
 - Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)・[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。実験詳細・過去履歴は日付別[experiments/](experiments/)に保存。
@@ -34,6 +35,7 @@ last_updated: 2026-12-14
 
 - [2026-11-24 public Notebook audit](experiments/2026-11-24-source-audit-log.md)
 - [2026-11-25 public Notebook audit](experiments/2026-11-25-source-audit-log.md)
+- [2026-12-14 public Notebook audit](experiments/2026-12-14-source-audit-log.md)
 
 ## マイルストーン
 

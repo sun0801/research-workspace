@@ -8,7 +8,7 @@ tags: [permissive-candidate, public-notebook, atlas, submission]
 
 ## Decision
 
-(a) 試す — 11/16改訂のpublic Notebook private-fork承認内で、permissive系の候補としてLBを1回測る。独立した新規モデル学習はしないため別specは不要。Notebook titleの`.737`は上流の公開baseline/主張であり、このATLAS variantの実LB scoreではない。手元strict best `.667`より高い基準からの候補で、Public上位未満を見送り理由にはしない。
+初期判定（15:54 JST）は(a)試すだったが、12/14の目標改訂を適用した最終判定は **(b) 試さない／提出しない**。公開V42は「`.737` baseline上の別実験」と自ら説明し、このvariant固有のscoreを求めている。scoreの帰属が確かめやすい候補を優先する新しい保険条件では、後続Notebookが正確なV27提出版と`.737`の関係を明示するKirill V27がより適切。新規学習はせず、既に作成済みのpreview forkだけ残す。
 
 ## Source and audit
 
@@ -19,6 +19,6 @@ tags: [permissive-candidate, public-notebook, atlas, submission]
 ## Private fork and current state
 
 - Copied upstream v42 code unchanged; changed only kernel metadata to the current account, a short unique slug and `is_private=true`. Verified metadata: `suntree0801/name-that-llm-private-kozy737-atlas`, GPU enabled, internet disabled, competition `name-that-llm` attached.
-- Kaggle kernel version 1 was accepted at 15:50 JST. CLI status at 15:51 JST: `KernelWorkerStatus.QUEUED`; MCP had not exposed outputs yet. No competition submission has been made from this candidate.
+- Kaggle kernel version 1 was accepted at 15:50 JST. CLI status at 15:51 JST: `KernelWorkerStatus.QUEUED`; MCP had not exposed outputs yet. No competition submission has been made from this candidate. Do not submit this candidate; its own score remains unverified.
 - The first two SaveKernel attempts returned HTTP 400; the first explicitly reported title/slug mismatch and the next returned a generic 400. After shortening to a 35-character slug with matching title, private version 1 was accepted. Neither failed attempt produced a kernel or competition submission.
-- Local private-fork source checkpoint: Kaggle repository commit `1e458fc`; no Git push. Next step is to inspect this same queued run at the regular monitoring interval. If its private preview completes with valid output, submit version 1 as **permissive** after rechecking the immediate submission gates, then compare its Public score/runtime with strict ref `59850510` and the current Public leader.
+- Local private-fork source checkpoint: Kaggle repository commit `1e458fc`; no Git push. Retain the existing private preview as a separate, already-started job; do not use it for the priority insurance submission. Record its status at the next regular poll only if it changes or reaches a terminal state.
