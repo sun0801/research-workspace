@@ -22,3 +22,7 @@ tags: [permissive-candidate, public-notebook, atlas, submission]
 - Kaggle kernel version 1 was accepted at 15:50 JST. CLI status at 15:51 JST: `KernelWorkerStatus.QUEUED`; MCP had not exposed outputs yet. No competition submission has been made from this candidate. Do not submit this candidate; its own score remains unverified.
 - The first two SaveKernel attempts returned HTTP 400; the first explicitly reported title/slug mismatch and the next returned a generic 400. After shortening to a 35-character slug with matching title, private version 1 was accepted. Neither failed attempt produced a kernel or competition submission.
 - Local private-fork source checkpoint: Kaggle repository commit `1e458fc`; no Git push. Retain the existing private preview as a separate, already-started job; do not use it for the priority insurance submission. Record its status at the next regular poll only if it changes or reaches a terminal state.
+
+## Reassessment after the 2026-12-14 policy change
+
+The attached inputs include `jinghengwu/ntl-flash-iq3xxs-segs` and `jinghengwu/ntl-glm53-iq3xxs-segs-a/b`, whose Kaggle license/provenance metadata is Unknown/blank. Source V42 describes GLM and Kimi inference and the attached IQ3 segment readers; the candidate therefore fails the explicit Unknown-provenance exclusion. Its private fork `suntree0801/name-that-llm-private-kozy737-atlas` was deleted before submission; it has no submission ref. This supersedes the earlier queued/retained state. **(b) do not use.**

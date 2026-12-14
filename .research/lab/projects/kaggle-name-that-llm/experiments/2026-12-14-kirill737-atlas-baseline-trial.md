@@ -51,3 +51,13 @@ The same V1 was submitted once with `kaggle competitions submit name-that-llm --
 ## Alternative not selected
 
 `kozykappa/ntl-lb-0-737-atlas-family-weights` V42 is not the first insurance candidate: its source says it is a separate experiment on a `.737` baseline and requests its own competition run; its public preview is a three-row placeholder, so the variant's own `.737` is unverified. Its already-pushed private preview `suntree0801/name-that-llm-private-kozy737-atlas` V1 was last observed `QUEUED` at 15:51 JST and has not been submitted. Keep it separate; do not treat the parent baseline score as this variant's score.
+
+## Reassessment after the 2026-12-14 policy change
+
+At 16:49 JST, the dependency audit found that V27's three `jinghengwu` segment datasets have Kaggle license `Unknown` and blank provenance/description. Notebook code cell 13 lists them as dataset inputs, and cell 53 describes the paired GLM-5.3 / GLM-5.3-Flash IQ3 readers; the notebook therefore uses these assets for inference. They fail the explicit 12/14 Unknown-provenance exclusion even though public competition assets with `Other`/blank license fields are otherwise allowed. This supersedes the earlier permissive approval and selected-candidate status above.
+
+The V27 remote private fork `suntree0801/ntl-private-kirill-737-v27` was deleted after the failed submission attempt; the submit call returned HTTP 400, no submission ref was created, and no output became available. No retry or score change was made. The local source copy is retained. Result: **(b) do not use / no `.737` insurance submission** from this candidate.
+
+Exact-version checks of other high-score descendants found the same dependency: `kalidenaiarys/adaptive-prompts-v1-0-737-kimi-atlas` current V3, `kalidenaiarys/gpt-consensus-v4-0-737-glm-pair` current V6, and `vkmxoa/ntl-0737-repro-v122` V3 all attach the three Unknown datasets; source cells list those datasets, and the scoring pipeline describes/uses the IQ3 segment readers. Their `.737` claims are notebook titles/author claims, not our reproductions. These are also **(b) do not use** under the current line.
+
+No eligible `.737` candidate has been identified among the audited high-provenance lineage. Do not strip the readers or replace dependencies under the “unmodified fork” authorization; that would create a different candidate and needs a new approved plan. Next action requires identifying another `.737` source with fully explained inputs, or user direction to relax the Unknown exclusion.
