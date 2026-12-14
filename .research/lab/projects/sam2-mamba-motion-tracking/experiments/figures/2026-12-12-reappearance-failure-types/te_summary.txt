@@ -1,0 +1,8 @@
+te_base.json                 HOTA 69.29 (+0.00)  AssA 66.46 (+0.00)  DetA 72.43 (+0.00)  IDF1 77.12 (+0.00)  IDSW 914.00 (+0.00)
+te_L16_absent_all.json       HOTA 70.54 (+1.25)  AssA 68.80 (+2.34)  DetA 72.52 (+0.08)  IDF1 78.91 (+1.79)  IDSW 936.00 (+22.00)
+te_L16_absent_nooverlap.json HOTA 69.76 (+0.46)  AssA 67.28 (+0.82)  DetA 72.51 (+0.08)  IDF1 77.82 (+0.70)  IDSW 932.00 (+18.00)
+te_L16_absent_overlap.json   HOTA 70.22 (+0.93)  AssA 68.26 (+1.80)  DetA 72.42 (-0.01)  IDF1 78.45 (+1.33)  IDSW 921.00 (+7.00)
+te_L16_all.json              HOTA 70.38 (+1.09)  AssA 68.57 (+2.11)  DetA 72.43 (-0.00)  IDF1 78.54 (+1.42)  IDSW 961.00 (+47.00)
+te_L16_riding.json           HOTA 69.88 (+0.58)  AssA 67.64 (+1.18)  DetA 72.37 (-0.06)  IDF1 77.71 (+0.59)  IDSW 955.00 (+41.00)
+te_L1_absent_all.json        HOTA 70.43 (+1.13)  AssA 68.56 (+2.10)  DetA 72.53 (+0.10)  IDF1 78.89 (+1.76)  IDSW 941.00 (+27.00)
+te_L1_all.json               HOTA 69.49 (+0.20)  AssA 66.89 (+0.43)  DetA 72.39 (-0.04)  IDF1 77.42 (+0.29)  IDSW 957.00 (+43.00)

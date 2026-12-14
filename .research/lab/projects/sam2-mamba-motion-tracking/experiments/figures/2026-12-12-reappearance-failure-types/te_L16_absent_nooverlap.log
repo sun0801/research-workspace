@@ -1,0 +1,40 @@
+seqmap 25 系列 / 配置 25 系列
+$ /mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/bin/python scripts/run_mot_challenge.py --GT_FOLDER data/gt/dancetrack/val --TRACKERS_FOLDER data/trackers/dancetrack/val --BENCHMARK dancetrack --SPLIT_TO_EVAL val --SKIP_SPLIT_FOL True --TRACKERS_TO_EVAL e0_oracle_L16_absent_nooverlap --METRICS HOTA CLEAR Identity --DO_PREPROC False --USE_PARALLEL False --PLOT_CURVES False
+
+## COMBINED（25 系列 / tracker: e0_oracle_L16_absent_nooverlap）
+
+| HOTA | DetA | AssA | MOTA | IDF1 | IDSW | FN | FP |
+|---|---|---|---|---|---|---|---|
+| 69.76 | 72.51 | 67.28 | 77.66 | 77.82 | 932 | 20135 | 29225 |
+
+## 系列別
+
+| 系列 | HOTA | DetA | AssA | MOTA | IDF1 | IDSW | FN | FP |
+|---|---|---|---|---|---|---|---|---|
+| dancetrack0004 | 56.47 | 64.48 | 49.53 | 64.89 | 64.87 | 39 | 295 | 1276 |
+| dancetrack0005 | 87.02 | 88.94 | 85.13 | 96.27 | 95.79 | 7 | 99 | 71 |
+| dancetrack0007 | 85.70 | 85.43 | 85.96 | 92.06 | 95.99 | 8 | 422 | 322 |
+| dancetrack0010 | 88.71 | 88.36 | 89.06 | 93.53 | 96.61 | 4 | 195 | 256 |
+| dancetrack0014 | 58.06 | 68.60 | 49.19 | 73.15 | 66.94 | 55 | 889 | 2454 |
+| dancetrack0018 | 84.37 | 76.57 | 93.04 | 81.84 | 90.40 | 0 | 426 | 107 |
+| dancetrack0019 | 72.62 | 86.18 | 61.21 | 93.44 | 77.17 | 43 | 440 | 599 |
+| dancetrack0025 | 81.90 | 80.38 | 83.58 | 90.21 | 94.36 | 3 | 458 | 232 |
+| dancetrack0026 | 44.71 | 56.10 | 35.92 | 51.36 | 53.76 | 111 | 803 | 1028 |
+| dancetrack0030 | 85.70 | 85.21 | 86.20 | 94.56 | 97.32 | 4 | 201 | 207 |
+| dancetrack0034 | 61.35 | 75.11 | 50.20 | 79.65 | 64.29 | 38 | 1133 | 1096 |
+| dancetrack0035 | 67.40 | 70.74 | 64.27 | 77.48 | 81.34 | 35 | 328 | 822 |
+| dancetrack0041 | 45.01 | 62.92 | 32.37 | 68.34 | 52.56 | 161 | 2620 | 2519 |
+| dancetrack0043 | 56.70 | 55.33 | 58.81 | 60.06 | 74.62 | 21 | 372 | 276 |
+| dancetrack0047 | 72.70 | 73.40 | 72.05 | 80.28 | 84.11 | 31 | 626 | 1199 |
+| dancetrack0058 | 90.27 | 92.26 | 88.33 | 97.76 | 95.73 | 1 | 96 | 150 |
+| dancetrack0063 | 51.23 | 46.57 | 56.37 | 21.49 | 58.60 | 98 | 1131 | 4749 |
+| dancetrack0065 | 91.16 | 91.15 | 91.18 | 98.03 | 99.10 | 4 | 30 | 35 |
+| dancetrack0073 | 57.71 | 55.50 | 60.44 | 40.53 | 65.41 | 13 | 2285 | 2739 |
+| dancetrack0077 | 82.55 | 78.65 | 86.66 | 87.16 | 93.85 | 0 | 219 | 1171 |
+| dancetrack0079 | 76.72 | 74.11 | 79.44 | 77.40 | 87.92 | 41 | 1271 | 1970 |
+| dancetrack0081 | 59.17 | 67.24 | 52.09 | 74.60 | 70.25 | 86 | 2071 | 2621 |
+| dancetrack0090 | 64.16 | 67.40 | 61.50 | 72.43 | 73.17 | 66 | 1573 | 1984 |
+| dancetrack0094 | 64.52 | 67.76 | 61.78 | 72.63 | 72.09 | 61 | 2044 | 1111 |
+| dancetrack0097 | 87.09 | 87.01 | 87.17 | 92.69 | 96.42 | 2 | 108 | 231 |
+
+(json -> /mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-12-12-reappearance-failure-types/te_L16_absent_nooverlap.json)
