@@ -1,9 +1,9 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: strict bestはref `58851014` Public`.667`。GLM-free `.704`派生のprivate previewを完了し、LB/runtime確認待ち。提出2件がPENDING。
+summary: strict Public bestはref `58884697`の`.667`。GLM-free `.704`系private v3を提出（ref `59850510`、PENDING）、Public首位は`.842`。
 created: 2026-11-02
-last_updated: 2026-11-26
+last_updated: 2026-12-14
 ---
 
 # Kaggle — Name That LLM
@@ -18,15 +18,13 @@ last_updated: 2026-11-26
 
 ## 現在の状況
 
-- **11/26 01:05 JST**: strict bestはref`58851014` Public`.667`。strict `.704`派生v3はGLM-free・private preview完了（1,119秒、3行形式検査通過）。hidden約4,000行はログから2.0h、2倍余裕込み約4.1hと外挿され9h以内の見込みだが、実測runtimeとLBは未確認。次の日次枠でquotaを再確認後に提出。[候補/runtime記録](experiments/2026-11-26-strict-704-and-submission-status.md)
-- ref`58872640`はCOMPLETE Public`.682`。ref`58878374`と`58884697`はPENDING。Public`.676` ref`58868708`もスコア記録として保持するが、親系統のQwen native Q8/WeMM task weightsに元ライセンス確認が取れず、strict候補には数えない。[提出/ライセンスログ](experiments/2026-11-26-strict-704-and-submission-status.md)
+- **12/14 15:34 JST**: strict Public bestはref`58884697`の`.667`。GLM-free `.704`系private v3をref`59850510`で提出し、現在`PENDING`。v3 sessionは1,119秒、最新artifactは3行・`id,model`・ID重複/nullなし。hidden runtimeは2倍余裕込み約4.1hの投影（実測前）。[候補・提出記録](experiments/2026-11-26-strict-704-and-submission-status.md)
 - **permissive best**は未改変`.704` forkのref`58638747` Public`.703`。そのほか候補の詳細は[実験ログ](experiments/)に保持。
-- Kaggleの日次提出枠は5件使用済み。提出refs`58878374`・`58884697`は01:01 JST時点でPENDING。現時点で新規提出なし。次の提出前に枠・公式要件・quota/rate guardを再確認する。
-- 公式状況（11/26 00:37 JST確認）: 7,072 teams、Public首位`.813`、提出5件/日・最終2件、Notebook offline、CPU/GPU各9時間上限。締切は早いTimeline側の2027-01-13 UTCを基準にする。[公式確認・source review](experiments/2026-11-26-leaderboard-source-review.md)
-- 資源gate（11/26 00:37 JST）: Host141 MemAvailable約0.67 GiBでGPU 0–2は別研究使用中。Host142 GPU0は予約中。GPU1は現在ほぼ空いているがnative Stage2 specの対象外なので使用しない。
-- Kaggle GPU quotaは使用18.00/30時間・残量12.00時間、更新11/28 09:00 JST（11/26 01:05確認）。Host142 GPU0は研究用予約中、Host142 GPU1はKaggle利用不可。Host141 GPU0–2は別研究による資源gate待ち。有料APIは使わない。
-- 11/26 01:21 JST: Mistral+Spectral private v3はKaggle T4の10%/GPU VRAM reserve gateに失敗（session `ERROR`）。提出せず、変更経路の検討は承認済みruntime specの範囲外。[runtime記録](experiments/2026-11-15-mistral-spectral-private-notebook-runtime.md)
-- native Stage2はHost141のMemAvailable不足により未開始。資源状態が変わるまで既存研究のjobには触れず、空きGPUでの作業もHost規則・specを守る。
+- 完了refs: `58878374`はPublic`.661`、`58884697`はstrict Public best`.667`。Public`.682`/`.676`はスコアを保持するが、親系統に明示ライセンス未確認のtask weightsがあるためstrict bestに含めない。[提出/ライセンスログ](experiments/2026-11-26-strict-704-and-submission-status.md)
+- 公式状況（12/14 15:23 JST）: 9,456 teams、Public首位`.842`。Timelineは最終提出締切を2027-01-13 23:59 UTCと記載（競技metadataは翌日表示のため早いTimeline側を採用）。Notebook提出、offline、CPU/GPU各9時間上限、1日5件。コンペルール・最新leaderboardは同じ[候補ログ](experiments/2026-11-26-strict-704-and-submission-status.md)に記録。
+- ref`59850510`提出後、日次枠は4件残。Kaggle GPU quotaは0/30h使用、30h残、更新12/19 09:00 JST。有料APIは使わない。
+- 資源gate（12/14 15:23 JST）: Host141 GPU 0–2は別研究で92–100%使用、MemAvailable約107.7 GiB。Host142 GPU0は研究用予約中、GPU1はKaggle利用不可。新しいローカルGPU jobは起動しない。
+- native Stage2は承認specの対象GPU/RAM gate待ち。別研究jobには触れず、Host規則・specを守る。
 - Qwen14/nativeの承認条件は各[spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)・[11/20 native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。実験詳細・過去履歴は日付別[experiments/](experiments/)に保存。
 
 ## 記録方針
