@@ -1,0 +1,20 @@
+{
+  "device": "NVIDIA RTX A4000",
+  "forward_is_patched": "fp32_motion_forward",
+  "P-M1": {
+    "hook_out_dtypes_wrapped": [
+      "torch.float32",
+      "torch.float32"
+    ],
+    "unwrapped_forward_out_dtype": "torch.bfloat16",
+    "pending_delta_finite": true
+  },
+  "P-M12": {
+    "hook_out_dtypes_wrapped": [
+      "torch.float32",
+      "torch.float32"
+    ],
+    "unwrapped_forward_out_dtype": "torch.bfloat16",
+    "pending_delta_finite": true
+  }
+}

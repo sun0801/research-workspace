@@ -1,0 +1,19 @@
+{
+ "warmup_P-M1": {
+  "rows": 1970,
+  "checked_after_warmup": 1502,
+  "failures": 0,
+  "first_failures": []
+ },
+ "warmup_P-M12": {
+  "rows": 1970,
+  "checked_after_warmup": 1532,
+  "failures": 0,
+  "first_failures": []
+ },
+ "updates_P-M2_equal_S-Ab": true,
+ "updates_P-KFM2_equal_S-Ab": true,
+ "updates_P-M12_equal_S-Ab": true,
+ "observe_P-M12_vs_P-M1_identical": false,
+ "observe_P-M12_vs_P-M2_identical": false
+}

@@ -1,0 +1,17 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+host 142-X10DAi stage main gpu 0: NVIDIA RTX A4000 | thr 0 | autocast bfloat16 (motion predictor FP32) | fill_hole_area 8 | _C /mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so 1b6fac2c6a6797e0 | 2026年 12月 11日 金曜日 17:45:31 JST
+17:45:31 seq dancetrack0043 on A4000
+17:45:31 start P-SAM2 dancetrack0043
+17:50:12 end P-SAM2 dancetrack0043 exit 0 gpu NVIDIA RTX A4000 complete
+17:50:12 start P-KF dancetrack0043
+17:54:53 end P-KF dancetrack0043 exit 0 gpu NVIDIA RTX A4000 complete
+17:54:53 start P-M1 dancetrack0043
+17:59:36 end P-M1 dancetrack0043 exit 0 gpu NVIDIA RTX A4000 complete
+17:59:36 start P-M2 dancetrack0043
+18:05:42 end P-M2 dancetrack0043 exit 0 gpu NVIDIA RTX A4000 complete
+18:05:42 start P-KFM2 dancetrack0043
+18:11:48 end P-KFM2 dancetrack0043 exit 0 gpu NVIDIA RTX A4000 complete
+18:11:48 start P-M12 dancetrack0043
+18:18:01 end P-M12 dancetrack0043 exit 0 gpu NVIDIA RTX A4000 complete
+done lane A4000 gpu 0 stage main: 2026年 12月 11日 金曜日 18:18:01 JST

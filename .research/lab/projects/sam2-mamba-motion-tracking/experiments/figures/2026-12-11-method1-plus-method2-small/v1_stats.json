@@ -1,0 +1,25 @@
+{
+  "threshold": 0.0,
+  "logit_bins": {
+    "le_-1": 0,
+    "-1_to_0": 0,
+    "0_to_1": 0,
+    "gt_1": 0
+  },
+  "logits_total": 0,
+  "calls": {},
+  "attr_values_seen": {},
+  "motion_fp32": {},
+  "v3_zero_alphas": {
+    "enabled": false,
+    "alphas_after": null,
+    "checks": {},
+    "first_failure": null
+  },
+  "sam2_C_file": "/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so",
+  "sam2_C_sha256": "1b6fac2c6a6797e032cb4d810409a8ebf9c14fb6987d9af35da1a072462c39a9",
+  "argv": [
+    "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-12-11-method1-plus-method2-small/v1_check.py",
+    "/mnt/HDD10TB-2/aburatani/research-workspace/.research/lab/projects/sam2-mamba-motion-tracking/experiments/figures/2026-12-11-method1-plus-method2-small/v1_check.json"
+  ]
+}

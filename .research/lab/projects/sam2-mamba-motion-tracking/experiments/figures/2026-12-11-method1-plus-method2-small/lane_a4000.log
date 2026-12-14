@@ -1,0 +1,154 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+host 142-X10DAi stage main gpu 0: NVIDIA RTX A4000 | thr 0 | autocast bfloat16 (motion predictor FP32) | fill_hole_area 8 | _C /mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so 1b6fac2c6a6797e0 | 2026年 12月 11日 金曜日 18:38:12 JST
+18:38:12 seq dancetrack0081 on A4000
+18:38:12 start P-SAM2 dancetrack0081
+18:54:29 end P-SAM2 dancetrack0081 exit 0 gpu NVIDIA RTX A4000 complete
+18:54:29 start P-KF dancetrack0081
+19:10:09 end P-KF dancetrack0081 exit 0 gpu NVIDIA RTX A4000 complete
+19:10:09 start P-M1 dancetrack0081
+19:25:30 end P-M1 dancetrack0081 exit 0 gpu NVIDIA RTX A4000 complete
+19:25:30 start P-M2 dancetrack0081
+19:54:20 end P-M2 dancetrack0081 exit 0 gpu NVIDIA RTX A4000 complete
+19:54:20 start P-KFM2 dancetrack0081
+20:23:32 end P-KFM2 dancetrack0081 exit 0 gpu NVIDIA RTX A4000 complete
+20:23:32 start P-M12 dancetrack0081
+20:53:30 end P-M12 dancetrack0081 exit 0 gpu NVIDIA RTX A4000 complete
+20:53:30 seq dancetrack0079 on A4000
+20:53:30 start P-SAM2 dancetrack0079
+21:08:56 end P-SAM2 dancetrack0079 exit 0 gpu NVIDIA RTX A4000 complete
+21:08:56 start P-KF dancetrack0079
+21:24:26 end P-KF dancetrack0079 exit 0 gpu NVIDIA RTX A4000 complete
+21:24:26 start P-M1 dancetrack0079
+21:40:40 end P-M1 dancetrack0079 exit 0 gpu NVIDIA RTX A4000 complete
+21:40:40 start P-M2 dancetrack0079
+22:09:28 end P-M2 dancetrack0079 exit 0 gpu NVIDIA RTX A4000 complete
+22:09:28 start P-KFM2 dancetrack0079
+22:38:29 end P-KFM2 dancetrack0079 exit 0 gpu NVIDIA RTX A4000 complete
+22:38:29 start P-M12 dancetrack0079
+23:07:49 end P-M12 dancetrack0079 exit 0 gpu NVIDIA RTX A4000 complete
+23:07:49 seq dancetrack0014 on A4000
+23:07:49 start P-SAM2 dancetrack0014
+23:22:29 end P-SAM2 dancetrack0014 exit 0 gpu NVIDIA RTX A4000 complete
+23:22:29 start P-KF dancetrack0014
+23:39:04 end P-KF dancetrack0014 exit 0 gpu NVIDIA RTX A4000 complete
+23:39:04 start P-M1 dancetrack0014
+23:53:54 end P-M1 dancetrack0014 exit 0 gpu NVIDIA RTX A4000 complete
+23:53:54 start P-M2 dancetrack0014
+00:18:18 end P-M2 dancetrack0014 exit 0 gpu NVIDIA RTX A4000 complete
+00:18:18 start P-KFM2 dancetrack0014
+00:42:22 end P-KFM2 dancetrack0014 exit 0 gpu NVIDIA RTX A4000 complete
+00:42:22 start P-M12 dancetrack0014
+01:07:13 end P-M12 dancetrack0014 exit 0 gpu NVIDIA RTX A4000 complete
+01:07:13 seq dancetrack0058 on A4000
+01:07:13 start P-SAM2 dancetrack0058
+01:19:13 end P-SAM2 dancetrack0058 exit 0 gpu NVIDIA RTX A4000 complete
+01:19:13 start P-KF dancetrack0058
+01:32:01 end P-KF dancetrack0058 exit 0 gpu NVIDIA RTX A4000 complete
+01:32:01 start P-M1 dancetrack0058
+01:45:40 end P-M1 dancetrack0058 exit 0 gpu NVIDIA RTX A4000 complete
+01:45:40 start P-M2 dancetrack0058
+02:06:11 end P-M2 dancetrack0058 exit 0 gpu NVIDIA RTX A4000 complete
+02:06:11 start P-KFM2 dancetrack0058
+02:27:53 end P-KFM2 dancetrack0058 exit 0 gpu NVIDIA RTX A4000 complete
+02:27:53 start P-M12 dancetrack0058
+02:49:59 end P-M12 dancetrack0058 exit 0 gpu NVIDIA RTX A4000 complete
+02:49:59 seq dancetrack0007 on A4000
+02:49:59 start P-SAM2 dancetrack0007
+03:02:21 end P-SAM2 dancetrack0007 exit 0 gpu NVIDIA RTX A4000 complete
+03:02:21 start P-KF dancetrack0007
+03:13:04 end P-KF dancetrack0007 exit 0 gpu NVIDIA RTX A4000 complete
+03:13:04 start P-M1 dancetrack0007
+03:24:16 end P-M1 dancetrack0007 exit 0 gpu NVIDIA RTX A4000 complete
+03:24:16 start P-M2 dancetrack0007
+03:44:35 end P-M2 dancetrack0007 exit 0 gpu NVIDIA RTX A4000 complete
+03:44:35 start P-KFM2 dancetrack0007
+04:05:02 end P-KFM2 dancetrack0007 exit 0 gpu NVIDIA RTX A4000 complete
+04:05:02 start P-M12 dancetrack0007
+04:23:32 end P-M12 dancetrack0007 exit 0 gpu NVIDIA RTX A4000 complete
+04:23:32 seq dancetrack0073 on A4000
+04:23:32 start P-SAM2 dancetrack0073
+04:33:12 end P-SAM2 dancetrack0073 exit 0 gpu NVIDIA RTX A4000 complete
+04:33:12 start P-KF dancetrack0073
+04:44:32 end P-KF dancetrack0073 exit 0 gpu NVIDIA RTX A4000 complete
+04:44:32 start P-M1 dancetrack0073
+04:54:37 end P-M1 dancetrack0073 exit 0 gpu NVIDIA RTX A4000 complete
+04:54:37 start P-M2 dancetrack0073
+05:12:45 end P-M2 dancetrack0073 exit 0 gpu NVIDIA RTX A4000 complete
+05:12:45 start P-KFM2 dancetrack0073
+05:29:17 end P-KFM2 dancetrack0073 exit 0 gpu NVIDIA RTX A4000 complete
+05:29:17 start P-M12 dancetrack0073
+05:48:28 end P-M12 dancetrack0073 exit 0 gpu NVIDIA RTX A4000 complete
+05:48:28 seq dancetrack0010 on A4000
+05:48:28 start P-SAM2 dancetrack0010
+06:00:07 end P-SAM2 dancetrack0010 exit 0 gpu NVIDIA RTX A4000 complete
+06:00:07 start P-KF dancetrack0010
+06:11:23 end P-KF dancetrack0010 exit 0 gpu NVIDIA RTX A4000 complete
+06:11:23 start P-M1 dancetrack0010
+06:22:27 end P-M1 dancetrack0010 exit 0 gpu NVIDIA RTX A4000 complete
+06:22:27 start P-M2 dancetrack0010
+06:37:06 end P-M2 dancetrack0010 exit 0 gpu NVIDIA RTX A4000 complete
+06:37:06 start P-KFM2 dancetrack0010
+06:52:11 end P-KFM2 dancetrack0010 exit 0 gpu NVIDIA RTX A4000 complete
+06:52:11 start P-M12 dancetrack0010
+07:07:31 end P-M12 dancetrack0010 exit 0 gpu NVIDIA RTX A4000 complete
+07:07:31 seq dancetrack0035 on A4000
+07:07:31 start P-SAM2 dancetrack0035
+07:15:16 end P-SAM2 dancetrack0035 exit 0 gpu NVIDIA RTX A4000 complete
+07:15:16 start P-KF dancetrack0035
+07:23:06 end P-KF dancetrack0035 exit 0 gpu NVIDIA RTX A4000 complete
+07:23:06 start P-M1 dancetrack0035
+07:31:08 end P-M1 dancetrack0035 exit 0 gpu NVIDIA RTX A4000 complete
+07:31:08 start P-M2 dancetrack0035
+07:42:57 end P-M2 dancetrack0035 exit 0 gpu NVIDIA RTX A4000 complete
+07:42:57 start P-KFM2 dancetrack0035
+07:57:27 end P-KFM2 dancetrack0035 exit 0 gpu NVIDIA RTX A4000 complete
+07:57:27 start P-M12 dancetrack0035
+08:09:40 end P-M12 dancetrack0035 exit 0 gpu NVIDIA RTX A4000 complete
+08:09:40 seq dancetrack0097 on A4000
+08:09:40 start P-SAM2 dancetrack0097
+08:17:42 end P-SAM2 dancetrack0097 exit 0 gpu NVIDIA RTX A4000 complete
+08:17:42 start P-KF dancetrack0097
+08:26:11 end P-KF dancetrack0097 exit 0 gpu NVIDIA RTX A4000 complete
+08:26:11 start P-M1 dancetrack0097
+08:35:45 end P-M1 dancetrack0097 exit 0 gpu NVIDIA RTX A4000 complete
+08:35:45 start P-M2 dancetrack0097
+08:47:24 end P-M2 dancetrack0097 exit 0 gpu NVIDIA RTX A4000 complete
+08:47:24 start P-KFM2 dancetrack0097
+09:01:29 end P-KFM2 dancetrack0097 exit 0 gpu NVIDIA RTX A4000 complete
+09:01:29 start P-M12 dancetrack0097
+09:13:34 end P-M12 dancetrack0097 exit 0 gpu NVIDIA RTX A4000 complete
+09:13:34 seq dancetrack0026 on A4000
+09:13:34 start P-SAM2 dancetrack0026
+09:20:54 end P-SAM2 dancetrack0026 exit 0 gpu NVIDIA RTX A4000 complete
+09:20:54 start P-KF dancetrack0026
+09:30:48 end P-KF dancetrack0026 exit 0 gpu NVIDIA RTX A4000 complete
+09:30:48 start P-M1 dancetrack0026
+09:39:00 end P-M1 dancetrack0026 exit 0 gpu NVIDIA RTX A4000 complete
+09:39:00 start P-M2 dancetrack0026
+09:50:40 end P-M2 dancetrack0026 exit 0 gpu NVIDIA RTX A4000 complete
+09:50:40 start P-KFM2 dancetrack0026
+10:04:36 end P-KFM2 dancetrack0026 exit 0 gpu NVIDIA RTX A4000 complete
+10:04:36 start P-M12 dancetrack0026
+10:15:34 end P-M12 dancetrack0026 exit 0 gpu NVIDIA RTX A4000 complete
+10:15:34 seq dancetrack0065 on A4000
+10:15:34 start P-SAM2 dancetrack0065
+10:22:31 end P-SAM2 dancetrack0065 exit 0 gpu NVIDIA RTX A4000 complete
+10:22:31 start P-KF dancetrack0065
+10:30:30 end P-KF dancetrack0065 exit 0 gpu NVIDIA RTX A4000 complete
+10:30:30 start P-M1 dancetrack0065
+10:37:26 end P-M1 dancetrack0065 exit 0 gpu NVIDIA RTX A4000 complete
+10:37:26 start P-M2 dancetrack0065
+10:46:43 end P-M2 dancetrack0065 exit 0 gpu NVIDIA RTX A4000 complete
+10:46:43 start P-KFM2 dancetrack0065
+10:56:08 end P-KFM2 dancetrack0065 exit 0 gpu NVIDIA RTX A4000 complete
+10:56:08 start P-M12 dancetrack0065
+11:05:37 end P-M12 dancetrack0065 exit 0 gpu NVIDIA RTX A4000 complete
+11:05:37 seq dancetrack0043 on A4000
+skip P-SAM2 dancetrack0043 (complete)
+skip P-KF dancetrack0043 (complete)
+skip P-M1 dancetrack0043 (complete)
+skip P-M2 dancetrack0043 (complete)
+skip P-KFM2 dancetrack0043 (complete)
+skip P-M12 dancetrack0043 (complete)
+done lane A4000 gpu 0 stage main: 2026年 12月 12日 土曜日 11:05:38 JST

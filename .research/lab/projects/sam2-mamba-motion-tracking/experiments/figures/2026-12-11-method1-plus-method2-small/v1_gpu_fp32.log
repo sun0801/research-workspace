@@ -1,0 +1,8 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[93mSAMURAI mode: True, motion_model_type: mamba_stateful[0m
+[INFO] Loaded exact MambaStateful checkpoint: /mnt/HDD10TB-2/aburatani/2025_09_aburatani_Mamba_Trackers/ssm_tracker/saved_ckpts/mamba_stateful_dancetrack/epoch100.pth
+P-M1 {'hook_out_dtypes_wrapped': ['torch.float32', 'torch.float32'], 'unwrapped_forward_out_dtype': 'torch.bfloat16', 'pending_delta_finite': True}
+[93mSAMURAI mode: True, motion_model_type: mamba_stateful[0m
+[INFO] Loaded exact MambaStateful checkpoint: /mnt/HDD10TB-2/aburatani/2025_09_aburatani_Mamba_Trackers/ssm_tracker/saved_ckpts/mamba_stateful_dancetrack/epoch100.pth
+P-M12 {'hook_out_dtypes_wrapped': ['torch.float32', 'torch.float32'], 'unwrapped_forward_out_dtype': 'torch.bfloat16', 'pending_delta_finite': True}

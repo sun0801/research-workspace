@@ -1,0 +1,173 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+host 142-X10DAi stage main gpu 1: NVIDIA RTX PRO 4500 Blackwell | thr 0 | autocast bfloat16 (motion predictor FP32) | fill_hole_area 8 | _C /mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so 1b6fac2c6a6797e0 | 2026年 12月 11日 金曜日 18:38:12 JST
+18:38:12 seq dancetrack0041 on PRO4500
+18:38:12 start P-SAM2 dancetrack0041
+18:53:26 end P-SAM2 dancetrack0041 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+18:53:26 start P-KF dancetrack0041
+19:07:49 end P-KF dancetrack0041 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+19:07:49 start P-M1 dancetrack0041
+19:22:07 end P-M1 dancetrack0041 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+19:22:07 start P-M2 dancetrack0041
+19:41:07 end P-M2 dancetrack0041 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+19:41:07 start P-KFM2 dancetrack0041
+20:00:28 end P-KFM2 dancetrack0041 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+20:00:28 start P-M12 dancetrack0041
+20:20:18 end P-M12 dancetrack0041 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+20:20:18 seq dancetrack0094 on PRO4500
+20:20:18 start P-SAM2 dancetrack0094
+20:31:59 end P-SAM2 dancetrack0094 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+20:31:59 start P-KF dancetrack0094
+20:43:34 end P-KF dancetrack0094 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+20:43:34 start P-M1 dancetrack0094
+20:56:11 end P-M1 dancetrack0094 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+20:56:11 start P-M2 dancetrack0094
+21:12:21 end P-M2 dancetrack0094 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+21:12:21 start P-KFM2 dancetrack0094
+21:28:22 end P-KFM2 dancetrack0094 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+21:28:22 start P-M12 dancetrack0094
+21:45:33 end P-M12 dancetrack0094 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+21:45:33 seq dancetrack0019 on PRO4500
+21:45:33 start P-SAM2 dancetrack0019
+21:58:59 end P-SAM2 dancetrack0019 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+21:58:59 start P-KF dancetrack0019
+22:12:34 end P-KF dancetrack0019 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+22:12:34 start P-M1 dancetrack0019
+22:26:40 end P-M1 dancetrack0019 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+22:26:40 start P-M2 dancetrack0019
+22:45:18 end P-M2 dancetrack0019 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+22:45:18 start P-KFM2 dancetrack0019
+23:03:20 end P-KFM2 dancetrack0019 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+23:03:20 start P-M12 dancetrack0019
+23:24:08 end P-M12 dancetrack0019 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+23:24:08 seq dancetrack0090 on PRO4500
+23:24:08 start P-SAM2 dancetrack0090
+23:38:54 end P-SAM2 dancetrack0090 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+23:38:54 start P-KF dancetrack0090
+23:51:53 end P-KF dancetrack0090 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+23:51:53 start P-M1 dancetrack0090
+00:04:09 end P-M1 dancetrack0090 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+00:04:09 start P-M2 dancetrack0090
+00:20:38 end P-M2 dancetrack0090 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+00:20:38 start P-KFM2 dancetrack0090
+00:36:32 end P-KFM2 dancetrack0090 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+00:36:32 start P-M12 dancetrack0090
+00:53:19 end P-M12 dancetrack0090 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+00:53:19 seq dancetrack0034 on PRO4500
+00:53:19 start P-SAM2 dancetrack0034
+01:04:26 end P-SAM2 dancetrack0034 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+01:04:26 start P-KF dancetrack0034
+01:15:52 end P-KF dancetrack0034 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+01:15:52 start P-M1 dancetrack0034
+01:27:40 end P-M1 dancetrack0034 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+01:27:40 start P-M2 dancetrack0034
+01:43:30 end P-M2 dancetrack0034 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+01:43:30 start P-KFM2 dancetrack0034
+01:58:45 end P-KFM2 dancetrack0034 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+01:58:45 start P-M12 dancetrack0034
+02:14:33 end P-M12 dancetrack0034 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+02:14:33 seq dancetrack0077 on PRO4500
+02:14:33 start P-SAM2 dancetrack0077
+02:25:45 end P-SAM2 dancetrack0077 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+02:25:45 start P-KF dancetrack0077
+02:36:15 end P-KF dancetrack0077 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+02:36:15 start P-M1 dancetrack0077
+02:47:51 end P-M1 dancetrack0077 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+02:47:51 start P-M2 dancetrack0077
+03:03:28 end P-M2 dancetrack0077 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+03:03:28 start P-KFM2 dancetrack0077
+03:17:44 end P-KFM2 dancetrack0077 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+03:17:44 start P-M12 dancetrack0077
+03:32:05 end P-M12 dancetrack0077 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+03:32:05 seq dancetrack0047 on PRO4500
+03:32:05 start P-SAM2 dancetrack0047
+03:44:04 end P-SAM2 dancetrack0047 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+03:44:04 start P-KF dancetrack0047
+03:52:58 end P-KF dancetrack0047 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+03:52:58 start P-M1 dancetrack0047
+04:05:27 end P-M1 dancetrack0047 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+04:05:27 start P-M2 dancetrack0047
+04:17:14 end P-M2 dancetrack0047 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+04:17:14 start P-KFM2 dancetrack0047
+04:29:01 end P-KFM2 dancetrack0047 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+04:29:01 start P-M12 dancetrack0047
+04:42:54 end P-M12 dancetrack0047 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+04:42:54 seq dancetrack0063 on PRO4500
+04:42:54 start P-SAM2 dancetrack0063
+04:51:31 end P-SAM2 dancetrack0063 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+04:51:31 start P-KF dancetrack0063
+05:00:27 end P-KF dancetrack0063 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+05:00:27 start P-M1 dancetrack0063
+05:11:26 end P-M1 dancetrack0063 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+05:11:26 start P-M2 dancetrack0063
+05:22:37 end P-M2 dancetrack0063 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+05:22:37 start P-KFM2 dancetrack0063
+05:33:55 end P-KFM2 dancetrack0063 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+05:33:55 start P-M12 dancetrack0063
+05:47:38 end P-M12 dancetrack0063 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+05:47:38 seq dancetrack0030 on PRO4500
+05:47:38 start P-SAM2 dancetrack0030
+05:59:11 end P-SAM2 dancetrack0030 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+05:59:11 start P-KF dancetrack0030
+06:10:02 end P-KF dancetrack0030 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+06:10:02 start P-M1 dancetrack0030
+06:20:33 end P-M1 dancetrack0030 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+06:20:33 start P-M2 dancetrack0030
+06:31:58 end P-M2 dancetrack0030 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+06:31:58 start P-KFM2 dancetrack0030
+06:43:17 end P-KFM2 dancetrack0030 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+06:43:17 start P-M12 dancetrack0030
+06:55:01 end P-M12 dancetrack0030 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+06:55:01 seq dancetrack0025 on PRO4500
+06:55:01 start P-SAM2 dancetrack0025
+07:02:21 end P-SAM2 dancetrack0025 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+07:02:21 start P-KF dancetrack0025
+07:10:25 end P-KF dancetrack0025 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+07:10:25 start P-M1 dancetrack0025
+07:18:26 end P-M1 dancetrack0025 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+07:18:26 start P-M2 dancetrack0025
+07:27:59 end P-M2 dancetrack0025 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+07:27:59 start P-KFM2 dancetrack0025
+07:37:49 end P-KFM2 dancetrack0025 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+07:37:49 start P-M12 dancetrack0025
+07:48:05 end P-M12 dancetrack0025 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+07:48:05 seq dancetrack0005 on PRO4500
+07:48:05 start P-SAM2 dancetrack0005
+07:58:03 end P-SAM2 dancetrack0005 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+07:58:03 start P-KF dancetrack0005
+08:05:48 end P-KF dancetrack0005 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+08:05:48 start P-M1 dancetrack0005
+08:13:44 end P-M1 dancetrack0005 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+08:13:44 start P-M2 dancetrack0005
+08:23:21 end P-M2 dancetrack0005 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+08:23:21 start P-KFM2 dancetrack0005
+08:33:41 end P-KFM2 dancetrack0005 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+08:33:41 start P-M12 dancetrack0005
+08:43:10 end P-M12 dancetrack0005 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+08:43:10 seq dancetrack0004 on PRO4500
+08:43:10 start P-SAM2 dancetrack0004
+08:50:45 end P-SAM2 dancetrack0004 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+08:50:45 start P-KF dancetrack0004
+09:00:39 end P-KF dancetrack0004 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+09:00:39 start P-M1 dancetrack0004
+09:08:32 end P-M1 dancetrack0004 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+09:08:32 start P-M2 dancetrack0004
+09:18:19 end P-M2 dancetrack0004 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+09:18:19 start P-KFM2 dancetrack0004
+09:30:51 end P-KFM2 dancetrack0004 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+09:30:51 start P-M12 dancetrack0004
+09:41:15 end P-M12 dancetrack0004 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+09:41:15 seq dancetrack0018 on PRO4500
+09:41:15 start P-SAM2 dancetrack0018
+09:48:25 end P-SAM2 dancetrack0018 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+09:48:25 start P-KF dancetrack0018
+09:54:50 end P-KF dancetrack0018 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+09:54:50 start P-M1 dancetrack0018
+10:04:21 end P-M1 dancetrack0018 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+10:04:21 start P-M2 dancetrack0018
+10:11:49 end P-M2 dancetrack0018 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+10:11:49 start P-KFM2 dancetrack0018
+10:19:31 end P-KFM2 dancetrack0018 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+10:19:31 start P-M12 dancetrack0018
+10:28:27 end P-M12 dancetrack0018 exit 0 gpu NVIDIA RTX PRO 4500 Blackwell complete
+done lane PRO4500 gpu 1 stage main: 2026年 12月 12日 土曜日 10:28:27 JST
