@@ -1,0 +1,46 @@
+== (1) harm の後に乗り移りが始まったか（harm の枠 f〜f+3 に hop の開始）
+row        harm   →hop      割合      →選んだ人へ     持続中央値    持続≥30
+P-KF        592      5    0.8%           3        34        3
+P-M1        577      7    1.2%           1        40        4
+P-KFM2      641      3    0.5%           2         9        0
+P-M12       711      6    0.8%           1        22        2
+
+== (2) 乗り移り（hop）のうち、直前（f−3〜f）に harm があったもの
+row         hop   harm起点      割合      hopの持続合計     うちharm起点
+P-KF        198        4    2.0%          8608          315
+P-M1        182        5    2.7%          8379          417
+P-KFM2      217        2    0.9%          7444           17
+P-M12       201        6    3.0%          7303          519
+
+== (3) 事例：P-M12 で harm がきっかけの乗り移り（持続の長い順、上位15）と、同じ枠の P-KFM2
+- dancetrack0094 ID 15 フレーム 99: 選んだ候補→ID 17、Mamba の予測→ID 17（予測と自分の GT の IoU 0.453、選んだ人との IoU 0.744）、SAM の IoU [0.457, 0.467, 0.396]（第1 1、選択 0）、動きの IoU [0.678, 0.602, 0.616]
+    乗り移り先 ID 10、開始 102、持続 254 フレーム
+    f−5〜f+24  P-M12 : j?ooo?oojjjjjjjjjjjjjjjjjjjjjj
+               P-KFM2: x?oooooojjjjjjjjjjjjjjjjjjjjjj   （o 自分、j 乗り移り先、? 別の人、x 出力なし・誰にも重ならない）
+- dancetrack0079 ID 10 フレーム 967: 選んだ候補→ID 15、Mamba の予測→ID 15（予測と自分の GT の IoU 0.105、選んだ人との IoU 0.761）、SAM の IoU [0.863, 0.875, 0.727]（第1 1、選択 0）、動きの IoU [0.823, 0.33, 0.298]
+    乗り移り先 ID 15、開始 969、持続 234 フレーム
+    f−5〜f+24  P-M12 : ???jjjojjjjjjjjjjjjjjjjjjjjjjj
+               P-KFM2: ???jjjjjjjjjjjjjjjjjjjjjjjjjjj   （o 自分、j 乗り移り先、? 別の人、x 出力なし・誰にも重ならない）
+- dancetrack0081 ID 17 フレーム 732: 選んだ候補→ID None、Mamba の予測→ID None（予測と自分の GT の IoU 0.404、選んだ人との IoU None）、SAM の IoU [0.52, 0.551, 0.162]（第1 1、選択 0）、動きの IoU [0.754, 0.451, 0.381]
+    乗り移り先 ID 15、開始 734、持続 22 フレーム
+    f−5〜f+24  P-M12 : jjjjxoojjjjjjjjjjjjjjjjjjjjjjx
+               P-KFM2: jjjjxjjjjjjjjjjjxjjjjjjjjjjjjx   （o 自分、j 乗り移り先、? 別の人、x 出力なし・誰にも重ならない）
+- dancetrack0019 ID 0 フレーム 1686: 選んだ候補→ID None、Mamba の予測→ID None（予測と自分の GT の IoU 0.447、選んだ人との IoU None）、SAM の IoU [0.785, 0.797, 0.762]（第1 1、選択 2）、動きの IoU [0.477, 0.545, 0.923]
+    乗り移り先 ID 4、開始 1688、持続 5 フレーム
+    f−5〜f+24  P-M12 : ooooxxojjjjjojjjjjjjjjjjjjjjjj
+               P-KFM2: xxoxxxojxxxxxxxjjjjjjjjjjjjjjj   （o 自分、j 乗り移り先、? 別の人、x 出力なし・誰にも重ならない）
+- dancetrack0063 ID 1 フレーム 922: 選んだ候補→ID None、Mamba の予測→ID 0（予測と自分の GT の IoU 0.433、選んだ人との IoU None）、SAM の IoU [0.793, 0.824, 0.855]（第1 2、選択 0）、動きの IoU [0.889, 0.528, 0.515]
+    乗り移り先 ID 0、開始 922、持続 3 フレーム
+    f−5〜f+24  P-M12 : jjjoojjjojjjjjjjjjjjjjjjjjjjjj
+               P-KFM2: jjjoojjjoojjjjjjjjjjjjjjjjjjjj   （o 自分、j 乗り移り先、? 別の人、x 出力なし・誰にも重ならない）
+- dancetrack0094 ID 18 フレーム 47: 選んだ候補→ID None、Mamba の予測→ID None（予測と自分の GT の IoU 0.321、選んだ人との IoU None）、SAM の IoU [0.523, 0.527, 0.379]（第1 1、選択 0）、動きの IoU [0.707, 0.463, 0.37]
+    乗り移り先 ID 9、開始 49、持続 1 フレーム
+    f−5〜f+24  P-M12 : ooooxxoj?jjjjjjjjjjjjjjjjjjjjj
+               P-KFM2: oooooox??jjjjjjjjjjjjjjjjjjjjj   （o 自分、j 乗り移り先、? 別の人、x 出力なし・誰にも重ならない）
+
+== 補足：harm 時の Mamba の予測は誰に乗っていたか（P-M12 の harm 全体）
+- 誰にも重ならない・予測なし: 523
+- 選んだ候補の人: 103
+- 自分: 70
+- 別の人: 15
+（P-KFM2）誰にも重ならない・予測なし 516、選んだ候補の人 65、自分 49、別の人 11
