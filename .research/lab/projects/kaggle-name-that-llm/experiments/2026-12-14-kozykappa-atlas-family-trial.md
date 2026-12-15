@@ -26,3 +26,9 @@ tags: [permissive-candidate, public-notebook, atlas, submission]
 ## Reassessment after the 2026-12-14 policy change
 
 The attached inputs include `jinghengwu/ntl-flash-iq3xxs-segs` and `jinghengwu/ntl-glm53-iq3xxs-segs-a/b`, whose Kaggle license/provenance metadata is Unknown/blank. Source V42 describes GLM and Kimi inference and the attached IQ3 segment readers; the candidate therefore fails the explicit Unknown-provenance exclusion. Its private fork `suntree0801/name-that-llm-private-kozy737-atlas` was deleted before submission; it has no submission ref. This supersedes the earlier queued/retained state. **(b) do not use.**
+
+## 2026-12-16 policy reconciliation
+
+- The 2026-12-15 delegation decision supersedes the 12/14 Unknown-provenance exclusion: public, no-cost assets may be considered after checking Rules 6(a) and recording the residual risk. Therefore license metadata alone is no longer the reason to reject this candidate.
+- Final decision remains **(b) do not use**. Public v42's `.737` is attributed to its baseline family, not independently to this variant; the upstream and private outputs are only three-row previews, and exact full runtime/score remain unverified. The more score-attributable Kirill V27 fork was selected for the insurance baseline and measured Public `.726`. The Kozy preview fork was deleted before submission, has no competition submission ref, and must not be re-pushed as this trial.
+- Risk line: its public inputs include `Other`/`Unknown` assets (allowed under the current delegation after Rule 6(a)), while the score and full runtime of this exact variant remain unproven.
