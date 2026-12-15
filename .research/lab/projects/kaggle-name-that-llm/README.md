@@ -19,11 +19,11 @@ last_updated: 2026-12-15
 ## 現在の状況
 
 - 目標はPublic銅圏以上（12/14試算`.733`、銀`.735`）。公開・無償の外部資産はRules 6(a)を確認し残余リスクを記録して使う。Private/有料API・有料データは使わない。
-- 2026-12-15 22:20 JST公式状態: 9,672チーム、首位Public`.842`、締切2027-01-14 23:59 UTC（新規参加締切1/6）、日次提出上限5・最終選択2件。[公式状況](experiments/2026-12-15-official-competition-status.md)
+- 2026-12-15 23:04 JST公式状態: 9,678チーム、首位Public`.842`、締切2027-01-14 23:59 UTC（新規参加締切1/6）、日次提出上限5・最終選択2件。[公式状況](experiments/2026-12-15-official-competition-status.md)
 - **permissive best**はKirill V27 mirror2 ref`59904027` Public`.726`（12/15）。公開元の`.737` claimは未再現。提出枠・GPU quotaは次回提出前に公式状態を更新確認する。
 - Kirill V27(ref`381952214`)のmirror2差し替えprivate kernel v1は`COMPLETE`、output schema検証済み。submission ref`59904027`は22:19 JSTに`COMPLETE`, Public`.726`。private CPU-only hash-check kernel v2も`COMPLETE`し、`sha256sum -c`で元/mirrorのGGUF 25ファイルがすべて一致。今日の提出は1/5件。[12/15記録](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
 - GLM速度gate再測定は合格（5件すべて140秒以内、平均50.3秒、最大77.5秒）。Stage1は22:53 JSTに546/600件（22:23から30分で+34件）、中間QAに異常なし、Host142 GPU/RAM安全条件内。Stage2のprompt-grouped CPU評価は600件後に行う。[spec](specs/2026-12-14-glm-flash-synthetic-pilot-spec.md)・[実験記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)
-- Kozy V51 private preview v1 (`suntree0801/ntl-private-kozy-v51-0-741`) は`QUEUED`。private/offline/T4 metadata、55 code cells unchanged、13 Datasetすべて`Ready`、20 Modelの指定version一致を確認済み。`.741`引用元とのversion mapping未解決、`Other`/`Unknown`資産の権利・来歴リスクあり。[spec](specs/2026-12-15-kozy-v51-0741-fork-spec.md)・[検証記録](experiments/2026-12-15-kozy-v51-0741-fork.md)
+- Kozy V51 private preview v1 (`suntree0801/ntl-private-kozy-v51-0-741`) は`COMPLETE`、3-row schema gate通過。submission ref`59922433`はhidden full-runtime gateとして`PENDING`。`.741`引用元とのversion mapping未解決、`Other`/`Unknown`資産の権利・来歴リスクあり。[spec](specs/2026-12-15-kozy-v51-0741-fork-spec.md)・[検証記録](experiments/2026-12-15-kozy-v51-0741-fork.md)
 - 自前Native Qwen3-Embedding-8BのStage2五fold OOFは完了し、prompt-grouped BA`.68464`。model-only資材はCC BY-SA 4.0のpublic Dataset v1。V27+Native Q8固定置換candidateのprivate preview v1は`QUEUED`（canonical slug `suntree0801/ntl-kirill-v27-native-own-q8`）。baseline ref`59904027`はPublic`.726`。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)、[V27 add-on log](experiments/2026-12-15-v27-own-native-q8-addon.md)
 - Notebook提出のみ、internet disabled、CPU/GPU各9時間上限。最終候補の確定前にRulesの勝者条件・失格条件を原文で再確認する。
 - 完了refs: `58878374`はPublic`.661`、`58884697`はstrict Public best`.667`。[提出/ライセンス記録](experiments/2026-11-26-strict-704-and-submission-status.md)
