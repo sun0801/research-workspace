@@ -376,7 +376,12 @@ def detect(cfg: dict, args, st: State) -> tuple[list[str], dict]:
 
 def check_submissions(cfg: dict, args, st: State) -> None:
     last = st.data.get("subs_checked_at", 0)
-    if not args.force_subs and time.time() - last < cfg["submissions_every_min"] * 60:
+    # Cron runs every 15 minutes. Leave one cron-slot of grace below the
+    # nominal 30-minute interval so a run a few seconds before the boundary
+    # does not defer the next submission check by another 15 minutes.
+    interval = cfg["submissions_every_min"] * 60
+    cron_grace = 5 * 60
+    if not args.force_subs and time.time() - last < interval - cron_grace:
         return
     rows = submissions(cfg)
     if rows is None:
