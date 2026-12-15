@@ -45,3 +45,11 @@ tags: [permissive, v27, native-q8, dataset, add-on]
 - Risk/interpretation: the preview checks packaging/output schema only; FAST_COMMIT skips inference and does not prove Native Dataset mount or runtime. No new model training was performed. Keep the 8.8h source budget as an estimate, not a runtime measurement.
 
 Next: wait for `COMPLETE`, retrieve output and verify schema, then perform the static Native asset/path checks from the approved spec before considering one hidden runtime submission.
+
+## 2026-12-15 private preview and hidden-runtime submission
+
+- Private preview v1 `suntree0801/ntl-kirill-v27-native-own-q8` reached `COMPLETE` at 23:27 JST. Its 3-row output schema passed: IDs match the first official test rows, unique/non-null, and placeholder labels are valid training labels. Preview is schema-only; FAST_COMMIT skips inference.
+- Static asset-path check for the Native reader found all 21 expected payload paths in Kaggle's Dataset listing, including `native-assets/manifest.json`, base config/tokenizer and fold/calibration assets.
+- Pre-submit gates at 23:35 JST: Rules 2(b), 5(a), 6(a) checked; rate guard 5h 95%, weekly 90%; Kaggle GPU quota 29.98h/30h; 3/5 daily submissions remained before this submission. Private kernel, GPU enabled, internet disabled, 12 Datasets Ready and 12 Model version pins matched. No path/diff mismatch.
+- Submitted comparison against baseline ref `59904027` Public`.726`; V27 mirror2 plus own Native Q8, fixed share `.40`. Submission ref `59923658` was accepted at 23:36 JST and immediate CLI status was `PENDING`; this used the day's third slot, leaving 2/5. Await score before updating candidate value.
+- Risk/interpretation: the 3-row preview confirms output shape only; full runtime and hidden score remain unverified. Shared `Other`/`Unknown` external assets are included under the 2026-12-15 permissive delegation policy and remain provenance/license risk; own Native Dataset is CC BY-SA 4.0.
