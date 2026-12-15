@@ -17,4 +17,6 @@
 
 - 承認範囲どおりcell 13とkernel metadataの3 Dataset参照だけをTBN mirror2へ差し替え、JSON diffでcell 13以外のNotebook cellと他metadataが不変であることを確認。
 - mirror記述の出所連鎖、ファイル名、個々のGGUFサイズは元Datasetと一致。APIでcontent hashは得られず、byte単位一致までは未確認。現時点で明白な不一致なし。
-- ただしNotebookは実推論経路で`nuridudak/ntl-q14-lora-v4`の`heads.safetensors`を読み込む。Dataset licenseは`Other (specified in description)`で説明欄が空。既存のUnknown出所・ライセンス部品を提出に使わない方針に抵触し、今回許可された差分範囲にもQ14経路の除去・置換は含まれない。したがってforkはローカル差分のまま保留し、private push・実行・提出をしていない。範囲変更の確認待ち。
+- 12/15の委任改訂により、Rules 6(a)を再確認して使用可と判断。Q14 Dataset APIで公開Ready、2,403 downloads、4ファイル取得可能を確認し、公開・無料・参加者に等しく利用可能なKaggle Datasetと扱う。**残余リスク:** metadataは`Other`で説明・重みのlicense/provenanceは不明のままで、権利者の条件と勝者向けlicense適合性は独立に確認できない。
+- 修正差分はcell 13のみ、metadataは3つのDataset参照のみ。TBN mirror内容はfile名・サイズで一致するがcontent hashは未取得で、byte単位の同一性は未確認。公開経路の差し替えを含むことを記録してprivate forkを進める。
+- Kaggle private kernel `suntree0801/ntl-private-kirill-737-v27` version 1をpush（2026-12-15）。push後statusは`RUNNING`。GPU quota 30/30h、日次提出は未使用の状態を確認。**提出はkernelがCOMPLETEとなり出力を確認してから**行う。

@@ -20,7 +20,7 @@ last_updated: 2026-12-14
 
 - 目標はPublic銅圏以上（12/14試算`.733`、銀`.735`）。最終2件はpermissive系から選び、有料API・出所不明/Unknownライセンスの重みやデータは使わない。
 - **permissive best**は未改変`.704` forkのref`58638747` Public`.703`（最終記録: 12/14）。提出枠・GPU quotaは次回提出前に公式状態を更新確認する。
-- Kirill V27(ref`381952214`)のmirror2差し替えはローカルでcell 13とmetadataだけ準備。実推論に説明のないQ14 Datasetが残るため、private push・提出は保留。詳細は[12/15 pilot/fork記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)。
+- Kirill V27(ref`381952214`)のmirror2差し替えprivate kernel v1をpushし、Kaggle statusは`RUNNING`。Rules 6(a)の公開・無料アクセスを確認してQ14を使用、license/provenance不明の残余リスクを記録。Notebook `COMPLETE`とoutput確認後に提出する。[12/15記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)
 - GLM-5.3-Flash自前生成pilotは段階0の速度gate不合格（約194秒/回答、目安約140秒）で停止。段階1の600件生成は未実施。同じ[実験記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)。
 - Host142 GPU0/1は2026-12-15 14:39 JST時点で空き確認済み。pilot server停止後、GPU0は15 MiB使用、GPU1は172 MiB使用、MemAvailable約209.8 GiB。実験jobは稼働していない。
 - 公式締切は2027-01-13 23:59 UTC。Notebook提出、internet disabled、CPU/GPU各9時間上限。最終提出候補を決める前にRulesの勝者条件・失格条件を確認する。
