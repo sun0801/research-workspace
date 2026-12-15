@@ -16,6 +16,11 @@ Spec: [one-row diagnostic](../specs/2026-12-16-v27-native-q8-loader-diagnostic-s
 - Host141の読み取り確認でもsystem `/usr/bin/python3` に `torch` はなかった。GPU1は15 MiB使用で空いていたが、別研究でGPU0/2が使用中だったため、それらには触れていない。Host141での診断は実行していない。
 - 候補Notebook・metadata・推論設定は変更せず、再push・再提出なし。原因不明のhidden rerun errorは未解決のまま。今回の診断は環境依存でmodel load前に終了したため、hidden errorの原因を推定する証拠にはならない。
 
+## 2026-12-16 JST — hidden failure の静的例外経路確認
+
+- 保存済みV27+Native Q8 `infer.py` と `native_q8.py` を読み、Native worker統合を追跡した。workerが`native.npz`を出さない場合に`RuntimeError`を起こし、外側の`NATIVE SKIPPED` handlerが提出artifactを削除して例外を再送出する。この経路はref`59923658`の空scoreと整合するが、workerの最初の例外自体は取得できておらず、原因を確定しない。
+- 判断: 候補コード・設定を変えず、再push・再提出もしない。元の一回限りlocal diagnosticはPyTorch import前に終了済み。Kaggle上での別診断は、別specとKaggle quota gateを用意してから判断する。リスク: 新しいruntime証拠がないため、Native loader故障の原因は不明のまま。
+
 ## 次
 
 - 現在の一回限りspecはこの環境診断で終了。PyTorchの新規installや別Python環境での再試行は行わない。Native Q8の再検証は、利用可能なPyTorch環境が整い、再実行のspec条件を満たす場合に別途判断する。
