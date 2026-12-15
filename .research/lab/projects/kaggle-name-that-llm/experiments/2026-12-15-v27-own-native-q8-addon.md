@@ -16,6 +16,10 @@ tags: [permissive, v27, native-q8, dataset, add-on]
 - Rules 6(a)の確認結果：利用する外部データは、全参加者が無料で取得できる公開資産であることが条件。private Datasetは条件を満たさないため、private版は変更せずmodel-onlyの公開copyを作成した。
 - `suntree0801/ntl-native-qwen3-embedding-8b-own-stage2-public` v1 はKaggle上で`Ready`・public、license `CC BY-SA 4.0`。file listingで21ファイル（5 foldのtrainables、5 calibration、manifest、base config/tokenizer等）を確認。
 - ローカル資材の`sha256sum -c CHECKSUMS.sha256`は**一致**（`native-assets.tar`先頭8桁 `20e8de23`）。archiveは25 memberで、`train.csv`・Open Pool/raw dataらしいファイル名は0件。`base/vocab.json`と`base/tokenizer.json`内vocabは151,643件で一致した。
+- private/public stagingの両方で`sha256sum -c CHECKSUMS.sha256`が**一致**し、`cmp -s <private>/native-assets.tar <public>/native-assets.tar`も一致。資材内容は以前のprivate native-Q8 preview用bundleとbyte-identical。
+- 既存preview証拠（別Notebook、2026-11-25 v5）：同じprivate bundleのNative Q8をT4で実行し、5 fold全ての推論が完了、preview 3行にnon-finiteは0。これは資産/loader互換の先行証拠であり、V27 add-on自身のpreview gateの代替ではない。
+- V27の保存済みprivate kernel output log（2026-12-15）を読むと`Exact public format preview: True`、`Public example only. Three placeholders check the file format.`だった。cell 2の`FAST_COMMIT` branchは3行固定placeholderを書き、cell 13/15内の`if not FAST_COMMIT`本体（入力検証・Native推論）と`infer.py`をskipする。従ってV27の3-row preview時間はfull runtimeでも、新Dataset mount確認でもない。
+- **gate修正/判断とリスク:** previewをpackaging・output schema gateとして扱い、実runtime計測とは呼ばない。mountはKaggleの`native-assets/manifest.json` listingとrecursive globの静的照合、weights/loaderは既存v5実測と同一archiveで裏付ける。hidden runtimeはV27 source budget 8.8hを予算根拠とし、実際の9h内完了はref `59904027`の採点と候補hidden submissionの完了結果で判断する。残余リスクは候補full inference/runtime未測定。
 - 追加判断：Dataset作成の初回はtitleの長さ制限でCLIに拒否されたため、titleを短縮して再実行し、public v1の作成・readbackを確認した。初回失敗でDatasetや提出枠は消費していない。
 
 ## 候補のローカル準備

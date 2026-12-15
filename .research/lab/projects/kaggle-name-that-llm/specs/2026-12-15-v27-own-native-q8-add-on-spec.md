@@ -29,8 +29,8 @@ Private V27 baseline（parent ref `381952214`、mirror2 fork submission ref `599
 
 1. local archiveの`sha256sum -c`、Dataset file inventory、loader互換、bundleの`base/` support filesと公開Qwen baseの一致を確認する。
 2. public化後のvisibility/version/license/file inventoryを読み戻す。
-3. V27 fork v2をT4・offline・private previewする。`COMPLETE`後に`submission.parquet`の3行、`id/model`、public test ID順、unique/non-null/18 valid labelsを確認する。実測preview timeを記録し、hidden runtimeは9h以内のgate（V27 source budget 8.8hを超えない見込み）を満たすか判定する。
-4. baseline ref `59904027`のscoreと採点完了を確認してから、同じCode Competition手順でv2を1件提出する。提出前にRules・quota・submission limitsを公式照合する。
+3. V27 fork v2をT4・offline・private previewする。既知の3-row public preview branchは`FAST_COMMIT=True`となり、cell 13/15内の`if not FAST_COMMIT`本体と`infer.py`実行をskipして固定placeholderを出す。このpreviewはkernel packagingとoutput schema確認に限定し、Native Datasetのmount・推論・runtimeを検証したとは扱わない。mount pathはKaggle file listing（`native-assets/manifest.json`）とcell 15のrecursive globを静的照合する。自前weightsは過去のprivate Native Q8 previewで同一archiveを使い5 fold推論済み。
+4. baseline ref `59904027`のscoreと採点完了を確認し、private preview・静的asset checksを通った後、同じCode Competition手順でv2を1件提出する。V27 sourceは7.0hのpipeline deadlineにGLM likelihood用1.8hを加え8.8hの総予算を宣言している。previewはruntime計測ではなく、固定モデル構成・同一Native weightsの過去実測とsource budgetを事前根拠とする。hidden runが9h cap内で完了することはcandidate submissionの結果で確かめる。提出前にRules・quota・submission limitsを公式照合する。
 5. Public BA差はv2−ref `59904027`。固定share `.40`は調整しない。`+.005`以上でかつ銅圏境界以上なら上積み候補として保持。それ未満ならV27 baselineを優先し、重みをLBに合わせて調整しない。CVは足切りにのみ使う。
 
 ## 出力・記録
