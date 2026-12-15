@@ -22,9 +22,8 @@ last_updated: 2026-12-15
 - 2026-12-15公式状態: 9,617チーム、首位Public`.842`、締切2027-01-14 23:59 UTC（新規参加締切1/6）、日次提出上限5・最終選択2件。[公式状況](experiments/2026-12-15-official-competition-status.md)
 - **permissive best**は未改変`.704` forkのref`58638747` Public`.703`（最終記録: 12/14）。提出枠・GPU quotaは次回提出前に公式状態を更新確認する。
 - Kirill V27(ref`381952214`)のmirror2差し替えprivate kernel v1は`COMPLETE`、output schema検証済み。submission ref`59904027`を送信し採点待ち、今日の残り4枠。[12/15記録](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
-- GLM速度gateをユーザー承認の設定で1回再測定し、5件すべて140秒以内（平均50.3秒、最大77.5秒）。1件目でthinkingなしの最終回答を確認。段階1（150 prompts×4件）の生成を16:25 JSTから実行中（16:30時点で7/600保存）。[spec](specs/2026-12-14-glm-flash-synthetic-pilot-spec.md)・[実験記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)
-- Host142 GPU0/1でGLM Stage1を実行中。16:30 JST時点でGPU使用量は約7.0/6.4 GiB、MemAvailable約206.2 GiB。tmux `glm-stage1-generation-20261215`、JSONLへ逐次保存し終了時にparquet化。
-- Kozy V51 `.741`候補はsource code-identical、private/offline/T4 metadataでローカル準備済み。公開スコアclaimのversion IDと現行slugの別名対応に未確認点があるため記録し、ref`59904027`採点後のpreview前に再照合する。[spec](specs/2026-12-15-kozy-v51-0741-fork-spec.md)
+- GLM速度gate再測定は合格（5件すべて140秒以内、平均50.3秒、最大77.5秒）。段階1（150 prompts×4件）は17:54 JST時点133/600保存（直近30分+45件）。Host142 GPU0/1使用量は7,037/6,446 MiB、MemAvailable 213,140,652 kB。tmux `glm-stage1-generation-20261215`でJSONLへ逐次保存中。Stage2 fold別CPU評価スクリプトは準備済みで、600件完了後に実行する。[spec](specs/2026-12-14-glm-flash-synthetic-pilot-spec.md)・[実験記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)
+- Kozy V51 `.741`候補はsource code-identical、private/offline/T4 metadataでローカル準備済み。13 Dataset・20 Model参照はKaggle上で`Ready`を確認したが、`Other`/`Unknown`資産の権利・来歴リスクは残る。公開スコアclaimと現行slugのversion対応は未解決。baseline ref`59904027`採点後にprivate previewする。[spec](specs/2026-12-15-kozy-v51-0741-fork-spec.md)・[検証記録](experiments/2026-12-15-kozy-v51-0741-fork.md)
 - 自前Native Qwen3-Embedding-8BのStage2五fold OOFは完了し、prompt-grouped BA`.68464`。model-only資材をCC BY-SA 4.0のpublic Dataset v1にし、V27のNative Q8固定置換候補をローカル準備済み。baseline ref`59904027`採点後にprivate previewする。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)、[V27 add-on log](experiments/2026-12-15-v27-own-native-q8-addon.md)
 - Notebook提出のみ、internet disabled、CPU/GPU各9時間上限。最終候補の確定前にRulesの勝者条件・失格条件を原文で再確認する。
 - 完了refs: `58878374`はPublic`.661`、`58884697`はstrict Public best`.667`。[提出/ライセンス記録](experiments/2026-11-26-strict-704-and-submission-status.md)
