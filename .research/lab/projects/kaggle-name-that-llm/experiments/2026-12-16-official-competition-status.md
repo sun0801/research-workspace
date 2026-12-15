@@ -1,0 +1,19 @@
+---
+date: 2026-12-16
+project: kaggle-name-that-llm
+tags: [official-status, leaderboard, rules, quota]
+---
+
+# Official Competition Status — 2026-12-16
+
+取得時刻: 2026-12-16 00:11 JST。Kaggle公式MCPのCompetition・Public Leaderboard・Rulesと、認証済みCLIのquota・submission一覧を確認。
+
+- Competition ID `170484`; team count `9,692`; user rank `2,688`。
+- Deadline `2027-01-14 23:59 UTC`（1/15 08:59 JST）、new-entrant deadline `2027-01-06 23:59 UTC`。Notebook submissions only、Balanced Accuracy、1日最大5件、Final Submission最大2件。
+- Public leaderboard首位はUC Berkeleyの`.842`（Public値）。銅圏境界`.733`は12/14に記録した試算値で、公式順位値ではない。
+- Rules 2(b): daily 5 submissions / final up to 2. Rule 5(a)(1): winning submission and generation code must be OSI-approved with no commercial-use restriction; 5(a)(3): incompatible input-data/pretrained-model licenses are excepted from that code license. Rule 6(a): External Data must be free and equally accessible or satisfy Reasonableness; other winner obligations remain. Rule 4(a)/(b) restrict competition-data use and unauthorized access; breach may lead to disqualification. Rule 8(a) requires winning code, reproducible documentation and resource/environment details. Original text read from the official Rules page.
+- Kaggle GPU quota: `0.02h` used, `29.98h` remaining of `30h`; weekly refresh `2026-12-19 00:00 UTC` / `09:00 JST`. Codex rate guard at 00:11 JST: 5h `92%` remaining, weekly `89%`.
+- Submission CLI at 00:06 JST: refs `59922433` (Kozy V51) and `59923658` (V27+Native) both remained `PENDING`, scores blank. No state change from the preceding poll; detailed candidate basis and runtime risks remain in their experiment logs.
+- Risk line for eventual final selection: any failure to deliver reproducible winning code or satisfy Rules 5(a)/6(a) access and license conditions can invalidate prize eligibility; unknown public asset terms remain a documented permissive risk, while data access and winner-code obligations still apply.
+
+Sources: [Competition](https://www.kaggle.com/competitions/name-that-llm), [Rules](https://www.kaggle.com/competitions/name-that-llm/rules), [Public Leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard).
