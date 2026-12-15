@@ -114,6 +114,14 @@ GLM-5.3-Flash（公開重み、MIT）でローカルに回答を生成し、そ�
 - GPU・メモリの安全、自動コミット、記録は主 spec に従う。tmux と worktree の片付けは AGENTS.md に従う。
 - 記録：実験ログ `experiments/2026-12-14-glm-flash-synthetic-pilot.md` に書く。README の「現在の状況」に1行足す。
 
+## 改訂（2026-12-15、ユーザー承認）：速度 gate の測り直し（1回だけ）
+
+- 12/15 の段階0は、GPU に4層だけ載せた配置で約 2.1 token/s、1件目が194秒（415 token）でも終わらず、gate 不合格だった。配置と出力の設定が原因の可能性が高いため、次の設定で速度 gate を1回だけ測り直す。
+  - MoE の expert だけを RAM（CPU）に置き、それ以外（attention、共有の層、KV cache）を GPU0・GPU1 に載せる（llama.cpp の `--n-cpu-moe` または `-ot` で expert の tensor を CPU に指定）。GPU の空きの規則（主 spec「GPU・メモリ安全」）は守る。
+  - thinking（推論）の出力を切る（chat template の指定や、推論出力を無効にする設定）。最終回答だけが出ていることを、1件目の出力で確かめる。
+  - 出力の上限を約350 token にする（train の glm-5.3-flash の中央値は112語）。
+- 判定は元の gate と同じ（5件で、1件あたり約140秒以下）。超えたら pilot は見送りとして記録して終える。通れば段階1へ進む。
+
 ## 未決事項
 
 - 生成データの公開が要るか（段階0の Rules 確認で決まる）。
