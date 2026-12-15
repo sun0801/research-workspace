@@ -19,7 +19,7 @@ last_updated: 2026-12-16
 ## 現在の状況
 
 - 目標はPublic銅圏以上（12/14試算`.733`、銀`.735`）。公開・無償の外部資産はRules 6(a)を確認し残余リスクを記録して使う。Private/有料API・有料データは使わない。
-- 2026-12-16 00:11 JST公式状態: 9,692チーム、首位Public`.842`、締切2027-01-14 23:59 UTC（新規参加締切1/6）、日次提出上限5・最終選択2件。Kaggle quota GPU 29.98/30h、refresh 12/19 09:00 JST。[公式状況](experiments/2026-12-16-official-competition-status.md)
+- 2026-12-16 00:11 JST公式状態: 9,692チーム、首位Public`.842`、締切2027-01-14 23:59 UTC（新規参加締切1/6）、日次提出3/5（2枠残・09:00 JST reset）、最終選択2件。Kaggle quota GPU 29.98/30h、refresh 12/19 09:00 JST。[公式状況](experiments/2026-12-16-official-competition-status.md)
 - **permissive best**はKirill V27 mirror2 ref`59904027` Public`.726`（12/15）。公開元の`.737` claimは未再現。提出枠・GPU quotaは次回提出前に公式状態を更新確認する。
 - Kirill V27(ref`381952214`)のmirror2差し替えprivate kernel v1は`COMPLETE`、output schema検証済み。submission ref`59904027`は22:19 JSTに`COMPLETE`, Public`.726`。private CPU-only hash-check kernel v2も`COMPLETE`し、`sha256sum -c`で元/mirrorのGGUF 25ファイルがすべて一致。今日の提出は1/5件。[12/15記録](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
 - GLM速度gate再測定は合格（5件すべて140秒以内、平均50.3秒、最大77.5秒）。Stage1の600件QA、Stage2類似性gateを通過したが、Stage3 CPU TF-IDF+SVCはBA`.33077→.31743`、cut-k k=2/3も不合格のためpilot見送り。生成serverは停止しHost142 GPU解放済み。[spec](specs/2026-12-14-glm-flash-synthetic-pilot-spec.md)・[実験記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)
