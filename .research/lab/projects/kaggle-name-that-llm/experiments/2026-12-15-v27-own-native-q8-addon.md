@@ -35,3 +35,13 @@ tags: [permissive, v27, native-q8, dataset, add-on]
 1. ref `59904027` の状態を30分以上の間隔で軽く確認する。
 2. `COMPLETE`後にRules・quota・提出制限を公式確認し、候補をprivate T4/offline previewする。
 3. output schema・runtime gateを確認し、preview完了後にref `59904027`との比較用提出を判断する。
+
+## 2026-12-15 baseline result and private preview v1
+
+- Baseline ref`59904027` reached `COMPLETE` at 22:19 JST with Public`.726`; compare Native Q8 against this score, not the source author's`.737` claim.
+- Pre-push check at 22:56 JST: rate guard 5h `98%`, weekly `90%`; Kaggle quota GPU `29.99h/30h`. Official Rules 2(b), 5(a), 6(a) were rechecked; no relevant prohibition found. Dataset reads: all 12 candidate refs `Ready`, including own Native public Dataset v1 (`CC BY-SA 4.0`); all 12 pinned Model variation versions matched metadata. Shared `Other`/`Unknown` licenses remain a recorded permissive risk under the 2026-12-15 delegation policy.
+- Static candidate diff against the local V27 mirror parent: exactly Notebook cell 15 changed (Native manifest lookup); only the own Native public Dataset was added to metadata, no Dataset refs removed, Model refs unchanged. Metadata is private, GPU enabled, internet disabled; code outputs are absent. Kernel ID was aligned to the title-derived canonical slug before push.
+- `kaggle kernels push` created private version 1. Kaggle warned that tags `text classification` and `multiclass classification` are invalid and omitted them; push succeeded. Canonical slug `suntree0801/ntl-kirill-v27-native-own-q8` returned `QUEUED`. No output collected and no competition submission made.
+- Risk/interpretation: the preview checks packaging/output schema only; FAST_COMMIT skips inference and does not prove Native Dataset mount or runtime. No new model training was performed. Keep the 8.8h source budget as an estimate, not a runtime measurement.
+
+Next: wait for `COMPLETE`, retrieve output and verify schema, then perform the static Native asset/path checks from the approved spec before considering one hidden runtime submission.
