@@ -23,3 +23,9 @@ Sources: [Competition](https://www.kaggle.com/competitions/name-that-llm), [Rule
 - Official MCP readback: 9,774 teams; Public top`.842`; deadline 2027-01-14 23:59 UTC; new-entry deadline 2027-01-06 23:59 UTC; 5 submissions/day and up to 2 final submissions. Rules 2(b), 5(a), and 6(a) were read from the official Rules page.
 - Authenticated CLI: GPU quota `0.27/30.00h` used, `29.73h` remaining, refresh 2026-12-19 09:00 JST. Before the new submission, the Dec 16 UTC bucket had no submissions; Dec 15 refs `59928823` and `59930735` remained PENDING.
 - Dennis v42 private replay was accepted as ref`59940647` at 09:02 JST, leaving 4/5 slots. Immediate status was PENDING. Public/Private score and exact runtime remain unknown.
+
+## 10:34 JST pre-submit refresh
+
+- Official MCP: 9,784 teams; Public top`.842`; deadline 2027-01-14 23:59 UTC; new-entry deadline 2027-01-06 23:59 UTC; Notebook-only, max five daily submissions, up to two final submissions. Rules 2(b), 5(a), and 6(a) read from the official Rules page; External Data must be free/equally accessible or meet Reasonableness, and winner license/reproducibility obligations remain.
+- Authenticated CLI: GPU quota 0.28/30h used, 29.72h remaining; refresh 2026-12-19 09:00 JST. Before Kozy v2 submission the Dec 16 UTC bucket had one submission (`59940647` PENDING), four slots left. Rate guard 5h 93%, weekly 81%.
+- Kozy V51 offset v2 was a distinct candidate with no same-kernel full-scoring ref active. One slot was used while Dennis remained pending; risk: shared Kaggle queue/quota can delay the two independent runs.
