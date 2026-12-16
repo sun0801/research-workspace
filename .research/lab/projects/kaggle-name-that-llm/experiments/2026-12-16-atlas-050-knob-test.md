@@ -27,3 +27,10 @@ tags: [private-preview, permissive, atlas, parameter-test]
 
 
 - 2026-12-16 16:46 JST: rate guard fell to 11% five-hour / 66% weekly, below the 15% start gate. The optional OOF artifact download/screen was not started. No further extended candidate work is started in this session. Existing Kaggle full-scoring submissions and the private preview were left untouched. Resume after the guard recovers by polling submissions/kernel at the normal 30-minute cadence, then validate the `.50` preview; do not consume a full-score slot until one returns.
+
+
+## Preview result
+
+- 2026-12-16 16:54 JST scheduled poll: canonical private kernel `suntree0801/private-aikh-lora24-cl5-atlas-0-50` v1 is `COMPLETE`. Kaggle output was retrieved; `atlas_rules.py` confirms `WEIGHT = 0.50`. Runtime was 10.3 minutes. The log confirms all 34 data/output/model mounts, all five LoRA24 folds for OLMo-7B/Gemma-4B/Llama-3.2-3B, and identifies the path as a visible-public-example-only preview; cl5 inference is intentionally skipped in this path.
+- Output gate: `submission.parquet` has three unique rows, columns `id,model`, IDs equal the first three official test rows in order, and every label is nonempty. `sha256sum -c` reported一致 (command: `sha256sum -c`, digest prefix `8ec476c3`). Preview passed. It did not execute the hidden full-inference path and did not consume a full-scoring slot.
+- At the same poll, ref `59940647` changed to `COMPLETE`, Public `.744`, Private blank. Refs `59943942`, `59945668`, `59951567`, and `59955917` remained `PENDING`; daily submissions are 5/5. The `.50` full-scoring replay waits for the next daily slot and the 15% rate guard to recover.
