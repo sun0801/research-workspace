@@ -24,3 +24,6 @@ tags: [private-preview, permissive, atlas, parameter-test]
 
 - Daily full-scoring slots were 5/5 after ref `59955917`; the `.50` full replay waits until a slot is available. Compare with the measured Aikh `.743` ref `59928823` and, if resolved, the `.44` replay ref `59955917`.
 - Runtime gate: previous Aikh `.743` reached COMPLETE in 7h39 total turnaround (exact runtime unavailable). Treat this only as a projection anchor; require expected completion within Kaggle's 9-hour limit before full scoring.
+
+
+- 2026-12-16 16:46 JST: rate guard fell to 11% five-hour / 66% weekly, below the 15% start gate. The optional OOF artifact download/screen was not started. No further extended candidate work is started in this session. Existing Kaggle full-scoring submissions and the private preview were left untouched. Resume after the guard recovers by polling submissions/kernel at the normal 30-minute cadence, then validate the `.50` preview; do not consume a full-score slot until one returns.
