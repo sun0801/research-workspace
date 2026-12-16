@@ -296,3 +296,21 @@
 - 見失った後の Mamba の予測は KF より外れやすいが、手法2なしでも同じで、別の人に乗る割合にはつながっていない。
 - 追加の分析2・3を合わせると、P-M12 の AssA の低下（P-KFM2 より −2.45）は、「動き予測が第1候補を覆したこと」「自分から別の人への乗り移り」「見失った後の再出現」のどれか1つに集まっていない。小さな差が散らばっているように見える。
 - HOTA では P-M12 − P-KFM2 の区間の上端がほぼ0（−1.00 [−2.04, +0.0001]）、2×2 の交互作用は0を含む。単一 seed。手法2があると Mamba が KF より悪くなる、という仕組みの説明はここで止め、修論では「差は小さく、仕組みは特定できなかった」と書くのがよいと見ている。
+
+## 追記（12/17）：候補マスクの分析を small の6行に当てた
+
+修論の4.2節の表を small・閾値0・後処理ありにそろえることにしたので（ユーザー指定），1章で使う候補マスクの数値も同じ条件で出し直した．[12/08 の分析](2026-12-08-candidate-gt-coverage.md)のスクリプトを，入力の run だけ差し替えて回した（読み取りだけ，推論なし）．
+
+- スクリプトと出力：[candidate_coverage_small.py](figures/2026-12-11-method1-plus-method2-small/candidate_coverage_small.py) → [candidate_coverage_small.md](figures/2026-12-11-method1-plus-method2-small/candidate_coverage_small.md)，[candidate_segments_small.py](figures/2026-12-11-method1-plus-method2-small/candidate_segments_small.py) → [candidate_segments_small.md](figures/2026-12-11-method1-plus-method2-small/candidate_segments_small.md)
+- 正解ありの枠は 224,875 で，tiny のときと同じ数
+
+| GT のある枠（IoU≥0.5） | SAM2 | SAMURAI | 手法1 |
+|---|---|---|---|
+| 選んだ候補が正解 | 59.1% | 61.4% | 62.3% |
+| 候補に正解はあったが選び損ねた | 2.5% | 2.6% | 2.5% |
+| 候補に正解がなかった | 38.4% | 36.0% | 35.2% |
+
+- SAM2 で外れた枠の 94% は候補に正解がない（tiny・閾値 −1 では 93%）
+    - そのうち 77% は別の人に重なる候補を選んでいる
+- SAM2 で外れた枠の 69% は 100フレーム以上続く区間にあり，その区間で候補に正解がある枠は 1.7%（tiny では 2.8%）
+- 結論は tiny のときと同じ
