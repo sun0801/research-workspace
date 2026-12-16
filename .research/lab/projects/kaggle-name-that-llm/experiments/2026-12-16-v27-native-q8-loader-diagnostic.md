@@ -24,3 +24,7 @@ Spec: [one-row diagnostic](../specs/2026-12-16-v27-native-q8-loader-diagnostic-s
 ## 次
 
 - 現在の一回限りspecはこの環境診断で終了。PyTorchの新規installや別Python環境での再試行は行わない。Native Q8の再検証は、利用可能なPyTorch環境が整い、再実行のspec条件を満たす場合に別途判断する。
+
+## 2026-12-16 14:07 JST — 個別提出詳細の取得
+
+- `kaggle competitions submission 59923658` は `COMPLETE`、Public/Private score空欄、Errorは `Your notebook hit an unhandled error while rerunning your code. Note that the hidden dataset can be larger/smaller/different than the public dataset` を返した。個別照会でもtraceback・初発例外・runtimeは得られず、既知のgeneric errorを確認しただけである。既存の静的例外経路とは整合するが、原因確定には至らない。構成変更・再push・再提出はしない。
