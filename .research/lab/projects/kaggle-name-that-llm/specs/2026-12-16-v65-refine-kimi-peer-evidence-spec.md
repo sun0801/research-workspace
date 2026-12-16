@@ -23,7 +23,7 @@ The source explicitly changes only four modules relative to the pulled V65 sourc
 ## Validation and gates
 
 1. Compare the pulled local source to the remote source; verify all four modified modules and that the remaining modules/metadata inputs are unchanged. Check the local fork is private, T4, and offline before push.
-2. Push the private kernel and wait for `COMPLETE`. Validate the visible `submission.parquet` schema, row count, IDs, and labels. A `FAST_COMMIT` three-row preview does not validate runtime availability or execute `final_review.py`.
+2. Push the private kernel and wait for `COMPLETE`. Validate the visible `submission.parquet` schema, row count, IDs, and labels; compare remote and local privacy/resource/input metadata. In this Notebook the `KaggleInputs.check()` runs before the preview branch and checks mounted files/sizes, but a `FAST_COMMIT` three-row preview does not execute full inference or `final_review.py` and does not establish full runtime.
 3. Make at most one full-scoring submission after rechecking rate guard, quota, and daily slots. Do not duplicate a full run of this exact kernel/version. An unrelated pending candidate may run concurrently if the daily cap/quota pass; record queue-contention risk.
 4. Compare Public against current project best Aikh v38 ref `59928823` (`.743`), Kozy V51 ref `59922433` (`.741`), and the estimated medal boundary `.733`. Runtime must complete within the competition's 9-hour limit. A failed run, runtime over 9 hours, or Public below `.733` rejects this exact version; no tuning pass. A `.733–.742` score can remain a diverse medal-zone final-pair candidate, but is not a new best. Public at least `.743` merits consideration for the best slot.
 

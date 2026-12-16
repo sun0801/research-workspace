@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: permissive Public bestはAikh v38 ref`59928823`の`.743`。Kozy offset・Dennis full runはPENDING、V65-refine private previewはRUNNING。
+summary: permissive Public bestはAikh v38 ref`59928823`の`.743`。Kozy・Dennis・V65-refine full runはPENDING、日次3/5使用。
 created: 2026-11-02
 last_updated: 2026-12-16
 ---
@@ -19,7 +19,7 @@ last_updated: 2026-12-16
 ## 現在の状況
 
 - 目標はPublic銅圏以上（12/14試算`.733`、銀`.735`）。公開・無償の外部資産はRules 6(a)を確認し残余リスクを記録して使う。Private/有料API・有料データは使わない。
-- 2026-12-16 10:34 JST提出前gate: 9,784チーム、首位Public`.842`、締切2027-01-14 23:59 UTC、新規参加締切1/6。Rules 2(b)/5(a)/6(a)確認済み。rate guard 93%/81%、GPU quota 29.72/30h（refresh 12/19）、日次2/5使用。[公式状況](experiments/2026-12-16-official-competition-status.md)
+- 2026-12-16 11:23 JST提出前gate: 9,790チーム、首位Public`.842`、締切2027-01-14 23:59 UTC、新規参加締切1/6。Rules 2(b)/5(a)/6(a)確認済み。rate guard 90%/81%、GPU quota 29.71/30h（refresh 12/19）。日次3/5使用。[公式状況](experiments/2026-12-16-official-competition-status.md)
 - **permissive best**はAikh v38 private replay ref`59928823` Public`.743`（12/16 COMPLETE、実測）で、試算銅圏`.733`を上回る。Private scoreは空欄。Kozy V51 ref`59922433`は`.741`。Aikhの正確なhidden runtimeは未取得。
 - Kirill V27(ref`381952214`)のmirror2差し替えprivate kernel v1は`COMPLETE`、output schema検証済み。submission ref`59904027`は22:19 JSTに`COMPLETE`, Public`.726`。private CPU-only hash-check kernel v2も`COMPLETE`し、`sha256sum -c`で元/mirrorのGGUF 25ファイルがすべて一致（提出当日の1件目）。[12/15記録](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
 - GLM速度gate再測定は合格（5件すべて140秒以内、平均50.3秒、最大77.5秒）。Stage1の600件QA、Stage2類似性gateを通過したが、Stage3 CPU TF-IDF+SVCはBA`.33077→.31743`、cut-k k=2/3も不合格のためpilot見送り。生成serverは停止しHost142 GPU解放済み。[spec](specs/2026-12-14-glm-flash-synthetic-pilot-spec.md)・[実験記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)
@@ -27,7 +27,7 @@ last_updated: 2026-12-16
 - Beauty in Residual Voices v49 ref`59930735`はCOMPLETE、Public`.728`（baseline`.726`比+`.002`）、Private空欄。銅圏試算`.733`とbest`.743`未満のため同versionは再提出しない。作者報告`.734`の対応は未確認。Unknown/Other資産の残余リスクはspec記録。[spec](specs/2026-12-16-beauty-residual-voices-v49-spec.md)・[実験記録](experiments/2026-12-16-beauty-residual-voices-v49-trial.md)
 - Dennis v42 private v1 previewは03:48 JSTに`COMPLETE`。visible-sampleの3行artifactはID/順序/label gate通過（`sha256sum -c`一致、先頭8桁`8ec476c3`）、34 data/output/model mountsを確認。09:02 JSTにprivate v1をfull scoring提出、ref`59940647`はPENDING（Public/Private未採点）。T4・offline、13 Dataset/20 Model inputs。`.744`は公開version表のclaimで未再現。Rules 6(a)を満たす公開・無償資産を使用し、`Other`/`Unknown`来歴・権利リスクを記録。[spec](specs/2026-12-16-dennis-glm-sibling-odds-trial-spec.md)・[記録](experiments/2026-12-16-dennis-glm-sibling-odds-trial.md)
 - Kozy V51 ref`59922433`はPublic`.741`。v2 shared GLM offset`.50` private previewはCOMPLETE、3-row schema/hash gate通過。remote source refsは元metadataと一致したが、FAST_COMMIT経路でinput実体/full pathは未検証。full replay ref`59943942`はPENDING（Public/Private空欄、runtime未確定）。Dennis ref`59940647`もPENDING。[offset spec](specs/2026-12-16-kozy-v51-glm-shared-offset-spec.md)・[記録](experiments/2026-12-16-kozy-v51-glm-shared-offset.md)
-- Alaricer V65-refineのprivate preview `suntree0801/ntl-private-v65-refine-kimi-peer` v1を10時台にpush、直後`RUNNING`。コードは親V65から4 module差分、T4/offline、13 Dataset/20 Model inputs。公開3行previewは入力mount/full inferenceを検証しないため、COMPLETE後にartifactを確認してからfull-run gateへ進む。[spec](specs/2026-12-16-v65-refine-kimi-peer-evidence-spec.md)・[記録](experiments/2026-12-16-v65-refine-kimi-peer-trial.md)
+- Alaricer V65-refine private preview validated 34 input/output/model mounts, three-row schema/IDs/labels, and all four changed modules. Full-scoring ref`59945668` is PENDING alongside Kozy`59943942` and Dennis`59940647`; preview did not execute full inference or establish runtime. [spec](specs/2026-12-16-v65-refine-kimi-peer-evidence-spec.md)・[record](experiments/2026-12-16-v65-refine-kimi-peer-trial.md)
 - 自前Native Qwen3-Embedding-8BのStage2五fold OOFは完了し、prompt-grouped BA`.68464`。model-only資材はCC BY-SA 4.0のpublic Dataset v1。V27+Native Q8 candidate ref`59923658`は`COMPLETE`だがPublic/Private score空欄。Kaggleのhidden rerun errorはgenericでtraceback未取得。静的ソース確認ではNative worker失敗時に提出artifactを削除して例外を再送出するため空スコアと整合するが、初発例外は未特定。承認済みの局所診断はHost142 system Pythonに`torch`がなくmodel load前に終了し、候補変更・再提出はしていない。V27 baseline ref`59904027`はPublic`.726`。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)、[V27 add-on log](experiments/2026-12-15-v27-own-native-q8-addon.md)、[診断記録](experiments/2026-12-16-v27-native-q8-loader-diagnostic.md)
 - Notebook提出のみ、internet disabled、CPU/GPU各9時間上限。最終候補の確定前にRulesの勝者条件・失格条件を原文で再確認する。
 - 完了refs: `58878374`はPublic`.661`、`58884697`はstrict Public best`.667`。[提出/ライセンス記録](experiments/2026-11-26-strict-704-and-submission-status.md)
