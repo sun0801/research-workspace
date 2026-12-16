@@ -17,3 +17,9 @@ tags: [official-status, leaderboard, rules, quota]
 - Risk line for eventual final selection: any failure to deliver reproducible winning code or satisfy Rules 5(a)/6(a) access and license conditions can invalidate prize eligibility; unknown public asset terms remain a documented permissive risk, while data access and winner-code obligations still apply.
 
 Sources: [Competition](https://www.kaggle.com/competitions/name-that-llm), [Rules](https://www.kaggle.com/competitions/name-that-llm/rules), [Public Leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard).
+
+## 09:02 JST pre-submit refresh
+
+- Official MCP readback: 9,774 teams; Public top`.842`; deadline 2027-01-14 23:59 UTC; new-entry deadline 2027-01-06 23:59 UTC; 5 submissions/day and up to 2 final submissions. Rules 2(b), 5(a), and 6(a) were read from the official Rules page.
+- Authenticated CLI: GPU quota `0.27/30.00h` used, `29.73h` remaining, refresh 2026-12-19 09:00 JST. Before the new submission, the Dec 16 UTC bucket had no submissions; Dec 15 refs `59928823` and `59930735` remained PENDING.
+- Dennis v42 private replay was accepted as ref`59940647` at 09:02 JST, leaving 4/5 slots. Immediate status was PENDING. Public/Private score and exact runtime remain unknown.
