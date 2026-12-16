@@ -125,3 +125,72 @@ tags: [brainstorm, research, sam2, temporal-mamba, spatial-scan]
 - [B の spec](../../../lab/projects/sam2-mamba-motion-tracking/specs/2026-11-04-temporal-mamba-spatial-mixing-spec.md)・[B の実験ログ](../../../lab/projects/sam2-mamba-motion-tracking/experiments/2026-11-04-temporal-mamba-spatial-mixing.md)
 - [P0 の上の4本](../../../lab/projects/sam2-mamba-motion-tracking/experiments/2026-12-09-alignment-p0-training.md)
 - [11/17 シリアルか並列か](2026-11-17-state-design-serial-vs-parallel.md)・[state の時定数](../../../lab/projects/sam2-mamba-motion-tracking/experiments/2026-11-17-mamba-state-time-constants.md)
+
+---
+
+## 追記 2026-12-16：入れ方の候補を広げ直した（12/11 の続き）
+
+ユーザーの当初の想定は「デコーダの前に、新しく空間方向の Mamba だけを入れる」（下の①）で、上の推奨（V3 の中）とは違っていた。
+
+| 形 | 中身 | 比べる相手 |
+|---|---|---|
+| ① 空間だけ | memory attention → 空間スキャン → デコーダ（V3 なし） | P0 |
+| ② V3 の後ろに独立して足す | memory attention → V3（今のまま） → 空間スキャン → デコーダ | 対応なし(10ep) |
+| ③ V3 の中（上の推奨） | V3 の 64段の出力 h を混ぜて、`W_out`・128段へ | 対応なし(10ep) |
+
+- ③ は B の読み出し側にそろえただけで、② に対する利点ははっきりしない。②・③ なら ② の方がよい。
+- ① の問題は、昔の情報を保てないこと。フレーム内で 4,096 ステップ進むので、今の時定数（半減が中央値で約11ステップ）では前のフレームがほぼ届かない。
+- 既存研究（11/17 の調査）：画像の Vim・VMamba は空間を混ぜる部品と割り切っている。VideoMamba はクリップ全体を両方向に読む（オンライン不可）。オンラインで1本の state を持ち越す FlashDepth・MambaLCT は系列を短くしている。Long-Context SSM World Models はブロックごとに読み、局所 attention を併用する。AUSM・TV3S は時間をマスごと、空間を別の部品にしている（② の形）。高解像度の画面全体を1列に読み、state を長期記憶として持ち越して効かせた例は見つからなかった。
+- ① のまま昔の情報を持たせる案
+  - a. 長く持つチャネル：スキャンの state をフレームをまたいで持ち越し、一部のチャネルの dt の初期値を2桁ほど小さくする。state は物体ごとに約1万個。持ち越しあり／評価だけ毎フレーム0に戻す版の差で、昔の情報を使っているかを測れる。心配：8フレームの学習では信号が弱い、学習で長いチャネルが短くなるかもしれない。`mamba_ssm` 2.3.1 の `selective_scan_fn` は初期 state を受け取れない（Mamba2 のスキャンを使うか、持ち越し分を別に足す）
+  - b. 系列を短くする：縮めた地図（16×16 など）やブロックごとに読んで持ち越す
+  - c. 要約を別に運ぶ：各フレームの最後の state を時間方向の Mamba でつなぐ（pointer 案とほぼ重なる）
+- 12/16：ユーザーの依頼で、①に縛らずどの案を採るべきかを Codex（astra）に意見を求める。
+
+## 追記 2026-12-16：Codex（gpt-6.2-astra、reasoning effort high、読み取り専用）の意見
+
+- 推奨は②、2番手は①。② は V3（位置合わせなし）で ID ごとの時間方向の state を持ち、V3 が返す 64×64 の特徴に、ラスタ順・逆順の空間 Mamba を残差で足す（毎フレーム0から、出力射影は0初期化）。新しい学習1本で「時間方向の state を持つ手法に、デコーダ直前の空間スキャンを足す価値があるか」を問え、論の軸と先生の「入れる・入れない」の両方に合う。
+- 空間案に2本使えるなら、② と同じ空間部品で ① も学習する。既存の P0・V3（対応なし(10ep)）と合わせて 2×2（時間方向の V3 の有無 × 空間スキャンの有無）になり、② の改善が V3 なしでも出るかを分けられる。
+- Claude の分析への指摘
+  - 「4,096 ステップで最大2%」は、時間方向に学習した V3 の bias 由来の Δ を同じ成分に 4,096 回かけた値。前フレームの末尾から次の先頭までは1ステップで、空間用に学習したモデルの上限でもない（Claude の補足：同じマスの情報が届かない点と、持ち越されるのが主に前フレームの右下の情報になる点は変わらない）。
+  - ①a：小さい Δ は保持を延ばすが、更新式上は新しい書き込み（Δ·B·x）も弱める。`selective_scan_fn` は初期 state を受け取らず、返す末尾の state の勾配も逆伝播しない（docstring "the gradient of the last state is not considered in the backward pass" を Claude も確認）。フレーム間の勾配と causal conv の履歴まで扱うには追加実装が要り、今回の本命には重い。
+  - memory attention の self-attention との重なりの程度は未検証。② は過去の記憶との cross-attention と V3 を経た特徴を読む。
+  - ③ にも 64段の h を 128段以降へ渡せる利点はあるが、高解像度側の時間方向の state への入力まで変わるので、差が出たときに ② より説明しにくい。
+- 比較と判定：主は持ち越し J&F の「② − 対応なし(10ep)」（77.71）、副は「R(②) − R(対応なし)」。動画単位の paired bootstrap の 95% 区間で、正側なら改善、負側なら悪化、0を含めば判定保留。主だけ上がったら「空間処理で精度が改善」までしか言わない。
+- リスク：双方向でも縦の隣は64ステップ離れる。パラメータが増えただけでも精度は変わりうる。学習時間・VRAM は未計測なので pilot で測る。判定保留なら「この設定で空間スキャンの上積みは確認できなかった」とアブレーションに残す。条件の違う 11/5 の B と合わせて「空間情報は不要」と結論する根拠はない（Claude の 12/11 の「B と合わせて書ける」は言いすぎだった）。
+
+## 追記 2026-12-16：spec 化・承認と CLI への依頼文
+
+- 2×2（① P0＋空間スキャン、② V3＋空間スキャン。P0・対応なし(10ep) は 12/09 を再利用）で spec を書いた：[spec](../../../lab/projects/sam2-mamba-motion-tracking/specs/2026-12-16-spatial-scan-2x2-spec.md)。
+- レビュー：第1回 astra（要修正12件）→ 第2版、第2回 Claude のサブエージェント（要修正1件・要検討4件・軽微6件）→ 第3版（[レビュー](../../../lab/projects/sam2-mamba-motion-tracking/specs/2026-12-16-spatial-scan-2x2-spec-review.md)）。
+- pointer 案と合わせた多重性は、Bonferroni ではなく、修論で「2案から選んだので楽観的になりうる。単一 seed」と明記する方を採った。
+- ユーザーは第3版で spec を承認し、worktree を作って実装を始めること、実行を CLI の Claude に任せることにした（12/16）。
+- CLI への依頼文（下）
+
+```text
+sam2-mamba-motion-tracking の承認済み spec を実装・実行してほしい。
+spec: .research/lab/projects/sam2-mamba-motion-tracking/specs/2026-12-16-spatial-scan-2x2-spec.md（第3版、12/16 承認）
+レビュー: 同じフォルダの 2026-12-16-spatial-scan-2x2-spec-review.md（第1回 astra、第2回サブエージェント）
+背景: .research/secretary/notes/brainstorm/2026-12-11-spatial-scan-mamba.md
+
+中身: SAM2.1 small（P0）固定の上で、空間スキャン（64段の特徴をラスタ順・逆順の Mamba で読む残差）を入れた ①（P0＋空間スキャン、scan）と ②（V3＋空間スキャン、v3_scan）を、対応なし(10ep) と同じ設定（8フレーム・10 epoch・閾値0・seed 123、A4000）で学習し、MOSE tuning 125動画で評価する。P0 と対応なし(10ep) は 12/09 の結果を再利用する。呼び方は「空間スキャン案」で、記号の B（conv で近傍と混ぜる）とは別物。
+
+Implementation Gate（12/16 ユーザー承認済み）
+- spec: 上のパス（第3版）
+- 変更対象: SAM2 repo の sam2/modeling/temporal_adapters.py（新しいクラス2つと factory。既存クラスは変えない）、training/mose_adapter_eval.py（load_trainer_checkpoint の種類の判定）、training/mose_adapter_train.py（param_group_name に scan_dirs）、設定（P0_scan_f8_e10・P0_v3scan_f8_e10 と pilot）、training/check_spatial_scan.py
+- 検証: spec の 5（単体確認 1〜8）と 7（pilot。新しい評価入口での読み直しを含む）
+
+決まっていること
+- worktree を作ってよい（ユーザー承認済み）。理由は、本学習の約8時間のあいだコミットを固定することと、SAM2 repo の dev を触る別チャット（pointer 案など）と作業場所を分けること。dev（7c18048 以降）から feat/spatial-scan を切り、/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2_scan に置く。消すのは評価と集計が終わったとき（dev へマージしてから。消す前に worktree の中に本体にないファイルがないか照合する）。作ったこと・消したことは実験ログに1行ずつ書く
+- worktree には venv がないので、PYTHON_BIN は本体の .venv-sam2、PYTHONPATH は worktree にする。学習・評価の結果とログは本体の runs/ に書く（worktree の中に残さない）。checkpoints/ は本体のものを使う
+- sam2/_C.so が読めることを最初に確かめる（MOSE の学習・評価は後処理を使わないが、DanceTrack に進むときに要る）
+
+進め方
+1. 実装と単体確認（spec の 1〜5）。どれかが落ちたら止めて私に報告
+2. GPU を使う前に空きを確認し、私に聞く（確認 5・6 の GPU を使うものと pilot も含む）。学習は A4000 にそろえる（対応なしが A4000 で学習したため）。①・② を並べるなら pilot も同時に回す。141 を使うなら worktree を作る前に確認
+3. pilot（spec の 7）を①・②で回し、照合がすべて通ったら結果と本学習の時間の見積もりを私に見せてから本学習に進む。14時間を超える見積もりなら相談
+4. 本学習・本評価は CLI が tmux で起動してよい。起動したらセッション名・GPU・run・ログの場所を実験ログに書いて私に伝える。出力は tee でログにも残す
+5. 終わったら評価（spec の 8）→ 集計 → 実験ログ（experiments/YYYY-MM-DD-spatial-scan-2x2.md）→ meeting-materials の記録モードでエントリ。tmux と worktree の片付けは AGENTS.md のとおり
+- DanceTrack（spec の 9）は始める前に私に確認する
+- pilot・本学習は dirty なしのコミットで回す（manifest に commit が残るため）。feat/spatial-scan へのコミットは、単体確認が通った時点で、コミットの計画を見せて私に確認してから行う。dev へのマージと push はしない（マージは私に確認してから）。research-workspace 側はコミットしない
+```
