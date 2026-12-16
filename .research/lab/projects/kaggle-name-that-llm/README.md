@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: permissive Public bestはAikh v38 ref`59928823`の`.743`。Kozy・Dennis・V65-refine full runはPENDING、日次3/5使用。
+summary: permissive Public bestはAikh v38 ref`59928823`の`.743`。Dennis・Kozy・V65-refineはPENDING、Kaliden`.737`候補のprivate preview完了。
 created: 2026-11-02
 last_updated: 2026-12-16
 ---
@@ -28,6 +28,8 @@ last_updated: 2026-12-16
 - Dennis v42 private v1 previewは03:48 JSTに`COMPLETE`。visible-sampleの3行artifactはID/順序/label gate通過（`sha256sum -c`一致、先頭8桁`8ec476c3`）、34 data/output/model mountsを確認。09:02 JSTにprivate v1をfull scoring提出、ref`59940647`はPENDING（Public/Private未採点）。T4・offline、13 Dataset/20 Model inputs。`.744`は公開version表のclaimで未再現。Rules 6(a)を満たす公開・無償資産を使用し、`Other`/`Unknown`来歴・権利リスクを記録。[spec](specs/2026-12-16-dennis-glm-sibling-odds-trial-spec.md)・[記録](experiments/2026-12-16-dennis-glm-sibling-odds-trial.md)
 - Kozy V51 ref`59922433`はPublic`.741`。v2 shared GLM offset`.50` private previewはCOMPLETE、3-row schema/hash gate通過。remote source refsは元metadataと一致したが、FAST_COMMIT経路でinput実体/full pathは未検証。full replay ref`59943942`はPENDING（Public/Private空欄、runtime未確定）。Dennis ref`59940647`もPENDING。[offset spec](specs/2026-12-16-kozy-v51-glm-shared-offset-spec.md)・[記録](experiments/2026-12-16-kozy-v51-glm-shared-offset.md)
 - Alaricer V65-refine private preview validated 34 input/output/model mounts, three-row schema/IDs/labels, and all four changed modules. Full-scoring ref`59945668` is PENDING alongside Kozy`59943942` and Dennis`59940647`; preview did not execute full inference or establish runtime. [spec](specs/2026-12-16-v65-refine-kimi-peer-evidence-spec.md)・[record](experiments/2026-12-16-v65-refine-kimi-peer-trial.md)
+- Kaliden GLM/Flash + GPT consensus V6 is an author-reported`.737` alternate family. Private v1 T4/offline FAST_COMMIT preview completed with a 3-row visible-sample artifact and schema/ID validation; full inference, score, and runtime remain unverified. Full scoring is deferred until the three PENDING runs resolve and quota headroom is available. [replay log](experiments/2026-12-16-kaliden-glm-flash-consensus-replay.md)
+- Latest public-source triage holds Ozertuu v142 and Ramprasad v8 until each has an exact version-mapped score and attributable delta; neither justifies a new replay while three stronger full-scoring refs are pending. [source audit](experiments/2026-12-16-source-audit-log.md)
 - 自前Native Qwen3-Embedding-8BのStage2五fold OOFは完了し、prompt-grouped BA`.68464`。model-only資材はCC BY-SA 4.0のpublic Dataset v1。V27+Native Q8 candidate ref`59923658`は`COMPLETE`だがPublic/Private score空欄。Kaggleのhidden rerun errorはgenericでtraceback未取得。静的ソース確認ではNative worker失敗時に提出artifactを削除して例外を再送出するため空スコアと整合するが、初発例外は未特定。承認済みの局所診断はHost142 system Pythonに`torch`がなくmodel load前に終了し、候補変更・再提出はしていない。V27 baseline ref`59904027`はPublic`.726`。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)、[V27 add-on log](experiments/2026-12-15-v27-own-native-q8-addon.md)、[診断記録](experiments/2026-12-16-v27-native-q8-loader-diagnostic.md)
 - Notebook提出のみ、internet disabled、CPU/GPU各9時間上限。最終候補の確定前にRulesの勝者条件・失格条件を原文で再確認する。
 - 完了refs: `58878374`はPublic`.661`、`58884697`はstrict Public best`.667`。[提出/ライセンス記録](experiments/2026-11-26-strict-704-and-submission-status.md)
