@@ -1,0 +1,270 @@
+{
+  "videos": 125,
+  "objects": 313,
+  "same_objects_in_every_evaluation": true,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 123
+  },
+  "provenance": {
+    "P0/carry": {
+      "eval_script_sha256": "bd40d9f1de8d12c85369fca31bfacaf4f8a20b90a4ae18cb496b263dbf1c6f82",
+      "evaluator_sha256": "9033be288c5c81a082c2e50c37ac17aa2af5b6c6c3a7601bec86dbd1114dd3f2",
+      "trajectory_index_sha256": "1cef53ce1e804e0ad8472c8f5c8a206b54652619173b993ecfef057a110b59ce",
+      "base_checkpoint_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+      "base_kind": "P0",
+      "min_obj_score_logits": 0.0,
+      "min_obj_score_logits_source": "argument",
+      "device_name": "NVIDIA RTX A4000",
+      "videos_evaluated": 125,
+      "objects_evaluated": 313,
+      "video_mean_J&F": 0.7697559626036152,
+      "elapsed_seconds": 6072.087609767914,
+      "seconds_per_frame": 0.2770239340192488,
+      "adapter_type": null,
+      "reset_every_frame": null,
+      "trainer_checkpoint_sha256": null
+    },
+    "NONE/carry": {
+      "eval_script_sha256": "bd40d9f1de8d12c85369fca31bfacaf4f8a20b90a4ae18cb496b263dbf1c6f82",
+      "evaluator_sha256": "9033be288c5c81a082c2e50c37ac17aa2af5b6c6c3a7601bec86dbd1114dd3f2",
+      "trajectory_index_sha256": "1cef53ce1e804e0ad8472c8f5c8a206b54652619173b993ecfef057a110b59ce",
+      "base_checkpoint_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+      "base_kind": "P0",
+      "min_obj_score_logits": 0.0,
+      "min_obj_score_logits_source": "run config_resolved.yaml",
+      "device_name": "NVIDIA RTX A4000",
+      "videos_evaluated": 125,
+      "objects_evaluated": 313,
+      "video_mean_J&F": 0.7770820557445841,
+      "elapsed_seconds": 7020.183821678162,
+      "seconds_per_frame": 0.3202784717221662,
+      "adapter_type": "v3",
+      "reset_every_frame": false,
+      "trainer_checkpoint_sha256": "64cf00ee250fe0d0c2ec65ad4f5bac358de692a99a1e409dcfeea65ee42661ee"
+    },
+    "NONE/reset1": {
+      "eval_script_sha256": "bd40d9f1de8d12c85369fca31bfacaf4f8a20b90a4ae18cb496b263dbf1c6f82",
+      "evaluator_sha256": "9033be288c5c81a082c2e50c37ac17aa2af5b6c6c3a7601bec86dbd1114dd3f2",
+      "trajectory_index_sha256": "1cef53ce1e804e0ad8472c8f5c8a206b54652619173b993ecfef057a110b59ce",
+      "base_checkpoint_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+      "base_kind": "P0",
+      "min_obj_score_logits": 0.0,
+      "min_obj_score_logits_source": "run config_resolved.yaml",
+      "device_name": "NVIDIA RTX A4000",
+      "videos_evaluated": 125,
+      "objects_evaluated": 313,
+      "video_mean_J&F": 0.776463957905122,
+      "elapsed_seconds": 6224.339049816132,
+      "seconds_per_frame": 0.2839700282775734,
+      "adapter_type": "v3",
+      "reset_every_frame": true,
+      "trainer_checkpoint_sha256": "64cf00ee250fe0d0c2ec65ad4f5bac358de692a99a1e409dcfeea65ee42661ee"
+    },
+    "SCAN/carry": {
+      "eval_script_sha256": "96e0f2aef6e0c6d8516dd6cc90294eb130b54e2d823edc8ac5c72379d754e954",
+      "evaluator_sha256": "9033be288c5c81a082c2e50c37ac17aa2af5b6c6c3a7601bec86dbd1114dd3f2",
+      "trajectory_index_sha256": "1cef53ce1e804e0ad8472c8f5c8a206b54652619173b993ecfef057a110b59ce",
+      "base_checkpoint_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+      "base_kind": "P0",
+      "min_obj_score_logits": 0.0,
+      "min_obj_score_logits_source": "run config_resolved.yaml",
+      "device_name": "NVIDIA RTX A4000",
+      "videos_evaluated": 125,
+      "objects_evaluated": 313,
+      "video_mean_J&F": 0.7613756483556006,
+      "elapsed_seconds": 4198.236822128296,
+      "seconds_per_frame": 0.19153414034072247,
+      "adapter_type": "scan",
+      "reset_every_frame": false,
+      "trainer_checkpoint_sha256": "43c7cab9e257eb57e2eb097c443c54a230d37b50e619e81e1566debf80667f44"
+    },
+    "V3SCAN/carry": {
+      "eval_script_sha256": "96e0f2aef6e0c6d8516dd6cc90294eb130b54e2d823edc8ac5c72379d754e954",
+      "evaluator_sha256": "9033be288c5c81a082c2e50c37ac17aa2af5b6c6c3a7601bec86dbd1114dd3f2",
+      "trajectory_index_sha256": "1cef53ce1e804e0ad8472c8f5c8a206b54652619173b993ecfef057a110b59ce",
+      "base_checkpoint_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+      "base_kind": "P0",
+      "min_obj_score_logits": 0.0,
+      "min_obj_score_logits_source": "run config_resolved.yaml",
+      "device_name": "NVIDIA RTX A4000",
+      "videos_evaluated": 125,
+      "objects_evaluated": 313,
+      "video_mean_J&F": 0.7756212700723674,
+      "elapsed_seconds": 6159.637379407883,
+      "seconds_per_frame": 0.2810181750722151,
+      "adapter_type": "v3_scan",
+      "reset_every_frame": false,
+      "trainer_checkpoint_sha256": "fc2eeb99fcf6962742527d29111addf401f568b3ecdb44e975cafa7050a432ac"
+    },
+    "V3SCAN/reset1": {
+      "eval_script_sha256": "96e0f2aef6e0c6d8516dd6cc90294eb130b54e2d823edc8ac5c72379d754e954",
+      "evaluator_sha256": "9033be288c5c81a082c2e50c37ac17aa2af5b6c6c3a7601bec86dbd1114dd3f2",
+      "trajectory_index_sha256": "1cef53ce1e804e0ad8472c8f5c8a206b54652619173b993ecfef057a110b59ce",
+      "base_checkpoint_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+      "base_kind": "P0",
+      "min_obj_score_logits": 0.0,
+      "min_obj_score_logits_source": "run config_resolved.yaml",
+      "device_name": "NVIDIA RTX A4000",
+      "videos_evaluated": 125,
+      "objects_evaluated": 313,
+      "video_mean_J&F": 0.7702462757508014,
+      "elapsed_seconds": 6087.387269973755,
+      "seconds_per_frame": 0.27772194306189857,
+      "adapter_type": "v3_scan",
+      "reset_every_frame": true,
+      "trainer_checkpoint_sha256": "fc2eeb99fcf6962742527d29111addf401f568b3ecdb44e975cafa7050a432ac"
+    }
+  },
+  "models": {
+    "P0": {
+      "carry": 76.97559626036153
+    },
+    "NONE": {
+      "carry": 77.70820557445842,
+      "reset1": 77.6463957905122,
+      "R": {
+        "mean_pp": 0.06180978394619549,
+        "lo_pp": -0.658876187700618,
+        "hi_pp": 0.8155830399561796,
+        "videos": 125,
+        "up": 63,
+        "down": 62
+      }
+    },
+    "SCAN": {
+      "carry": 76.13756483556006
+    },
+    "V3SCAN": {
+      "carry": 77.56212700723674,
+      "reset1": 77.02462757508015,
+      "R": {
+        "mean_pp": 0.5374994321565848,
+        "lo_pp": -0.34932835355179687,
+        "hi_pp": 1.5839348953775965,
+        "videos": 125,
+        "up": 84,
+        "down": 39
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "no": "1 (H1)",
+      "role": "confirmatory",
+      "metric": "carry",
+      "terms": "+V3SCAN -NONE",
+      "mean_pp": -0.14607856722166365,
+      "lo_pp": -0.9161535828365526,
+      "hi_pp": 0.5673264273133976,
+      "videos": 125,
+      "up": 72,
+      "down": 51,
+      "word": "判定できなかった"
+    },
+    {
+      "no": "2 (H2)",
+      "role": "secondary",
+      "metric": "R",
+      "terms": "+V3SCAN -NONE",
+      "mean_pp": 0.47568964821038934,
+      "lo_pp": -0.4162645593551885,
+      "hi_pp": 1.5009101820995314,
+      "videos": 125,
+      "up": 77,
+      "down": 48,
+      "word": null
+    },
+    {
+      "no": "2 (H2) carry",
+      "role": "secondary",
+      "metric": "carry",
+      "terms": "+V3SCAN -NONE",
+      "mean_pp": -0.14607856722166365,
+      "lo_pp": -0.9161535828365526,
+      "hi_pp": 0.5673264273133976,
+      "videos": 125,
+      "up": 72,
+      "down": 51,
+      "word": null
+    },
+    {
+      "no": "2 (H2) reset1",
+      "role": "secondary",
+      "metric": "reset1",
+      "terms": "+V3SCAN -NONE",
+      "mean_pp": -0.6217682154320531,
+      "lo_pp": -1.5737981163264172,
+      "hi_pp": 0.23784487619479203,
+      "videos": 125,
+      "up": 63,
+      "down": 62,
+      "word": null
+    },
+    {
+      "no": "3 (H3)",
+      "role": "secondary",
+      "metric": "carry",
+      "terms": "+SCAN -P0",
+      "mean_pp": -0.8380314248014737,
+      "lo_pp": -2.8315830161465305,
+      "hi_pp": 0.7438700237421324,
+      "videos": 125,
+      "up": 77,
+      "down": 48,
+      "word": null
+    },
+    {
+      "no": "4 interaction",
+      "role": "exploratory",
+      "metric": "carry",
+      "terms": "+V3SCAN -NONE -SCAN +P0",
+      "mean_pp": 0.6919528575798102,
+      "lo_pp": -0.9499791902534069,
+      "hi_pp": 2.71274058487091,
+      "videos": 125,
+      "up": 52,
+      "down": 73,
+      "word": null
+    },
+    {
+      "no": "ref",
+      "role": "descriptive",
+      "metric": "carry",
+      "terms": "+V3SCAN -SCAN",
+      "mean_pp": 1.4245621716766748,
+      "lo_pp": 0.0059224611901073036,
+      "hi_pp": 3.3528853643814096,
+      "videos": 125,
+      "up": 71,
+      "down": 52,
+      "word": null
+    },
+    {
+      "no": "ref",
+      "role": "descriptive",
+      "metric": "carry",
+      "terms": "+NONE -P0",
+      "mean_pp": 0.7326093140968649,
+      "lo_pp": -0.21964646939604324,
+      "hi_pp": 1.623545859894261,
+      "videos": 125,
+      "up": 86,
+      "down": 39,
+      "word": null
+    },
+    {
+      "no": "ref",
+      "role": "descriptive",
+      "metric": "carry",
+      "terms": "+V3SCAN -P0",
+      "mean_pp": 0.5865307468752012,
+      "lo_pp": -0.4908794985189005,
+      "hi_pp": 1.61767415762267,
+      "videos": 125,
+      "up": 90,
+      "down": 35,
+      "word": null
+    }
+  ]
+}
