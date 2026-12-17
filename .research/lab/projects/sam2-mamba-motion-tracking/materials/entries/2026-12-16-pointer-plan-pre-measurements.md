@@ -2,8 +2,8 @@
 date: 2026-12-16
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-18-weekly-progress-mtg-materials.md
 ---
 
 ## object pointer に Mamba を入れる案：学習前の2つの計測

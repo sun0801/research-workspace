@@ -2,8 +2,8 @@
 date: 2026-12-16
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-18-weekly-progress-mtg-materials.md
 ---
 
 ## 修論：構成の組み直しと「はじめに」の下書き

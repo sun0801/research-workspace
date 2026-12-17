@@ -2,8 +2,8 @@
 date: 2026-12-17
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-18-weekly-progress-mtg-materials.md
 ---
 
 ## 空間方向の Mamba（ラスタスキャン）を入れる・入れないの比較

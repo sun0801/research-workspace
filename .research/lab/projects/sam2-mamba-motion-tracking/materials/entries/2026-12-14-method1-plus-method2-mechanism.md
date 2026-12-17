@@ -2,8 +2,8 @@
 date: 2026-12-14
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: pending
-used_in: null
+status: used
+used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-18-weekly-progress-mtg-materials.md
 ---
 
 ## 手法1と手法2を組み合わせると伸びが足し算にならない理由

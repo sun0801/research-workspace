@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="475" viewBox="0 0 1050 475" role="img" aria-labelledby="title description">
+  <title id="title">Three ways to read object-pointer history</title>
+  <desc id="description">A separate token is appended, a residual is stored in each pointer, or a residual is added only to the immediately previous no-object pointer at read time.</desc>
+  <defs>
+    <style>
+      text { font-family: sans-serif; fill: #19262f; font-size: 16px; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .note { font-size: 15px; fill: #435362; }
+      .cell { fill: #e8f1f8; stroke: #477694; stroke-width: 1.5; }
+      .memory { fill: #e4f3df; stroke: #468048; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #468048; stroke-width: 2; }
+      .arrow { fill: #468048; }
+      .divider { stroke: #dce3e8; }
+    </style>
+  </defs>
+  <rect width="1050" height="475" fill="#fff"/>
+  <text x="30" y="37" class="heading">Reading object-pointer history with Mamba</text>
+  <text x="30" y="65" class="note">For each ID, update Mamba once per frame using the raw object pointer and objectness probability</text>
+  <rect x="332" y="85" width="201" height="46" rx="8" class="memory"/>
+  <text x="432.5" y="113" text-anchor="middle" class="label">Mamba output</text>
+  <text x="558" y="126" class="note">Pointer entries read at frame t</text>
+  <path d="M30 231H1020M30 329H1020M30 427H1020" class="divider"/>
+
+  <text x="30" y="175" class="label">Append a token</text>
+  <text x="30" y="200" class="note">Add a slot at read time</text>
+  <g text-anchor="middle">
+    <rect x="558" y="154" width="120" height="54" rx="6" class="cell"/>
+    <text x="618" y="186">older …</text>
+    <rect x="690" y="154" width="98" height="54" rx="6" class="cell"/>
+    <text x="739" y="186">t−2</text>
+    <rect x="800" y="154" width="98" height="54" rx="6" class="cell"/>
+    <text x="849" y="186">t−1</text>
+    <rect x="910" y="154" width="110" height="54" rx="6" class="memory"/>
+    <text x="965" y="186">summary</text>
+  </g>
+  <path d="M533 97H965V144" class="flow"/>
+  <path d="M961 143H969L965 151Z" class="arrow"/>
+
+  <text x="30" y="273" class="label">Add to every pointer</text>
+  <text x="30" y="298" class="note">Save the sum at each frame</text>
+  <g text-anchor="middle">
+    <rect x="558" y="252" width="120" height="54" rx="6" class="memory"/>
+    <text x="618" y="284">older … +</text>
+    <rect x="690" y="252" width="98" height="54" rx="6" class="memory"/>
+    <text x="739" y="284">t−2 +</text>
+    <rect x="800" y="252" width="98" height="54" rx="6" class="memory"/>
+    <text x="849" y="284">t−1 +</text>
+  </g>
+  <path d="M432 131V238H849M618 238V244M739 238V244M849 238V244" class="flow"/>
+  <path d="M614 242H622L618 250ZM735 242H743L739 250ZM845 242H853L849 250Z" class="arrow"/>
+
+  <text x="30" y="371" class="label">Modify the last slot</text>
+  <text x="30" y="396" class="note">Only if t−1 was classified as absent</text>
+  <g text-anchor="middle">
+    <rect x="558" y="350" width="120" height="54" rx="6" class="cell"/>
+    <text x="618" y="382">older …</text>
+    <rect x="690" y="350" width="98" height="54" rx="6" class="cell"/>
+    <text x="739" y="382">t−2</text>
+    <rect x="800" y="350" width="98" height="54" rx="6" class="memory"/>
+    <text x="849" y="382">t−1 +</text>
+  </g>
+  <path d="M397 131V338H849V342" class="flow"/>
+  <path d="M845 341H853L849 349Z" class="arrow"/>
+  <text x="30" y="454" class="note">Schematic of the recent-frame slots; the initial prompt pointer is separate</text>
+</svg>
