@@ -3,7 +3,7 @@ date: 2026-12-16
 project: sam2-mamba-motion-tracking
 source_todo: object pointer に Mamba を入れ、ID ごとの長期記憶にする案を試す（12/11 MTG の次やること）
 topic: pointer案（object pointer に Mamba を入れ、ID ごとの長期記憶にする）の spec の論点
-status: exploratory
+status: spec-approved
 tags: [brainstorm, research, sam2, object-pointer, mamba, long-memory]
 ---
 
@@ -135,18 +135,19 @@ tags: [brainstorm, research, sam2, object-pointer, mamba, long-memory]
 
 ## 未解決の問い
 
-- 上限の測定で「pointer の経路は弱い」と出た。pointer案を学習まで進めるか（学習すれば読めるようになる余地に賭けるか）、空間スキャン案に重みを移すか。
-- 進める場合、全部の枠の置き換え形とトークン追加のどちらにするか。O2 は学習なしでは悪化、O3 は悪化なし。
+- （12/17 決定）上限の測定で「pointer の経路は弱い」と出たが、学習まで進める（ユーザー）。①トークン追加を本線、②全部の枠に残差、③直前1枠（後回し）を同じ Mamba の本体で作り、比較は学習しない「Mamba なし」。
+- spec の仮の値（+1.0 HOTA ポイント、誤検出の中止の線、7,700更新、比率、「いない」フレームでも state を進める）は spec の未決事項に残した。
 - 学習した small の Mamba を、large（SAM2MOT）に載せられるか。
 - 11/21 の古い pointer の試験（保留・暫定）との関係。性能で直接確かめると書く予定。
 
 ## Spec化候補
 
-- `specs/2026-12-XX-pointer-mamba-long-memory-spec.md`：学習方法・入れ方・評価が決まったら作る。実装の前に、SAM2 repo の worktree を作るかをユーザーに確認する（別チャットも repo を使うため）。
+- **spec 化済み**：[specs/2026-12-17-pointer-mamba-long-memory-spec.md](../../../lab/projects/sam2-mamba-motion-tracking/specs/2026-12-17-pointer-mamba-long-memory-spec.md)（第4版、2026-12-17 ユーザー承認。astra のレビュー3回）。実装の前に、Implementation Gate と、SAM2 repo の worktree を作るかの確認が残っている。
 
 ## 関連ファイル
 
-- [astra への相談（依頼文と回答の原文）](../../../lab/projects/sam2-mamba-motion-tracking/specs/2026-12-16-pointer-mamba-long-memory-spec-review.md)：学習データ・入れ方の2本
+- [astra への相談とレビュー（依頼文と回答の原文）](../../../lab/projects/sam2-mamba-motion-tracking/specs/2026-12-16-pointer-mamba-long-memory-spec-review.md)：作成前の相談3本と、spec のレビュー3回
+- [件数の集計（12/17）](../../../lab/projects/sam2-mamba-motion-tracking/experiments/2026-12-17-pointer-mamba-counts.md)
 - [12/11 MTG 議事録](../../../lab/projects/sam2-mamba-motion-tracking/meetings/2026-12-11-mtg.md)
 - [12/11 の残りタスクの進め方](2026-12-11-post-mtg-task-plan.md)
 - [空間スキャン案の brainstorm](2026-12-11-spatial-scan-mamba.md)
