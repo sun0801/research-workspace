@@ -22,3 +22,5 @@ tags: [operations, watchdog]
 
 | 日時 | 検出 | 判断 | 理由 | Codex への指示 |
 |---|---|---|---|---|
+| 2026-12-16 17:00 JST | goal:usage_limited | wait | goal の状態は usage_limited で、Codex の画面にも利用枠の上限と『6:03 PM に再試行可』が出ています。異常ではなく利用枠切れによる停止なので、枠が戻るまで待ちます。 |  |
+| 2026-12-16 19:15 JST | goal:usage_limited | escalate | Claude の利用枠の guard を通らず、判断役を起動できなかった（5h remaining: 0% (used 100%, resets 2026-12-16 20:20 JST) weekly remaining: 67% (resets 2026-12-19 11:00 JST) recorded 2026-12-16 19:00:38 JST (14.4 m） |  |
