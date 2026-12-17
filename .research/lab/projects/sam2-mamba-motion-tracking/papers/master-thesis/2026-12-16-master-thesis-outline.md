@@ -43,9 +43,9 @@ tags: [master-thesis, outline]
 | 章・節 | 内容 | 根拠になる記録 | 状態 |
 |---|---|---|---|
 | 1 はじめに | 上の流れ。3章の3つの分析は要点の数字だけ、貢献、論文の構成 | 3章と同じ | **12/16 に下書き、12/17 に分析を3章へ移して縮めた**（手法2の中身と結果の数値は仮置き） |
-| 2.1 物体追跡 | TBD・TBA、KF による動き予測、長期の記憶（MeMOTR、Quo Vadis） | ViEW 原稿、[12/08 の関連研究調査](../2026-12-08-related-work-2025-2026-state-alignment.md)、[長い遮蔽の先行研究](../2026-12-08-deep-research-long-occlusion-reappearance.md) | 書ける（長期の記憶を追記） |
-| 2.2 SAM2 を用いた物体追跡 | SAM2 の記憶、SAMURAI、SAM2Long・DAM4SAM（記憶の選び方）、SAM2MOT、SAM3、Memory as Dynamics | ViEW 原稿、調査メモ | 書ける（記憶の扱いの観点で追記） |
-| 2.3 状態空間モデル | S4 → Mamba（式と図）、追跡への応用（sliding window 型・state carry 型、SambaMOTR） | ViEW 原稿 2.3 | 書ける（S4 の流れを追記） |
+| 2.1 物体追跡 | TBD・TBA、KF による動き予測、長期の記憶（MeMOTR、Quo Vadis） | ViEW 原稿、[12/08 の関連研究調査](../2026-12-08-related-work-2025-2026-state-alignment.md)、[長い遮蔽の先行研究](../2026-12-08-deep-research-long-occlusion-reappearance.md) | **12/17 に追記**（Quo Vadis，MeMOT・MeMOTR） |
+| 2.2 SAM2 を用いた物体追跡 | SAM2 の記憶、SAMURAI、SAM2Long・DAM4SAM（記憶の選び方）、SAM2MOT、SAM3、Memory as Dynamics | ViEW 原稿、調査メモ | **12/17 に追記**（SAM2 の記憶の範囲，SAM2Long・DAM4SAM，Memory as Dynamics，SAM 3） |
+| 2.3 状態空間モデル | S4 → Mamba（式と図）、追跡への応用（sliding window 型・state carry 型、SambaMOTR） | ViEW 原稿 2.3 | **12/17 に追記**（S4 → Mamba，Samba の観測のマスク，VideoMamba・TV3S） |
 | 3.1 データセットにおける遮蔽の長さ | 4データセット、「見えない」の2段階の定義、表（区間の長さ・L≥16 の割合・データセットごとの違い）、定義の限界 | [データセットの遮蔽](../../experiments/2026-12-08-dataset-onoff-stats.md) | **12/17 に下書き**（分布の図は未） |
 | 3.2 SAM2 ベースの MOT における遮蔽と ID の維持 | SAM2MOT 再現の val、隠れていた長さごとの同じ ID・別の ID・対応なし（表） | [遮蔽の長さと ID の維持](../../experiments/2026-11-21-dancetrack-occlusion-id-keep.md) | **12/17 に下書き** |
 | 3.3 候補マスクに正解の対象が含まれているか | small・閾値0（5.2 の表と同じ条件）で SAM2・SAMURAI・手法1（表）、長く外れる区間 → 手法2の動機 | [候補マスク（small）](../../experiments/2026-12-11-method1-plus-method2-small-eval.md)、[方法](../../experiments/2026-12-08-candidate-gt-coverage.md) | **12/17 に下書き** |
@@ -113,3 +113,4 @@ tags: [master-thesis, outline]
 - 2026-12-17: 4.2 の表を small・閾値0・後処理ありにそろえると決めた。実験1の test での評価は後回し。
 - 2026-12-17: 4章を組み替えた（ユーザー指定）。手法1・手法2・併用はポスターと同じく1つの表にし、定性的評価を SAM2MOT の実験の前に置いた。
 - 2026-12-17: データセットなど3つの分析を、はじめにから独立した3章「SAM2ベースの追跡における長い遮蔽の分析」に移した（ユーザー指定）。7章構成になり、提案手法以降の章番号を1つずつ繰り下げた。
+- 2026-12-17: 2章を追記した（長期の記憶，SAM2 の記憶の範囲とメモリの選び方，S4 と動画への Mamba の応用）。文献5件を mybib.bib に足した。
