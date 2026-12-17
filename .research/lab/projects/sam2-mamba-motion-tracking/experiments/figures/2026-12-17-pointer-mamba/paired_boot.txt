@@ -1,0 +1,4 @@
+== TrackEval COMBINED (and the mean over sequences)
+row                      HOTA            DetA            AssA            IDF1            IDSW      TP      FP      FN
+P0              53.85/  56.14   48.10/  52.60   60.66/  60.83   61.24/  64.58 1449.00/  57.96  157343   79050   67805
+   (each cell: COMBINED / mean over the 25 sequences)

@@ -1,0 +1,54 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+host 142-X10DAi gpu 0 (PCI order): NVIDIA RTX A4000 | row lastvis | thr 0 | autocast bfloat16 | _C /mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so 1b6fac2c6a6797e0 | ckpt md5 51713b3d1994696d27f35f9c6de6f5ef | code 25b0a495a5ca4bbe  | 2026年 12月 17日 木曜日 07:23:51 JST
+07:23:51 start lastvis dancetrack0004
+07:32:03 end lastvis dancetrack0004 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 4 ids
+07:32:03 start lastvis dancetrack0005
+07:40:25 end lastvis dancetrack0005 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 4 ids
+07:40:25 start lastvis dancetrack0007
+07:51:34 end lastvis dancetrack0007 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 8 ids
+07:51:34 start lastvis dancetrack0010
+08:01:17 end lastvis dancetrack0010 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 6 ids
+08:01:17 start lastvis dancetrack0014
+08:15:10 end lastvis dancetrack0014 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 12 ids
+08:15:10 start lastvis dancetrack0018
+08:22:11 end lastvis dancetrack0018 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 8 ids
+08:22:11 start lastvis dancetrack0019
+08:37:27 end lastvis dancetrack0019 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 7 ids
+08:37:27 start lastvis dancetrack0025
+08:45:47 end lastvis dancetrack0025 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 9 ids
+08:45:47 start lastvis dancetrack0026
+08:52:41 end lastvis dancetrack0026 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 19 ids
+08:52:41 start lastvis dancetrack0030
+09:02:42 end lastvis dancetrack0030 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 6 ids
+09:02:42 start lastvis dancetrack0034
+09:15:27 end lastvis dancetrack0034 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 14 ids
+09:15:27 start lastvis dancetrack0035
+09:23:29 end lastvis dancetrack0035 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 8 ids
+09:23:29 start lastvis dancetrack0041
+09:39:19 end lastvis dancetrack0041 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 22 ids
+09:39:19 start lastvis dancetrack0043
+09:44:33 end lastvis dancetrack0043 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 14 ids
+09:44:33 start lastvis dancetrack0047
+09:54:35 end lastvis dancetrack0047 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 8 ids
+09:54:35 start lastvis dancetrack0058
+10:07:26 end lastvis dancetrack0058 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 7 ids
+10:07:26 start lastvis dancetrack0063
+10:17:19 end lastvis dancetrack0063 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 8 ids
+10:17:19 start lastvis dancetrack0065
+10:24:15 end lastvis dancetrack0065 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 5 ids
+10:24:15 start lastvis dancetrack0073
+10:34:19 end lastvis dancetrack0073 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 14 ids
+10:34:19 start lastvis dancetrack0077
+10:46:08 end lastvis dancetrack0077 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 9 ids
+10:46:08 start lastvis dancetrack0079
+11:02:04 end lastvis dancetrack0079 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 18 ids
+11:02:05 start lastvis dancetrack0081
+11:17:08 end lastvis dancetrack0081 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 20 ids
+11:17:08 start lastvis dancetrack0090
+11:30:22 end lastvis dancetrack0090 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 14 ids
+11:30:22 start lastvis dancetrack0094
+11:43:32 end lastvis dancetrack0094 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 25 ids
+11:43:32 start lastvis dancetrack0097
+11:52:03 end lastvis dancetrack0097 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete ptr-ok 4 ids
+done lane host 142-X10DAi gpu 0 row lastvis: 2026年 12月 17日 木曜日 11:52:03 JST
