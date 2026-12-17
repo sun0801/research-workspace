@@ -1,4 +1,12 @@
 == TrackEval COMBINED (and the mean over sequences)
 row                      HOTA            DetA            AssA            IDF1            IDSW      TP      FP      FN
 P0              53.85/  56.14   48.10/  52.60   60.66/  60.83   61.24/  64.58 1449.00/  57.96  157343   79050   67805
+lastvis         54.60/  56.66   48.30/  52.90   62.06/  61.50   62.41/  65.57 1450.00/  58.00  157385   78741   67763
    (each cell: COMBINED / mean over the 25 sequences)
+
+== ref           lastvis - P0  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
+HOTA :   +0.51 [ -0.34,  +1.45] includes 0  {COMBINED +0.75}  up 12/25 down 13/25  min -4.17 (dancetrack0097) max +7.31 (dancetrack0025)
+DetA :   +0.30 [ -0.86,  +1.59] includes 0  {COMBINED +0.21}  up 13/25 down 12/25  min -5.15 (dancetrack0077) max +10.74 (dancetrack0025)
+AssA :   +0.67 [ -0.52,  +2.00] includes 0  {COMBINED +1.40}  up 10/25 down 15/25  min -3.59 (dancetrack0097) max +9.08 (dancetrack0007)
+IDF1 :   +1.00 [ -0.15,  +2.21] includes 0  {COMBINED +1.17}  up 14/25 down 11/25  min -5.50 (dancetrack0073) max +9.38 (dancetrack0025)
+IDSW :   +0.04 [ -2.88,  +2.72] includes 0  {COMBINED +1.00}  up 15/25 down 8/25  min -20.00 (dancetrack0025) max +9.00 (dancetrack0014)

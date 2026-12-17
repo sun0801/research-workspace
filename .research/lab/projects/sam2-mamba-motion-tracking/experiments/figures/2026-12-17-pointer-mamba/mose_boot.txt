@@ -1,0 +1,6 @@
+== provenance
+P0            J&F 76.9756 (summary 76.9756) | NVIDIA RTX A4000 | thr 0.0 | mode None trained None history None | ckpt None | eval bd40d9f1de8d | 0.277 s/frame
+lastvis       J&F 76.5126 (summary 76.5126) | NVIDIA RTX A4000 | thr 0.0 | mode lastvis trained None history None | ckpt None | eval 4629784c15d6 | 0.188 s/frame
+
+== paired differences (pp, mean over 125 videos; paired bootstrap over videos 10,000, seed 123)
+ref             lastvis - P0             -0.46 [ -1.16,  +0.11] includes 0  up 55/125 down 69/125
