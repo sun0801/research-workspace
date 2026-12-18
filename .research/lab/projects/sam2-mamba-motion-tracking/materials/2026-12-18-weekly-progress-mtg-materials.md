@@ -15,7 +15,7 @@ entries:
   - .research/lab/projects/sam2-mamba-motion-tracking/materials/entries/2026-12-17-pointer-last-visible-control.md
   - .research/lab/projects/sam2-mamba-motion-tracking/materials/entries/2026-12-18-pointer-last-slot-training-complete.md
   - .research/lab/projects/sam2-mamba-motion-tracking/materials/entries/2026-12-17-spatial-scan-2x2.md
-notion_url: null
+notion_url: https://app.notion.com/p/43a8c1b45b60810185eaee737f9e1bc7
 notion_export: null
 tags: [meeting-materials, research]
 ---
@@ -72,6 +72,15 @@ tags: [meeting-materials, research]
 
 - 前提：前回の宿題「object pointer に Mamba を入れ，ID ごとの長期記憶にする案を試す」の進捗
 - 前提：object pointer はマスクデコーダが出す物体ごとの特徴で，今回の SAM2 の設定では初出のプロンプトに加え，通常フレームは直近15フレーム分を直接参照する
+
+![SAM2 の処理ループと object pointer の記憶・参照](figures/2026-12-18-pointer-mamba/SAM2_01_overview.svg)
+
+- 図の見方：青の線が object pointer の経路
+    - マスクデコーダの中で，選ばれたマスク候補の mask トークンを MLP（obj_ptr_proj）に通して，256次元の pointer を作る
+    - 物体スコアが0以下（「いない」）のフレームでは，pointer を学習済みの定数 no_obj_ptr に置き換えてから memory bank に保存する
+    - 次のフレームでは，各 pointer を64次元×4トークンに分け，マスクの記憶の後ろにつなげて，memory attention の key / value として読む
+    - 16フレーム以上「いない」と判定し続けると，読める枠が初出のプロンプトと no_obj_ptr の定数だけになる
+    - 紫の①②③は，Mamba の出力を入れる位置（下の「入れ方と本学習の途中経過」の3通り）
 
 ### 学習前の確認
 

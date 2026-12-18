@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+<marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#6B737B"/></marker>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#007DAD"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#7951A8"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#8A939B"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#FFFFFF"/>
+<rect x="32" y="23" width="9" height="43" rx="3" fill="#007DAD" stroke="none" stroke-width="1.5"/>
+<text x="54" y="43.5" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="34" font-weight="700" fill="#252B30">SAM2 の処理ループと object pointer の記憶・参照</text>
+<rect x="24" y="88" width="1552" height="780" rx="10" fill="#FAFBFC" stroke="#D9DDE1" stroke-width="1.4"/>
+<rect x="50" y="160" width="174" height="82" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.5"/>
+<text x="137.0" y="201.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="24" font-weight="400" fill="#252B30">入力フレーム</text>
+<rect x="266" y="160" width="220" height="82" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.5"/>
+<text x="376.0" y="201.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="25" font-weight="400" fill="#252B30">image encoder</text>
+<rect x="546" y="160" width="235" height="82" rx="7" fill="#FFFFFF" stroke="#8A939B" stroke-width="2"/>
+<text x="663.5" y="201.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="25" font-weight="700" fill="#252B30">memory attention</text>
+<rect x="828" y="160" width="214" height="82" rx="7" fill="#FFFFFF" stroke="#8A939B" stroke-width="2"/>
+<text x="935.0" y="201.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="25" font-weight="700" fill="#252B30">mask decoder</text>
+<rect x="1090" y="128" width="456" height="146" rx="8" fill="#FFFFFF" stroke="#8A939B" stroke-width="1.6"/>
+<text x="1318.0" y="148.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#6B737B">出力</text>
+<rect x="1104" y="172" width="123" height="76" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.5"/>
+<text x="1165.5" y="210.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="400" fill="#252B30">マスク</text>
+<rect x="1237" y="172" width="137" height="76" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.5"/>
+<text x="1305.5" y="210.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="21" font-weight="400" fill="#252B30">物体スコア</text>
+<rect x="1384" y="172" width="148" height="76" rx="7" fill="#DCEFF7" stroke="#007DAD" stroke-width="2"/>
+<text x="1458.0" y="195.855" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#007DAD">object</text>
+<text x="1458.0" y="224.145" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#007DAD">pointer</text>
+<polyline points="224,201 266,201" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<polyline points="486,201 546,201" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<polyline points="781,201 828,201" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<polyline points="1042,201 1090,201" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<text x="551.0" y="115.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#6B737B">query</text>
+<text x="551.0" y="137.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="18" font-weight="400" fill="#6B737B">現在の画像特徴</text>
+<rect x="1040" y="326" width="252" height="68" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.5"/>
+<text x="1166.0" y="360.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="24" font-weight="400" fill="#252B30">memory encoder</text>
+<polyline points="1165,248 1165,326" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<rect x="990" y="520" width="544" height="196" rx="8" fill="#FFFFFF" stroke="#8A939B" stroke-width="1.7"/>
+<text x="1000" y="500.0" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="25" font-weight="700" fill="#252B30">memory bank</text>
+<rect x="1002" y="536" width="252" height="166" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.4"/>
+<text x="1128.0" y="565.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="400" fill="#252B30">マスクの記憶</text>
+<text x="1128.0" y="592.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="400" fill="#252B30">64ch × 64×64</text>
+<text x="1128.0" y="619.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="400" fill="#252B30">直近6フレーム</text>
+<text x="1128.0" y="646.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="400" fill="#252B30">＋ 初出のプロンプト</text>
+<text x="1128.0" y="673.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="400" fill="#252B30">のフレーム</text>
+<rect x="1266" y="536" width="256" height="166" rx="7" fill="#DCEFF7" stroke="#007DAD" stroke-width="2"/>
+<text x="1394.0" y="574.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#007DAD">object pointer</text>
+<text x="1394.0" y="604.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#007DAD">256次元ベクトル</text>
+<text x="1394.0" y="634.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#007DAD">初出のプロンプト</text>
+<text x="1394.0" y="664.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="22" font-weight="700" fill="#007DAD">＋ 直近15フレーム</text>
+<polyline points="1165,394 1165,454 1210,454 1210,536" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<polyline points="1458,248 1458,300" fill="none" stroke="#007DAD" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1370" y="300" width="176" height="64" rx="7" fill="#FFFFFF" stroke="#007DAD" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1458.0" y="320.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="15.5" font-weight="700" fill="#007DAD">物体スコア ≤ 0 なら</text>
+<text x="1458.0" y="344.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="15.5" font-weight="700" fill="#007DAD">no_obj_ptr に置換</text>
+<polyline points="1458,364 1458,536" fill="none" stroke="#007DAD" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a1)"/>
+<text x="1279.0" y="455.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#7951A8">②</text>
+<text x="1297" y="436.092" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.3" font-weight="400" fill="#7951A8">保存する pointer</text>
+<text x="1297" y="455.0" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.3" font-weight="400" fill="#7951A8">に Mamba 出力</text>
+<text x="1297" y="473.908" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.3" font-weight="400" fill="#7951A8">を加算</text>
+<rect x="670" y="493" width="260" height="88" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.5"/>
+<text x="800.0" y="522.24" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="24" font-weight="400" fill="#252B30">マスクの記憶</text>
+<text x="800.0" y="551.76" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="24" font-weight="400" fill="#252B30">のトークン</text>
+<rect x="670" y="650" width="260" height="108" rx="7" fill="#DCEFF7" stroke="#007DAD" stroke-width="2"/>
+<text x="800.0" y="678.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="20.5" font-weight="700" fill="#007DAD">64次元 × 4トークン</text>
+<text x="800.0" y="704.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="20.5" font-weight="700" fill="#007DAD">に分割</text>
+<text x="800.0" y="730.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="20.5" font-weight="700" fill="#007DAD">＋ 時間位置埋め込み</text>
+<polyline points="1002,580 963,580 963,537 930,537" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<polyline points="1394,702 1394,775 960,775 960,704 930,704" fill="none" stroke="#007DAD" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a1)"/>
+<rect x="114" y="455" width="454" height="178" rx="8" fill="#FFFFFF" stroke="#8A939B" stroke-width="1.7"/>
+<text x="341.0" y="608.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="24" font-weight="700" fill="#252B30">cross-attention の key / value</text>
+<rect x="128" y="517" width="242" height="70" rx="7" fill="#F1F3F5" stroke="#8A939B" stroke-width="1.5"/>
+<text x="249.0" y="552.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="400" fill="#252B30">マスクの記憶</text>
+<rect x="382" y="517" width="172" height="70" rx="7" fill="#DCEFF7" stroke="#007DAD" stroke-width="1.8"/>
+<text x="468.0" y="552.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#007DAD">pointer</text>
+<polyline points="670,537 625,537 625,423 249,423 249,517" fill="none" stroke="#6B737B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<polyline points="670,704 600,704 600,552 554,552" fill="none" stroke="#007DAD" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a1)"/>
+<polyline points="114,544 76,544 76,298 664,298 664,242" fill="none" stroke="#6B737B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a0)"/>
+<text x="100" y="325.0" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#6B737B">次のフレームで参照</text>
+<text x="84.0" y="787.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#7951A8">①</text>
+<text x="102" y="787.0" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#7951A8">pointer 列の末尾に Mamba 出力を1個（4トークン）追加</text>
+<text x="84.0" y="827.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#7951A8">③</text>
+<text x="102" y="827.0" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="400" fill="#7951A8">読み出し時、直前の枠が no_obj_ptr のときだけ、その枠に Mamba 出力を加算</text>
+<text x="635.0" y="628.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#7951A8">①</text>
+<text x="468.0" y="486.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="23" font-weight="700" fill="#7951A8">③</text>
+</svg>
