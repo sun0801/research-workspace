@@ -2,8 +2,7 @@
 date: 2026-12-12
 project: sam2-mamba-motion-tracking
 type: mtg-entry
-status: used
-used_in: .research/lab/projects/sam2-mamba-motion-tracking/materials/2026-12-18-weekly-progress-mtg-materials.md
+status: pending
 ---
 
 ## 長く隠れた後の ID の失敗の型（SAM2MOT の既存出力）
