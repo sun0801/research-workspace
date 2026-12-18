@@ -5,3 +5,27 @@ P0 classes: {'persist': 9, 'tracked_none': 8, 'tracked_other': 2, 'last_only': 1
   last_only      events  1  P0 rec  1  row rec  1  rescued  0  broken  0
   tracked_other  events  2  P0 rec  2  row rec  2  rescued  0  broken  0
   tracked_none   events  8  P0 rec  2  row rec  2  rescued  0  broken  0
+
+== token: recovered 10/20 (P0 11/20), rescued 1, broken 2
+  persist        events  9  P0 rec  6  row rec  6  rescued  0  broken  0
+  last_only      events  1  P0 rec  1  row rec  1  rescued  0  broken  0
+  tracked_other  events  2  P0 rec  2  row rec  1  rescued  0  broken  1
+  tracked_none   events  8  P0 rec  2  row rec  2  rescued  1  broken  1
+
+== token_hist15: recovered 10/20 (P0 11/20), rescued 1, broken 2
+  persist        events  9  P0 rec  6  row rec  5  rescued  0  broken  1
+  last_only      events  1  P0 rec  1  row rec  1  rescued  0  broken  0
+  tracked_other  events  2  P0 rec  2  row rec  1  rescued  0  broken  1
+  tracked_none   events  8  P0 rec  2  row rec  3  rescued  1  broken  0
+
+== resid_all: recovered 9/20 (P0 11/20), rescued 0, broken 2
+  persist        events  9  P0 rec  6  row rec  6  rescued  0  broken  0
+  last_only      events  1  P0 rec  1  row rec  1  rescued  0  broken  0
+  tracked_other  events  2  P0 rec  2  row rec  1  rescued  0  broken  1
+  tracked_none   events  8  P0 rec  2  row rec  1  rescued  0  broken  1
+
+== last1: recovered 10/20 (P0 11/20), rescued 0, broken 1
+  persist        events  9  P0 rec  6  row rec  6  rescued  0  broken  0
+  last_only      events  1  P0 rec  1  row rec  1  rescued  0  broken  0
+  tracked_other  events  2  P0 rec  2  row rec  1  rescued  0  broken  1
+  tracked_none   events  8  P0 rec  2  row rec  2  rescued  0  broken  0

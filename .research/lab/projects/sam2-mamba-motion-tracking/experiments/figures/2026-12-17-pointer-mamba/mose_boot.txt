@@ -1,6 +1,17 @@
 == provenance
 P0            J&F 76.9756 (summary 76.9756) | NVIDIA RTX A4000 | thr 0.0 | mode None trained None history None | ckpt None | eval bd40d9f1de8d | 0.277 s/frame
 lastvis       J&F 76.5126 (summary 76.5126) | NVIDIA RTX A4000 | thr 0.0 | mode lastvis trained None history None | ckpt None | eval 4629784c15d6 | 0.188 s/frame
+token         J&F 72.6190 (summary 72.6190) | NVIDIA RTX A4000 | thr 0.0 | mode token trained token history all | ckpt 5e3a67ed31f5 | eval 4629784c15d6 | 0.154 s/frame
+token_hist15  J&F 73.5132 (summary 73.5132) | NVIDIA RTX A4000 | thr 0.0 | mode token_hist15 trained token history last15 | ckpt 5e3a67ed31f5 | eval 4629784c15d6 | 0.240 s/frame
+resid_all     J&F 73.3710 (summary 73.3710) | NVIDIA RTX A4000 | thr 0.0 | mode resid_all trained resid_all history all | ckpt 5e851bc3d966 | eval 4629784c15d6 | 0.193 s/frame
+last1         J&F 76.4799 (summary 76.4799) | NVIDIA RTX A4000 | thr 0.0 | mode last1 trained last1 history all | ckpt 3769144a9a45 | eval 4629784c15d6 | 0.155 s/frame
 
 == paired differences (pp, mean over 125 videos; paired bootstrap over videos 10,000, seed 123)
+4                 token - P0             -4.36 [ -6.34,  -2.51] excludes 0  up 24/125 down 101/125
+4             resid_all - P0             -3.60 [ -5.26,  -2.09] excludes 0  up 37/125 down 88/125
+ref (H2)          token - token_hist15   -0.89 [ -2.24,  +0.27] includes 0  up 51/125 down 61/125
+ref (H2)          token - lastvis        -3.89 [ -5.85,  -2.01] excludes 0  up 28/125 down 97/125
+ref (H3)          last1 - P0             -0.50 [ -1.01,  -0.10] excludes 0  up 19/125 down 25/125
 ref             lastvis - P0             -0.46 [ -1.16,  +0.11] includes 0  up 55/125 down 69/125
+ref        token_hist15 - P0             -3.46 [ -5.02,  -2.12] excludes 0  up 28/125 down 97/125
+ref               token - resid_all      -0.75 [ -1.91,  +0.42] includes 0  up 53/125 down 72/125

@@ -1,0 +1,35 @@
+{
+ "tuning": {
+  "events": 20,
+  "no_t_v_at_r": 0,
+  "within_15_of_first": 0,
+  "check12_as_is_equals_plain_fail": 0,
+  "check12_within15_fail": 0,
+  "branches_identical": 4,
+  "as_is": {
+   "mean_J_r": 0.3010212101742228,
+   "n_J_r": 20,
+   "recovered": 10,
+   "read_at_r": 20
+  },
+  "rebuilt15": {
+   "mean_J_r": 0.3223028112743217,
+   "n_J_r": 20,
+   "recovered": 10,
+   "read_at_r": 20
+  },
+  "recovered_as_is_only": 0,
+  "recovered_rebuilt15_only": 0,
+  "J_r_as_is_minus_rebuilt15": {
+   "mean": -0.021281601100098916,
+   "higher": 5,
+   "lower": 7,
+   "equal": 8
+  }
+ },
+ "tuning_vs_evaluator": {
+  "frames": 145,
+  "equal": 145,
+  "max_abs_diff": 0.0
+ }
+}

@@ -2,7 +2,53 @@
 row                      HOTA            DetA            AssA            IDF1            IDSW      TP      FP      FN
 P0              53.85/  56.14   48.10/  52.60   60.66/  60.83   61.24/  64.58 1449.00/  57.96  157343   79050   67805
 lastvis         54.60/  56.66   48.30/  52.90   62.06/  61.50   62.41/  65.57 1450.00/  58.00  157385   78741   67763
+token           16.47/  18.06   16.38/  19.95   17.30/  17.60   18.11/  21.55 3522.00/ 140.88   48655  167511  176493
+token_hist15    53.59/  55.00   48.77/  52.82   59.28/  58.27   61.27/  64.14 1772.00/  70.88  157175   72641   67973
+resid_all       24.80/  25.95   23.85/  27.55   26.97/  26.43   27.58/  30.90 4220.00/ 168.80   79618  152517  145530
+last1           53.17/  55.88   47.95/  52.74   59.28/  60.06   60.48/  64.44 1502.00/  60.08  159672   84359   65476
    (each cell: COMBINED / mean over the 25 sequences)
+
+== 1 (main, H1)  token - P0  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
+HOTA :  -38.08 [-44.65, -31.87] below 0     {COMBINED -37.39}  up 0/25 down 25/25  min -69.36 (dancetrack0058) max -5.85 (dancetrack0043)  -> 下がった; upper bound < +1.0
+DetA :  -32.65 [-39.64, -26.22] below 0     {COMBINED -31.71}  up 0/25 down 25/25  min -67.60 (dancetrack0058) max -3.30 (dancetrack0026)
+AssA :  -43.23 [-49.98, -36.52] below 0     {COMBINED -43.36}  up 0/25 down 25/25  min -73.37 (dancetrack0065) max -6.34 (dancetrack0043)
+IDF1 :  -43.02 [-50.46, -36.00] below 0     {COMBINED -43.13}  up 0/25 down 25/25  min -79.13 (dancetrack0058) max -6.38 (dancetrack0043)
+IDSW :  +82.92 [+57.76, +107.72] above 0     {COMBINED +2073.00}  up 23/25 down 2/25  min -88.00 (dancetrack0041) max +221.00 (dancetrack0005)
+
+== 2 (H2)        token - token_hist15  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
+HOTA :  -36.93 [-43.84, -30.39] below 0     {COMBINED -37.12}  up 0/25 down 25/25  min -71.60 (dancetrack0058) max -4.26 (dancetrack0043)
+DetA :  -32.87 [-39.87, -26.32] below 0     {COMBINED -32.38}  up 0/25 down 25/25  min -70.56 (dancetrack0058) max -3.26 (dancetrack0043)
+AssA :  -40.66 [-47.78, -33.58] below 0     {COMBINED -41.98}  up 0/25 down 25/25  min -72.54 (dancetrack0058) max -5.17 (dancetrack0043)
+IDF1 :  -42.58 [-50.40, -35.00] below 0     {COMBINED -43.16}  up 0/25 down 25/25  min -80.82 (dancetrack0058) max -4.83 (dancetrack0043)
+IDSW :  +70.00 [+36.80, +99.04] above 0     {COMBINED +1750.00}  up 23/25 down 2/25  min -207.00 (dancetrack0041) max +206.00 (dancetrack0005)
+
+== 2 (H2)        token - lastvis  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
+HOTA :  -38.60 [-45.21, -32.31] below 0     {COMBINED -38.13}  up 0/25 down 25/25  min -69.40 (dancetrack0058) max -6.92 (dancetrack0043)
+DetA :  -32.94 [-39.65, -26.54] below 0     {COMBINED -31.92}  up 0/25 down 25/25  min -67.70 (dancetrack0058) max -4.05 (dancetrack0026)
+AssA :  -43.90 [-50.77, -36.95] below 0     {COMBINED -44.77}  up 0/25 down 25/25  min -72.78 (dancetrack0065) max -8.28 (dancetrack0043)
+IDF1 :  -44.02 [-51.59, -36.76] below 0     {COMBINED -44.31}  up 0/25 down 25/25  min -79.23 (dancetrack0058) max -8.89 (dancetrack0043)
+IDSW :  +82.88 [+58.04, +107.44] above 0     {COMBINED +2072.00}  up 23/25 down 2/25  min -90.00 (dancetrack0041) max +216.00 (dancetrack0005)
+
+== 3 (H3)        resid_all - P0  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
+HOTA :  -30.19 [-35.86, -24.47] below 0     {COMBINED -29.05}  up 1/25 down 24/25  min -59.46 (dancetrack0077) max +2.42 (dancetrack0014)
+DetA :  -25.04 [-31.41, -18.96] below 0     {COMBINED -24.25}  up 2/25 down 23/25  min -61.05 (dancetrack0077) max +4.35 (dancetrack0026)
+AssA :  -34.40 [-40.34, -28.07] below 0     {COMBINED -33.69}  up 1/25 down 24/25  min -61.81 (dancetrack0010) max +4.31 (dancetrack0014)
+IDF1 :  -33.67 [-40.05, -27.11] below 0     {COMBINED -33.66}  up 1/25 down 24/25  min -65.72 (dancetrack0077) max +4.87 (dancetrack0014)
+IDSW : +110.84 [+80.12, +142.84] above 0     {COMBINED +2771.00}  up 24/25 down 1/25  min -67.00 (dancetrack0041) max +251.00 (dancetrack0047)
+
+== 3 (H3)        last1 - P0  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
+HOTA :   -0.26 [ -1.05,  +0.79] includes 0  {COMBINED -0.69}  up 7/25 down 13/25  min -3.32 (dancetrack0081) max +10.11 (dancetrack0005)
+DetA :   +0.14 [ -0.72,  +1.15] includes 0  {COMBINED -0.15}  up 8/25 down 12/25  min -4.92 (dancetrack0034) max +9.74 (dancetrack0005)
+AssA :   -0.76 [ -1.95,  +0.51] includes 0  {COMBINED -1.38}  up 8/25 down 12/25  min -7.26 (dancetrack0010) max +9.83 (dancetrack0005)
+IDF1 :   -0.13 [ -1.18,  +1.15] includes 0  {COMBINED -0.76}  up 7/25 down 13/25  min -6.86 (dancetrack0010) max +12.08 (dancetrack0005)
+IDSW :   +2.12 [ -0.64,  +6.32] includes 0  {COMBINED +53.00}  up 10/25 down 8/25  min -7.00 (dancetrack0063) max +46.00 (dancetrack0041)
+
+== ref           token - resid_all  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
+HOTA :   -7.89 [-11.02,  -5.17] below 0     {COMBINED -8.34}  up 2/25 down 23/25  min -29.96 (dancetrack0058) max +4.23 (dancetrack0005)
+DetA :   -7.60 [-10.27,  -5.14] below 0     {COMBINED -7.47}  up 1/25 down 24/25  min -24.53 (dancetrack0065) max +3.82 (dancetrack0005)
+AssA :   -8.83 [-13.10,  -5.15] below 0     {COMBINED -9.68}  up 2/25 down 23/25  min -36.99 (dancetrack0058) max +4.05 (dancetrack0005)
+IDF1 :   -9.35 [-13.27,  -5.95] below 0     {COMBINED -9.48}  up 2/25 down 23/25  min -36.51 (dancetrack0058) max +5.75 (dancetrack0005)
+IDSW :  -27.92 [-54.00,  -3.92] below 0     {COMBINED -698.00}  up 10/25 down 15/25  min -170.00 (dancetrack0079) max +66.00 (dancetrack0004)
 
 == ref           lastvis - P0  (mean over sequences, paired bootstrap 10,000, seed 123; COMBINED diff in braces)
 HOTA :   +0.51 [ -0.34,  +1.45] includes 0  {COMBINED +0.75}  up 12/25 down 13/25  min -4.17 (dancetrack0097) max +7.31 (dancetrack0025)
