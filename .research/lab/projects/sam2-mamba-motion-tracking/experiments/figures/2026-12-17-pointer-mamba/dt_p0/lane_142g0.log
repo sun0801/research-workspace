@@ -1,0 +1,20 @@
+/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/.venv-sam2/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+host 142-X10DAi gpu 0 (PCI order): NVIDIA RTX A4000 | thr 0 | autocast bfloat16 | _C /mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/_C.cpython-312-x86_64-linux-gnu.so 1b6fac2c6a6797e0 | ckpt md5 51713b3d1994696d27f35f9c6de6f5ef | 2026年 12月 17日 木曜日 05:41:16 JST
+05:41:16 start P-SAM2 dancetrack0081
+05:56:52 end P-SAM2 dancetrack0081 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+05:56:52 start P-SAM2 dancetrack0014
+06:16:37 end P-SAM2 dancetrack0014 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+06:16:37 start P-SAM2 dancetrack0034
+06:32:50 end P-SAM2 dancetrack0034 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+06:32:50 start P-SAM2 dancetrack0047
+06:47:20 end P-SAM2 dancetrack0047 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+06:47:20 start P-SAM2 dancetrack0073
+06:57:57 end P-SAM2 dancetrack0073 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+06:57:57 start P-SAM2 dancetrack0035
+07:05:58 end P-SAM2 dancetrack0035 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+07:05:58 start P-SAM2 dancetrack0026
+07:12:49 end P-SAM2 dancetrack0026 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+07:12:49 start P-SAM2 dancetrack0004
+07:21:09 end P-SAM2 dancetrack0004 exit 0 host 142-X10DAi gpu0 NVIDIA RTX A4000 complete
+done lane host 142-X10DAi gpu 0: 2026年 12月 17日 木曜日 07:21:09 JST
