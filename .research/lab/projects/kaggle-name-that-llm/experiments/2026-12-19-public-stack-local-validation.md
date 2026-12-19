@@ -44,3 +44,15 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 判断: fold-safe評価器と残差/Sinkhorn経路は動き、後処理差分を同じprompt-fold上で比べる足場として有用。現段階のベースBAが低いため、これはStage 2候補の採否には使わず、まずv42 base logitsに近い公開OOF cacheまたは正確なv42 calibration/coverage情報を追加できるか調べる。重み推論は不要だったのでHost142 GPUは使っていない。
 - Kaggle status: private preview `ntl-private-vkmxoa-0773-nosinkhorn-clean-20261219` は15:24 JST `COMPLETE`; hidden scoring ref `60095525` は15:30 JST `PENDING`。30分pollは継続し、重複提出しない。rate guardは15:37 JST pass（5h 90%、weekly 87%）。
 - hash運用: cache同一性を調べる場合は `sha256sum -c` を使用し、ログには「一致」とコマンドおよびhash先頭8桁のみ記す。今回のID/shape確認ではhashを書いていない。
+
+## Proxy入力の追加screen（2026-12-19 16:07 JST）
+
+- `oof__q38_mix__stage1_on_train.npz` と `oof__q8_mix__stage1_on_train.npz` もDataset説明どおり5 prompt-foldをまたいだOOFで、train順2699 IDs・18 labels・finite値を確認。単体BAはq38 mix `.6216`、q8 mix `.6138`。
+- 追加2 readerを均等平均すると4-reader baseline BA`.6761`から`.6720`へ低下。既定proxyには加えない。これはmeanだけの診断で、fold内fitするmeta-stackerや正確なv42 blendの反証ではない。次にstackerを使う場合はnested fold内でfitし、validation labelsの漏洩を避ける。
+
+## 評価器の再実行と環境整合（2026-12-19 16:23 JST）
+
+- 公開v42後段コードと評価器を照合したところ、`LogisticRegression(alpha=...)` は通常のscikit-learn APIで無効と判明。評価器をv42相当の`C=.03`、PB115 logisticの`C=.025`へ修正し、任意のPB115 standalone学習を`--skip-pb115`で外せるようにした。
+- Host142上の既存オフライン環境（Python 3.12.3、scikit-learn 1.9.1、pandas 3.1.1、pyarrow 26.0.1）で再実行。評価は正常終了し、primary pooled BAは4-reader平均`.676083`→residual`.676823`→Sinkhorn`.680902`、独立confirmationは`.676083`→`.676453`→`.681273`。実行時間約10.8秒。foldごとのprompt分離assertを通過した。
+- 今回はCPUのみで、Host142 GPU0/1は使っていない。現環境にLightGBMがないためPB115 standaloneは再計算しておらず、前回reportにあった同スコア`.2594`/`.2638`は未検証として扱う。正確なv42 base blendのOOFがない制約と、Kimi/ATLAS後段の未再現は残るため、このBAをLB予測や段階2の採用根拠に使わない。
+- リスク・判断: sklearn APIと既存環境の齟齬を修正しコア評価を再現したが、入力base logitsは4-reader proxyのまま。段階1は評価器の再開可能な足場として有用、v42完全再現としては未合格。
