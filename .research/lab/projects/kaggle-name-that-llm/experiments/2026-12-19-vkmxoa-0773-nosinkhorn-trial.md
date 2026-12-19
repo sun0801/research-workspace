@@ -31,3 +31,5 @@ tags: [public-notebook, permissive, private-fork, score-runtime]
 - Result: no Kaggle kernel version was created, no preview ran, no GPU quota was consumed, and no submission was attempted. Root cause of the new-kernel write denial is not established. Preserve the local candidate and continue read-only candidate/runtime work; do not classify the candidate as scored or active.
 
 - 2026-12-19 14:15 JST: 403の原因は親Notebook由来の`id_no=153225847`残存とみられ、これをmetadataから削除後、新slugのprivate kernel v1 pushが成功して`COMPLETE`。34 mounts、`visible_preview=true`の3行`id, model`、official test先頭3 ID順、train内labelsを確認（previewのみ、hidden scoring未提出）。
+
+- 2026-12-19 14:29 JST: 採点前gateを再確認（rate guard 5h 97%・weekly 88%、Kaggle GPU quota 29.99h、同日提出なし・active scoring refなし、RulesとLBは本日確認済み）。private kernel v1をhidden scoringへ1回提出し、ref `60095525` は初回確認で`PENDING`、日次残り4件。30分おきの軽い状態確認を継続し、結果が出るまで同版を再提出しない。

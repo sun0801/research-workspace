@@ -21,7 +21,7 @@ last_updated: 2026-12-19
 - **目標**: Private銅以上。Public`.746`は銅圏に余裕を作る暫定目安。12/19 13:26 JST共有値では自チーム1,086位、銅`.744`（同点628チーム、925–1,552位）、銀`.752`。各提出前後に順位・境界を更新する。
 - **提出結果照合（12/19）**: Dennis ref`59940647` COMPLETE`.744`、Kozy ref`59943942` COMPLETE`.730`。V65-refine`59945668`、Kaliden`59951567`、Aikh`.44``59955917`はいずれも9時間上限超過。V27+Native Q8`59923658`はscore空欄のgeneric unhandled errorで、初発原因不明。同版は再提出しない。詳細は[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)と各候補ログ。
 - **runtimeの扱い**: 30分監視の受付〜完了時間は正確なkernel runtimeとみなさない。取得できない値は未測定。3行previewのみの候補は必要段階を代表文章で測り、約4,000行へ外挿する。
-- **次候補**: vkmxoa `.773`版（実差分`--sinkhorn 0.0→0.30`、score/ref対応は未確認）。親Notebook由来`id_no`を削除してprivate v1 push成功、previewは`COMPLETE`。34 mounts・3行schema/ID順/labelsを確認。hidden scoringは未提出。[公開差分監査](experiments/2026-12-19-public-version-delta-audit.md)・[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)。
+- **採点中**: vkmxoa `.773`表示版（実差分`--sinkhorn 0.0→0.30`、score/ref対応は未確認）。private kernel v1 preview `COMPLETE`後にhidden scoringへ提出し、ref`60095525`は`PENDING`。34 mounts・3行schema/ID順/labelsを確認済み。同版の重複提出はせず、30分間隔で状態を確認する。[公開差分監査](experiments/2026-12-19-public-version-delta-audit.md)・[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)。
 - **Native Q8**: 再開する場合は短いspecを先に作成。12/26 23:59 JSTまでに実推論・相補性・9時間内完走見込みが揃わなければ打ち切る。
 - **運用**: rate guard、週次GPU残量、実行中ref、UTC日次5件、offline/9時間、Rules 6(a)を維持。有料API/データと非公開データは使わない。
 - **2026-12-16提出前情報**（過去記録）: 9,790チーム、Public首位`.842`、締切2027-01-14 UTC。現行値として再利用せず、次提出前に更新する。[公式状況ログ](experiments/2026-12-16-official-competition-status.md)
