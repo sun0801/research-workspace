@@ -72,3 +72,11 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 追加でGLM-5.3 / Flash prefix cacheを確認。各NPZの2,699 IDsはofficial train順に一致、29–30 prefix/文章、finite。対応する160/256/384 feature CSVも2,699 IDsを網羅する。115次元PB115特徴（公開`spec.json`）をfold内StandardScaler＋V1ソースと同じLR `C=.025`で学習した単体screenはBA primary`.2216`/confirmation`.2327`。GLM-5.3 / Flashのrecallは`.747/.747`、`.727/.747`だが、metastackより全体BAが低く、meta-only正解が1,479/1,442行、PB115-only正解が217/208行。単体採用せず、v42 V1のtop-k選択/ramp・paired likelihood calibration経路にはまだ接続しない。
 - Kimi score cache/model weightsはHost142とローカルcacheに見つからない。公開`kimi_stage.py`は1.19 TBの重み読み出し・2 GPU reader・約1,800秒/pass設計で、少数行pilotでも重い全層経路が必要。評価器/主Kaggle作業を優先し、今回GPU推論は起動しない。Kimi後段は未再現として残す。
 - 判断: fold-fitted stackerとATLASは両prompt-grouped splitでproxyを上げるが、ngram、v42 exact base blend、V1/GLM/Kimi correctionの欠落が残る。これは下流差分を比べる作業環境の進展であり、Dennis v42再現・LB予測・段階2採用基準にはしない。
+
+## 入力の永続化と再現確認（2026-12-19 17:06 JST）
+
+- 一時cacheから使った9ファイル（6 OOF NPZ、PB115 parquet、ATLAS config/OOF）を実装repoのignored `artifacts/public-stack-local-validation-v1/inputs/` にコピーした。`sha256sum -c /tmp/ntl-local-source-check.sha256` は全件「一致」。source manifestにDataset/version/license、相対保存先、検証コマンドとhash先頭8桁を記録した（64桁hashは転記していない）。
+- 評価器を永続化したcache pathから再実行。primary pooled BAはbase4 `.676083` / metastack `.689098` / residual `.690577` / Sinkhorn `.690206` / ATLAS `.695769`、独立confirmationは `.676083` / `.689843` / `.692068` / `.693179` / `.695414`。以前の結果と丸め誤差内で一致し、`/tmp` cacheを使わずに再実行できた。
+- コマンドは実装repoの`.venv/bin/python scripts/evaluate_public_stack_postprocessing.py`に、`--cache artifacts/public-stack-local-validation-v1/inputs/pipeline-code`、`--atlas-cache artifacts/public-stack-local-validation-v1/inputs/atlas`、既存tokenizer、`--skip-pb115`を渡した。実行は約15秒、GPU不使用。
+- 判断・リスク: 検証環境の入力再現性は確保したが、baseは公開readerのproxyでありDennis v42の最終出力比較資産はない。したがって段階1の合格条件（同一stack出力との比較）は未達のまま、BAをLBや段階2採用へ外挿しない。
+- 主作業: ref `60095525` は17:00 JSTの定刻pollでも `PENDING`。変化がないため提出・候補ログの追加はせず、同版を再提出しない。

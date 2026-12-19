@@ -22,7 +22,7 @@ last_updated: 2026-12-19
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **採点中**: vkmxoa `.773`表示候補 ref`60095525`は15:30 JSTに`PENDING`。private previewは15:24 JSTに`COMPLETE`、34 mountsと3行出力schemaを確認。重複提出せず30分間隔で確認する。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **公開候補**: 次はKozy `.754` v20 port（公開author claim、提出ref未対応）。Paysis v11からQwen 27B reader weight `2.0→2.2`の1変更を確認しprivate/offline draftを準備。ref`60095525`の結果後にpreviewへ進む。[候補ログ](experiments/2026-12-19-kozy-0754-v20-trial.md)・[差分監査](experiments/2026-12-19-public-version-delta-audit.md)
-- **手元検証**: fold-fit meta-stack→residual→Sinkhorn→ATLASでBAはprimary`.6891→.6906→.6902→.6958`、confirmation`.6898→.6921→.6932→.6954`。ngram OOFとv42 exact base/V1/Kimi経路は不足し、完全再現・LB予測・段階2採用根拠にはしない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **手元検証**: 永続化cacheから再実行して同じBAを確認。fold-fit meta-stack→residual→Sinkhorn→ATLASはprimary`.6891→.6906→.6902→.6958`、confirmation`.6898→.6921→.6932→.6954`。ngram OOFとv42 exact base/V1/Kimi経路は不足し、完全再現・LB予測・段階2採用根拠にはしない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
 - **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。
