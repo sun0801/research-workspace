@@ -100,3 +100,9 @@ Kaggleのscore-descending Notebook検索から上位3候補のversion source・�
 ## score/ref付きの再現報告（2026-12-19 21:38 JST）
 
 - **(b) 別候補としては試さない — `knightfork/name-that-llm-0-748-reproduction-what-worked` v3**。NotebookはKozy V20相当を再現したと述べ、自身のsubmission ref`60090920`を`COMPLETE`・Public`.748`、提出物を原著者の出力とbyte-identicalと報告する。一方、唯一のcode cellは提出parquet比較関数とsynthetic self-testで、推論コードを含まない。scoreはauthor-reportedのまま扱い、別実装/別提出にはしない。weight`2.2`版は採点、`3.0` siblingはno-scoreとの説明もあるが、timeout原因は著者の推定として同系統の9h runtime riskに含める。
+
+## NF4 weight 2.2 のscore/ref報告追補（2026-12-19 22:48 JST）
+
+- **(c) 保留 — `gatewood/how-to-hit-0-754-ntl-one-weight-exact-lab` v3**。Notebook本文はPaysis`.752`/ref`60049191`から27B NF4 reader weightを`2.0→2.2`にした1点変更とし、自身のref`60086321` Public`.754`を報告。metadataは現version v3・offline・T4・19 Dataset/20 Model/1 Kernel。session `COMPLETE`と38出力ファイル（`submission.parquet`を含む）は確認したが、公開セッションが全hidden入力を処理した証拠ではなく、score/refと9h完走は本文の著者報告。検索結果のlast-runは12/19、Notebook metadataのlast-runは12/16と不一致。
+- **(b) 試さない — `huanansu/ntl-vk754r-z5` v1を別候補として**。同じ`2.2`変更を説明し、51 code cellsのうち48はGatewood v3と完全一致するが、当versionのscoring refは確認できない。`knightfork`の`.748`再現報告も推論コードを含まないため、これらを独立した追加score証拠とは扱わない。
+- **(c) 次候補として保留**。現在preview中のvkmxoa`.789` draftもNF4 weight`2.2`を使う。まずこの候補のpreviewと採点結果を確定し、Gatewoodの1点変更構成（`.754`・ref`60086321`報告）は、別提出の価値が残るかその後に再判断する。Public score/ref対応とruntimeの独立確認は未完了。
