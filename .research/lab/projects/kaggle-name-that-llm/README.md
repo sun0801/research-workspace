@@ -1,9 +1,9 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: permissive Public bestはAikh v38 ref`59928823`の`.743`。Dennis・Kozy・V65-refine・Kaliden full-scoringはPENDING。
+summary: Dennis v42 ref`59940647` Public`.744`がbest。12/19時点で自チーム1,086位、銅境界`.744`は同点幅により未達。候補のruntime・差分根拠を検証中。
 created: 2026-11-02
-last_updated: 2026-12-16
+last_updated: 2026-12-19
 ---
 
 # Kaggle — Name That LLM
@@ -18,26 +18,20 @@ last_updated: 2026-12-16
 
 ## 現在の状況
 
-- 目標はPublic銅圏以上（12/14試算`.733`、銀`.735`）。公開・無償の外部資産はRules 6(a)を確認し残余リスクを記録して使う。Private/有料API・有料データは使わない。
-- 2026-12-16 11:23 JST提出前gate: 9,790チーム、首位Public`.842`、締切2027-01-14 23:59 UTC、新規参加締切1/6。Rules 2(b)/5(a)/6(a)確認済み。rate guard 90%/81%、GPU quota 29.71/30h（refresh 12/19）。日次3/5使用。[公式状況](experiments/2026-12-16-official-competition-status.md)
-- **permissive best**はAikh v38 private replay ref`59928823` Public`.743`（12/16 COMPLETE、実測）で、試算銅圏`.733`を上回る。Private scoreは空欄。Kozy V51 ref`59922433`は`.741`。Aikhの正確なhidden runtimeは未取得。
-- Kirill V27(ref`381952214`)のmirror2差し替えprivate kernel v1は`COMPLETE`、output schema検証済み。submission ref`59904027`は22:19 JSTに`COMPLETE`, Public`.726`。private CPU-only hash-check kernel v2も`COMPLETE`し、`sha256sum -c`で元/mirrorのGGUF 25ファイルがすべて一致（提出当日の1件目）。[12/15記録](experiments/2026-12-14-kirill737-atlas-baseline-trial.md)
-- GLM速度gate再測定は合格（5件すべて140秒以内、平均50.3秒、最大77.5秒）。Stage1の600件QA、Stage2類似性gateを通過したが、Stage3 CPU TF-IDF+SVCはBA`.33077→.31743`、cut-k k=2/3も不合格のためpilot見送り。生成serverは停止しHost142 GPU解放済み。[spec](specs/2026-12-14-glm-flash-synthetic-pilot-spec.md)・[実験記録](experiments/2026-12-14-glm-flash-synthetic-pilot.md)
-- Open Pool v24の4-view SVC primary screenはBA`.43378`（v15`.43378`比`+.00669`）だが、prompt-paired bootstrapの95% CI `[-.01333,+.02712]`で下限が0以下。confirmationは省略し不採用。[spec](specs/2026-12-16-openpool-v24-cpu-screen-spec.md)・[実験記録](experiments/2026-12-16-openpool-v24-cpu-screen.md)
-- Aikhmelnytskyy v38 private v1 previewは34 mounts確認後、3行形式previewとしてCOMPLETE。full-scoring ref`59928823`もCOMPLETE、Public`.743`（実測）、Private空欄。親Lightning v65の`.743`は引き続きtitle claim。[spec](specs/2026-12-16-aikh-0743-tiebreak-trial-spec.md)・[実験記録](experiments/2026-12-16-aikh-0743-tiebreak-trial.md)
-- ATLAS`.50` knob test differs from Aikh`.44` by `WEIGHT=.44→.50`. Private offline T4 v1 preview is `COMPLETE` in 10.3 min; all 34 mounts, 3-row schema/IDs/labels, and `sha256sum -c` passed. Full scoring awaits a slot and rate-guard recovery. [spec](specs/2026-12-16-atlas-050-knob-test-spec.md)・[記録](experiments/2026-12-16-atlas-050-knob-test.md)
-- Aikh `.744` one-setting candidate passed private v1 preview (3-row schema/IDs/labels, 34 mounts; T4, offline). Full-scoring submission ref`59955917` was accepted at 16:27 JST, the fifth daily slot; score/runtime pending. `.744` title remains unverified. [spec](specs/2026-12-16-aikh-lora24-cl5-tie-break-spec.md)・[記録](experiments/2026-12-16-aikh-lora24-cl5-tie-break-trial.md)
-- Beauty in Residual Voices v49 ref`59930735`はCOMPLETE、Public`.728`（baseline`.726`比+`.002`）、Private空欄。銅圏試算`.733`とbest`.743`未満のため同versionは再提出しない。作者報告`.734`の対応は未確認。Unknown/Other資産の残余リスクはspec記録。[spec](specs/2026-12-16-beauty-residual-voices-v49-spec.md)・[実験記録](experiments/2026-12-16-beauty-residual-voices-v49-trial.md)
-- Dennis v42 private v1 previewは03:48 JSTに`COMPLETE`し、3行形式・34 mounts gate通過。ref`59940647`は16:54 JSTに`COMPLETE`, Public`.744`, Private空欄。T4・offline、13 Dataset/20 Model inputs。`.744`はこのrefで実測確認。[spec](specs/2026-12-16-dennis-glm-sibling-odds-trial-spec.md)・[記録](experiments/2026-12-16-dennis-glm-sibling-odds-trial.md)
-- Kozy V51 ref`59922433`はPublic`.741`。v2 shared GLM offset`.50` private previewはCOMPLETE、3-row schema/hash gate通過。remote source refsは元metadataと一致したが、FAST_COMMIT経路でinput実体/full pathは未検証。full replay ref`59943942`はPENDING（Public/Private空欄、runtime未確定）。Dennis ref`59940647`もPENDING。[offset spec](specs/2026-12-16-kozy-v51-glm-shared-offset-spec.md)・[記録](experiments/2026-12-16-kozy-v51-glm-shared-offset.md)
-- Alaricer V65-refine private preview validated 34 input/output/model mounts, three-row schema/IDs/labels, and all four changed modules. Full-scoring ref`59945668` is PENDING alongside Kozy`59943942` and Dennis`59940647`; preview did not execute full inference or establish runtime. [spec](specs/2026-12-16-v65-refine-kimi-peer-evidence-spec.md)・[record](experiments/2026-12-16-v65-refine-kimi-peer-trial.md)
-- Kaliden GLM/Flash + GPT consensus V6 is an author-reported`.737` alternate family. Private v1 T4/offline FAST_COMMIT preview passed schema/ID validation; full-scoring ref`59951567` was accepted at 14:24 JST and is `PENDING` with scores/runtime unknown. [replay log](experiments/2026-12-16-kaliden-glm-flash-consensus-replay.md)
-- Latest public-source triage: Ozertuu v142 and Ramprasad v8 both report `COMPLETE`, but only for three-row previews; neither has an exact full-scoring result or attributable new delta. Hold while the three stronger refs are pending. [source audit](experiments/2026-12-16-source-audit-log.md)
-- 自前Native Qwen3-Embedding-8BのStage2五fold OOFは完了し、prompt-grouped BA`.68464`。model-only資材はCC BY-SA 4.0のpublic Dataset v1。V27+Native Q8 candidate ref`59923658`は`COMPLETE`だがPublic/Private score空欄。`kaggle competitions submission 59923658`のErrorもgenericなhidden rerun errorのみでtracebackなし。静的ソース確認ではNative worker失敗時に提出artifactを削除して例外を再送出するため空スコアと整合するが、初発例外は未特定。承認済みの局所診断はHost142 system Pythonに`torch`がなくmodel load前に終了し、候補変更・再提出はしていない。V27 baseline ref`59904027`はPublic`.726`。[native log](experiments/2026-11-20-native-qwen3-embedding-8b-own.md)、[V27 add-on log](experiments/2026-12-15-v27-own-native-q8-addon.md)、[診断記録](experiments/2026-12-16-v27-native-q8-loader-diagnostic.md)
-- Notebook提出のみ、internet disabled、CPU/GPU各9時間上限。最終候補の確定前にRulesの勝者条件・失格条件を原文で再確認する。
-- 完了refs: `58878374`はPublic`.661`、`58884697`はstrict Public best`.667`。[提出/ライセンス記録](experiments/2026-11-26-strict-704-and-submission-status.md)
-- strict候補の提出・GPU・Kaggle枠・監査は停止中。strictラベルは提出ごとの記録にのみ使う。
-- Qwen14/nativeの実験条件は[Qwen14 spec](specs/2026-11-18-qwen3-14b-own-adapter-spec.md)・[native spec](specs/2026-11-20-native-qwen3-embedding-8b-own-spec.md)を参照。実験詳細・履歴は日付別[experiments/](experiments/)に保存。
+- **目標**: Private銅以上。Public`.746`は銅圏に余裕を作る暫定目安。12/19 13:26 JST共有値では自チーム1,086位、銅`.744`（同点628チーム、925–1,552位）、銀`.752`。各提出前後に順位・境界を更新する。
+- **提出結果照合（12/19）**: Dennis ref`59940647` COMPLETE`.744`、Kozy ref`59943942` COMPLETE`.730`。V65-refine`59945668`、Kaliden`59951567`、Aikh`.44``59955917`はいずれも9時間上限超過。V27+Native Q8`59923658`はscore空欄のgeneric unhandled errorで、初発原因不明。同版は再提出しない。詳細は[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)と各候補ログ。
+- **runtimeの扱い**: 30分監視の受付〜完了時間は正確なkernel runtimeとみなさない。取得できない値は未測定。3行previewのみの候補は必要段階を代表文章で測り、約4,000行へ外挿する。
+- **次候補**: 12/16以降の公開版を採点ref・差分・offline依存・9時間完走根拠で比較し、Dennis共有中間score利用の後処理1変更、preview済みAikh ATLAS`.50`も候補に含める。選ぶ候補は一度に1本、提出前に比較元ref・理由・期待効果・runtime余裕を記録。Public +.005未満のみで近接設定を連投しない。
+- **Native Q8**: 再開する場合は短いspecを先に作成。12/26 23:59 JSTまでに実推論・相補性・9時間内完走見込みが揃わなければ打ち切る。
+- **運用**: rate guard、週次GPU残量、実行中ref、UTC日次5件、offline/9時間、Rules 6(a)を維持。有料API/データと非公開データは使わない。
+- **2026-12-16提出前情報**（過去記録）: 9,790チーム、Public首位`.842`、締切2027-01-14 UTC。現行値として再利用せず、次提出前に更新する。[公式状況ログ](experiments/2026-12-16-official-competition-status.md)
+- **既存採点基準**: Aikh v38 ref`59928823` Public`.743`、Kozy V51 ref`59922433` `.741`、Dennis v42 ref`59940647` `.744`。Private scoreはいずれもCLI空欄。
+- Kirill V27 mirror2 fork ref`59904027`は`.726`。GLM synthetic pilotは速度以外の段階で不採用、Open Pool v24 screenはconfirmationを省略し不採用。
+- Aikh ATLAS`.50` private previewは34 mounts・3行schemaを確認済みだが、full runtime/scoreは未測定。
+- 自前Native Qwen3-Embedding-8B Stage2 OOFはprompt-grouped BA`.68464`。Qwen14/native specと各日付ログを参照。
+- 最終提出2件は1/10に採点成功済みPublic bestと誤り方の異なる1本を選ぶ。選定前にRulesの勝者条件・失格条件の原文を確認し、ref・理由・リスクを通知する。
+- strict提出/GPU/Kaggle枠/監査は停止中。strictは提出ごとの記録ラベルのみ。
+- 公開Notebookの見送り/保留監査は[12/14](experiments/2026-12-14-source-audit-log.md)、[12/15](experiments/2026-12-15-source-audit-log.md)、[12/16](experiments/2026-12-16-source-audit-log.md)。
 
 ## 記録方針
 
