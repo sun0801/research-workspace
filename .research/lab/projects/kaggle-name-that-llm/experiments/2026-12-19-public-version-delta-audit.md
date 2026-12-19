@@ -53,3 +53,15 @@ Kaggleの公開Notebook検索で vkmxoa `ntl-0789-cluster-assign-on`、`ntl-0786
 - Private draft prepared at `notebooks/ntl-private-vkmxoa-0789-cluster-20261219/`: title/slug changed, private true, Internet off, T4 enabled; 19 Dataset / 20 Model / 1 Kernel sources preserved; `id_no` absent. Notebook source copy verified with `sha256sum -c /tmp/ntl-vkmxoa-0789-draft.sha256` (“一致”). It has not been pushed or submitted.
 - Decision: **(a) 試す** after ref `60095525` terminates and its actual score/runtime are recorded. Before push/hidden scoring, re-run rate guard, quota/daily count/active-ref gates and official pre-submit check; private preview is schema/mount-only because `FAST_COMMIT` disables this cell. Full run is one candidate only. `.789` title score remains unverified. The `.754` Kozy v20 draft is **(c) 保留** behind this stronger, independently screened candidate.
 - Reason/risk: held-out group recovery and proxy BA are strong and the measured add-on is small; however the base is not the exact vkmxoa logits, source title has no score-ref mapping, and local CPU timing does not prove Kaggle runtime.
+
+## 新着versionの短期監査（2026-12-19 18:17 JST）
+
+Kaggle notebook searchで当日更新扱いの候補を取得し、固定version `v1` の本文・metadata・公開session outputを照合した。
+
+| 候補 | 確認できた差分・証拠 | 判定 |
+|---|---|---|
+| `bigbag1983/ntl-0754-divsink` v1 | per-row active-member divisor修正とSinkhorn`.30→.15`の2変更を同時に含む。`.754`はNotebook title、本文が保証するのは親Paysis`.752`などの出典score。対象versionの採点ref、OOF効果、全体runtimeは未確認。 | **(b) 試さない**。変更が分離されず、現在選定済みのcluster候補より対象versionの結果根拠が弱い。 |
+| `bigbag1983/ntl-0754-kpw07` v1 | Kimi `PROBE_WEIGHT .10→.07`の単一変更。`.754` title claimのみで、対象versionのref・独立OOF効果・全体runtimeは未確認。 | **(b) 試さない**。Kimi weight変更の独立根拠がなく、同じbase近傍を続けて提出しない。 |
+| `jeamsblue/ntl-rsi-750-balance-015` v1 | 本文はSinkhorn`.30→.15`、OOF`.79767`対`.79655`（base argmax`.79693`）、Public`.750`・ref`60067031`（12/19）と記載。これは作者の明示的主張だが、Kaggleの公開`V1` sessionは`COMPLETE`でも`Exact public format preview: True`・`Verified rows 3`だけで、採点refとの版対応やfull runtimeを独立には証明しない。T4 x2 / Internet off。 | **(c) 保留**。`60067031`とv1の対応・正常full runtimeを公開記録で確かめるか、先行する`.789` private trialの結果を見て優先度を再判定する。 |
+
+判断・リスク: 今回の新着だけで提出待ちqueueは変更しない。`60095525`完了後、既に選定したvkmxoa`.789`の試行を先に評価し、その実score/runtimeと併せて`.750`報告の採用価値を比較する。公開Notebook内のref記述は作者報告として扱い、独立確認済みLB値とは区別する。
