@@ -147,3 +147,9 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - primary/confirmationの全10 foldでGLM主queueは161–162行。Kimi priority queueとの行集合Jaccardは`.917–.964`。Kimi参照候補は各fold 71–99行（少なくとも24行の分岐条件を満たす）。これは同一OOF proxy上のキュー構成診断であり、Kimi尤度もKimi posteriorもなく、V42 exact base logitsでもないためKimi込みのbalanced accuracyは測れていない。
 - 元のV1 GLM OOF評価（primary pooled`.737631`、confirmation`.738372`）は通常GLM順の結果のまま。選択順変更の影響を含む再fit・OOF値に読み替えない。queue内だけのfold別BAはクラス欠落により不安定なので、効果比較には採用しない。
 - 判断・リスク: Kimi分岐のqueue plumbingはCPUで再現可能と確認したが、正確な中間スコアとKimi出力の入手性がなく、段階1合格条件（公開stack同一入力での出力照合）は引き続き未達。公開候補追跡を主に保ち、proxy BAをLB予測・段階2の採用判断へ外挿しない。
+
+## Kimi priority付きV1 GLM補正のproxy OOF（2026-12-20 00:15 JST）
+
+- `kimi_plan.shared_priority` の0.60温度priorityと20,000-token Kimi reference予約、`extra_references`のrank≤3・margin順・17-token最小長・24行以上条件を、既存fold-fitted five-reader proxy logitsとtokenizer照合済み長さで再現した。各foldのV1 GLM headは従来どおりfold-trainだけでfitし、同じentropy/leakage回避、混合・ramp・25%変更上限を使用。CPU 4 threads、10 foldsを約202秒で完了。
+- Pooled BA: 通常queue V1 GLMはprimary`.737631` / confirmation`.738372`。Kimi-priority/reservation proxyは`.738001` / `.740224`で、通常queue比`+.000370` / `+.001852`。fold選択queueは161–162行（約29.9–30%）、全10 foldでsourceの25%変更率sanity gate pass。比較baselineは`.689098` / `.689843`。
+- 判断: 両splitでわずかに正方向だが、Kimi exact predictionを使わず、base logitsもV42 exactでないためqueue選択の感度確認に限る。通常より小さい差であり、LB効果・改善採用の根拠にしない。V42同一入力出力との照合条件は未達のまま。
