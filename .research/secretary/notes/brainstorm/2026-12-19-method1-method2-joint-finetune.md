@@ -216,3 +216,10 @@ tags: [brainstorm, research]
 - 手法2：`/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/training/short_clip_trainer.py`、`training/model/sam2.py`、`runs/short_clip/P0_bs_f8_e10/20261209T231210+0900_f1fa446/`
 - 推論での選び方：`/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/sam2/modeling/sam2_base.py`（560〜650 行あたり）
 - 既存の出力：`/mnt/HDD10TB-2/aburatani/2025_03_aburatani_sam2/results/m1m2_small_20261211/`（`P-M12/samurai_mamba_stateful_small/*_candidate_debug.csv` など）
+
+## 決定（2026-12-19、ユーザー）
+
+- 案A は水曜（12/23）前に進める。学習データは DanceTrack train で推論して作る（本筋）。入力の経路は P-M12（併用のまま）。
+- 案0b は案0a の結果次第にした。案0a の結果を見て、回さないことを提案した（P-M12 はどの w でも覆すと損になり、w を下げると P-M2 に近づくだけと見込めるため）。
+- 手法1の epoch100 は 6/30 版の `train_stateful.py` で作った（確認済み）。学習データは train の 417本で、val は含まない。詳細は [案0a の実験ログ](../../../lab/projects/sam2-mamba-motion-tracking/experiments/2026-12-19-m1m2-input-shift.md)。
+- 案A の spec 案：[2026-12-19-method1-ft-on-m12-outputs-spec.md](../../../lab/projects/sam2-mamba-motion-tracking/specs/2026-12-19-method1-ft-on-m12-outputs-spec.md)（未承認）。
