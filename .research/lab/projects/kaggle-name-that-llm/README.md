@@ -38,6 +38,7 @@ last_updated: 2026-12-20
 - [2026-12-14 public Notebook audit](experiments/2026-12-14-source-audit-log.md)
 - [2026-12-15 public Notebook audit](experiments/2026-12-15-source-audit-log.md)
 - [2026-12-16 public Notebook audit](experiments/2026-12-16-source-audit-log.md)
+- [2026-12-20 public Notebook audit](experiments/2026-12-20-source-audit-log.md)
 
 ## マイルストーン
 
