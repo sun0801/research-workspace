@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: Dennis v42 ref`59940647` Public`.744`がbest。12/19時点で自チーム1,086位、銅境界`.744`は同点幅により未達。候補のruntime・差分根拠を検証中。
+summary: active goalはPublic top`.844`超え。現bestはDennis v42 ref`59940647`の`.744`、vkmxoa候補ref`60095525`を採点中。
 created: 2026-11-02
 last_updated: 2026-12-19
 ---
@@ -18,20 +18,16 @@ last_updated: 2026-12-19
 
 ## 現在の状況
 
-- **目標**: Private銅以上。Public`.746`は銅圏に余裕を作る暫定目安。12/19 13:26 JST共有値では自チーム1,086位、銅`.744`（同点628チーム、925–1,552位）、銀`.752`。各提出前後に順位・境界を更新する。
-- **提出結果照合（12/19）**: Dennis ref`59940647` COMPLETE`.744`、Kozy ref`59943942` COMPLETE`.730`。V65-refine`59945668`、Kaliden`59951567`、Aikh`.44``59955917`はいずれも9時間上限超過。V27+Native Q8`59923658`はscore空欄のgeneric unhandled errorで、初発原因不明。同版は再提出しない。詳細は[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)と各候補ログ。
-- **runtimeの扱い**: 30分監視の受付〜完了時間は正確なkernel runtimeとみなさない。取得できない値は未測定。3行previewのみの候補は必要段階を代表文章で測り、約4,000行へ外挿する。
-- **採点中**: vkmxoa `.773`表示版（実差分`--sinkhorn 0.0→0.30`、score/ref対応は未確認）。private kernel v1 preview `COMPLETE`後にhidden scoringへ提出し、ref`60095525`は`PENDING`。34 mounts・3行schema/ID順/labelsを確認済み。同版の重複提出はせず、30分間隔で状態を確認する。[公開差分監査](experiments/2026-12-19-public-version-delta-audit.md)・[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)。
-- **Native Q8**: 再開する場合は短いspecを先に作成。12/26 23:59 JSTまでに実推論・相補性・9時間内完走見込みが揃わなければ打ち切る。
-- **運用**: rate guard、週次GPU残量、実行中ref、UTC日次5件、offline/9時間、Rules 6(a)を維持。有料API/データと非公開データは使わない。
-- **2026-12-16提出前情報**（過去記録）: 9,790チーム、Public首位`.842`、締切2027-01-14 UTC。現行値として再利用せず、次提出前に更新する。[公式状況ログ](experiments/2026-12-16-official-competition-status.md)
-- **既存採点基準**: Aikh v38 ref`59928823` Public`.743`、Kozy V51 ref`59922433` `.741`、Dennis v42 ref`59940647` `.744`。Private scoreはいずれもCLI空欄。
-- Kirill V27 mirror2 fork ref`59904027`は`.726`。GLM synthetic pilotは速度以外の段階で不採用、Open Pool v24 screenはconfirmationを省略し不採用。
-- Aikh ATLAS`.50` private previewは34 mounts・3行schemaを確認済みだが、full runtime/scoreは未測定。
-- 自前Native Qwen3-Embedding-8B Stage2 OOFはprompt-grouped BA`.68464`。Qwen14/native specと各日付ログを参照。
-- 最終提出2件は1/10に採点成功済みPublic bestと誤り方の異なる1本を選ぶ。選定前にRulesの勝者条件・失格条件の原文を確認し、ref・理由・リスクを通知する。
-- strict提出/GPU/Kaggle枠/監査は停止中。strictは提出ごとの記録ラベルのみ。
-- 公開Notebookの見送り/保留監査は[12/14](experiments/2026-12-14-source-audit-log.md)、[12/15](experiments/2026-12-15-source-audit-log.md)、[12/16](experiments/2026-12-16-source-audit-log.md)。
+- **目標**: Public top超え。12/19 14:21 JST確認top`.844`、測定best Dennis v42 ref`59940647` `.744`（rank 1,101は14:18 JST時点）。公式値は次の提出前に更新する。
+- **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
+- **採点中**: vkmxoa `.773`表示候補 ref`60095525`は15:30 JSTに`PENDING`。private previewは15:24 JSTに`COMPLETE`、34 mountsと3行出力schemaを確認。重複提出せず30分間隔で確認する。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
+- **公開候補**: 12/19の差分監査で首位超えNotebookは未特定、具体的に確認できた最高系統は`.754`。[公開差分監査](experiments/2026-12-19-public-version-delta-audit.md)
+- **手元検証**: Dennis v42後段のfold-safe evaluatorを作成。4 OOF reader平均proxyはprimary BA`.6761`→residual`.6768`→Sinkhorn`.6809`、confirmation`.6761`→`.6765`→`.6813`。正確なv42 base blendではなく、完全再現・LB予測とは扱わない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
+- **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
+- **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。
+- **最終提出**: 1/10に採点成功済みPublic bestと誤り方の異なる候補を選ぶ。Rulesの勝者条件・失格条件の原文を確認し、ref・理由・リスクを記録する。
+- **記録**: 過去の公式情報・候補監査は[12/16公式状況](experiments/2026-12-16-official-competition-status.md)、[12/14](experiments/2026-12-14-source-audit-log.md)、[12/15](experiments/2026-12-15-source-audit-log.md)、[12/16](experiments/2026-12-16-source-audit-log.md)を参照。
 
 ## 記録方針
 

@@ -1,0 +1,46 @@
+---
+date: 2026-12-19
+project: kaggle-name-that-llm
+spec: ../specs/2026-12-19-public-stack-local-validation-spec.md
+tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
+---
+
+# Dennis v42 後段の手元検証環境
+
+## 目的と固定条件
+
+- 基準は公開 `dennis6886/name-that-llm-glm-review-and-sibling-odds` v42、当チーム採点 ref `59940647`（Public `.744`）。公開版追跡と提出を主作業に保ち、その待ち時間に段階1として公開中間スコアから最終予測までの後段を手元で再現する。
+- 評価は official train の登録済み prompt-grouped primary / independent confirmation 分割で balanced accuracy を測る。重い段の公開済み prefit cache・OOF・Datasetを優先し、入手できない部分だけ Host142 GPUでtrainの一部を計算する。公開版の重い段を再学習しない。
+- 再現度の比較方法は、入力・予測の対応資産を確定したあと計測前に記録する。後段を外した値も同じfoldで計算し、不一致は原因と段階2への利用可否を残す。
+
+## 開始時点の状態（2026-12-19 15:00 JST）
+
+- rate guard: `codex_rate_limit.py --guard 15` pass、5h 94%、weekly 87%。Host142 (`142-X10DAi`) の MemAvailable は約207 GiB。GPU0 は15 MiB / 16 GiB、GPU1 は174 MiB / 32 GiB、どちらも使用率0%。今回はまだGPU jobを起動していない。
+- Kaggle提出一覧の15:00 JST定例確認: vkmxoa ref `60095525` は `PENDING`。同じ版の再提出はしない。private preview slug `ntl-private-vkmxoa-0773-nosinkhorn-clean-20261219` は14:50 JSTのpush後、最終確認で `RUNNING`。既存jobを止めない。提出一覧のほかのrefはこの確認で状態変化なし。
+- 同日公式確認済みのPublic bestは `.844`、当チームの採点済みbestは `.744`（ref `59940647`）。公式情報は提出前・次の日次確認まで再取得しない。
+- Dennis v42 private replayの保存Notebookは `/tmp/ntl-dennis-v42-readback/` にあり、metadataは35個のKaggle input（13 Dataset、20 Model、1 public kernel output、competition）を参照。ログ上、完全推論は2xT4設計だがhidden runの段別実時間は未測定。ローカル作業用の持続的なコピーは未作成。
+- 手元で利用可能性を確認した公開キャッシュ候補: `teddybrown414/glm53-user-prefix-likelihood-ntl-train` (score NPZ×2、特徴CSV×3、計約10 MB)、`lumibee/ntl-prefixb-full-115` (特徴CSV×2・paired parquet)、`siddhantrajhans/name-that-llm-pipeline-code` (OOF NPZ、stack設定、特徴parquet等)、`harshitakumari256/ntl-atlas-bundle` (`oof_all.parquet` 599 KB)。各ファイルの行ID・label・fold provenanceは未検証。
+- 公開入力には `Other` / `Unknown` の出所・ライセンス残余リスクがある。12/16ログのRules 6(a)監査どおり、公開かつ無償で利用できるものに限り、使う入力とリスクを特定して残す。有料API・有料データ・非公開データは使わない。
+
+## 次の手順
+
+1. 上記の公開キャッシュだけを一時領域へ取得し、列・行数・official train ID coverage・label一致・prompt-foldの適用範囲・OOF leakageの有無を読む。データ取得元とversion、必要なファイルだけのsource manifestを作る。
+2. v42 Notebookの後段入力契約（base logits、GLM/Kimi/ATLAS関連特徴、sibling/tie-break/postprocess）をセル単位で対応付け、比較可能な最大範囲を決める。取得できたファイルだけで段階1が再現できない場合は不足部品を一段ずつ明示し、GPU計算はその不足分だけに限定する。
+3. 各split/foldのデータ・特徴標準化・後処理がheld-out promptを参照しないことを検査し、同一IDのベース予測と後段出力の一致率およびBA評価方法を記録してから評価を実行する。
+4. OOF予測と評価出力は実装repoの`artifacts/public-stack-local-validation-v1/`に保存する。12/23までに公開 `.746` 超候補が出なければ、主specの判断どおり段階2へ進む。
+
+## リスク・判断
+
+- 既存公開cacheがfull OOFでなく一部foldまたはtrain-fit値なら、そのままvalidationに流用せず、対象foldのheld-out leakageを先に確認する。出所やfold provenanceが確認できないscoreはBA根拠に使わない。
+- 採点済みvkmxoa ref `60095525` の30分pollは15:00に実施済み。次の外部job状態確認は運用間隔に従う。
+
+## 段階1の実施（2026-12-19 15:24–15:36 JST）
+
+- 公開Notebook v42の正確なcell source（54 cells）をprivate replayと照合し、取得済みcacheだけで下流を動かす評価器 `scripts/evaluate_public_stack_postprocessing.py` を作成した。環境は別venvのPython 3.12.3、scikit-learn 1.10.0、LightGBM 4.7.0、pandas 3.1.2、NumPy 2.5.5（全依存は実装repoの `artifacts/public-stack-local-validation-v1/environment.txt`）。
+- 使用入力は `siddhantrajhans/name-that-llm-pipeline-code` v1（Apache 2.0）内の `oof__q14_gfl__stage1_on_train.npz`, `oof__q14_seth__stage1_on_train.npz`, `oof__q25_v5e2__stage1_on_train.npz`, `oof__q38r4__oof.npz`, `pb_train_int4_d9.parquet`。Dataset説明はq14/q25がofficial train外学習、q38r4が5-fold prompt-grouped OOFと明記。全4 OOFの2699 IDs・18 label順・finite値を照合し、PB115も2699 IDs・115列・finite値を照合した。競技train.csvとfold parquetもID/順序一致。
+- primary/confirmationの全5 foldで各foldのtrain/held-out prompt集合の交差が空であることをassertした。各fold内でtext residualとPB115 scaler/LR/3 LightGBMをtrain部分だけでfit。v42 postprocessorからfamily-wise mass-preserving residualを再現し、`infer.py`のSinkhorn（target mix .35、weight .30）も実装。BAは各splitのOOF連結全2699行でbalanced accuracyを算出。
+- primary pooled BA: public OOF logitsの単純平均proxy `.6761` → v42 residual `.6768` → Sinkhorn `.6809`; PB115 standalone `.2594`。confirmation: `.6761` → `.6765` → `.6813`; PB115 standalone `.2638`。fold別結果と予測は `artifacts/public-stack-local-validation-v1/report.json`, `oof_predictions.parquet`, `run.log`。
+- **制限**: これはDennis v42の正確なbase blend/最終予測ではない。v42のhidden-run `final-logits.npz`に相当するOOF cacheが見つからず、代わりに4つの公開OOF logitsの単純平均をproxyにした。またv1のselected-row coverage/ramp、同じ行を使う正確なcalibration設定、Kimi置換とATLAS/sibling連鎖は未再現。よってBA値を `.744` LBの再現値や改善見込みに外挿しない。
+- 判断: fold-safe評価器と残差/Sinkhorn経路は動き、後処理差分を同じprompt-fold上で比べる足場として有用。現段階のベースBAが低いため、これはStage 2候補の採否には使わず、まずv42 base logitsに近い公開OOF cacheまたは正確なv42 calibration/coverage情報を追加できるか調べる。重み推論は不要だったのでHost142 GPUは使っていない。
+- Kaggle status: private preview `ntl-private-vkmxoa-0773-nosinkhorn-clean-20261219` は15:24 JST `COMPLETE`; hidden scoring ref `60095525` は15:30 JST `PENDING`。30分pollは継続し、重複提出しない。rate guardは15:37 JST pass（5h 90%、weekly 87%）。
+- hash運用: cache同一性を調べる場合は `sha256sum -c` を使用し、ログには「一致」とコマンドおよびhash先頭8桁のみ記す。今回のID/shape確認ではhashを書いていない。
