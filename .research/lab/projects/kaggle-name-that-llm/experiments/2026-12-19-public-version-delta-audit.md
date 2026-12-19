@@ -122,3 +122,5 @@ Kaggleのscore-descending Notebook検索から上位3候補のversion source・�
 
 - **(c) 保留 — `huanansu/ntl-bb754d-q4` v1**。offline/T4・19 Dataset/20 Model。Gatewood v3のcode cells 51中50が一致し、1 cellで27B readerの未採点行をゼロにしつつ、各rowで実際にscoreのあるreaderだけをdivisorに数える。これはscore claimではなく未採点行への集約修正で、同versionのPublic refはない。現在のcluster候補の採点後、prompt-grouped OOFが使えれば独立screenに進めるか判断する。
 - **(b) 試さない — `huanansu/ntl-vk755t-q4` v1**。Gatewood v3と51 code cells中50が一致。唯一の推論差分はClaude系のspaced-form typography rollbackを、変更割合25%以下ならlog-prob bonus`.3`へ置き換えるheuristic。`.755`表記は親`.752`からの独立採点refやprompt-grouped根拠を示さず、近い追加heuristicを別提出しない。
+- **(b) 試さない — `zehaozhao/ntl-v52-divfix` v1**。同じper-row active-reader divisor fixを含むが、Gatewoodからの差分にr27係数`2.2→3.0`と、4×L4環境用にGPUを2枚へpinするセルがある。v1自身のscore/refはなく、3.0係数は別の`.754` claimからも支持されない。per-row fixを後でscreenするなら、固定reader係数を保つ`huanansu/ntl-bb754d-q4`の方が解釈しやすい。
+- **(b) 試さない — `kiranganaparapu/identifying-llm-authors-from-response-text` v2**。5-fold StratifiedGroupKFoldでtext-only TF-IDF + linear classifierを評価し、別held-out 539行でBA`.3243`（majority baseline`.0556`）と報告。これはPublic LB/refではなく小規模baseline評価で、現best`.747`のstackに加える根拠はない。
