@@ -22,7 +22,7 @@ last_updated: 2026-12-19
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **採点中**: vkmxoa`.789` cluster private v1 ref`60117685`は23:19 JSTに受理され初期`PENDING`。当UTC日の残り提出枠3件。preview/schemaとfull-scoring gate pass済み。base `.754`/ref`60086321`は著者報告、追加cluster cellのproxy改善は未LB確認。30分間隔で追跡し、同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
-- **手元検証**: Dennis v42後段はproxy cacheでfold-safe評価可能だが、exact base logitsがなく完全再現ではない。追加111k公開corpusはprimary`.58641→.60455`、confirmation`.56787→.58528`とBA上昇も、`gemini-3.8-flash` recall差`−.08/−.12`で採用条件未達。Notebook化なし。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **手元検証**: V42のV1 GLM補正は115次元公開cacheでfold-safe評価器を追加。proxy BAはprimary`.68910→.73763`、confirmation`.68984→.73837`。V42 exact base logits・Kimi queueは未再現のため、LB予測やStage 2採否根拠にはしない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
 - **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。

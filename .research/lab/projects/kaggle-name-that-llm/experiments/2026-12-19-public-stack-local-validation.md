@@ -125,3 +125,17 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - V42は `/kaggle/temp/final-logits.npz` を後段runnerに渡すが、full scoring sessionの出力は既確認の3-row previewのみでtrain OOFはない。`siddhantrajhans/name-that-llm-pipeline-code` v1内の `s1set4_C0.1_stack.json` / `infer_ngram.py` は別系統のcacheで、V42 code pathには現れない（`ngram`文字列はFAST_COMMIT用の小さなchar-TFIDF smoke testだけ）。よってそのn-gram readerをV42再現へ誤って追加しない。
 - `nishantdahal/ntl-handwriting-blend` のV42 mount manifestはQwen adapter/head・DeBERTa encoder/head・`pool_v4.parquet`で、prompt-fold logitsは含まない。手元の6個のQwen OOFは別pipeline由来、ATLAS OOFだけが一致する公開OOF。V42の `final-logits.npz` と同一基準入力は引き続き不在。
 - 判断: 現行環境は後段の一部をproxy OOFでprompt-fold評価する足場として維持する。V42全後段を実測したとは言わず、正確なbase OOFまたは同一入力の保存結果を得るまで段階1の一致gateは未達、Stage 2採用にも使わない。次はsource上のV1/reader経路と入手可能なOOFの対応範囲を絞り、実際にfold-safeで再現できる追加部品だけを測る。
+
+## V42 V1 GLM補正の計測方法固定（2026-12-19 23:39 JST）
+
+- 対象: V42 `v1_stage.py` / `paired_reader.py` のGLM correction。入力は公開pipeline-code v1 `pb_train_int4_d9.parquet`（2699 IDs、115特徴、V42ソース内のdigest固定値と一致する保存manifest）と同DatasetのQwen OOF群。ライセンスはDataset記載Apache 2.0。
+- primary/confirmation各5-foldで、登録splitのpromptをheld-outにする。baseは既存5-reader OOFをfold-train内のStandardScaler + LogisticRegression(C=.1)でstackしたlog-probability。GLM headはfold-trainだけでfitし、V42設定どおりStandardScaler + LogisticRegression(C=.025)とLightGBM 3 seeds (42/1042/2042, 220 trees, lr .03) を0.55/0.45で混合する。
+- validationへの補正対象はV42のqueueを模し、GLM 2 classのmass順で上位30%を候補、`flash:n_tok`を最大512 tokenにclipし、累積`length+1`が184,000 tokenに収まる先頭行だけ（最低50行）。Kimi共有priorityは使えないため無効化する。V1のhybrid alpha `.20`、marginal weight `1.2`、marginal entropy `.90`、position ramp 30–40%、変更率上限25%を固定する。
+- label leakage防止のため、validation logitsは一切fit/calibrationに使わず、公開 `ll_model.json` の全train由来 `entropy_ref=.56923` も使わない。V1の基準entropyは各held-out fold全体のproxy baseline log-probabilityからラベルなしで算出、重み`W=1.5`のみsource既定値を固定して使う。baseはV42 exact `final-logits` ではなく前記OOF proxyであるため、結果もproxyの局所screenとして解釈する。
+
+## V42 V1 GLM補正のprompt-grouped結果（2026-12-19 23:49 JST）
+
+- evaluator: `scripts/evaluate_v42_v1_glm_oof.py`。実行はHost142 CPUのみ（`CUDA_VISIBLE_DEVICES=''`, 4 CPU threads）、合計約200秒。実装repoの共有venvにはLightGBMがなかったため、既存lock相当の`lightgbm==4.7.0` wheelだけを隔離配置し、共有venvは変更していない。実行後に同パッケージをignored `artifacts/public-stack-local-validation-v1/python-packages/`へ保存し、再利用可能なimportを確認した（Python 3.12.3、scikit-learn 1.9.1、pandas 3.1.1、LightGBM 4.7.0）。
+- primary pooled BAは5-reader proxy baseline`.689098`→V1 GLM補正`.737631`（`+.048533`）、独立confirmationは`.689843`→`.738372`（`+.048528`）。全10 foldでsourceの全行変更率上限25%を通過。選択queueはfoldごと161–162行（約29.9–30%）。各fold単体BAは一部に欠損クラスがありscikit-learn warningが出るため、比較値は全2,699行を結合したpooled BAとする。
+- これは実際のV42後段パラメータと公開115特徴を使うが、base logitsはV42 exactでなくfold-fitted five-reader proxy。Kimi shared-priorityなし、full-train entropy referenceを除外してheld-out proxy entropyに置換。従って大きなCV差をV42 LB向上へ外挿せず、段階1一致gate・Stage 2採用条件は未達のまま。
+- V42 tokenizerはsourceの固定hashに対し `sha256sum -c /tmp/ntl-v42-tokenizer.sha256` で「一致」（hash先頭8桁`19e77364`）。official train 2,699行のキャッシュ済みtoken数も全件一致（44–381 tokens）。出力: `artifacts/public-stack-local-validation-v1/v1-glm-fold/report.json`, `oof_predictions.parquet`, `run.log`。理由・リスク: cache-backedのV1下流をfold-safeに測る足場として有望だが、元baseとの不一致を明記してLB判断から分離する。
