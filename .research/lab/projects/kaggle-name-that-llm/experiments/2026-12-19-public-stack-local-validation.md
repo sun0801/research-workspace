@@ -174,3 +174,92 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 共有venvにはLightGBMがないため初回起動はimport時に終了。既存の隔離配置`artifacts/public-stack-local-validation-v1/python-packages/`を`PYTHONPATH`へ指定して再実行し、GPUを隠したHost142 CPUでprimary/confirmation各5 foldsを約199秒で完了。全10 foldでsource変更率sanity gateを通過。検証中の警告は、一部foldで予測クラスがfold内正解に現れないことによるbalanced-accuracy警告で、pooled集計は全18クラスを含む。
 - 出力`artifacts/public-stack-local-validation-v1/v1-glm-kimi-queue-proxy-fold-rowpred/`は5,398行（各split 2,699行）、欠損なし。行単位から再計算したpooled BAはprimary baseline`.6890976883`→V1 GLM`.7380014914`、confirmation`.6898434004`→`.7402237136`で、report.jsonと一致。変更フラグも予測差分と全行一致。primaryでは190件を救済・58件を悪化、confirmationでは191件を救済・55件を悪化。救済は両splitでGLM-5.3/Flashが中心だった。
 - 判断・リスク: これで後段proxyのクラス別混同を調べる行単位資材が揃ったが、基準はfold-fitted 5-reader proxyでV42 exact logitsでもKimi likelihoodでもない。誤り分析はStage 1のproxy診断に限り、LB効果やStage 2採用根拠にはしない。Host142 GPU0/1は実行前後とも未使用（15/174 MiB、0%）。
+
+## V42 Kimiモデル入力のローカル準備（2026-12-20 02:23 JST）
+
+- 公開mirror `andy2709/kimi-k3-int3-t4` の全8 variationが必要なKimi worker構成と確認。p7 version 2をKaggle CLIで取得・展開し、manifest記載の17ファイルすべてを `sha256sum -c` で検証して一致。manifest自体もPython `hashlib.sha256` と `kimi_plan.PART_HASHES[7]` の比較で一致（hash先頭8桁 `903694bc`）。合計展開サイズは23.32 GiB。
+- Kaggle CLI共有venvにはPyTorchがないため、ignored artifact内に隔離envを作成（PyTorch 2.13.0+cu130、NumPy 2.5.5、pandas 3.1.2、Triton 3.7.1）。Host142の2 GPUをUUID指定した小規模CUDA演算で認識・演算完了を確認した。これは環境smoke checkであり、Kimi重みのロード・実推論はまだ行っていない。
+- Kimi workerの補助ファイルがcacheにないことを確認し、公開Kaggle datasets `siddhantrajhans/name-that-llm-pipeline-code` と `...-weights` を取得。`kimi_prefix.txt`、`kint3_fusion_d9i_top3_kp69.json`、`kprobe_d9_69_c01.npz` は `sha256sum -c` で一致（hash先頭8桁: `5f7d2da7` / `d5d149fe` / `f132c238`）。weights datasetに含まれるLICENSEはApache 2.0。model variation内の `Kimi K3 License` も確認し、ローカル推論は許諾対象、課金API・Model-as-a-Serviceは使わない。NotebookコードはRules 3.6.bの公開コード共有規則を適用する。
+- 残りp0〜p6 version 1を順次取得中。最初のtmux起動（02:21）はシェル変数が空展開され、Kaggle CLIが無効なvariation指定で即終了（データ転送なし）。02:25に引用済みスクリプトへ直して再開し、p0の136 GB取得を確認。専用tmux `codex-kimi-parts-20261220`、ログ `artifacts/public-stack-local-validation-v1/inputs/kimi-local/download-model-parts.log`。開始時のディスク空き5.7 TB。進行中の提出ref `60117685` は02:20 JST確認でも `PENDING`。
+- 判断・リスク: Kimi K3 LicenseにModel-as-a-Serviceと規模条件があるため、検証は内部のローカル推論に限定し、外部API化・大規模商用提供はしない。全8 variationが揃うまで後段再現・同一入力照合は未達であり、proxy BAをLB効果へ外挿しない。
+
+
+## Kimi fold probe用OOF logit export（2026-12-20 02:46 JST）
+
+- 既存prompt-grouped評価器`evaluate_v42_v1_glm_kimi_queue_oof.py`へ、foldごとのbase proxy logitとGLM補正後proxy logitを`oof_logits.npz`へ保存する処理を追加。対象はスコア出力のみで、学習・予測計算式は変更していない。
+- 隔離LightGBM packagesを使い、Host142 CPU 4 threadsでprimary/confirmation各5 foldsを214.7秒で再実行。5,398行×18クラス、base/refinedともfinite。全行のrefined argmaxが`oof_predictions.parquet`のモデル予測と一致。pooled BAは既存値と同一（primary`.6890976883→.7380014914`; confirmation`.6898434004→.7402237136`）。
+- 出力`artifacts/public-stack-local-validation-v1/v1-glm-kimi-queue-proxy-fold-logits/{oof_logits.npz,oof_predictions.parquet,report.json}`。この配列はfold-fitted five-reader proxyであり、V42 exact scoreではない。次はprimary fold 0を使い、実Kimi probeの追加価値を同一held-out prompt上で計る。paired GLM reference cacheがないため、probe-onlyを区別して記録する。
+
+
+## KProbe artifactのfold安全性監査（2026-12-20 02:50 JST）
+
+- 公開READMEは`kprobe_d9_69_c01.npz`をKimi layer-69のlinear probeと説明するが、重みファイルに含まれるのは`mu/sd/pmean/comps/coef/icpt`で、学習行・prompt fold・OOF provenanceを示すIDやmetadataはない。
+- 判断・リスク: 学習labelがheld-out promptを含む可能性を排除できないため、この公開headを使ったtrain BAはprompt-grouped OOF結果として報告しない。ライセンス確認とは別の漏洩リスク。レイヤー表現自体は推論特徴として取得可能だが、OOF評価にはfold内学習の扱いを別途設計する。
+
+
+## Fold-safe Kimi probeの実行計画（2026-12-20 03:03 JST）
+
+- KProbeのfold provenance不明に対し、公開KProbeをOOF評価へ流用せず、label-free layer-69 statesからfold-trainだけで標準化・18成分PCA・18クラスLR（C=0.1）をfitする短い計画specを作成: `specs/2026-12-20-kimi-fold-safe-probe-spec.md`。公開`plan.update`のqueue制約とprobe weight 0.10を使い、GLM contrastなしのprobe-only proxyとして評価する。
+- `scripts/extract_kimi_layer69_train.py`を追加。Kimi readerの既存chunked pathでtrain全行のlayer 69までを一度だけ抽出し、UUID指定の2 GPU peak-memory・tokens/secとID整合を記録する。AST構文確認と`git diff --check`は通過。GPU実行は全model parts取得後に行い、現時点では未起動。
+- リスク: feature headは公開KProbeと同じ訓練物ではなく、fold別fitのproxy head。V42 exact stackや本家KProbe再現として扱わない。12/23判断に影響する完了見込みなら範囲を絞る。
+
+## Fold-safe Kimi runnerの準備（2026-12-20 03:07 JST）
+
+- V42 Kimi helper（`kimi_plan.py`, `kimi_reader.py`, `kimi_worker.py`, `stream_author.py`）をignored artifact `artifacts/public-stack-local-validation-v1/inputs/kimi-local/v42-code/`へ保持し、`/tmp`消失に依存しない構成にした。出所はDennis V42 ref `59940647`、Rules 3.6.bのpublic code sharing。
+- `scripts/extract_kimi_layer69_train.py` と `scripts/evaluate_kimi_fold_safe_probe_oof.py` を作成。全train rowのlayer-69 extractionを一度に行い、保存hidden stateからprompt-group fold trainのみで18-dim probeをfitする流れ。3 scriptsのAST syntax checkと`git diff --check`は通過。モデル入力p0〜p6はまだ取得中、GPU jobは未起動。
+
+## Kimi p0 download progress（2026-12-20 03:27 JST）
+
+- 専用tmux `codex-kimi-parts-20261220`は稼働中。p0 version 1は117/136 GB（86%）、31–33 MB/s。Host142の空きは5.6 TB。model extraction / hash verificationは未完了で、GPU推論も未起動。
+
+## Kimi p0 transfer completion / extraction pending（2026-12-20 03:57 JST）
+
+- p0 version 1 tar transfer reached 136 GB / 100% after about 71 minutes. `COMPLETE part=0` marker is not present yet; Kaggle CLI extraction is still running. p0 directory uses 238 GB. Host142 disk free is 5.5 TB; dedicated tmux remains alive. No new error after the corrected launch.
+
+## Kimi p0 integrity pass（2026-12-20 04:46 JST）
+
+- p0 version 1 manifestとpinned `kimi_plan.PART_HASHES[0]`の比較は一致（hash先頭8桁 `6ce61fcd`）。manifest記載の全29ファイルを`sha256sum -c`で照合して一致。p0は検証済み。p1 version 1の取得はtmux内で継続中。
+
+## Kimi p1 download progress（2026-12-20 04:57 JST）
+
+- p1 version 1は82.3/141 GB（58%）、約36 MB/s。p0 integrity pass済み、p1 downloadは専用tmuxで継続、Host142 disk free 5.5 TB。新しいエラーなし。
+
+## Kimi p1 download progress（2026-12-20 05:27 JST）
+
+- p1 version 1は133/141 GB（95%）、約36–37 MB/s。p2開始・p1展開完了マーカーは未確認。Host142 disk free 5.4 TB、専用tmux稼働中。
+
+## Kimi p1 transfer completion / extraction pending（2026-12-20 05:57 JST）
+
+- p1 version 1 tar transfer reached 141 GB / 100%. `COMPLETE part=1` marker and p2 start are not visible yet; CLI extraction is still running. p1 directory uses 261 GB; Host142 disk free 5.3 TB. Dedicated tmux remains alive.
+
+## Kimi p1 extraction complete / p2 downloading（2026-12-20 06:27 JST）
+
+- p1 version 1 has advanced to the p2 stage; p2 is 39.1/141 GB（28%）. p1 directory size is 156 GB and its hash validation is starting. Host142 disk free 5.4 TB; dedicated tmux is alive.
+
+## Kimi p1 integrity pass / p2 download progress（2026-12-20 06:50 JST）
+
+- p1 manifest comparison: 一致（hash prefix `c440cb60`）；`sha256sum -c`で28 files: 一致。p0/p1/p7と3 support artifactsは検証済み。p2 version 1は80.5/141 GB（57%）、専用tmux稼働、Host142 disk free 5.3 TB。
+- 06:50 JST rate guardはbwrap外の通常実行で成功（5h 95%、weekly 77%）。次の提出確認は30分後。
+
+## Kimi p2 download progress（2026-12-20 06:58 JST）
+
+- 30分間隔pollでp2 version 1は94.6/141 GB（67%）。専用tmux稼働、Host142 disk free 5.3 TB。READMEの進捗表示を更新。
+
+## Kimi verifier coverage review（2026-12-20 07:07 JST）
+
+- Saved `kimi_plan.verify_inputs` validates each manifest digest, required config/tokenizer digests and shard byte sizes, but does not hash every safetensors shard. Each complete model part will therefore receive an independent `sha256sum -c` before GPU inference.
+
+## Kimi p2 download progress（2026-12-20 07:28 JST）
+
+- 30分間隔pollでp2 version 1は137/141 GB（97%）。Transfer logには完了markerがまだなく、専用tmuxはalive。Host142 disk free 5.2 TB。p2の全shard hashは取得完了後に照合する。
+
+## Qwen3-4B Claude class-LM pilot: reference gate failure（2026-12-20 08:08 JST）
+
+- `yurimizuki99/ntl-claude-classlm-4b` v1 (CC0) と `qwen-lm/qwen-3/transformers/4b-base/1` をignored artifactsに取得。Adapterは`sha256sum -c <一時checksum file>`で一致（hash prefix `66de54ca`）。Qwenの3 safetensors shard headerとindex coverageも一致。Transformers 4.57.1/safetensors 0.6.2をignored local package overlayに置き、共有venvは変更していない。
+- Host142 GPU0 (RTX A4000, UUID `GPU-135ac6e4-8006-058e-ae74-0bb708d0f143`)は起動前に空き15,960 MiB、compute processなし、Host `MemAvailable` 219,076,160 kBを確認。5h rate guard 93%、weekly 99%。`CUDA_DEVICE_ORDER=PCI_BUS_ID`とGPU UUIDで限定した。
+- Tokenizer gateでは5 class-prefix IDsと8 reference passage token IDsが一致。LoRA 252 moduleをscale 2.0でmerge後、reference 8行はargmax 8/8一致したが、最大確率差`.063936`が`tol_p=.05`を超過。標準化feature差の最大値は`.516816`。原因未確定（feature再構成または数値経路の差を含む）。64-row throughput screenに進まず、runtime/peak VRAMは未測定。終了後GPU0使用量15 MiB、pilot process/tmuxなし。
+- **(b) 試さない** — reference compatibility gate不通過のため、full-train特徴抽出・OOF・private preview・提出へ進めない。Adapter training corpusは未記載というprovenance riskも残る。Gatewood labはこのclass-LM候補OOFとblend式を公開していないため、weight 0.2は独立adaptationとしてのみ扱う。
+
+## Kimi p2 transfer completion check（2026-12-20）
+
+- 定刻30分pollでp2 v1の転送表示100%と`manifest.json`の存在を確認。ログに`COMPLETE part=2`はなく、展開・integrity検証は未完了。全shard hash照合・次part開始は未確認。Host142 GPUは使わず、既存download tmuxは継続中。
