@@ -112,3 +112,8 @@ Kaggleのscore-descending Notebook検索から上位3候補のversion source・�
 - **(b) 試さない — `hhhhhhyc/ntl-0754-{glm60,svc14,w20,w24}-v1`**。4版は同じ`.754` reproduction説明と親Kozy v1へのリンクを持つが、当該versionの採点refは示さない。共通で19 Dataset/20 Model/1 Kernel・offline/T4。`w20`/`w24`はreader係数`2.0`/`2.4`で、Gatewood v3の`2.2`採点ref報告を流用できない。code cellsもGatewoodと50–51/51一致で、別独立のLB証拠ではない。
 - **(c) 保留 — `pedrowesterhout/ntl-0789-cluster` v1**。offline/T4・19 Dataset/20 Model/1 Kernel。本文の`.752`はPaysis親版のscoreと明記し、このversion自身の`.789` score/refはない。average-link threshold`.90`のprompt-cluster codeを含むため、現在のTF-IDF cluster候補の採点後に必要なら差分を比較する。
 - **(b) 試さない — `eewnah1/name-that-llm-tfidf-prompt-constraint` v1と`name-that-llm-tf-idf-prompt-constraint` v1**。2件は3 cells全て完全一致。1 code cellにchar/word TF-IDF、prompt-grouped split、text clusterと1-label-per-prompt assignmentのコードはあるが、実行出力・BA値・Public score/refは付属しない。現在のcluster候補より優先する根拠がなく、独立提出しない。
+
+## 追加cluster cloneとsource release（23:02 JST）
+
+- **(c) 保留 — `huanansu/ntl-vk789-c7` v1 / `pedrowesterhout/ntl-0789-cluster` v1**。両者はoffline/T4・19 Dataset/20 Model/1 Kernelで、52 code cellsが順序込み完全一致。Notebook本文が明記する採点値はPaysis親の`.752`で、各v1自身の`.789` ref/Public scoreではない。独自要素はaverage-link clustering threshold`.90`のprompt-group処理。現在のword+char cluster候補のLB結果後、必要なら別postprocessとしてprompt-grouped screenと比較する。
+- **(b) 試さない — `zhangpengjjj/name-that-llm-v4-source-release` v1**。公開metadataはCPU・Internet on・推論inputなし。1 code cellは既存v3 OOF scoreを使ってFable/GLM等のprompt別誤りを分析するsourceで、提出用推論やversion別Public score/refを示さない。候補Notebookとしては実行しない。
