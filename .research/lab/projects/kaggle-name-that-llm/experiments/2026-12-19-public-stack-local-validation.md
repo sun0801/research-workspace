@@ -160,3 +160,4 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - `kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20`を公式CLIで照会。latest sessionは`COMPLETE`だが、取得したoutputの`variant-proof.json`は`visible_preview: true`, `rows: 3`。実行logにも`Public example only`・`Verified rows 3`とあり、full hidden inference用ではない。
 - 取得可能なoutputsはNotebookコード、supporting scripts、3行`submission.parquet`、proof/log。train OOF・exact `final-logits.npz`・中間reader logitsは見つからない。よってV42/`.754`系統のexact base BAを同一入力で照合する資材にはならず、Stage 1 exact-match gateは引き続き未達。
 - 判断: no OOF/full-test outputを再確認したため、同じlatest session outputを再取得しない。新しいfull scoring outputか専用OOF artifactが公開された場合だけ再確認する。
+- 追加確認: CLIのversion付きoutput取得で`.../1`は取得できたが内容は同じ3-row preview、`.../2`はNot Foundだった。Notebookにリンクされた`scriptVersionId`をsuffixにした照会もNot Found。現状CLIから取れるversioned outputはpreviewのみで、過去full-run artifactは取得できない。
