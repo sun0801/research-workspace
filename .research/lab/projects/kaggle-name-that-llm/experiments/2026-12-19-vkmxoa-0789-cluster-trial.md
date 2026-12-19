@@ -48,3 +48,9 @@ tags: [public-notebook, cluster-assignment, prompt-grouped, runtime]
 - 23:13–23:18 JSTにCompetition metadata / leaderboard / Rules / Code Requirementsを再確認。team count 10,390、current user rank 1,023、Public best `.844`、同日ページのrank 1,031 `.747`（bronze境界）、rank 515 `.753`（silver境界）。Rules 2(a)は日5件、2(b)はfinal 2件、5(a)はwinning codeのOSI license条件（入力に互換しないmodel/dataの例外を含む）、6(a)はExternal Dataの公開・全参加者アクセス可・無償等の条件。Code RequirementsはNotebook提出、CPU/GPU各9h以内、Internet off、output filename `submission.parquet`。Rules 6(a)下の公開資産provenance残余リスクは既記録のとおり。
 - **9h判断**: public Gatewood v3の51 code cellsが本draftに全て一致。Gatewoodの本文はref`60086321` Public`.754`と同じ構成の9h内完了を報告するが、ref対応と全体runtimeは独立確認できていない。手元の`60095525`はsinkhorn`.0`版でPublic`.747`までfull scoring完了。現在版はその`.30`系のreporting baselineにcluster cellを追加し、当該cellはHost142 CPUで2699行7.75秒・433 MiB、3997行概算約17秒。追加cellは可視previewでは動いていないが、prompt-grouped proxyのprimary/confirmation screenとsource/runtime根拠に基づき、9h gateを満たす見込みとしてfull scoringを**1回だけ**行う。全pipelineの実runtimeは採点後に記録し、再提出しない。
 - Risk/decision: source `.789` score、Gatewood`.754` ref/score/runtimeはいずれも著者報告でありPublic scoreは未確定。ベース構成の既採点`.747`と大きなproxy改善、追加cellの小さな計測時間が一度のLB確認を正当化する。未知provenanceの公開Nuri DatasetはRules 6(a)条件確認と残余リスクを記録して利用。有料API・有料/非公開dataは不使用。
+
+## Full-scoring submission（2026-12-19 23:19 JST）
+
+- CLI command: `kaggle competitions submit name-that-llm -f submission.parquet -k suntree0801/ntl-private-vkmxoa-0789-cluster-20261219 -v 1 -m 'PERMISSIVE vkmxoa .789 cluster assignment; Gatewood v3 .754-reported base plus guarded cluster cell; compare with ref 60095525 Public .747; single full-scoring run after private preview; offline T4'`。Code Competition kernel/versionを指定し、`--wait`なしで受理された。
+- ref`60117685`、submission list初回状態`PENDING`、UTC当日残り3/5。ref`60095525` `.747`と同版再提出なし。他にactive scoring refなし。
+- hidden scoring開始時刻はKaggle表示14:19:37 UTC（23:19:37 JST）。full kernel runtimeとPublic scoreは未取得。結果が出るまで同版を再提出しない。

@@ -110,3 +110,11 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 初回worker起動は未定義`--out`引数で失敗し、parserを直して再開。5 fold学習後の初回集計はOOF IDのobject dtypeが`allow_pickle=False`で拒否された。生成済み5 fold artifactのID配列をUnicodeへ正規化し、保存側も`to_numpy(dtype=str)`に直して再集計した。モデルfitの再実行は不要だった。
 - confirmation 5/5 foldも収束し、fit総時間986.20秒、最大fold process-tree peak RSS約3.78 GiB。frozen weight`.50`のBAはbaseline`.567870`→`.585280`（差`+.017410`）、prompt-paired bootstrap 2,000回の95% CI`[+.008519,+.026296]`。`gemini-3.8-flash` recallは`.54667→.42667`（差`−.12`）。全体の`adopt_for_integration_check=false`で、CPU screenを不採用として終了。
 - 初回teeは起動時に未作成の`confirmation/`へのopenに失敗したが、fold outputs・summaryは保存済みだった。20:11 JSTにtmux sessionが既に終了し、5 fold成果を確認。親処理を`--resume`で集計し直して`confirmation/run.log`を復元した（モデルfitなし）。peak RSS summaryの誤った`cumulative`名も`max_fold_peak_tree_rss_bytes`へ修正。
+
+## Codex再開時の状態とStage 1環境（2026-12-19 23:21 JST）
+
+- 主spec「方針の改訂（2026-12-19）」進め方5と本specを再読。公開版追跡・提出を主のまま保ち、12/23までの待ち時間にStage 1を進める。12/23までにPublic `.746`超の公開版がなければStage 2へ切り替える。
+- rate guardは23:21 JSTにpass（5h 85%、weekly 82%）。Host142 (`142-X10DAi`) をSSHなしで確認。GPU0 RTX A4000 15/16,376 MiB・0%、GPU1 RTX PRO 4500 Blackwell 174/32,623 MiB・0%、MemAvailable 218,319,072 kB。現在動いているユーザーGPU jobは見当たらず、tmuxには既存のcodex/research/SAM2各sessionがあるが停止・変更していない。
+- Stage 1の再開可能なCPU環境は `/mnt/HDD10TB-2/aburatani/kaggle/name-that-llm/scripts/evaluate_public_stack_postprocessing.py` と `.venv`、入力cache `artifacts/public-stack-local-validation-v1/inputs/` にある。primary/confirmationの5-fold prompt-grouped評価器と後段比較出力は同artifactの`report.json`・`oof_predictions.parquet`・`run.log`に保存済み。既存結果はbase proxy→meta-stack→residual→Sinkhorn→ATLASでprimary `.676083→.689098→.690577→.690206→.695769`、confirmation `.676083→.689843→.692068→.693179→.695414`。
+- **合格範囲の限定**: prompt-grouped BAを反復測定できる環境は稼働している。一方、正確なDennis v42中間スコア/OOFはなく、v42と同一入力の出力一致は未確認。したがって段階1の完全再現条件は未達、proxy BAはLBやStage 2の採用根拠にしない。現状ではGPU推論を要する不足部品が特定できていないため、新規GPU jobは起動していない。
+- 主作業の採点ref `60117685` は23:19 JST初回確認で`PENDING`。30分監視規則により、次の提出状態確認は23:49 JST以降とし、今回の確認は行っていない。
