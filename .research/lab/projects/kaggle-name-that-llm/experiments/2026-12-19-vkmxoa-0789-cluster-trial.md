@@ -31,3 +31,10 @@ tags: [public-notebook, cluster-assignment, prompt-grouped, runtime]
 
 - **(a) 試す** after active ref completion. The fold-safe proxy gain and small measured postprocessing cost justify one private LB check; use actual LB to decide whether it adds value.
 - Risk: the public `.789` claim is not version-to-ref verified, the base OOF stack is only a proxy, and Host142 timing does not prove Kaggle runtime. No paid API/data or public/private data outside Kaggle's available assets is used.
+
+## Private preview push（2026-12-19 22:41 JST）
+
+- `suntree0801/ntl-private-vkmxoa-0789-cluster-20261219` v1をprivate kernelとしてpush。初期statusは`QUEUED`。metadataはprivate、Internet off、T4、19 Dataset / 20 Model / 1 Kernel参照で、`id_no`なし。hidden scoringはまだ提出していない。
+- pre-push gate: rate guardは22:38 JSTにpass（5h 89%、weekly 82%）、GPU quota 29.98h/30h、提出一覧はref`60095525`を含め全件COMPLETE、UTC当日の採点提出は1件。Rules 2(b)/5(a)/6(a)とPublic境界は同日確認済み。
+- 親vkmxoa `.773`系統はhidden scoringでPublic`.747`完了済み。候補差分の追加postprocessはHost142 CPUで2,699行7.75秒（3,997行への概算約17秒）。これは9h内完走の補助根拠で、候補kernel全体のruntime実測ではない。preview完了後に出力schemaと実測できるruntime情報を確認し、hidden scoring前に残る不確実性を再評価する。
+- 次のKaggle status確認は30分間隔に従う。previewがCOMPLETEし、出力が確認できるまで採点提出しない。
