@@ -32,4 +32,8 @@ tags: [public-notebook, permissive, private-fork, score-runtime]
 
 - 2026-12-19 14:15 JST: 403の原因は親Notebook由来の`id_no=153225847`残存とみられ、これをmetadataから削除後、新slugのprivate kernel v1 pushが成功して`COMPLETE`。34 mounts、`visible_preview=true`の3行`id, model`、official test先頭3 ID順、train内labelsを確認（previewのみ、hidden scoring未提出）。
 
-- 2026-12-19 14:29 JST: 採点前gateを再確認（rate guard 5h 97%・weekly 88%、Kaggle GPU quota 29.99h、同日提出なし・active scoring refなし、RulesとLBは本日確認済み）。private kernel v1をhidden scoringへ1回提出し、ref `60095525` は初回確認で`PENDING`、日次残り4件。30分おきの軽い状態確認を継続し、結果が出るまで同版を再提出しない。
+- 2026-12-19 14:29 JST: 採点前gateを再確認（rate guard 5h 97%・weekly 88%、Kaggle GPU quota 29.99h、同日提出なし・active scoring refなし、RulesとLBは本日確認済み）。CLI初回は`-f submission.parquet`省略でローカルに`No file specified`となりrefは作成されなかった。正しい指定でprivate kernel v1をhidden scoringへ1回提出し、ref `60095525` は初回確認で`PENDING`、日次残り4件。30分おきの軽い状態確認を継続し、結果が出るまで同版を再提出しない。
+
+- 2026-12-19 14:50 JST: SaveKernel 403対策として`id_no`なしの新slug `suntree0801/ntl-private-vkmxoa-0773-nosinkhorn-clean-20261219`を作成し、Notebook本体のSHA-256一致を確認してpush。v1 push受理、確認時`RUNNING`で403は再現せず。ただし作業開始時点の既存metadataも既に`id_no`なしだったため、旧403の原因を単独では確定できない。hidden-scoring再提出なし。
+
+- 2026-12-19 15:24 JST: clean slugのprivate previewは`COMPLETE`。先行slugのCOMPLETE記録と合わせ、mirror差し替えなしのpreview実行可能性は確認できた。採点ref `60095525` は15:30 JSTも`PENDING`; 同版を重ねて提出せず、Public score/refの対応と9h hard capを引き続き待つ。

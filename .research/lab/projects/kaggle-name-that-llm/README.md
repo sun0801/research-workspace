@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: active goalはPublic top`.844`超え。現bestはDennis v42 ref`59940647`の`.744`、vkmxoa候補ref`60095525`を採点中。
+summary: 目標はPrivate銅以上。Public`.746`超を暫定の余裕目安とし、Dennis v42 ref`59940647`の`.744`から改善中。
 created: 2026-11-02
 last_updated: 2026-12-19
 ---
@@ -18,7 +18,7 @@ last_updated: 2026-12-19
 
 ## 現在の状況
 
-- **目標**: Public top超え。12/19 14:21 JST確認top`.844`、測定best Dennis v42 ref`59940647` `.744`（rank 1,101は14:18 JST時点）。公式値は次の提出前に更新する。
+- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安（12/19共有時点の銅境界`.744`）。自チームrankは1,101（14:18 JST時点）、採点best Dennis v42 ref`59940647` `.744`。境界・rankは次の提出前に更新する。
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **採点中**: vkmxoa `.773`表示候補 ref`60095525`は15:30 JSTに`PENDING`。private previewは15:24 JSTに`COMPLETE`、34 mountsと3行出力schemaを確認。重複提出せず30分間隔で確認する。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **公開候補**: 12/19の差分監査で首位超えNotebookは未特定、具体的に確認できた最高系統は`.754`。[公開差分監査](experiments/2026-12-19-public-version-delta-audit.md)
