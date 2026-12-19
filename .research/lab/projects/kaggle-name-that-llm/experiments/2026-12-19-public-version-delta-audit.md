@@ -90,3 +90,8 @@ Kaggleのscore-descending Notebook検索から上位3候補のversion source・�
 | `prvsiyan/beauty-in-residual-voices` v52 | offline / 2×T4 / 20 Dataset・20 Model。4,000行のtrain-based practiceはbase完了4.39h、最終段6.74h（共有deadlineまで121分）と報告するが、readerがtrainを見たためaccuracyはin-sample。Section A/Bは別stackのOOFを使用し、OOFの約`.04` optimismも明記。本文は同じprompt-group decoderがPublic`.735→.610`へ落ちた（12/16）と報告し、このvariant自体のpositive score/refはない。 | **(b) 試さない**。runtime rehearsalは参考になるが、同じdecoderのLB悪化と未採点versionを覆す根拠がない。 |
 
 判断・リスク: 既選定のvkmxoa`.789` trialを維持する。`.754+`などの見出しは版固有のscore証拠と区別し、既知の親score・preview-only run・practice runtimeを当該versionのfull-score結果として数えない。
+
+## 公開Notebook追跡の追補（2026-12-19 20:40 JST）
+
+- **(c) 保留 — `huanansu/ntl-vk755b-c7` v1**。metadataはpublic・offline・GPU・19 Dataset/20 Model、sessionは`COMPLETE`で`submission.parquet`を含む出力を持つが、このversionに紐づく採点ref/Public scoreは確認できない。説明文はPaysis`.752`からNF4 reader係数`2.0→2.2`とする一方、実行cellではr27 weightが`2.4`。既選定Kozy V20は`.2.2`で、重なる27B reader系統の近接係数違いを先に重ねず、vkmxoa`.789`とKozy V20の結果後に再判断する。
+- **(b) 試さない — `chaitanyagullapalli/ntl-v2b-gated-marginal` v1**。offline GPU NotebookでV65`.743`系を基にclass-balanceとsibling-review capを変更。4,000行のpracticeはtrainから作るrun-time rehearsalで、独立prompt-grouped BAや当versionの採点refを示さない。既存のfold-safe cacheは当該baseと一致せず、同一OOF比較の足場がないため候補化しない。Rules 6(a)の公開入力条件を適用し、資産provenanceは残余riskとして扱う。有料API・非公開データを使う根拠はない。
