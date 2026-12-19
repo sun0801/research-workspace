@@ -37,3 +37,10 @@ tags: [public-notebook, permissive, private-fork, score-runtime]
 - 2026-12-19 14:50 JST: SaveKernel 403対策として`id_no`なしの新slug `suntree0801/ntl-private-vkmxoa-0773-nosinkhorn-clean-20261219`を作成し、Notebook本体のSHA-256一致を確認してpush。v1 push受理、確認時`RUNNING`で403は再現せず。ただし作業開始時点の既存metadataも既に`id_no`なしだったため、旧403の原因を単独では確定できない。hidden-scoring再提出なし。
 
 - 2026-12-19 15:24 JST: clean slugのprivate previewは`COMPLETE`。先行slugのCOMPLETE記録と合わせ、mirror差し替えなしのpreview実行可能性は確認できた。採点ref `60095525` は15:30 JSTも`PENDING`; 同版を重ねて提出せず、Public score/refの対応と9h hard capを引き続き待つ。
+
+## Hidden scoring result（2026-12-19 22:30 JST確認）
+
+- ref`60095525`は`COMPLETE`、Public`.747`。提出前best Dennis ref`59940647`の`.744`を`.003`上回り、12/19の暫定目安`.746`も超えた。
+- 公式Public leaderboardを同時点でページ取得して照合。10,319チーム中、refに一致する`sun`の`.747`行は1,011番目。銅境界相当の1,031番目も`.747`、銀境界相当の515番目は`.753`。`.747`同点帯は992〜1,038行目に広がるので、現在位置は銅境界付近で余裕は小さい。
+- statusは22:00 JST pollでまだ`PENDING`、22:30 JST pollで`COMPLETE`。受付14:29 JSTから完了を観測するまで7.5–8時間だったが、これは待ち時間でありkernel runtimeではない。runtime reportは未取得として扱う。
+- 次候補は選定済みvkmxoa`.789` cluster-assignment。新しいrefの実行前にrate guard、週次quota、UTC提出数、active refs、Rules・offline/9h条件、Public境界とrankを再確認する。Kozy V20は後続の保留候補とし、重ねて提出しない。

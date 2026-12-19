@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPrivate銅以上。Public`.746`超を暫定の余裕目安とし、Dennis v42 ref`59940647`の`.744`から改善中。
+summary: 目標はPrivate銅以上。vkmxoa ref`60095525`でPublic`.747`を確認し、.746目安を超えた。現順位は同点帯内の1,011行目。
 created: 2026-11-02
 last_updated: 2026-12-19
 ---
@@ -18,10 +18,10 @@ last_updated: 2026-12-19
 
 ## 現在の状況
 
-- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安（12/19共有時点の銅境界`.744`）。自チームrankは1,101（14:18 JST時点）、採点best Dennis v42 ref`59940647` `.744`。境界・rankは次の提出前に更新する。
+- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。ref`60095525` `.747`により目安を超えた。leaderboardの自チーム`sun`は`.747`で1,011行目、銅境界は1,031行目`.747`、銀境界は515行目`.753`。`.747`同点帯が992〜1,038行目にまたがるため、銅境界付近。
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
-- **採点中**: vkmxoa `.773`表示候補 ref`60095525`は17:30 JSTも`PENDING`。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。30分間隔で状態確認する。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
-- **公開候補**: 次のprivate trialはvkmxoa `.789` cluster-assignment。fold-safe proxy BAはprimary`.6891→.8024`、confirmation`.6898→.8076`、全18 labelのrecallが両splitで上昇。追加cellは2,699行で7.75秒・433 MiB。title scoreは未検証、active ref完了後にfull runtime/提出gateを確認。Kozy `.754` v20は(c)保留。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)・[差分監査](experiments/2026-12-19-public-version-delta-audit.md)
+- **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
+- **公開候補**: 次はvkmxoa `.789` cluster-assignment。fold-safe proxy BAはprimary`.6891→.8024`、confirmation`.6898→.8076`、全18 labelのrecallが両splitで上昇。追加cellは2,699行で7.75秒・433 MiB。title scoreは未検証。提出前gate後にprivate preview/runtimeを行い、9h条件を確認してからfull scoring 1回。Kozy`.754` v20は保留。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)・[差分監査](experiments/2026-12-19-public-version-delta-audit.md)
 - **手元検証**: Dennis v42後段はproxy cacheでfold-safe評価可能だが、exact base logitsがなく完全再現ではない。追加111k公開corpusはprimary`.58641→.60455`、confirmation`.56787→.58528`とBA上昇も、`gemini-3.8-flash` recall差`−.08/−.12`で採用条件未達。Notebook化なし。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
