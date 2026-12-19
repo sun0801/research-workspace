@@ -28,3 +28,5 @@ Spec: [one-row diagnostic](../specs/2026-12-16-v27-native-q8-loader-diagnostic-s
 ## 2026-12-16 14:07 JST — 個別提出詳細の取得
 
 - `kaggle competitions submission 59923658` は `COMPLETE`、Public/Private score空欄、Errorは `Your notebook hit an unhandled error while rerunning your code. Note that the hidden dataset can be larger/smaller/different than the public dataset` を返した。個別照会でもtraceback・初発例外・runtimeは得られず、既知のgeneric errorを確認しただけである。既存の静的例外経路とは整合するが、原因確定には至らない。構成変更・再push・再提出はしない。
+
+- 2026-12-19 13:41 JST reconciliation: authenticated Kaggle CLI confirms ref`59923658` `COMPLETE`, with Public/Private scores blank and only the generic hidden-rerun unhandled-error message. Initial exception and exact runtime remain unknown. No same-version retry; retain the earlier no-change/no-resubmit decision.

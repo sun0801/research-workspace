@@ -38,3 +38,5 @@ tags: [private-replay, permissive, notebook-trial]
 ## Submission status update
 
 - 2026-12-16 16:54 JST scheduled poll: ref `59940647` (Dennis v42, ATLAS `.44`) changed from PENDING to `COMPLETE`, Public `.744`, Private blank. This verifies the other V65/ATLAS `.44` stack at `.744`; the Aikh ref `59955917` remains PENDING. Aikh retains its distinct LoRA24/cl5 stack, so its direct comparison against measured Aikh V38 `.743` is still unresolved.
+
+- 2026-12-19 13:41 JST reconciliation: authenticated Kaggle CLI reports ref`59955917` `COMPLETE` with the 9-hour runtime limit exceeded; no score. Exact elapsed execution time is not exposed, so runtime is recorded as over-limit, exact duration unmeasured. Do not resubmit this version.
