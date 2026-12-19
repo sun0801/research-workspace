@@ -71,3 +71,10 @@ Kaggle notebook searchで当日更新扱いの候補を取得し、固定version
 - `tbn12321/ntl-stack-oof` v2 READMEを取得。CC0、2,699行の5-fold prompt-grouped OOFで、各promptは一foldだけに入り、stack combinerは残り4foldでfit。ただし収録はfinal-stack出力のみ（member別OOFなし）。作者自身がOOF BA`.797`に対して同一stackのPublic LB`.758`、約`.04`の楽観差を明記している。
 - `.750` Notebookには`.15`/`.30`比較と`.79767`/`.79655`の数値が説明文にのみあり、当該OOF DatasetはNotebook metadataのinputに含まれず、比較を実行するコードも見つからない。本文の`.750` ref`60067031`主張も現在の公開session（3行preview）からは独立照合できない。
 - したがって前表の(c)保留を維持する。`60067031`の正確なNotebook-version対応を確認できない限り、`.750`を採点成功済み候補や`.789`より優先する根拠にしない。OOF差は楽観差のある別stack上の作者報告として扱う。
+
+### `.750`のSinkhorn設定を公開OOFでfold-localに再評価（18:25 JST）
+
+- `tbn12321/ntl-stack-oof` v2の`stack_oof.npz`（CC0）をKaggle CLIで取得。2,699 IDs・18 class・5 foldを検査し、ローカル公式trainとID順・label対応が一致、150 promptがfoldを跨がないことを確認した。
+- 既存評価器のSinkhorn式（target mix`.35`、100回の反復）を使い、各held-out prompt foldの確率周辺分布はvalidation rowsから、class priorは残り4 foldのlabelsだけから推定。GPUなしのCPU評価。pooled BAはbase/weight`.00` `.796925`、`.15` `.796182`、`.30` `.798407`。`.15`は`.30`より`.002225`低く、baseより`.000743`低い。これはNotebook説明文の`.15 > .30`というOOF差と逆向き。
+- 制限: このDatasetはfinal-stack logitsだけで、README自身がOOFはPublic LBより約`.04`楽観的と警告し「stack combinerのみOOF」とする。したがってこれはDennis v42やRSI v1そのものの評価ではなく、引用された別stackに対するfold-localな移植screen。LB値へ外挿しない。
+- 判定: `.750`候補は依然 **(c) 保留**。Notebook-versionとref`60067031`の対応が未確認で、本文だけのOOF効果はfold-local再計算で再現せず、より強い`.789`候補の採点後に改めて比較する。
