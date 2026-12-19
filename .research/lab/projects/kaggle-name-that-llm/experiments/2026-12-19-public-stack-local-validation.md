@@ -167,3 +167,10 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - reportの監査で、pooled BAは標準出力に出ていたがJSONへ保存されていなかった点を修正。評価器`evaluate_v42_v1_glm_kimi_queue_oof.py`（実装repo commit`f47605c`）はsplitごとのbaseline / V1 GLM pooled BAを`pooled_results`に書く。
 - `CUDA_VISIBLE_DEVICES=''`のCPU再実行で10 foldを約202秒で完了。primary pooled baseline`.6890976883` / V1 GLM`.7380014914`、confirmation`.6898434004` / `.7402237136`。先の表示値と一致。artifact `v1-glm-kimi-queue-proxy-fold/report.json`にpooled_results・source params・deviations・10 fold結果が保存された。
 - 実値・解釈は変更なし。引き続きproxy sensitivityであり、V42 exact logits/Kimi likelihood不在のためLBへの外挿・採用はしない。
+
+## V42 GLM Kimi-priority proxyの行単位OOF保存（2026-12-20 01:32 JST）
+
+- 段階2でモデル間の取り違えを分析できるよう、`scripts/evaluate_v42_v1_glm_kimi_queue_oof.py`を更新し、OOFに`gold_model`・補正前`baseline_model`・補正後`model`・`changed_prediction`を保存する。既存artifactは保持し、`--out`で別のignored出力先を指定できるようにした。
+- 共有venvにはLightGBMがないため初回起動はimport時に終了。既存の隔離配置`artifacts/public-stack-local-validation-v1/python-packages/`を`PYTHONPATH`へ指定して再実行し、GPUを隠したHost142 CPUでprimary/confirmation各5 foldsを約199秒で完了。全10 foldでsource変更率sanity gateを通過。検証中の警告は、一部foldで予測クラスがfold内正解に現れないことによるbalanced-accuracy警告で、pooled集計は全18クラスを含む。
+- 出力`artifacts/public-stack-local-validation-v1/v1-glm-kimi-queue-proxy-fold-rowpred/`は5,398行（各split 2,699行）、欠損なし。行単位から再計算したpooled BAはprimary baseline`.6890976883`→V1 GLM`.7380014914`、confirmation`.6898434004`→`.7402237136`で、report.jsonと一致。変更フラグも予測差分と全行一致。primaryでは190件を救済・58件を悪化、confirmationでは191件を救済・55件を悪化。救済は両splitでGLM-5.3/Flashが中心だった。
+- 判断・リスク: これで後段proxyのクラス別混同を調べる行単位資材が揃ったが、基準はfold-fitted 5-reader proxyでV42 exact logitsでもKimi likelihoodでもない。誤り分析はStage 1のproxy診断に限り、LB効果やStage 2採用根拠にはしない。Host142 GPU0/1は実行前後とも未使用（15/174 MiB、0%）。
