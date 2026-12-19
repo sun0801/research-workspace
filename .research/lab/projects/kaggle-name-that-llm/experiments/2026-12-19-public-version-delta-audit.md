@@ -106,3 +106,9 @@ Kaggleのscore-descending Notebook検索から上位3候補のversion source・�
 - **(c) 保留 — `gatewood/how-to-hit-0-754-ntl-one-weight-exact-lab` v3**。Notebook本文はPaysis`.752`/ref`60049191`から27B NF4 reader weightを`2.0→2.2`にした1点変更とし、自身のref`60086321` Public`.754`を報告。metadataは現version v3・offline・T4・19 Dataset/20 Model/1 Kernel。session `COMPLETE`と38出力ファイル（`submission.parquet`を含む）は確認したが、公開セッションが全hidden入力を処理した証拠ではなく、score/refと9h完走は本文の著者報告。検索結果のlast-runは12/19、Notebook metadataのlast-runは12/16と不一致。
 - **(b) 試さない — `huanansu/ntl-vk754r-z5` v1を別候補として**。同じ`2.2`変更を説明し、51 code cellsのうち48はGatewood v3と完全一致するが、当versionのscoring refは確認できない。`knightfork`の`.748`再現報告も推論コードを含まないため、これらを独立した追加score証拠とは扱わない。
 - **(c) 次候補として保留**。現在preview中のvkmxoa`.789` draftもNF4 weight`2.2`を使う。まずこの候補のpreviewと採点結果を確定し、Gatewoodの1点変更構成（`.754`・ref`60086321`報告）は、別提出の価値が残るかその後に再判断する。Public score/ref対応とruntimeの独立確認は未完了。
+
+## 近接clone・cluster・CPU baselineの追補（22:54 JST）
+
+- **(b) 試さない — `hhhhhhyc/ntl-0754-{glm60,svc14,w20,w24}-v1`**。4版は同じ`.754` reproduction説明と親Kozy v1へのリンクを持つが、当該versionの採点refは示さない。共通で19 Dataset/20 Model/1 Kernel・offline/T4。`w20`/`w24`はreader係数`2.0`/`2.4`で、Gatewood v3の`2.2`採点ref報告を流用できない。code cellsもGatewoodと50–51/51一致で、別独立のLB証拠ではない。
+- **(c) 保留 — `pedrowesterhout/ntl-0789-cluster` v1**。offline/T4・19 Dataset/20 Model/1 Kernel。本文の`.752`はPaysis親版のscoreと明記し、このversion自身の`.789` score/refはない。average-link threshold`.90`のprompt-cluster codeを含むため、現在のTF-IDF cluster候補の採点後に必要なら差分を比較する。
+- **(b) 試さない — `eewnah1/name-that-llm-tfidf-prompt-constraint` v1と`name-that-llm-tf-idf-prompt-constraint` v1**。2件は3 cells全て完全一致。1 code cellにchar/word TF-IDF、prompt-grouped split、text clusterと1-label-per-prompt assignmentのコードはあるが、実行出力・BA値・Public score/refは付属しない。現在のcluster候補より優先する根拠がなく、独立提出しない。
