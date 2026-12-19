@@ -154,3 +154,9 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - Pooled BA: 通常queue V1 GLMはprimary`.737631` / confirmation`.738372`。Kimi-priority/reservation proxyは`.738001` / `.740224`で、通常queue比`+.000370` / `+.001852`。fold選択queueは161–162行（約29.9–30%）、全10 foldでsourceの25%変更率sanity gate pass。比較baselineは`.689098` / `.689843`。
 - 判断: 両splitでわずかに正方向だが、Kimi exact predictionを使わず、base logitsもV42 exactでないためqueue選択の感度確認に限る。通常より小さい差であり、LB効果・改善採用の根拠にしない。V42同一入力出力との照合条件は未達のまま。
 - 再現資材: 実装repoの`name-that-llm/scripts/evaluate_v42_v1_glm_kimi_queue_oof.py`（commit`b1c6738`）とignored artifact `artifacts/public-stack-local-validation-v1/v1-glm-kimi-queue-proxy-fold/{report.json,oof_predictions.parquet}`。実行はCPUで約200秒。reportに10 foldの設定・pooled/各fold BA・deviationを保存した。
+
+## `.754`親Notebook公開outputの追加確認（2026-12-20 00:38 JST）
+
+- `kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20`を公式CLIで照会。latest sessionは`COMPLETE`だが、取得したoutputの`variant-proof.json`は`visible_preview: true`, `rows: 3`。実行logにも`Public example only`・`Verified rows 3`とあり、full hidden inference用ではない。
+- 取得可能なoutputsはNotebookコード、supporting scripts、3行`submission.parquet`、proof/log。train OOF・exact `final-logits.npz`・中間reader logitsは見つからない。よってV42/`.754`系統のexact base BAを同一入力で照合する資材にはならず、Stage 1 exact-match gateは引き続き未達。
+- 判断: no OOF/full-test outputを再確認したため、同じlatest session outputを再取得しない。新しいfull scoring outputか専用OOF artifactが公開された場合だけ再確認する。
