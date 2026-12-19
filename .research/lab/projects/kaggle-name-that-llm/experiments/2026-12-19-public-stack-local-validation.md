@@ -161,3 +161,9 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 取得可能なoutputsはNotebookコード、supporting scripts、3行`submission.parquet`、proof/log。train OOF・exact `final-logits.npz`・中間reader logitsは見つからない。よってV42/`.754`系統のexact base BAを同一入力で照合する資材にはならず、Stage 1 exact-match gateは引き続き未達。
 - 判断: no OOF/full-test outputを再確認したため、同じlatest session outputを再取得しない。新しいfull scoring outputか専用OOF artifactが公開された場合だけ再確認する。
 - 追加確認: CLIのversion付きoutput取得で`.../1`は取得できたが内容は同じ3-row preview、`.../2`はNot Foundだった。Notebookにリンクされた`scriptVersionId`をsuffixにした照会もNot Found。現状CLIから取れるversioned outputはpreviewのみで、過去full-run artifactは取得できない。
+
+## Kimi queue OOF reportのpooled値保存修正（2026-12-20 01:06 JST）
+
+- reportの監査で、pooled BAは標準出力に出ていたがJSONへ保存されていなかった点を修正。評価器`evaluate_v42_v1_glm_kimi_queue_oof.py`（実装repo commit`f47605c`）はsplitごとのbaseline / V1 GLM pooled BAを`pooled_results`に書く。
+- `CUDA_VISIBLE_DEVICES=''`のCPU再実行で10 foldを約202秒で完了。primary pooled baseline`.6890976883` / V1 GLM`.7380014914`、confirmation`.6898434004` / `.7402237136`。先の表示値と一致。artifact `v1-glm-kimi-queue-proxy-fold/report.json`にpooled_results・source params・deviations・10 fold結果が保存された。
+- 実値・解釈は変更なし。引き続きproxy sensitivityであり、V42 exact logits/Kimi likelihood不在のためLBへの外挿・採用はしない。
