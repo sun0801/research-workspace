@@ -38,4 +38,5 @@ tags: [public-notebook, cluster-assignment, prompt-grouped, runtime]
 - pre-push gate: rate guardは22:38 JSTにpass（5h 89%、weekly 82%）、GPU quota 29.98h/30h、提出一覧はref`60095525`を含め全件COMPLETE、UTC当日の採点提出は1件。Rules 2(b)/5(a)/6(a)とPublic境界は同日確認済み。
 - 親vkmxoa `.773`系統はhidden scoringでPublic`.747`完了済み。候補差分の追加postprocessはHost142 CPUで2,699行7.75秒（3,997行への概算約17秒）。これは9h内完走の補助根拠で、候補kernel全体のruntime実測ではない。preview完了後に出力schemaと実測できるruntime情報を確認し、hidden scoring前に残る不確実性を再評価する。
 - 22:48 JSTの公開source追補: `gatewood/how-to-hit-0-754-ntl-one-weight-exact-lab` v3は27B reader weight`2.2`の構成でref`60086321` Public`.754`を著者報告。現在のdraftもweight`2.2`を含むため基準構成の補助根拠になるが、ref/score/hidden runtimeの独立照合は未完了。詳細は[公開版差分監査](2026-12-19-public-version-delta-audit.md)。
+- 22:57 JSTに`kaggle kernels pull`でsource codeを取得してcell比較。Gatewood v3の全51 code cellsが本draftに完全一致し、draft固有差分はguard付きcluster cell 1つ（290行）。Gatewood対vkmxoa`.773`の差は51 cells中1 cell内の推論引数`--sinkhorn 0.30→0.0`のみで、ref`60095525`はこの`.0`版のPublic`.747`。したがって現draftは報告上`.754`の基準構成にcluster cellを足したものと対応する。`.754` ref/9h実績自体は依然として著者報告であり、独立照合ではない。
 - 次のKaggle status確認は30分間隔に従う。previewがCOMPLETEし、出力が確認できるまで採点提出しない。
