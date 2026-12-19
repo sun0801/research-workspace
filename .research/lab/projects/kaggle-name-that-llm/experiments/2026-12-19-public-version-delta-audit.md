@@ -117,3 +117,8 @@ Kaggleのscore-descending Notebook検索から上位3候補のversion source・�
 
 - **(c) 保留 — `huanansu/ntl-vk789-c7` v1 / `pedrowesterhout/ntl-0789-cluster` v1**。両者はoffline/T4・19 Dataset/20 Model/1 Kernelで、52 code cellsが順序込み完全一致。Notebook本文が明記する採点値はPaysis親の`.752`で、各v1自身の`.789` ref/Public scoreではない。独自要素はaverage-link clustering threshold`.90`のprompt-group処理。現在のword+char cluster候補のLB結果後、必要なら別postprocessとしてprompt-grouped screenと比較する。
 - **(b) 試さない — `zhangpengjjj/name-that-llm-v4-source-release` v1**。公開metadataはCPU・Internet on・推論inputなし。1 code cellは既存v3 OOF scoreを使ってFable/GLM等のprompt別誤りを分析するsourceで、提出用推論やversion別Public score/refを示さない。候補Notebookとしては実行しない。
+
+## score未対応の派生係数追補（23:03 JST）
+
+- **(c) 保留 — `huanansu/ntl-bb754d-q4` v1**。offline/T4・19 Dataset/20 Model。Gatewood v3のcode cells 51中50が一致し、1 cellで27B readerの未採点行をゼロにしつつ、各rowで実際にscoreのあるreaderだけをdivisorに数える。これはscore claimではなく未採点行への集約修正で、同versionのPublic refはない。現在のcluster候補の採点後、prompt-grouped OOFが使えれば独立screenに進めるか判断する。
+- **(b) 試さない — `huanansu/ntl-vk755t-q4` v1**。Gatewood v3と51 code cells中50が一致。唯一の推論差分はClaude系のspaced-form typography rollbackを、変更割合25%以下ならlog-prob bonus`.3`へ置き換えるheuristic。`.755`表記は親`.752`からの独立採点refやprompt-grouped根拠を示さず、近い追加heuristicを別提出しない。
