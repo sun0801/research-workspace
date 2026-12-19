@@ -101,3 +101,12 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - `lightningv08/ntl-olmo2-native24-final-inference-assets` の公開一覧から、v42が使う `ntl666-prefit` 5 shard（合計107,625,395 bytes）だけを `/tmp` に取得し、結合ZIPは22 filesで `zipfile.testzip()` が `None`。`provenance.json` はcore readoutがofficial train 2,699行・matched-clean 24,443行・Open Pool v13由来を含むと記録し、svc4ではpool 166,145行も使用。これはfull-fitで、prompt-fold OOFではないためheld-out BAには流用しない。
 - 同asset collection内の別cache `lightningv08/ntl-oof-validation-cache` v2（Apache 2.0）もmanifestとsource metadataを照合。説明はQwen + LoRA Ensemble向けのprompt-fold predictionsとし、v42のfull-fit LoRA/UltraBERTに照合済みOOFはないと明記。現行v42のintermediate logitsとの同一性も示されないため、Stage 1のexact comparison資産としては採用しない。
 - 判断: v42の公開coreの存在は確認できたが、利用可能なfull-fit readoutと別系統OOF cacheは登録split上の比較に不適合。exact v42 matching OOF/full outputが得られない限り、proxy評価を維持し、漏洩するfull-fit readoutの直接利用はしない。
+
+## 公開111k passageのCPU add-on screen（2026-12-19 19:20–20:14 JST）
+
+- 承認済み[screen spec](../specs/2026-12-19-public-111k-api-passage-svc-screen-spec.md)に従い、Host142 CPUのみでAdisak CC BY 4.0 corpusを登録済み4-view SVCへ追加。flag対象1,776行を除き、18ラベルから最大2,500件/label、計42,630件をseed 42で固定抽出し、外部sample weight 0.1。official trainはfold外だけfit、primary/confirmationとも既存の独立5-fold prompt-grouped assignmentを用いた。provider-termsはprivate non-generative classifierに限定する残余リスクとして記録し、有料API呼び出し・GPU利用なし。
+- primary 5/5 foldは全て収束。fold fitは194.62–203.47秒、総989.67秒、supervised process-tree peakは最大約3.81 GiB。baseline BA`.586408`、candidate standalone`.447842`。primaryのみで選んだfrozen blend weight`.50`はBA`.604551`（差`+.018143`）、prompt-paired bootstrap 2,000回の95% CIは`[+.009985,+.026294]`。
+- primary時点でクラスrecall条件は未達。`gemini-3.8-flash` recallはbaseline`.65333`から`.57333`へ低下（差`−.08`、許容下限`−.05`を超過）。独立confirmationも固定weightで一度だけ評価し、次項のとおり両splitを通した採用判定は不合格。Notebook化・Kaggle統合はしない。
+- 初回worker起動は未定義`--out`引数で失敗し、parserを直して再開。5 fold学習後の初回集計はOOF IDのobject dtypeが`allow_pickle=False`で拒否された。生成済み5 fold artifactのID配列をUnicodeへ正規化し、保存側も`to_numpy(dtype=str)`に直して再集計した。モデルfitの再実行は不要だった。
+- confirmation 5/5 foldも収束し、fit総時間986.20秒、最大fold process-tree peak RSS約3.78 GiB。frozen weight`.50`のBAはbaseline`.567870`→`.585280`（差`+.017410`）、prompt-paired bootstrap 2,000回の95% CI`[+.008519,+.026296]`。`gemini-3.8-flash` recallは`.54667→.42667`（差`−.12`）。全体の`adopt_for_integration_check=false`で、CPU screenを不採用として終了。
+- 初回teeは起動時に未作成の`confirmation/`へのopenに失敗したが、fold outputs・summaryは保存済みだった。20:11 JSTにtmux sessionが既に終了し、5 fold成果を確認。親処理を`--resume`で集計し直して`confirmation/run.log`を復元した（モデルfitなし）。peak RSS summaryの誤った`cumulative`名も`max_fold_peak_tree_rss_bytes`へ修正。
