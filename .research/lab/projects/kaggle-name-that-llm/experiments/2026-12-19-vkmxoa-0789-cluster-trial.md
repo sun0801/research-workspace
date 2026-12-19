@@ -19,6 +19,7 @@ tags: [public-notebook, cluster-assignment, prompt-grouped, runtime]
 - Started from five public reader OOF caches and fold-fitted `LogisticRegression(C=.1)` meta-stack logits. For each registered primary/confirmation outer fold, stacker fitting and Sinkhorn class-prior fitting used training prompts only. The public candidate cell received held-out rows only; target labels were used after the cell for BA scoring.
 - Pooled BA: primary meta-stack `.689098` → Sinkhorn `.690950` → cluster `.802438`; independent confirmation `.689843` → `.692066` → `.807626`.
 - Cluster recovery was exact (ARI `1.0`) in all ten held-out folds; zero mixed-prompt clusters. The cell changed 702/701 rows by split. This is a proxy screen, not an evaluation of the full vkmxoa model, and is not a Public LB prediction.
+- Error transitions after Sinkhorn: primary fixed/regressed `439/138` (net `+301` correct); confirmation `444/132` (net `+312`). Per-class recall rose for all 18 labels; the smallest gain was `+0.0200` primary and `+0.0067` confirmation.
 
 ## Runtime and draft
 
