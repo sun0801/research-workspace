@@ -118,3 +118,10 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - Stage 1の再開可能なCPU環境は `/mnt/HDD10TB-2/aburatani/kaggle/name-that-llm/scripts/evaluate_public_stack_postprocessing.py` と `.venv`、入力cache `artifacts/public-stack-local-validation-v1/inputs/` にある。primary/confirmationの5-fold prompt-grouped評価器と後段比較出力は同artifactの`report.json`・`oof_predictions.parquet`・`run.log`に保存済み。既存結果はbase proxy→meta-stack→residual→Sinkhorn→ATLASでprimary `.676083→.689098→.690577→.690206→.695769`、confirmation `.676083→.689843→.692068→.693179→.695414`。
 - **合格範囲の限定**: prompt-grouped BAを反復測定できる環境は稼働している。一方、正確なDennis v42中間スコア/OOFはなく、v42と同一入力の出力一致は未確認。したがって段階1の完全再現条件は未達、proxy BAはLBやStage 2の採用根拠にしない。現状ではGPU推論を要する不足部品が特定できていないため、新規GPU jobは起動していない。
 - 主作業の採点ref `60117685` は23:19 JST初回確認で`PENDING`。30分監視規則により、次の提出状態確認は23:49 JST以降とし、今回の確認は行っていない。
+
+## V42実コードと不足OOFの突合（2026-12-19 23:32 JST）
+
+- Kaggle公式MCPで `dennis6886/name-that-llm-glm-review-and-sibling-odds` の `V42` を直接照会。公開Notebook version 42、54 cells、T4、internet off。保存済みprivate replayの冒頭と同じく、V42本文は `lightningv08` V65のATLAS/Kimi系から派生したと明記する。V42の後段はV1 GLM posterior、Kimi/GPT reader、Sinkhorn、ATLAS等で、評価器が再現する残差/Sinkhorn/ATLASより広い。
+- V42は `/kaggle/temp/final-logits.npz` を後段runnerに渡すが、full scoring sessionの出力は既確認の3-row previewのみでtrain OOFはない。`siddhantrajhans/name-that-llm-pipeline-code` v1内の `s1set4_C0.1_stack.json` / `infer_ngram.py` は別系統のcacheで、V42 code pathには現れない（`ngram`文字列はFAST_COMMIT用の小さなchar-TFIDF smoke testだけ）。よってそのn-gram readerをV42再現へ誤って追加しない。
+- `nishantdahal/ntl-handwriting-blend` のV42 mount manifestはQwen adapter/head・DeBERTa encoder/head・`pool_v4.parquet`で、prompt-fold logitsは含まない。手元の6個のQwen OOFは別pipeline由来、ATLAS OOFだけが一致する公開OOF。V42の `final-logits.npz` と同一基準入力は引き続き不在。
+- 判断: 現行環境は後段の一部をproxy OOFでprompt-fold評価する足場として維持する。V42全後段を実測したとは言わず、正確なbase OOFまたは同一入力の保存結果を得るまで段階1の一致gateは未達、Stage 2採用にも使わない。次はsource上のV1/reader経路と入手可能なOOFの対応範囲を絞り、実際にfold-safeで再現できる追加部品だけを測る。
