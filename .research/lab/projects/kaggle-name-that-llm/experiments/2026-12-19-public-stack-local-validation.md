@@ -94,3 +94,10 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - Host142 (`142-X10DAi`) をSSHなしで確認。MemAvailableは約204.7 GiB。GPU0 (RTX A4000, UUID `GPU-135ac6e4-8006-058e-ae74-0bb708d0f143`, 1119/16376 MiB、利用率70%) は既存の別研究 PID 1188301 (`submit_and_evaluate.py`, MOTIP/DanceTrack) が使用中なので触れていない。GPU1 (RTX PRO 4500 Blackwell, UUID `GPU-8a059266-7ede-0427-ff30-08ba7a9b5224`, 174/32623 MiB、利用率0%) は空きに見えるが、新しいGPU処理は起動していない。段階1評価器と入力cacheはHost142の実装repoにあり、CPUだけで再実行可能。
 - v42 replay notebookの公開コードを確認。基準blendは `ntl-handwriting-blend` の `core/svc4`, `core/tfidf`, `core/distort` readoutを含む。一方、実装repoと `artifacts/public-stack-local-validation-v1/inputs/` には同Datasetのモデル資産、これらのfold OOF、v42 `final-logits.npz` は見つからない。公開V42の読出し済み出力は別記のとおり3行previewのみ。full-fit readoutをprompt-grouped foldに流用するとheld-out label情報の漏れになるため使用しない。
 - 判断: 既存のprompt-fold評価器はproxy入力で後段BA差を測る環境として動くが、Dennis v42の同一中間スコアとの比較は依然できず、段階1の完全再現合格とは扱わない。重み推論も新しいGPU処理も不要。段階2の性能根拠には使わず、exact OOFまたは比較可能なfull v42出力が新たに入手できた場合だけ再評価する。
+
+
+## 公開OOF資産の出所照合（2026-12-19 18:56 JST）
+
+- `lightningv08/ntl-olmo2-native24-final-inference-assets` の公開一覧から、v42が使う `ntl666-prefit` 5 shard（合計107,625,395 bytes）だけを `/tmp` に取得し、結合ZIPは22 filesで `zipfile.testzip()` が `None`。`provenance.json` はcore readoutがofficial train 2,699行・matched-clean 24,443行・Open Pool v13由来を含むと記録し、svc4ではpool 166,145行も使用。これはfull-fitで、prompt-fold OOFではないためheld-out BAには流用しない。
+- 同asset collection内の別cache `lightningv08/ntl-oof-validation-cache` v2（Apache 2.0）もmanifestとsource metadataを照合。説明はQwen + LoRA Ensemble向けのprompt-fold predictionsとし、v42のfull-fit LoRA/UltraBERTに照合済みOOFはないと明記。現行v42のintermediate logitsとの同一性も示されないため、Stage 1のexact comparison資産としては採用しない。
+- 判断: v42の公開coreの存在は確認できたが、利用可能なfull-fit readoutと別系統OOF cacheは登録split上の比較に不適合。exact v42 matching OOF/full outputが得られない限り、proxy評価を維持し、漏洩するfull-fit readoutの直接利用はしない。
