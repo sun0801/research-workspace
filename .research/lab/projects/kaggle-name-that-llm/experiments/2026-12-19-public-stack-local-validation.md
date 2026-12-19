@@ -87,3 +87,10 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - したがって、現在入手できるv42セッション出力はfull train/hidden推論との行単位比較に使えない。既存のprompt-grouped BA（primary `.6958` / independent confirmation `.6954`、OOF proxy）をv42完全再現とは扱わない。段階1は「後段proxyをfold-safeに評価できる環境が稼働、同一入力のfull-stack一致条件は未達」とする。
 - Host142の今回の資源観測ではGPU0にユーザーの別研究プロセス（約958 MiB、利用率74%）が稼働中。GPU1は約176 MiB使用・利用率0%、Host MemAvailableは約205 GiB。新規重み推論は不要であり、ユーザーのrunを避けてCPU上の既存cache/評価器だけを使った。
 - 判断・リスク: v42に近い中間OOFが揃わず exact-base blendも未提供なのでproxy BAをLBや段階2採用へ外挿しない。今後同じ照会は、v42の新しい完全実行出力または対応OOF artifactが見つかったときだけ行う。
+
+## Host142再確認・v42中間スコア入手性（2026-12-19 18:40 JST）
+
+- 主specの「進め方 5」と本specを再読し、段階1の範囲・12/23判断日・記録先を確認。rate guardは18:40 JSTにpass（5h 73%、weekly 84%）。
+- Host142 (`142-X10DAi`) をSSHなしで確認。MemAvailableは約204.7 GiB。GPU0 (RTX A4000, UUID `GPU-135ac6e4-8006-058e-ae74-0bb708d0f143`, 1119/16376 MiB、利用率70%) は既存の別研究 PID 1188301 (`submit_and_evaluate.py`, MOTIP/DanceTrack) が使用中なので触れていない。GPU1 (RTX PRO 4500 Blackwell, UUID `GPU-8a059266-7ede-0427-ff30-08ba7a9b5224`, 174/32623 MiB、利用率0%) は空きに見えるが、新しいGPU処理は起動していない。段階1評価器と入力cacheはHost142の実装repoにあり、CPUだけで再実行可能。
+- v42 replay notebookの公開コードを確認。基準blendは `ntl-handwriting-blend` の `core/svc4`, `core/tfidf`, `core/distort` readoutを含む。一方、実装repoと `artifacts/public-stack-local-validation-v1/inputs/` には同Datasetのモデル資産、これらのfold OOF、v42 `final-logits.npz` は見つからない。公開V42の読出し済み出力は別記のとおり3行previewのみ。full-fit readoutをprompt-grouped foldに流用するとheld-out label情報の漏れになるため使用しない。
+- 判断: 既存のprompt-fold評価器はproxy入力で後段BA差を測る環境として動くが、Dennis v42の同一中間スコアとの比較は依然できず、段階1の完全再現合格とは扱わない。重み推論も新しいGPU処理も不要。段階2の性能根拠には使わず、exact OOFまたは比較可能なfull v42出力が新たに入手できた場合だけ再評価する。
