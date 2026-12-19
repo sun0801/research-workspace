@@ -35,6 +35,12 @@ Kaggle公式Notebook検索を2026-12-20に一度行い、候補の最新source�
 
 - 公式Public leaderboardを再確認。ref`60117685` `.754`に対応し、自チーム`sun`は636位。銀境界515位`.754`、銅境界1,031位`.750`、首位`.844`。ref/score・境界・自順位をREADMEと[候補ログ](2026-12-19-vkmxoa-0789-cluster-trial.md)へ反映。
 
+## 12/20 07:46 JST — `.754`近傍の公開version監査
+
+- **(b) 試さない** — [Areeb `0.754 | Every Model Leaves a Fingerprint`](https://www.kaggle.com/code/areebbb/0-754-every-model-leaves-a-fingerprint) version 67はoffline/T4で、source本文のV67 scoreは`.733`。`.754`は親Kozy V1の参照値として明記され、最新versionの採点済みrefではない。多くの公開weights/dataに依存するが、このscore attributionと比較元では現在の`.754`基準を超える候補にならない。
+- **(b) 試さない** — [Ghazaros `NTL queue ramp`](https://www.kaggle.com/code/ghazarosbarseghyan91/ntl-queue-ramp) version 40はoffline/T4。本文は自身のfloor V31`.741`を示し、queue-ramp等の後段をprompt-grouped OOFで検証する研究版。検索語`.755`はNotebook本文内の他者scoreへの言及で、当該versionの採点値ではない。9h実測および`.754`基準を超える自版scoreは確認できず、現在の提出候補にしない。
+- **調査メモ** — 12/19以降の検索結果に現れた同系統の説明・reproduction Notebookは、metadata上の最終実行が12/16で、上流の`.754`と自versionのscore attributionが混在していた。タイトル・検索順位ではなくversion本文とsource metadataで判定した。12/23移行条件の「新しいPublic版」は確認できていない。
+
 ## 共通risk
 
 - `.748`・`.754`・`.789`の各claimは、対応するNotebook/version/refと提出履歴の直接照合が取れない限り投稿者表示として扱う。previewの`COMPLETE`や3-row outputをhidden full scoring・9h内runtimeの証拠にしない。
