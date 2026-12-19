@@ -139,3 +139,11 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - primary pooled BAは5-reader proxy baseline`.689098`→V1 GLM補正`.737631`（`+.048533`）、独立confirmationは`.689843`→`.738372`（`+.048528`）。全10 foldでsourceの全行変更率上限25%を通過。選択queueはfoldごと161–162行（約29.9–30%）。各fold単体BAは一部に欠損クラスがありscikit-learn warningが出るため、比較値は全2,699行を結合したpooled BAとする。
 - これは実際のV42後段パラメータと公開115特徴を使うが、base logitsはV42 exactでなくfold-fitted five-reader proxy。Kimi shared-priorityなし、full-train entropy referenceを除外してheld-out proxy entropyに置換。従って大きなCV差をV42 LB向上へ外挿せず、段階1一致gate・Stage 2採用条件は未達のまま。
 - V42 tokenizerはsourceの固定hashに対し `sha256sum -c /tmp/ntl-v42-tokenizer.sha256` で「一致」（hash先頭8桁`19e77364`）。official train 2,699行のキャッシュ済みtoken数も全件一致（44–381 tokens）。出力: `artifacts/public-stack-local-validation-v1/v1-glm-fold/report.json`, `oof_predictions.parquet`, `run.log`。理由・リスク: cache-backedのV1下流をfold-safeに測る足場として有望だが、元baseとの不一致を明記してLB判断から分離する。
+- OOF join診断: baselineからの予測変更はprimary 342/2699、confirmation 334/2699。GLM-5.3/Flash recallはprimary `.233/.493→.813/.813`、confirmation `.260/.513→.833/.820`。副作用としてClaude/Gemini/Qwen等のrecall低下は最大`.033`（primary Claude Opus 4.8）で、5-reader proxy上の相補性を示す一方、元V42 baseへの効果ではない。
+
+## V42 Kimi共有キューのproxy診断（2026-12-20 00:01 JST）
+
+- 主specの「方針の改訂（2026-12-19）」進め方5と、本specを再読。V42 `kimi_plan.py` の `shared_priority`・`extra_references` と `paired_reader.py` の分岐を追い、Kimi有効時のGLM読取順とGLM枠20,000 token予約を、手元のfold-fitted 5-reader proxy logits・公開token長だけで再現した。新しい学習・重い推論は起動していない。
+- primary/confirmationの全10 foldでGLM主queueは161–162行。Kimi priority queueとの行集合Jaccardは`.917–.964`。Kimi参照候補は各fold 71–99行（少なくとも24行の分岐条件を満たす）。これは同一OOF proxy上のキュー構成診断であり、Kimi尤度もKimi posteriorもなく、V42 exact base logitsでもないためKimi込みのbalanced accuracyは測れていない。
+- 元のV1 GLM OOF評価（primary pooled`.737631`、confirmation`.738372`）は通常GLM順の結果のまま。選択順変更の影響を含む再fit・OOF値に読み替えない。queue内だけのfold別BAはクラス欠落により不安定なので、効果比較には採用しない。
+- 判断・リスク: Kimi分岐のqueue plumbingはCPUで再現可能と確認したが、正確な中間スコアとKimi出力の入手性がなく、段階1合格条件（公開stack同一入力での出力照合）は引き続き未達。公開候補追跡を主に保ち、proxy BAをLB予測・段階2の採用判断へ外挿しない。
