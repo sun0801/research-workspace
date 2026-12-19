@@ -94,4 +94,9 @@ Kaggleのscore-descending Notebook検索から上位3候補のversion source・�
 ## 公開Notebook追跡の追補（2026-12-19 20:40 JST）
 
 - **(c) 保留 — `huanansu/ntl-vk755b-c7` v1**。metadataはpublic・offline・GPU・19 Dataset/20 Model、sessionは`COMPLETE`で`submission.parquet`を含む出力を持つが、このversionに紐づく採点ref/Public scoreは確認できない。説明文はPaysis`.752`からNF4 reader係数`2.0→2.2`とする一方、実行cellではr27 weightが`2.4`。既選定Kozy V20は`.2.2`で、重なる27B reader系統の近接係数違いを先に重ねず、vkmxoa`.789`とKozy V20の結果後に再判断する。
+- **(b) 試さない — `helen0/ntl-v56-nf4-220` v1**。51 code cellsをBanany V20と順序付きで比較し、全51が完全一致。NF4 r27 weight`.2.2`で、既選定Kozy/Banany V20と同じ実装候補の重複なので別Notebookを提出しない。
 - **(b) 試さない — `chaitanyagullapalli/ntl-v2b-gated-marginal` v1**。offline GPU NotebookでV65`.743`系を基にclass-balanceとsibling-review capを変更。4,000行のpracticeはtrainから作るrun-time rehearsalで、独立prompt-grouped BAや当versionの採点refを示さない。既存のfold-safe cacheは当該baseと一致せず、同一OOF比較の足場がないため候補化しない。Rules 6(a)の公開入力条件を適用し、資産provenanceは残余riskとして扱う。有料API・非公開データを使う根拠はない。
+
+## score/ref付きの再現報告（2026-12-19 21:38 JST）
+
+- **(b) 別候補としては試さない — `knightfork/name-that-llm-0-748-reproduction-what-worked` v3**。NotebookはKozy V20相当を再現したと述べ、自身のsubmission ref`60090920`を`COMPLETE`・Public`.748`、提出物を原著者の出力とbyte-identicalと報告する。一方、唯一のcode cellは提出parquet比較関数とsynthetic self-testで、推論コードを含まない。scoreはauthor-reportedのまま扱い、別実装/別提出にはしない。weight`2.2`版は採点、`3.0` siblingはno-scoreとの説明もあるが、timeout原因は著者の推定として同系統の9h runtime riskに含める。
