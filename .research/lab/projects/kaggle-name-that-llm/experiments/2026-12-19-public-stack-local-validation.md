@@ -80,3 +80,10 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - コマンドは実装repoの`.venv/bin/python scripts/evaluate_public_stack_postprocessing.py`に、`--cache artifacts/public-stack-local-validation-v1/inputs/pipeline-code`、`--atlas-cache artifacts/public-stack-local-validation-v1/inputs/atlas`、既存tokenizer、`--skip-pb115`を渡した。実行は約15秒、GPU不使用。
 - 判断・リスク: 検証環境の入力再現性は確保したが、baseは公開readerのproxyでありDennis v42の最終出力比較資産はない。したがって段階1の合格条件（同一stack出力との比較）は未達のまま、BAをLBや段階2採用へ外挿しない。
 - 主作業: ref `60095525` は17:00 JSTの定刻pollでも `PENDING`。変化がないため提出・候補ログの追加はせず、同版を再提出しない。
+
+## v42 公開セッション出力の比較可能性確認（2026-12-19 18:09 JST）
+
+- Kaggle MCPで `dennis6886/name-that-llm-glm-review-and-sibling-odds` の `V42` sessionを直接照会。状態は `COMPLETE` だが、ログは `Exact public format preview: True` と `Verified rows 3` を示し、公開出力は3行のpreview submissionだった。出力一覧にもtrain OOFや `final-logits.npz` はない。
+- したがって、現在入手できるv42セッション出力はfull train/hidden推論との行単位比較に使えない。既存のprompt-grouped BA（primary `.6958` / independent confirmation `.6954`、OOF proxy）をv42完全再現とは扱わない。段階1は「後段proxyをfold-safeに評価できる環境が稼働、同一入力のfull-stack一致条件は未達」とする。
+- Host142の今回の資源観測ではGPU0にユーザーの別研究プロセス（約958 MiB、利用率74%）が稼働中。GPU1は約176 MiB使用・利用率0%、Host MemAvailableは約205 GiB。新規重み推論は不要であり、ユーザーのrunを避けてCPU上の既存cache/評価器だけを使った。
+- 判断・リスク: v42に近い中間OOFが揃わず exact-base blendも未提供なのでproxy BAをLBや段階2採用へ外挿しない。今後同じ照会は、v42の新しい完全実行出力または対応OOF artifactが見つかったときだけ行う。
