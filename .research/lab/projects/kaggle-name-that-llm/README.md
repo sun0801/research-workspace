@@ -21,7 +21,7 @@ last_updated: 2026-12-20
 - **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。ref`60095525` `.747`により目安を超えた。leaderboardの自チーム`sun`は`.747`で1,011行目、銅境界は1,031行目`.747`、銀境界は515行目`.753`。`.747`同点帯が992〜1,038行目にまたがるため、銅境界付近。
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
-- **採点中**: vkmxoa`.789` cluster private v1 ref`60117685`は23:19 JSTに受理され初期`PENDING`。当UTC日の残り提出枠3件。preview/schemaとfull-scoring gate pass済み。base `.754`/ref`60086321`は著者報告、追加cluster cellのproxy改善は未LB確認。30分間隔で追跡し、同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
+- **採点中**: vkmxoa`.789` cluster private v1 ref`60117685`は23:19 JSTに受理され`PENDING`。当UTC日の残り提出枠3件。preview/schemaとfull-scoring gate pass済み。base `.754`/ref`60086321`は著者報告、追加cluster cellのproxy改善は未LB確認。30分間隔で追跡し、同版を再提出しない。次候補のATLAS`.50`は同構成の`.44` ref`59955917`が9時間上限を超えたため見送り。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)・[今日の監査](experiments/2026-12-20-source-audit-log.md)
 - **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みのBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。行単位OOFも保存し、救済190/191件・悪化58/55件を確認。V42 exact base logitsとKimi出力は未入手のため、LB予測・Stage 2採否根拠にはしない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
