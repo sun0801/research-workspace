@@ -65,3 +65,9 @@ Kaggle notebook searchで当日更新扱いの候補を取得し、固定version
 | `jeamsblue/ntl-rsi-750-balance-015` v1 | 本文はSinkhorn`.30→.15`、OOF`.79767`対`.79655`（base argmax`.79693`）、Public`.750`・ref`60067031`（12/19）と記載。これは作者の明示的主張だが、Kaggleの公開`V1` sessionは`COMPLETE`でも`Exact public format preview: True`・`Verified rows 3`だけで、採点refとの版対応やfull runtimeを独立には証明しない。T4 x2 / Internet off。 | **(c) 保留**。`60067031`とv1の対応・正常full runtimeを公開記録で確かめるか、先行する`.789` private trialの結果を見て優先度を再判定する。 |
 
 判断・リスク: 今回の新着だけで提出待ちqueueは変更しない。`60095525`完了後、既に選定したvkmxoa`.789`の試行を先に評価し、その実score/runtimeと併せて`.750`報告の採用価値を比較する。公開Notebook内のref記述は作者報告として扱い、独立確認済みLB値とは区別する。
+
+### `.750` balance variant: OOF provenanceの補足（18:21 JST）
+
+- `tbn12321/ntl-stack-oof` v2 READMEを取得。CC0、2,699行の5-fold prompt-grouped OOFで、各promptは一foldだけに入り、stack combinerは残り4foldでfit。ただし収録はfinal-stack出力のみ（member別OOFなし）。作者自身がOOF BA`.797`に対して同一stackのPublic LB`.758`、約`.04`の楽観差を明記している。
+- `.750` Notebookには`.15`/`.30`比較と`.79767`/`.79655`の数値が説明文にのみあり、当該OOF DatasetはNotebook metadataのinputに含まれず、比較を実行するコードも見つからない。本文の`.750` ref`60067031`主張も現在の公開session（3行preview）からは独立照合できない。
+- したがって前表の(c)保留を維持する。`60067031`の正確なNotebook-version対応を確認できない限り、`.750`を採点成功済み候補や`.789`より優先する根拠にしない。OOF差は楽観差のある別stack上の作者報告として扱う。
