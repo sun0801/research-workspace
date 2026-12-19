@@ -22,7 +22,7 @@ last_updated: 2026-12-19
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **採点中**: vkmxoa `.773`表示候補 ref`60095525`は15:30 JSTに`PENDING`。private previewは15:24 JSTに`COMPLETE`、34 mountsと3行出力schemaを確認。重複提出せず30分間隔で確認する。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **公開候補**: 次はKozy `.754` v20 port（公開author claim、提出ref未対応）。Paysis v11からQwen 27B reader weight `2.0→2.2`の1変更を確認しprivate/offline draftを準備。ref`60095525`の結果後にpreviewへ進む。[候補ログ](experiments/2026-12-19-kozy-0754-v20-trial.md)・[差分監査](experiments/2026-12-19-public-version-delta-audit.md)
-- **手元検証**: sklearn設定を修正してfold-safe evaluatorを再実行し、4 OOF reader proxyでprimary BA`.6761`→residual`.6768`→Sinkhorn`.6809`、confirmation`.6761`→`.6765`→`.6813`を確認。PB115単体値はLightGBMなしのため未再検証。正確なv42 base blendではなく、完全再現・LB予測とは扱わない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **手元検証**: fold-safe evaluatorで4 OOF reader proxy→residual→Sinkhorn→公開ATLAS OOFを検証し、primary`.6761→.6768→.6809→.6865`、confirmation`.6761→.6765→.6813→.6865`。正確なv42 base blendではなく、完全再現・LB予測・段階2の採用根拠とは扱わない。PB115単体値はLightGBMなしで未再検証。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
 - **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。

@@ -56,3 +56,11 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - Host142上の既存オフライン環境（Python 3.12.3、scikit-learn 1.9.1、pandas 3.1.1、pyarrow 26.0.1）で再実行。評価は正常終了し、primary pooled BAは4-reader平均`.676083`→residual`.676823`→Sinkhorn`.680902`、独立confirmationは`.676083`→`.676453`→`.681273`。実行時間約10.8秒。foldごとのprompt分離assertを通過した。
 - 今回はCPUのみで、Host142 GPU0/1は使っていない。現環境にLightGBMがないためPB115 standaloneは再計算しておらず、前回reportにあった同スコア`.2594`/`.2638`は未検証として扱う。正確なv42 base blendのOOFがない制約と、Kimi/ATLAS後段の未再現は残るため、このBAをLB予測や段階2の採用根拠に使わない。
 - リスク・判断: sklearn APIと既存環境の齟齬を修正しコア評価を再現したが、入力base logitsは4-reader proxyのまま。段階1は評価器の再開可能な足場として有用、v42完全再現としては未合格。
+
+## ATLAS OOF後段の追加（2026-12-19 16:30 JST）
+
+- 公開v42の`atlas_rules.py` / `duel_apply.py`から、top-2候補選択・保護条件・500k token-position上限・pair calibration/likelihood比較を対応付けた。train OOF pair calibrationは各foldのtraining promptsだけでfitし、held-out promptsはQwen3-4B tokenizer（384上限/EOS加算）でscoreする。
+- `harshitakumari256/ntl-atlas-bundle`公開OOFの`atlas_config.json`と`oof_all.parquet`はNotebook内の固定値と一致（`sha256sum -c /tmp/ntl-atlas-cache-check.sha256`）。prefixはconfig`7fc2a480`・OOF`59088858`。ライセンスはCC BY-SA 4.0。
+- 4-reader proxy→residual→Sinkhorn→ATLASのpooled BAはprimary`.6761→.6768→.6809→.6865`、独立confirmation`.6761→.6765→.6813→.6865`。ATLASは各foldで42件/37件の予測を変更。fold assignmentsは異なり、2,699行中414行だけfold番号が一致し、両方とも150 promptを分割せず保持。
+- ATLAS OOF尤度と校正は公開版と揃えたが、基準logitsは4-reader単純平均proxy。V1選択/ramp、Kimi probe・sibling補正、V1 GLM posterior経路は未再現。よって`.6865`は完全なv42再現値でもLB予測でもなく、段階2の採否判断にはまだ使わない。実装・reportは実装repoの`1c9a95d`後の作業treeと`artifacts/public-stack-local-validation-v1/report.json`。
+- 主作業の定刻poll: ref`60095525`は16:30 JSTも`PENDING`。状態変化なしのため候補ログ追記・再提出はなし。次の確認は17:00 JST以降。
