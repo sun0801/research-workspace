@@ -78,3 +78,15 @@ Kaggle notebook searchで当日更新扱いの候補を取得し、固定version
 - 既存評価器のSinkhorn式（target mix`.35`、100回の反復）を使い、各held-out prompt foldの確率周辺分布はvalidation rowsから、class priorは残り4 foldのlabelsだけから推定。GPUなしのCPU評価。pooled BAはbase/weight`.00` `.796925`、`.15` `.796182`、`.30` `.798407`。`.15`は`.30`より`.002225`低く、baseより`.000743`低い。これはNotebook説明文の`.15 > .30`というOOF差と逆向き。
 - 制限: このDatasetはfinal-stack logitsだけで、README自身がOOFはPublic LBより約`.04`楽観的と警告し「stack combinerのみOOF」とする。したがってこれはDennis v42やRSI v1そのものの評価ではなく、引用された別stackに対するfold-localな移植screen。LB値へ外挿しない。
 - 判定: `.750`候補は依然 **(c) 保留**。Notebook-versionとref`60067031`の対応が未確認で、本文だけのOOF効果はfold-local再計算で再現せず、より強い`.789`候補の採点後に改めて比較する。
+
+## score-descending検索の追補（2026-12-19 18:38 JST）
+
+Kaggleのscore-descending Notebook検索から上位3候補のversion source・親とのcode-cell差分を短く確認した。
+
+| 候補 | version・実差分・結果根拠 | 判定 |
+|---|---|---|
+| `ozertuu/0-754-dual-svc-residual-refinement-apex` v47 | 本文は「Kozy V1のPublic`.754` reproduction」と明記。親`kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20` v1とcode cellは推論処理が一致し、追加1 cellは`FAST_COMMIT`時だけの可視preview診断。`.754+`は当versionの採点refに結び付いていない。 | **(b) 試さない**。推論コードが親と同じで新しい実験候補ではない。 |
+| `areebbb/0-754-every-model-leaves-a-fingerprint` v67 | 本文の履歴ではV65がPaysis`.752`を再現、V66はreader weight変更後`.735/.733`、V67はclass-LM weight`.7`。Figureは最後の`.754`をKozyの参照scoreとして説明。title`.754`は現versionの採点値ではない。Kozy v1とのcode差分は2 cellsだがcurrent V67のscore refなし。 | **(b) 試さない**。既知の`.754`参照versionより実測根拠が弱く、V66のpublic結果も低い。 |
+| `prvsiyan/beauty-in-residual-voices` v52 | offline / 2×T4 / 20 Dataset・20 Model。4,000行のtrain-based practiceはbase完了4.39h、最終段6.74h（共有deadlineまで121分）と報告するが、readerがtrainを見たためaccuracyはin-sample。Section A/Bは別stackのOOFを使用し、OOFの約`.04` optimismも明記。本文は同じprompt-group decoderがPublic`.735→.610`へ落ちた（12/16）と報告し、このvariant自体のpositive score/refはない。 | **(b) 試さない**。runtime rehearsalは参考になるが、同じdecoderのLB悪化と未採点versionを覆す根拠がない。 |
+
+判断・リスク: 既選定のvkmxoa`.789` trialを維持する。`.754+`などの見出しは版固有のscore証拠と区別し、既知の親score・preview-only run・practice runtimeを当該versionのfull-score結果として数えない。
