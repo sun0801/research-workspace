@@ -62,12 +62,13 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 公開v42の`atlas_rules.py` / `duel_apply.py`から、top-2候補選択・保護条件・500k token-position上限・pair calibration/likelihood比較を対応付けた。train OOF pair calibrationは各foldのtraining promptsだけでfitし、held-out promptsはQwen3-4B tokenizer（384上限/EOS加算）でscoreする。
 - `harshitakumari256/ntl-atlas-bundle`公開OOFの`atlas_config.json`と`oof_all.parquet`はNotebook内の固定値と一致（`sha256sum -c /tmp/ntl-atlas-cache-check.sha256`）。prefixはconfig`7fc2a480`・OOF`59088858`。ライセンスはCC BY-SA 4.0。
 - 4-reader proxy→residual→Sinkhorn→ATLASのpooled BAはprimary`.6761→.6768→.6809→.6865`、独立confirmation`.6761→.6765→.6813→.6865`。ATLASは各foldで42件/37件の予測を変更。fold assignmentsは異なり、2,699行中414行だけfold番号が一致し、両方とも150 promptを分割せず保持。
-- ATLAS OOF尤度と校正は公開版と揃えたが、基準logitsは4-reader単純平均proxy。V1選択/ramp、Kimi probe・sibling補正、V1 GLM posterior経路は未再現。よって`.6865`は完全なv42再現値でもLB予測でもなく、段階2の採否判断にはまだ使わない。実装・reportは実装repoの`1c9a95d`後の作業treeと`artifacts/public-stack-local-validation-v1/report.json`。
+- ATLAS OOF尤度と校正は公開版と揃えたが、基準logitsは4-reader単純平均proxy。V1選択/ramp、Kimi probe・sibling補正、V1 GLM posterior経路は未再現。よって`.6865`は完全なv42再現値でもLB予測でもなく、段階2の採否判断にはまだ使わない。実装repoの後続meta-stack更新はcommit`50f36b4`。
 - 主作業の定刻poll: ref`60095525`は16:30 JSTも`PENDING`。状態変化なしのため候補ログ追記・再提出はなし。次の確認は17:00 JST以降。
 
 ## fold-fitted base stackerで再評価（2026-12-19 16:39 JST）
 
 - `s1set4_C0.1_stack.json`の5 reader（q14_seth/q38_mix/q25_v5e2/q14_gfl/q8_mix）に対応する全OOFを検証し、4-reader単純平均とは別に、5-reader平均をfold内StandardScaler＋`LogisticRegression(C=0.1)`で再fitしたmeta-stackを作った。リークを避けるため公開済みfull-train係数は使っていない。公開stackerのngram OOFは取得できておらず、meta-stackは完全一致ではない。
-- pooled BA: 5-reader平均`.6564`、fold-fitted meta-stack primary`.6891`/confirmation`.6898`。meta-stack→residualは`.6906`/`.6921`、Sinkhornは`.6902`/`.6932`、ATLAS後段は`.6958`/`.6954`。ATLASのpair calibrationは各training foldだけでfitし、70/71行を変更した。
+- pooled BA: 5-reader平均`.6564`、fold-fitted meta-stack primary`.6891`/confirmation`.6898`。meta-stack→residualは`.6906`/`.6921`、Sinkhornは`.6902`/`.6932`、ATLAS後段は`.6958`/`.6954`。ATLASはprimaryで70件中33件修正/18件悪化、confirmationで71件中28件修正/22件悪化（正解数の差し引きは+15/+6）。pair calibrationは各training foldだけでfit。
 - 追加でGLM-5.3 / Flash prefix cacheを確認。各NPZの2,699 IDsはofficial train順に一致、29–30 prefix/文章、finite。対応する160/256/384 feature CSVも2,699 IDsを網羅する。115次元PB115特徴（公開`spec.json`）をfold内StandardScaler＋V1ソースと同じLR `C=.025`で学習した単体screenはBA primary`.2216`/confirmation`.2327`。GLM-5.3 / Flashのrecallは`.747/.747`、`.727/.747`だが、metastackより全体BAが低く、meta-only正解が1,479/1,442行、PB115-only正解が217/208行。単体採用せず、v42 V1のtop-k選択/ramp・paired likelihood calibration経路にはまだ接続しない。
+- Kimi score cache/model weightsはHost142とローカルcacheに見つからない。公開`kimi_stage.py`は1.19 TBの重み読み出し・2 GPU reader・約1,800秒/pass設計で、少数行pilotでも重い全層経路が必要。評価器/主Kaggle作業を優先し、今回GPU推論は起動しない。Kimi後段は未再現として残す。
 - 判断: fold-fitted stackerとATLASは両prompt-grouped splitでproxyを上げるが、ngram、v42 exact base blend、V1/GLM/Kimi correctionの欠落が残る。これは下流差分を比べる作業環境の進展であり、Dennis v42再現・LB予測・段階2採用基準にはしない。
