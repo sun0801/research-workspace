@@ -61,3 +61,15 @@ tags: [public-notebook, cluster-assignment, prompt-grouped, runtime]
 - CLI command: `kaggle competitions submit name-that-llm -f submission.parquet -k suntree0801/ntl-private-vkmxoa-0789-cluster-20261219 -v 1 -m 'PERMISSIVE vkmxoa .789 cluster assignment; Gatewood v3 .754-reported base plus guarded cluster cell; compare with ref 60095525 Public .747; single full-scoring run after private preview; offline T4'`。Code Competition kernel/versionを指定し、`--wait`なしで受理された。
 - ref`60117685`、submission list初回状態`PENDING`、UTC当日残り3/5。ref`60095525` `.747`と同版再提出なし。他にactive scoring refなし。
 - hidden scoring開始時刻はKaggle表示14:19:37 UTC（23:19:37 JST）。full kernel runtimeとPublic scoreは未取得。結果が出るまで同版を再提出しない。
+
+## Hidden scoring result（2026-12-20 07:21 JST）
+
+- ref`60117685`はKaggle CLIで`COMPLETE`、Public`.754`。前回best ref`60095525`の`.747`を更新した。公式Public leaderboardは自チーム`sun` `.754`・636位、銀境界515位`.754`、銅境界1,031位`.750`、首位`.844`。同点帯を含めると銀まで121順位差、銅Public範囲内。Private順位は未確認。
+- 受理時刻23:19:37 JSTから07:20:11 JSTの完了確認まで最大約8時間1分。9時間以内にCOMPLETEを観測したが、KaggleはNotebookの実runtimeをこの表示で返さないため、実行時間自体は未測定。
+- Public`.754`はupstream Gatewood v3の`.754`作者報告と一致する。cluster cell単独の効果はscoreだけでは識別できず、proxy OOF gainをLB因果効果として扱わない。同版の再提出はしない。
+
+## Sinkhorn strength 0.15 CPU screen（2026-12-20 07:25 JST）
+
+- CC0 `tbn12321/ntl-stack-oof` v2上で、Maverick public V5のSinkhorn式（target mix`.35`、100 iterations）に従い、`.30`と`.15`を同一full batchとprompt-group foldsで比較。全2699行のBAは`.30`=`.796552`、`.15`=`.797666`（差`+.001114`、予測変更8行）。5-fold単位では`.15`は1 foldで+、1 foldで同値、3 foldsで負。
+- 判断: **(b) 試さない（単独full-scoring候補としては出さない）**。全体差は小さくfold方向も不安定で、公開labの報告（skew mixで+.0027、even mixで+.0004）をこの現行stack上で再現しない。次の候補に組み込む根拠にはせず、近い設定の連投もしない。
+- このscreenはcombiner-only OOF上の順位付けでありLB推定ではない。numpyで公式BA（class recallのmacro平均）を算出。実行環境にscikit-learnはなく、依存なしの式で評価した。

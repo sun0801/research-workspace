@@ -17,6 +17,24 @@ Kaggle公式Notebook検索を2026-12-20に一度行い、候補の最新source�
 - **(a) 試す（提出済み）** — Gatewood `.754`報告版にcluster cellを足したprivate draftをref`60117685`で提出済み。別版の提出はせず、同refの結果でこの系統を評価する。
 - **(b) 試さない（前の試用判断を更新）** — [Bigbag `ntl-0744-w050`](https://www.kaggle.com/code/bigbag1983/ntl-0744-w050), private v1。previewは完了済みだが、Aikh `.44` private replay ref`59955917`と同じ15 Dataset/20 Model構成で、コード差はATLAS weight`.44→.50`のみ。`.44`本提出は9時間上限を超過しており、weight変更は重い推論を除かないため、`.50`も時間内完走の根拠がなく追加full scoringは見送る（runtime同等との見立ては推定）。9時間以内の実測または重い段を除く実質的なコード差が出た場合だけ再検討する。
 
+## 12/20 06:55 JST — 公式順位と直近public forkの確認
+
+- 公式Public leaderboard（overridePublic）をページ送りで1,200件確認。首位は`.844`、銅境界1,031位`.750`、銀境界515位`.754`、自チーム`sun`は`.747`・1,180位。READMEの現状を更新。
+- **(c) 保留** — [Zehao Zhao `NTL v53 cluster752`](https://www.kaggle.com/code/zehaozhao/ntl-v53-cluster752)。version 1のsessionはCOMPLETE、L4/GPU・internet off。code diffではNF4係数を2.0→2.2、Sinkhornを`.30`、target mixを`.35`に設定し、guarded cluster-assignment cellを追加している。本文は`.752`を親Paysis版のスコアと明記し、このforkのscore attributionは未確認。metadataには19 datasets/20 modelsがあり、`nuridudak/ntl-q14-lora-v4`もattached sourceに含む。Rules 6(a)と当該外部weightの関係は未監査。Notebook metadataにruntime durationはなく、9h内根拠もない。版固有のscore/runtime根拠を取得するまで提出しない。
+- **(c) 保留** — [csvyyds `NTL 755 kozy sinkhorn 040 fork`](https://www.kaggle.com/code/csvyyds/ntl-755-kozy-sinkhorn-040-fork)。version 1のsessionはCOMPLETE、T4/GPU・internet off。code diffでは親系統にあるcluster-assignment cellを外し、Sinkhorn係数を`.30→.40`（target mixは`.35`）へ変更。タイトルは`.755`だが、本文の明示的LB値は親Paysis版`.752`で、forkのscore attributionはない。metadataは19 datasets/20 models、runtime durationはnot exposedで9h内根拠も未取得。candidate score/refと完走時間を確認するまで提出しない。
+- 現在のprivate candidate `vkmxoa/ntl-0789-cluster-assign-on` はNotebook session COMPLETEだが、提出ref`60117685`はKaggle CLIでPENDING。候補名`.789`をPublic scoreとして扱わず、30分間隔で同refを追跡する。
+- 候補調査のリスク: 公開タイトル・親NotebookのPublic score・Notebook run完了を、候補版の採点成功や9h runtime証拠に読み替えない。
+
+## 12/20 07:14 JST — CC0 strong-stack OOFの利用範囲
+
+- **(a) 試す（補助CPU screen）** — [Gatewood `NTL Strong OOF Blend Judging Public Lab`](https://www.kaggle.com/code/gatewood/ntl-strong-oof-blend-judging-public-lab)と、添付の[tbn12321 `ntl-stack-oof`](https://www.kaggle.com/datasets/tbn12321/ntl-stack-oof) v2を確認。Dataset metadata/READMEはCC0-1.0、v2（12/14）・同じstackのPublic`.758`・5-fold prompt-grouped OOF BA`.797`と説明する。CPU診断NotebookはSinkhorn`.15`とClaude class-LM weight`.2`などの結果を示すが、候補別OOFは公開されておらず独立再計測はできない。
+- ファイルを取得し、train.csvとの照合で2,699 IDsの順序、18ラベル、150 prompt groups、5 folds、各promptが単一foldに属すること、確率行の正規化を確認。float16 artifact上のBAは`.796925`。`README.md`・`stack_oof.npz`をCC0 source noteとともにignored artifact `artifacts/public-stack-local-validation-v1/inputs/strong-stack-oof-v2/`へ保存。
+- 位置づけ: README自身が「combinerだけOOF」「Public LBより約`.04` optimistic」と警告するため、候補同士の順位付けに限り、LB予測・単独提出根拠にしない。公式Notebook検索で`.758`を達成した正確なscored refは未特定。これは12/16以降の新しい採点済みNotebookとしては数えない。
+
+## 12/20 07:21 JST — ref 60117685採点完了後の順位
+
+- 公式Public leaderboardを再確認。ref`60117685` `.754`に対応し、自チーム`sun`は636位。銀境界515位`.754`、銅境界1,031位`.750`、首位`.844`。ref/score・境界・自順位をREADMEと[候補ログ](2026-12-19-vkmxoa-0789-cluster-trial.md)へ反映。
+
 ## 共通risk
 
 - `.748`・`.754`・`.789`の各claimは、対応するNotebook/version/refと提出履歴の直接照合が取れない限り投稿者表示として扱う。previewの`COMPLETE`や3-row outputをhidden full scoring・9h内runtimeの証拠にしない。

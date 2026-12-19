@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPrivate銅以上。vkmxoa ref`60095525`でPublic`.747`を確認し、.746目安を超えた。現順位は同点帯内の1,011行目。
+summary: 目標はPrivate銅以上。Public bestはvkmxoa ref`60117685`の`.754`。現順位636位、Public銅境界`.750`・銀`.754`。
 created: 2026-11-02
 last_updated: 2026-12-20
 ---
@@ -18,11 +18,12 @@ last_updated: 2026-12-20
 
 ## 現在の状況
 
-- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。ref`60095525` `.747`により目安を超えた。leaderboardの自チーム`sun`は`.747`で1,011行目、銅境界は1,031行目`.747`、銀境界は515行目`.753`。`.747`同点帯が992〜1,038行目にまたがるため、銅境界付近。
+- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。Public bestはref`60117685`の`.754`。12/20 07:21 JSTの公式leaderboardは自チーム`sun`が636位、銅境界1,031位`.750`、銀境界515位`.754`、首位`.844`。Private順位は未確定。
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
-- **採点中**: vkmxoa`.789` cluster private v1 ref`60117685`は23:19 JSTに受理され`PENDING`。当UTC日の残り提出枠3件。preview/schemaとfull-scoring gate pass済み。base `.754`/ref`60086321`は著者報告、追加cluster cellのproxy改善は未LB確認。30分間隔で追跡し、同版を再提出しない。次候補のATLAS`.50`は同構成の`.44` ref`59955917`が9時間上限を超えたため見送り。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)・[今日の監査](experiments/2026-12-20-source-audit-log.md)
-- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みのBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。行単位OOFも保存し、救済190/191件・悪化58/55件を確認。V42 exact base logitsとKimi出力は未入手のため、LB予測・Stage 2採否根拠にはしない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **直近提出**: vkmxoa`.789` cluster private v1 ref`60117685`は07:20 JSTに`COMPLETE`、Public`.754`。ref`60095525`の`.747`から改善。cluster cell単独の寄与は未分離で、上流baseの`.754`作者報告と同点。完了までの観測上限は約8時間、Notebook runtime自体は未測定。同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
+- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。5,398行のbase/refined logit artifactを生成し既存OOF予測とのargmax一致を確認。model p0/p1/p7と3 support artifactはhash照合済み、p2〜p6取得中（p2 97%）。公開KProbeのfold provenance未確認のためtrain BAには未使用。fold-safe proxy probe計画を作成。値はV42 exact scoreではなくLB採否根拠にしない。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **比較用OOF**: CC0 `tbn12321/ntl-stack-oof` v2をtrain IDs・prompt foldと照合。2,699行・5 folds・BA`.796925`。README報告LB`.758`に対応するNotebook/refは未特定。combinerのみOOFで約`.04` optimisticとの注意があるため、順位付け用の補助screenに限る。[監査](experiments/2026-12-20-source-audit-log.md)
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
 - **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。
