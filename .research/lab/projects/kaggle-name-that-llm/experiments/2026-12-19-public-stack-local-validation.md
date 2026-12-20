@@ -336,3 +336,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - The single existing p4 check completed: pinned manifest 一致; `sha256sum -c --status` 一致; all 28 files passed. Hash prefix8: `e4b38e48`. No checksum was started twice.
 - p5 remains at its last scheduled observation, 37.8/141 GB (27%) at 12:34 JST; p6 is unconfirmed. Keep the transfer running and use the scheduled 13:04 JST single-command poll. No GPU inference started.
+
+## Kimi p5 transfer progress（2026-12-20 13:04 JST）
+
+- The scheduled single-command tmux poll found the existing transfer alive. p5 v1 reached 91.4/141 GB (65%); no completion marker or p6 start is visible yet. No job was stopped or restarted.
+- p4 remains verified: pinned manifest and all 28 files passed `sha256sum -c --status` (prefix8 `e4b38e48`). No GPU inference started. Next transfer poll is due 13:34 JST; verify p5 and p6 only after their completion markers.
