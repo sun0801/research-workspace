@@ -346,3 +346,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - The scheduled single-command poll showed p5 v1 at 141/141 GB (100%), but no `COMPLETE part=5` marker or p6 start line was yet visible. Treat p5 as unconfirmed and leave the transfer running; do not start its checksum until the completion marker appears.
 - p4 remains verified and GPU inference has not started. Next transfer poll: 14:04 JST.
+
+## Kimi p5 integrity and p6 progress（2026-12-20 15:04 JST）
+
+- p5 v1 passed its pinned manifest digest and file-size checks; all 28 entries passed `sha256sum -c --status`. Hash prefix8: `56a2830f`.
+- The scheduled single-command poll found p6 v1 at 108/141 GB (76%) with no completion marker yet. Leave transfer running; verify p6 only after its marker. No GPU inference started.
