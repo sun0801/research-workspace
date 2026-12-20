@@ -320,3 +320,19 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - The committed OOF evaluator reads primary/confirmation fold parquet and writes OOF predictions as parquet, so installed `pyarrow` 26.0.1 into the dedicated ignored venv. Both fold parquet files load successfully with 2,699 rows.
 - Read-only Kaggle CLI download of Alex Chilton’s public Notebook v16 output found `variant-proof.json` marked `visible_preview=true`, `rows=3`, and a 3-row `submission.parquet` with `id`/`model` columns. Its IDs exactly match the local official `test.csv` preview. The public output is a format smoke only; it does not provide full-stack test logits or hidden-scoring/runtime evidence.
 - Predeclared Stage1 metric comparison: for each registered primary and confirmation prompt fold, compare the same fold’s five-reader/V1-GLM proxy baseline with the fold-train-only Kimi layer-69 logistic probe and the V42 Kimi update; report per-fold and pooled balanced accuracy plus rescued/regressed counts. This is a fold-safe proxy, not exact V42 scoring. The three-row public test preview is only an ID/schema comparator and will not be included in train BA. No model inference has started.
+
+## Host142 RAM gate preflight（2026-12-20 12:30 JST）
+
+- cgroup v2 is mounted. The Kimi tmux scope has `memory.max=max` and no `memory.high`; its shared `/user.slice` ancestor has a hard `memory.max` of 212,831,432,704 bytes with 159,821,365,248 bytes current (about 49.5 GiB headroom). Host `MemAvailable` is 218,939,896 kB, above the required 16 GiB.
+- There is no per-run cgroup cap. At launch, recheck the user-slice headroom and monitor our process RSS, ancestor `memory.current`, and host `MemAvailable` during the two-GPU pilot; do not start if current conditions are materially lower. No GPU job was started by this check.
+
+## Kimi p4 completion and integrity check（2026-12-20 12:34 JST）
+
+- The scheduled single-command poll found p4 v1 at 141/141 GB with its `COMPLETE part=4` marker; the existing transfer then started p5. p5 was 37.8/141 GB (27%) at this check. p6 remains unconfirmed; the transfer was left running.
+- Started one pinned-manifest and `sha256sum -c --status` verification for p4. At 12:43 JST the same checksum process remained active and had read about 71.6 GB; do not duplicate it. The verification result is pending. No GPU inference started.
+- Next scheduled transfer poll: 13:04 JST. After the p4 check finishes, record its result and then verify p5/p6 only after their own completion markers. GPU launch still requires all required parts to pass integrity checks.
+
+## Kimi p4 integrity result（2026-12-20 12:56 JST）
+
+- The single existing p4 check completed: pinned manifest 一致; `sha256sum -c --status` 一致; all 28 files passed. Hash prefix8: `e4b38e48`. No checksum was started twice.
+- p5 remains at its last scheduled observation, 37.8/141 GB (27%) at 12:34 JST; p6 is unconfirmed. Keep the transfer running and use the scheduled 13:04 JST single-command poll. No GPU inference started.
