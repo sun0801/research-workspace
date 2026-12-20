@@ -308,3 +308,9 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - p3 v1 reached its completion marker at 09:56 JST. Its manifest matched the pinned `kimi_plan.PART_HASHES[3]` (prefix `ee950e2a`); all 28 manifest files passed `sha256sum -c --status`.
 - At the 11:34 JST scheduled poll, p4 v1 showed 141/141 GB (100%), but `COMPLETE part=4` and p5 start were not yet visible. p5–p6 remain pending. Continue the existing transfer, verify each complete part before extraction, and do not start GPU work until all required parts pass.
 - A duplicated p3 checksum was caught; the second self-started check was stopped, and one tracked recheck completed with all files matching. This caused extra disk reads but did not touch the download job.
+
+## Kimi tokenizer setup and p4 extraction state（2026-12-20 12:09 JST）
+
+- Loader imports alone did not exercise `Tok`. Its first initialization failed because neither `tiktoken` nor the `regex` fallback was installed in the dedicated ignored venv. Installed public OSS `regex` 2026.12.19 into that venv only; `Tok.kind=python` then tokenized all 2,699 official train passages. Maximum observed length is 386 tokens. Prepared `/tmp/kimi-layer69-maxlen-pilot.csv` with the two longest rows (386 and 361 tokens) for the one-time two-GPU resource pilot. No GPU inference ran.
+- At the 12:04 JST poll p4 v1 remained at 141/141 GB with no completion marker. A 12:05 local diagnostic found the same Kaggle CLI process alive (about 2h10 elapsed, 24.5% CPU) with the tar, manifest, and first shard present; extraction appears to continue. No process was stopped. p5–p6 remain unconfirmed.
+- Next: wait for p4 completion, verify its pinned manifest and all files with `sha256sum -c`, then follow the existing p5/p6 transfer. Do not launch pilot/full extraction until all parts pass; repeat full Host142 GPU process/UUID/VRAM/RAM gate immediately before the two-GPU pilot.
