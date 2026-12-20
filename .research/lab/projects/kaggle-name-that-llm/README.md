@@ -1,9 +1,9 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPrivate銅以上。Public bestはref`60117685`の`.754`。Host142でV42 Kimi full-pass pilot実行中、公開版追跡と後段検証を継続。
+summary: 目標はPrivate銅以上。Public bestはref`60117685`の`.754`（675位）。Host142のV42 Kimi full-pass pilotはlayer 60/93、出力待ち。
 created: 2026-11-02
-last_updated: 2026-12-20
+last_updated: 2026-12-21
 ---
 
 # Kaggle — Name That LLM
@@ -18,15 +18,15 @@ last_updated: 2026-12-20
 
 ## 現在の状況
 
-- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。Public bestはref`60117685`の`.754`。12/20 18:18 JSTの公式leaderboardは10,533チーム、自チーム`sun`が662位（`.754`）、銅境界1,031位`.752`、銀境界515位`.754`、首位`.844`。締切は2027-01-14 23:59 UTC、Private順位は未確定。[公式状況](experiments/2026-12-20-official-competition-status.md)
+- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。Public bestはref`60117685`の`.754`。12/21 00:01–00:04 JSTの公式Leaderboardは10,575チーム、自チーム`sun`が675位（`.754`）、銅境界1,058位`.752`、銀境界529位`.754`、首位`.844`。締切は2027-01-14 23:59 UTC、Private順位は未確定。[公式状況](experiments/2026-12-21-official-competition-status.md)
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **直近提出**: vkmxoa`.789` cluster private v1 ref`60117685`は07:20 JSTに`COMPLETE`、Public`.754`。ref`60095525`の`.747`から改善。cluster cell単独の寄与は未分離で、上流baseの`.754`作者報告と同点。完了までの観測上限は約8時間、Notebook runtime自体は未測定。同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
-- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。Host142の32-group Kimi layer69 pilotは5,633 positions/5,641.9s（1.00 token/s）、peak約5.7/5.8 GiB・5.8/5.9 GiB。全件layer69は約111h推定。ATLAS loaderは2行55.25s、382-token行2.30s、peak8.7/9.9 GiB。ATLAS OOFのLL argmax BA`.4270892369`はDataset記載と一致するがfold IDなし。Dennis v43 outputも3行previewのみ。12/20 22:31にV42 exact Kimi full-passの24 prompt pilot（3,826 positions）をHost142 GPU0/1で開始、tmux`codex-v42-kimi-fullpilot-20261220` / PID 1911349、出力待ち。詳細・再開先は[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。Host142の32-group Kimi layer69 pilotは5,633 positions/5,641.9s（1.00 token/s）、peak約5.7/5.8 GiB・5.8/5.9 GiB。全件layer69は約111h推定。ATLAS loaderは2行55.25s、382-token行2.30s、peak8.7/9.9 GiB。ATLAS OOFのLL argmax BA`.4270892369`はDataset記載と一致するがfold IDなし。Dennis v43 outputも3行previewのみ。12/20 22:31開始のV42 exact Kimi full-pass 24 prompt pilotは12/20 23:54 JST時点でlayer 60/93、tmux`codex-v42-kimi-fullpilot-20261220` / PID 1911349、出力待ち。詳細・再開先は[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **Stage2 lead**: Sameershaikh V9のprompt-GroupKFold5診断はsimple TF-IDFでcharacter BA`.3167`→character+style`.3337`（171 corrected /125 introduced）。追加でlbjyang v24-biasのper-class postprocessを見つけたが、`.756` titleはunverifiedで公開outputはpreviewのみ。Stage1完了後にfold-safe OOFでscreenする候補として保留。[公開監査](experiments/2026-12-20-source-audit-log.md)
 - **Qwen class-LM pilot**: CC0 adapter + official Qwen3-4B reference gate failed: 8/8 argmax一致だが最大確率差`.06394`が許容`.05`超過。64-row pilot/OOF/previewは実施せず、GPU解放済み。[spec](specs/2026-12-20-claude-classlm-4b-addon-spec.md) · [検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **比較用OOF**: CC0 `tbn12321/ntl-stack-oof` v2をtrain IDs・prompt foldと照合。2,699行・5 folds・BA`.796925`。README報告LB`.758`に対応するNotebook/refは未特定。combinerのみOOFで約`.04` optimisticとの注意があるため、順位付け用の補助screenに限る。[監査](experiments/2026-12-20-source-audit-log.md)
-- **運用枠**: 12/20 UTCの提出は0/5（5件利用可）。Kaggle GPU quotaは29.97/30.00h、次回refreshは12/26 09:00 JST。rate guardは21:46 JST確認で5h残87%、weekly残92%。
+- **運用枠**: 12/20 UTCの提出は0/5（5件利用可）。Kaggle GPU quotaは29.97/30.00h、次回refreshは12/26 09:00 JST。rate guardは12/20 23:54 JST確認で5h残90%、weekly残91%。
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
 - **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。
