@@ -356,3 +356,11 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - The scheduled single-command poll showed p6 v1 at 141/141 GB (100%), but no `COMPLETE part=6` marker yet. Keep the existing transfer running; do not checksum it until completion is explicit.
 - p5 remains verified (all 28 files, `sha256sum -c --status`, prefix8 `56a2830f`). GPU inference has not started. Next transfer poll: 16:04 JST.
+
+## Host142 two-row pilot and shared-RAM gate（2026-12-20 16:31 JST）
+
+- p6 reached `COMPLETE` in the persistent transfer log at 15:58:39 JST. Its pinned manifest matched and all 28 files passed `sha256sum -c --status` (prefix8 `deb07444`). All p0–p7 parts and the three support artifacts now pass their pinned checks.
+- Rate guard passed at 16:24 JST: 5h remaining 89%, weekly remaining 95%. The immediate Host142 gate found GPU0 A4000 and GPU1 RTX PRO 4500 idle (VRAM free 15,960 / 31,927 MiB), `MemAvailable` 219,238,108 kB, and shared `user.slice` memory 182,902,792,192 / 212,831,432,704 bytes.
+- Started the approved two-row pilot in an agent-owned tmux session, pinning both GPU UUIDs and teeing to the persistent artifact log. It prepared 2 rows / 749 token positions (split 387/362) and reached layer 0. `kimi_worker` caught an `AssertionError` in the compiled dequantizer and followed its built-in plain-PyTorch fallback; this message was not itself fatal.
+- During the pilot, shared cgroup usage rose to 208,592,465,920 / 212,831,432,704 bytes (about 4 GiB headroom), below the conservative 16 GiB shared headroom reserve. Host `MemAvailable` remained above 200 GiB and GPU use was about 2.9 / 3.1 GiB; cgroup OOM counters were zero. Stopped only this pilot with Ctrl-C because the shared cgroup reserve was breached. The tmux session and process disappeared, GPUs returned to 15 / 174 MiB use, and no output NPZ was created. The wrapper was removed; the tee log remains. Ctrl-C prevented an explicit `EXIT=` line.
+- Risk and decision: shared hard cgroup cap could constrain unrelated user processes despite ample host-wide free RAM, so do not retry while `user.slice` headroom is below 16 GiB. Pilot speed and BA remain unmeasured; retry the same two-row pilot after headroom recovers, then recheck rate/GPU/RAM immediately before the full extraction.
