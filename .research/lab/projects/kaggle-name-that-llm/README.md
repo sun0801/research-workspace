@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPrivate銅以上。Public bestはvkmxoa ref`60117685`の`.754`。現順位662位、Public銅境界`.752`・銀`.754`。
+summary: 目標はPrivate銅以上。Public bestはref`60117685`の`.754`、実行中jobなし。公開版追跡とATLAS後段のfold-safe条件確認を継続。
 created: 2026-11-02
 last_updated: 2026-12-20
 ---
@@ -22,11 +22,11 @@ last_updated: 2026-12-20
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **直近提出**: vkmxoa`.789` cluster private v1 ref`60117685`は07:20 JSTに`COMPLETE`、Public`.754`。ref`60095525`の`.747`から改善。cluster cell単独の寄与は未分離で、上流baseの`.754`作者報告と同点。完了までの観測上限は約8時間、Notebook runtime自体は未測定。同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
-- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。train全2,699行のtoken/fold checksは済み、p0–p7と3 support artifactのpinned manifest・全shard hashを検証済み（p4/p5/p6 prefix8 `e4b38e48` / `56a2830f` / `deb07444`）。専用venvとV42 loaderを確認。Host142の32-group layer69 runtime pilotは5,633 token positionsを5,641.9秒（1.00 token/s）で処理し、finite `(32,7168)`出力を検証。GPU peak allocated/reservedは約5.7/5.8 GiB（GPU0）、5.8/5.9 GiB（GPU1）。train全2,699行の399,732 tokenは線形換算で約111時間のため全件抽出は未開始。既存の2行pilot（約850時間外挿）はこの32行計測で置換。全件Kimi OOF/BAは未測定。既存のV1 GLM＋Kimi priority proxyはprompt-grouped 10-fold平均BA`.68948→.73915`だが、V42 exact base logits・Kimi likelihoodを含まず、公開version16 outputも3行previewのみなので、full-stack一致は未確認。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。train全2,699行のtoken/fold checksは済み、p0–p7と3 support artifactのpinned manifest・全shard hashを検証済み（prefix8 `e4b38e48` / `56a2830f` / `deb07444`）。Host142の32-group Kimi layer69 pilotは5,633 token positionsを5,641.9秒（1.00 token/s）、GPU peak約5.7/5.8 GiB（GPU0）・5.8/5.9 GiB（GPU1）。全件399,732 tokenは約111h推定で未開始。ATLASはHost142 GPU1でloader/runtime確認済み（2行55.25s、382-token行2.30s、peak 8.7/9.9 GiB）。公開OOF archiveの全2,699行を公式trainと照合し、LL BA`.4270892369`を再計算、Dataset記載値と一致。archiveにはfold IDがなく、pair calibrationの外側fold BAは未測定。公開V42 version16出力は3-row previewのみでexact base logitsもなく、full-stack一致は未確認。[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **Stage2 lead**: Sameershaikh V9のprompt-GroupKFold5診断はsimple TF-IDFでcharacter BA`.3167`→character+style`.3337`（171 corrected /125 introduced）。追加でlbjyang v24-biasのper-class postprocessを見つけたが、`.756` titleはunverifiedで公開outputはpreviewのみ。Stage1完了後にfold-safe OOFでscreenする候補として保留。[公開監査](experiments/2026-12-20-source-audit-log.md)
 - **Qwen class-LM pilot**: CC0 adapter + official Qwen3-4B reference gate failed: 8/8 argmax一致だが最大確率差`.06394`が許容`.05`超過。64-row pilot/OOF/previewは実施せず、GPU解放済み。[spec](specs/2026-12-20-claude-classlm-4b-addon-spec.md) · [検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **比較用OOF**: CC0 `tbn12321/ntl-stack-oof` v2をtrain IDs・prompt foldと照合。2,699行・5 folds・BA`.796925`。README報告LB`.758`に対応するNotebook/refは未特定。combinerのみOOFで約`.04` optimisticとの注意があるため、順位付け用の補助screenに限る。[監査](experiments/2026-12-20-source-audit-log.md)
-- **運用枠**: 12/20 UTCの提出は0/5（5件利用可）。Kaggle GPU quotaは29.97/30.00h、次回refreshは12/26 09:00 JST。rate guardは20:56 JST確認で5h残92%、weekly残93%。
+- **運用枠**: 12/20 UTCの提出は0/5（5件利用可）。Kaggle GPU quotaは29.97/30.00h、次回refreshは12/26 09:00 JST。rate guardは21:46 JST確認で5h残87%、weekly残92%。
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
 - **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。
