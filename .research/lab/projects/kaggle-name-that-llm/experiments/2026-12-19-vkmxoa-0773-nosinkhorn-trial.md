@@ -44,3 +44,4 @@ tags: [public-notebook, permissive, private-fork, score-runtime]
 - 公式Public leaderboardを同時点でページ取得して照合。10,319チーム中、refに一致する`sun`の`.747`行は1,011番目。銅境界相当の1,031番目も`.747`、銀境界相当の515番目は`.753`。`.747`同点帯は992〜1,038行目に広がるので、現在位置は銅境界付近で余裕は小さい。
 - statusは22:00 JST pollでまだ`PENDING`、22:30 JST pollで`COMPLETE`。受付14:29 JSTから完了を観測するまで7.5–8時間だったが、これは待ち時間でありkernel runtimeではない。runtime reportは未取得として扱う。
 - 次候補は選定済みvkmxoa`.789` cluster-assignment。新しいrefの実行前にrate guard、週次quota、UTC提出数、active refs、Rules・offline/9h条件、Public境界とrankを再確認する。Kozy V20は後続の保留候補とし、重ねて提出しない。
+- 2026-12-21 05:14 JST: SaveKernel 403は親Notebook由来の`id_no=153225847`残存が原因との引き継ぎ仮説を記録。現在の3つのvkmxoa local metadataはいずれも`id_no`なしで、Kaggle statusも3 slugすべて`COMPLETE`だったため再pushせず（現時点で元403の因果はこの再確認からは独立に確定できない）。
