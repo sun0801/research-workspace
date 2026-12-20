@@ -292,3 +292,19 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - Scheduled lightweight check found the existing `codex-kimi-parts-20261220` tmux alive. The p3 v1 transfer log reported `ChunkedEncodingError` / incomplete HTTP read and resumed from the recorded byte offset; its latest visible progress was 14.3/141 GB (10%). No `COMPLETE part=3` marker was present. This is a resumed transfer, not extraction or integrity completion.
 - No GPU work was started. Existing verified parts remain p0/p1/p2/p7 plus the three support artifacts; p4–p6 are still unconfirmed. After transfer completion, verify the pinned manifest and all shard files with `sha256sum -c` before any inference.
+
+## Kimi layer-69 runner interface preflight（2026-12-20 10:24 JST）
+
+- Read the pinned local V42 `kimi_reader.run_groups` / `kimi_worker.restore` source used by implementation commit `7561295`. With `final=False`, `run_groups` returns one `pooled` mapping per balanced device group; `restore` consumes those groups in split order, checks each layer-69 vector has width 7,168, and restores original row order. This matches the committed extractor call and output expectation by source inspection only; no inference has run.
+- GPU launch still requires all model parts and full shard checksum verification, then immediate Host142 process/UUID/VRAM/RAM gates.
+
+## Kimi p3 transfer progress（2026-12-20 10:34 JST）
+
+- Scheduled single-command poll found `codex-kimi-parts-20261220` alive. The resumed p3 v1 transfer reached 67.7/141 GB (48%); no `COMPLETE part=3` marker was present. p4–p6 remain unconfirmed. No GPU work started; all-part manifest and full shard checksum checks remain required.
+
+## Host142 runtime setup and Kimi p3 integrity（2026-12-20 11:46 JST）
+
+- Re-read the approved main spec’s 12/19 approach 5, delegation boundary, and Host142 GPU rules, plus `2026-12-19-public-stack-local-validation-spec.md`. The existing local `kimi-runtime-env` (Python 3.12.3, PyTorch 2.13.0+cu130) imports `kimi_plan`, `kimi_reader`, `kimi_worker`, and `stream_author`; two CUDA devices are visible. `transformers` is absent but is not imported by the committed layer-69 extraction path. No model inference was started. Host142’s initial local diagnostic showed both cards near idle and `MemAvailable` above 16 GiB; the full per-GPU process/UUID/resource gate must be repeated immediately before launch.
+- p3 v1 reached its completion marker at 09:56 JST. Its manifest matched the pinned `kimi_plan.PART_HASHES[3]` (prefix `ee950e2a`); all 28 manifest files passed `sha256sum -c --status`.
+- At the 11:34 JST scheduled poll, p4 v1 showed 141/141 GB (100%), but `COMPLETE part=4` and p5 start were not yet visible. p5–p6 remain pending. Continue the existing transfer, verify each complete part before extraction, and do not start GPU work until all required parts pass.
+- A duplicated p3 checksum was caught; the second self-started check was stopped, and one tracked recheck completed with all files matching. This caused extra disk reads but did not touch the download job.
