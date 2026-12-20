@@ -50,3 +50,8 @@ Kaggle公式Notebook検索を2026-12-20に一度行い、候補の最新source�
 
 - **(c) 保留** — [mzishran `Name That LLM | Across Model Families`](https://www.kaggle.com/code/mzishran/name-that-llm-across-model-families) version 31。Notebook metadataのcurrent versionは31/last runは12/17、埋め込みPapermill時刻は12/18 02:24 UTC、検索indexは12/19を返し、versionと実行日の対応は未確定。本文の採点表はV13 `.754`、V14 unavailable、V15 `.756` target / `.757`・`.761` stretchで、V15自身のPublic scoreはPending Kaggle。V31 sessionはCOMPLETEだが、保存実行時間は約17秒で、コードは3-row exact-format previewを識別するため、hidden full runtimeの根拠にはならない。NF4に1.15時間のbudget注記はあるが、全stackの9時間完走実測は未提示。
 - V15の変更は、同じ文章の2つのATLAS likelihoodを使ってclose cross-family callを追加判定する後処理。本文にはprompt-grouped replayのコードがある一方、V15の採点refと全stack runtime根拠がなく、現在の`.754`基準を超えたscored versionとは確認できないため、preview/fork/提出は保留する。metadataには複数の外部weight/dataset（OQ4を含む）が列挙されるので、採用時は実際に読み込む入力とRules 6(a)を再照合し、残余riskを記録する。
+
+## 12/20 09:20 JST — 新着検索aliasのscore/runtime attribution
+
+- **(c) 保留** — Kaggle検索indexが12/20実行として並べた`lbjyang/ntl-752-w27w3`、`zehaozhao/ntl-v54-r27full`、`flexonafft/ntl-when-the-ensemble-disagrees`を直接確認。Notebook metadataではそれぞれversion 1 / 1 / 75、last runはいずれも12/17。session statusはCOMPLETEだがcell execution/Papermill outputはなく、全実行時間は取得できない。検索indexの日付とversion metadataに差がある。
+- lbjyangの`.752`はslugだけでは採点根拠にならず、本文は親Kozy V51の`.741`、lightningv08 V59の`.737`等を記載し、このversionのPublic score/refは出していない。Zehao V54も同じV51/V59系統で自versionの採点refなし。Flexonafft V75はATLAS weight変更と8h52 runtime budgetを説明するが、budgetは実測でなく、自versionのPublic score/refも未提示。各versionのfull runtime・採点根拠が揃うまでpreview/fork/提出を保留し、12/23判断の新しい`.746`超え公開版として数えない。
