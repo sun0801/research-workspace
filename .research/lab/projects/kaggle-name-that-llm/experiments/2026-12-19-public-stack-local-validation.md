@@ -263,3 +263,32 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 ## Kimi p2 transfer completion check（2026-12-20）
 
 - 定刻30分pollでp2 v1の転送表示100%と`manifest.json`の存在を確認。ログに`COMPLETE part=2`はなく、展開・integrity検証は未完了。全shard hash照合・次part開始は未確認。Host142 GPUは使わず、既存download tmuxは継続中。
+
+## Kimi p2 integrity pass（2026-12-20 08:48 JST）
+
+- p2 v1 manifestと`kimi_plan.PART_HASHES[2]`は一致（hash prefix `d4eb9e3b`）。`sha256sum -c <temporary checksum file>`でmanifest記載の28ファイルを照合し、一致。次part p3 v1のdownload開始は08:06:47 JSTに確認済み、08:28 JST pollで27%。GPU抽出は未開始。
+
+## Kimi p3 download progress（2026-12-20 08:58 JST）
+
+- 定刻pollでp3 v1は68%（前回08:28は27%）。専用tmux alive、完了markerなし。p0/p1/p2/p7と3 support artifactはhash照合済み、p4〜p6は未確認。GPU抽出は未開始。
+
+## Kimi p3 download progress（2026-12-20 09:04 JST）
+
+- 既存download logを読み、p3 v1は107/141 GB（76%、経過58分）を確認。専用tmuxはalive、GPU抽出は未開始。p0/p1/p2/p7と3 support artifactはhash照合済み、p4〜p6は未確認。次の軽い状態確認は30分間隔に戻す。
+
+## Kimi train token coverage gate（2026-12-20 09:14 JST）
+
+- CPUだけで、検証済みp0 v1の`tiktoken.model`を使いofficial train 2,699行をtokenizeした。最短は44 tokens、`<=16` tokensは0行。したがってextractorが短文をskipする条件によるtrain ID欠落はなく、OOF evaluatorのexact train coverage checkと整合する。GPUは使っていない。
+
+## Kimi fold preflight（2026-12-20 09:17 JST）
+
+- CPUで既存primary / confirmation splitを`data/train.csv`へID・prompt順で照合。各splitは2,699行を5 foldに分け、foldごとのtrain側に18 labelすべてがあり、prompt leakageは0。OOF評価器のfold/label前提を満たすことを確認した。GPUは使っていない。
+
+## Kimi p3 transfer 100% / extraction pending（2026-12-20 09:34 JST）
+
+- 30分pollで既存tmux `codex-kimi-parts-20261220`はalive、p3 v1 transferは100%。logに`COMPLETE part=3`がまだなく、CLI extractionは未確定。p4〜p6は未取得確認、GPU抽出は未開始。完了markerを待つ。
+
+## Kimi p3 resumed after chunked transfer interruption（2026-12-20 10:04 JST）
+
+- Scheduled lightweight check found the existing `codex-kimi-parts-20261220` tmux alive. The p3 v1 transfer log reported `ChunkedEncodingError` / incomplete HTTP read and resumed from the recorded byte offset; its latest visible progress was 14.3/141 GB (10%). No `COMPLETE part=3` marker was present. This is a resumed transfer, not extraction or integrity completion.
+- No GPU work was started. Existing verified parts remain p0/p1/p2/p7 plus the three support artifacts; p4–p6 are still unconfirmed. After transfer completion, verify the pinned manifest and all shard files with `sha256sum -c` before any inference.
