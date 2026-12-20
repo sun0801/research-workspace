@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPrivate銅以上。Public bestはref`60117685`の`.754`（675位）。Host142のV42 Kimi full-pass pilotはlayer 60/93、出力待ち。
+summary: 目標はPrivate銅以上。Public bestはref`60117685`の`.754`（675位）。Host142のV42 Kimi合成入力pilotは完了したが、BAは未測定。
 created: 2026-11-02
 last_updated: 2026-12-21
 ---
@@ -22,7 +22,7 @@ last_updated: 2026-12-21
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **直近提出**: vkmxoa`.789` cluster private v1 ref`60117685`は07:20 JSTに`COMPLETE`、Public`.754`。ref`60095525`の`.747`から改善。cluster cell単独の寄与は未分離で、上流baseの`.754`作者報告と同点。完了までの観測上限は約8時間、Notebook runtime自体は未測定。同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
-- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。Host142の32-group Kimi layer69 pilotは5,633 positions/5,641.9s（1.00 token/s）、peak約5.7/5.8 GiB・5.8/5.9 GiB。全件layer69は約111h推定。ATLAS loaderは2行55.25s、382-token行2.30s、peak8.7/9.9 GiB。ATLAS OOFのLL argmax BA`.4270892369`はDataset記載と一致するがfold IDなし。Dennis v43 outputも3行previewのみ。12/20 22:31開始のV42 exact Kimi full-pass 24 prompt pilotは12/20 23:54 JST時点でlayer 60/93、tmux`codex-v42-kimi-fullpilot-20261220` / PID 1911349、出力待ち。詳細・再開先は[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
+- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。Host142の32-group Kimi layer69 pilotは5,633 positions/5,641.9s（1.00 token/s）、全件layer69は約111h推定。ATLAS loaderは2行55.25s、382-token行2.30s、peak8.7/9.9 GiB。ATLAS OOFのLL argmax BA`.4270892369`はDataset記載と一致するがfold IDなし。Dennis v43 outputも3行previewのみ。Host142の24-prompt full-pass合成入力pilotは7,771.2s、peak 5.7/5.8 GiB・5.1/5.5 GiB、形状検査済み。BA・exact stack agreementは未測定／未確認。公開GLM cacheは2,699行揃うがtail統計が不一致で厳密な代用不可。詳細は[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **Stage2 lead**: Sameershaikh V9のprompt-GroupKFold5診断はsimple TF-IDFでcharacter BA`.3167`→character+style`.3337`（171 corrected /125 introduced）。追加でlbjyang v24-biasのper-class postprocessを見つけたが、`.756` titleはunverifiedで公開outputはpreviewのみ。Stage1完了後にfold-safe OOFでscreenする候補として保留。[公開監査](experiments/2026-12-20-source-audit-log.md)
 - **Qwen class-LM pilot**: CC0 adapter + official Qwen3-4B reference gate failed: 8/8 argmax一致だが最大確率差`.06394`が許容`.05`超過。64-row pilot/OOF/previewは実施せず、GPU解放済み。[spec](specs/2026-12-20-claude-classlm-4b-addon-spec.md) · [検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **比較用OOF**: CC0 `tbn12321/ntl-stack-oof` v2をtrain IDs・prompt foldと照合。2,699行・5 folds・BA`.796925`。README報告LB`.758`に対応するNotebook/refは未特定。combinerのみOOFで約`.04` optimisticとの注意があるため、順位付け用の補助screenに限る。[監査](experiments/2026-12-20-source-audit-log.md)
