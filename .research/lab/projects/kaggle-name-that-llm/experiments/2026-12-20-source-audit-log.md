@@ -45,3 +45,8 @@ Kaggle公式Notebook検索を2026-12-20に一度行い、候補の最新source�
 
 - `.748`・`.754`・`.789`の各claimは、対応するNotebook/version/refと提出履歴の直接照合が取れない限り投稿者表示として扱う。previewの`COMPLETE`や3-row outputをhidden full scoring・9h内runtimeの証拠にしない。
 - Rules 6(a)上の公開data/weightsの残余riskは既存候補ログに記録。有料API・有料/非公開データは使用しない。
+
+## 12/20 09:04 JST — mzishran V31の採点・runtime根拠
+
+- **(c) 保留** — [mzishran `Name That LLM | Across Model Families`](https://www.kaggle.com/code/mzishran/name-that-llm-across-model-families) version 31。Notebook metadataのcurrent versionは31/last runは12/17、埋め込みPapermill時刻は12/18 02:24 UTC、検索indexは12/19を返し、versionと実行日の対応は未確定。本文の採点表はV13 `.754`、V14 unavailable、V15 `.756` target / `.757`・`.761` stretchで、V15自身のPublic scoreはPending Kaggle。V31 sessionはCOMPLETEだが、保存実行時間は約17秒で、コードは3-row exact-format previewを識別するため、hidden full runtimeの根拠にはならない。NF4に1.15時間のbudget注記はあるが、全stackの9時間完走実測は未提示。
+- V15の変更は、同じ文章の2つのATLAS likelihoodを使ってclose cross-family callを追加判定する後処理。本文にはprompt-grouped replayのコードがある一方、V15の採点refと全stack runtime根拠がなく、現在の`.754`基準を超えたscored versionとは確認できないため、preview/fork/提出は保留する。metadataには複数の外部weight/dataset（OQ4を含む）が列挙されるので、採用時は実際に読み込む入力とRules 6(a)を再照合し、残余riskを記録する。
