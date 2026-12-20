@@ -351,3 +351,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - p5 v1 passed its pinned manifest digest and file-size checks; all 28 entries passed `sha256sum -c --status`. Hash prefix8: `56a2830f`.
 - The scheduled single-command poll found p6 v1 at 108/141 GB (76%) with no completion marker yet. Leave transfer running; verify p6 only after its marker. No GPU inference started.
+
+## Kimi p6 downloaded bytes（2026-12-20 15:34 JST）
+
+- The scheduled single-command poll showed p6 v1 at 141/141 GB (100%), but no `COMPLETE part=6` marker yet. Keep the existing transfer running; do not checksum it until completion is explicit.
+- p5 remains verified (all 28 files, `sha256sum -c --status`, prefix8 `56a2830f`). GPU inference has not started. Next transfer poll: 16:04 JST.
