@@ -341,3 +341,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - The scheduled single-command tmux poll found the existing transfer alive. p5 v1 reached 91.4/141 GB (65%); no completion marker or p6 start is visible yet. No job was stopped or restarted.
 - p4 remains verified: pinned manifest and all 28 files passed `sha256sum -c --status` (prefix8 `e4b38e48`). No GPU inference started. Next transfer poll is due 13:34 JST; verify p5 and p6 only after their completion markers.
+
+## Kimi p5 downloaded bytes（2026-12-20 13:34 JST）
+
+- The scheduled single-command poll showed p5 v1 at 141/141 GB (100%), but no `COMPLETE part=5` marker or p6 start line was yet visible. Treat p5 as unconfirmed and leave the transfer running; do not start its checksum until the completion marker appears.
+- p4 remains verified and GPU inference has not started. Next transfer poll: 14:04 JST.
