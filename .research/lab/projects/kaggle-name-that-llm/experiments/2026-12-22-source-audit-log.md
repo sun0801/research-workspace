@@ -9,4 +9,11 @@
 
 ## 区切りの判断
 
-12/22の新着・人気Notebookを複数調査した。現状、V26 ref `60222825`の採点待ち中に追加提出する根拠がある候補はない。V26の状態は30分間隔で継続確認し、採点結果後に`.757`系の主張を公式ref・実行範囲・runtimeで再評価する。**リスク**：公開Notebookが記載する`.757`は著者のversion帰属であり、今回確認したsession outputやKaggleのsubmission receiptからは独立確認できていない。
+12/22の新着・人気Notebookを複数調査した。V26 ref `60222825`はCOMPLETE `.687`で、Public best `.756`を下回ったため同版は再提出しない。`.757`系の主張は引き続きscore-linked ref・full-run実行範囲・9時間内runtimeの根拠が未確認で、追加提出しない。**リスク**：公開Notebookが記載する`.757`は著者のversion帰属であり、今回確認したsession outputやKaggleのsubmission receiptからは独立確認できていない。
+
+## V26 terminal update (2026-12-22 05:15 JST)
+
+- Ref `60222825` completed with Public `.687`; preview session output remained three rows and did not expose the full-scoring artifact. The combined `sleep 1800` + one status-query polling method completed the 30-minute wait without a separate time-only turn; method recorded in the V26 trial log.
+- `.757` Kimi probe line remains (c) hold: the claimed `.756→.757` and scriptVersionId are author-attributed, but direct version 1 lookup returned not found, no official score-linked ref was retrieved, and the available session output is only a three-row preview. The notebook's `525-minute`/two-T4 statement is a configured budget, not measured full runtime. Resume only with score-ref and runtime evidence; no same-recipe submission.
+- Risk line: V26's TF-IDF group assignment may have amplified hidden-test false merges, but this is an unverified explanation because full predictions and exact V26 OOF are unavailable.
+- Next-candidate decision: Dennis V42 ATLAS proxy remains unconfirmed (both split point estimates improve, but paired-bootstrap 95% intervals include zero; exact V42/Kimi scores are unavailable). Aikh `.50`-ATLAS route currently points to a `.754` public notebook, below our `.756` best, without independent OOF evidence. Neither clears the next-trial gate. Continue public-version tracking; do not spend a submission slot on these current versions.
