@@ -14,3 +14,7 @@ tags: [official-status, leaderboard]
 - Risk line: Public上は12/20の662位から675位へ移り、scoreは`.754`で維持。銀境界scoreは同点`.754`、銅境界は`.752`。Private medal outcomeは未確定。
 
 Sources: [Competition metadata](https://www.kaggle.com/competitions/name-that-llm), [Public Leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard).
+
+## 11:03 JST update
+
+After ref `60176252` completed, Kaggle official MCP returned the Public Leaderboard pages covering ranks 1–1,200. `sun` is now rank 759 at `.754`; the leader remains `.844`, rank 515 and rank 759 both show `.754`, and rank 1,058 shows `.753`. Thus the medal-boundary score is unchanged for silver (`.754`) and up one thousandth for bronze (`.753`) relative to the 00:04 snapshot. The `.740` result did not replace the team's `.754` best. Public rank moved from 675 to 759; Private standing remains unknown.

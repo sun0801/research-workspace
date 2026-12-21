@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPrivate銅以上。Public bestはref`60117685`の`.754`（675位）。Host142のV42 Kimi合成入力pilotは完了したが、BAは未測定。
+summary: 目標はPrivate銅以上。Public bestはref`60117685`の`.754`（最新759位）。Host142のV42 Kimi合成入力pilotは完了したが、BAは未測定。
 created: 2026-11-02
 last_updated: 2026-12-21
 ---
@@ -18,7 +18,7 @@ last_updated: 2026-12-21
 
 ## 現在の状況
 
-- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。Public bestはref`60117685`の`.754`。12/21 00:01–00:04 JSTの公式Leaderboardは10,575チーム、自チーム`sun`が675位（`.754`）、銅境界1,058位`.752`、銀境界529位`.754`、首位`.844`。締切は2027-01-14 23:59 UTC、Private順位は未確定。[公式状況](experiments/2026-12-21-official-competition-status.md)
+- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。Public bestはref`60117685`の`.754`。12/21 11:03 JSTの公式Leaderboardは自チーム`sun`が759位（`.754`）、銀境界529位`.754`、銅境界1,058位`.753`、首位`.844`。締切は2027-01-14 23:59 UTC、Private順位は未確定。[公式状況](experiments/2026-12-21-official-competition-status.md)
 - **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
 - **直近提出**: vkmxoa`.789` cluster private v1 ref`60117685`は07:20 JSTに`COMPLETE`、Public`.754`。ref`60095525`の`.747`から改善。cluster cell単独の寄与は未分離で、上流baseの`.754`作者報告と同点。完了までの観測上限は約8時間、Notebook runtime自体は未測定。同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
