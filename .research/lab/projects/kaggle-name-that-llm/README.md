@@ -1,7 +1,7 @@
 ---
 project: kaggle-name-that-llm
 status: active
-summary: 目標はPrivate銅以上。Public bestはV22 ref`60195595`の`.756`。Kozy v49のprivate previewは完了したが、採点refとruntime根拠が不足し提出を見送った。
+summary: 目標はPrivate銅以上。Public bestはV22 ref`60195595`の`.756`。Wellkilo Kimi 0.08 + ATLASのprivate offline previewを実行中。
 created: 2026-11-02
 last_updated: 2026-12-22
 ---
@@ -21,7 +21,7 @@ last_updated: 2026-12-22
 - **目標・境界**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。12/22 06:10 JST公式情報で自チーム`.756`・547位、チーム10,810、首位`.844`。締切は2027-01-14 23:59 UTC。[公式状況](experiments/2026-12-22-official-competition-status.md)
 - **Public best**: V22 ref`60195595`の`.756`（20:18 JST確認）。ref`60117685`は`.754`、ref`60095525`は`.747`。12/21のref`60176252`は`.740`で失敗、同版/同recipeは再提出しない。[V22](experiments/2026-12-21-lightning-v22-cross-family-trial.md) · [vkmxoa](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md) · [HHHHYc](experiments/2026-12-21-hhhhhhyc-0756-private-trial.md)
 - **V26結果**: full-scoring ref`60222825`は`COMPLETE`、Public`.687`（12/22 05:15 JST確認）。V22の`.756`を下回り、同版・同recipeは再提出しない。[V22](experiments/2026-12-21-lightning-v22-cross-family-trial.md) · [V26](experiments/2026-12-21-lightning-v26-verified-trial.md)
-- **候補判断**: Kozy v49 private previewは`COMPLETE`、3行の`id`/`model`形式と40 input mountsを確認。`.757`に採点refがなくruntimeも未測定のためfull-scoring提出は見送り。[実験ログ](experiments/2026-12-22-kozy-v49-probe-atlas-trial.md)
+- **次候補**: Wellkilo Kimi 0.08 + ATLAS v1（score claim `.757`、scriptVersionId`385753039`）のoffline mirrorをprivate v1としてpush。T4 previewは`RUNNING`; parent/mirror codeとrefsを検証済み。full-scoring未提出。[実験ログ](experiments/2026-12-22-wellkilo-kimi008-private-trial.md)
 - **V26 proxy screen**: 確率objectiveのheld-out prompt foldsでBA`.796925→.883627`（`+.086701`、5 folds・18 class recallすべて改善、prompt bootstrap 95% CI `[+.07152,+.10153]`）。旧`.902168`等はraw log-probability目的のため訂正。V26 exact OOF/testではなく、test.csvは公開3行previewで精度未検証。[試行ログ](experiments/2026-12-21-lightning-v26-verified-trial.md)
 - **Qwen grouping screen**: Host142 GPU0の2,699-row inference完了（6m36s, peak10,281 MiB, exit0）。Prompt-grouped BAはargmax`.796925`、TF-IDF`.883627`、Qwen grouping`.898829`（差`+.015203`、全5 folds正、prompt-bootstrap 95% CI `[+.007407,+.023704]`）。公開stack OOF proxyのみでV26 exact/testではない。[試行ログ](experiments/2026-12-21-lightning-v26-verified-trial.md) · [spec](specs/2026-12-21-qwen-embedding-panel-group-screen-spec.md)
 - **Dennis v42 local validation**: V42 Sinkhorn`.30/.35` + V1 GLM + 公開ATLAS rulesのprompt-grouped proxy BAはprimary`.740224→.744678`、independent confirmation`.741335→.744305`。Bootstrap CIは両splitで0を含む。Kimi probe smokeは64件のみ。公開Kimi cacheは全18行が揃うpromptが2/150、V42 Kaggle出力も3行previewのみで、exact agreement未達。全件Kimi抽出は約133h見込みで再開しない。[validation log](experiments/2026-12-19-public-stack-local-validation.md)
