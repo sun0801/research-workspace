@@ -192,3 +192,68 @@ tags: [experiment, master-thesis, experiment2, sota, sambamotr, motip, dancetrac
   - 共有の conda キャッシュの `.partial` 2つ（libgomp・setuptools）。
   - これまでの TrackEval のフォルダに写した `sota_sambamotr_val`・`sota_motip_val`。
   - 2つの conda 環境（提出の結果が出るまで残す）。
+
+## 段階4：CodaBench への提出（12/21 20:12、ユーザーが提出）
+
+- 提出先：<https://www.codabench.org/competitions/14885/>。3件とも同じ時刻に提出し、Finished になった。
+- Score は CodaBench の一覧の値（10月の提出で、詳細画面の HOTA と同じ値だと確かめている）。DetA・AssA・MOTA・IDF1 と採点ログの COMBINED 行は未記録。
+
+| 提出 | Submission ID | Score（HOTA） | 論文・README の値 | 差 |
+|---|---|---|---|---|
+| SambaMOTR 作者の公開出力（`sambamotr_author`） | 1138868 | 67.20 | 67.2 | 0.0 |
+| SambaMOTR 自分の出力（`sambamotr_mine`） | 1138865 | 67.00 | 67.2 | −0.2 |
+| MOTIP 自分の出力（`motip_mine`） | 1138873 | 70.10 | 69.6 | +0.5 |
+
+- 読み方（spec の「記録」のとおり）：
+  - SambaMOTR の「作者の出力の採点 − 論文」は 0.0 で、採点側の違いはない。
+  - 「自分の環境 − 作者の出力」は −0.2。段階3で見た、19/35 系列で途中から ID の付き方が分かれたことによると考えられる（未確認）。
+  - MOTIP は「自分の環境 − README」が +0.5。採点側と環境の違いは分けられない。作者は DanceTrack で HOTA 1.0 ほどの揺れは普通と書いている（issue #84）。
+- どちらも1回の推論の値。同じ環境での推論はバイト単位で決定的（段階1-1）。
+
+### 詳しい指標：MOTIP（Submission 1138873、採点ログの COMBINED 行、12/21 ユーザーが貼り付け）
+
+- 採点の設定：TrackEval の MotChallenge2DBox、BENCHMARK DanceTrack、SPLIT test、35系列、`DO_PREPROC: False`、閾値 0.5、`PRINT_ONLY_COMBINED: True`（10月と同じ）。COMBINED 行は `B/submissions/motip_mine/codabench_scoring_stdout.txt` に保存した。
+
+| | HOTA | DetA | AssA | MOTA | IDF1 | IDSW |
+|---|---|---|---|---|---|---|
+| 自分の出力（test） | 70.064 | 80.37 | 61.259 | 90.673 | 75.242 | 2355 |
+| 論文（CVPR 2025 Table 1）・README | 69.6 | 80.4 | 60.4 | 90.6 | 74.7 | – |
+| 差 | +0.46 | −0.03 | +0.86 | +0.07 | +0.54 | |
+
+- DetA はほぼ同じで、差は AssA（対応付け）側に出ている。論文の IDSW は未確認。
+
+### 詳しい指標：SambaMOTR の作者の公開出力（Submission 1138868、12/21 ユーザーが貼り付け）
+
+- 採点の設定は MOTIP と同じ。COMBINED 行は `B/submissions/sambamotr_author/codabench_scoring_stdout.txt` に保存した。
+
+| | HOTA | DetA | AssA | MOTA | IDF1 | IDSW |
+|---|---|---|---|---|---|---|
+| 作者の公開出力（test） | 67.227 | 78.629 | 57.661 | 88.074 | 71.259 | 2372 |
+| README（Deformable DETR 版） | 67.2 | 78.6 | 57.7 | 88.1 | 71.3 | – |
+
+- 5つの指標とも、README の値と小数1桁で一致した。今の CodaBench の採点は、作者が論文の値を出したときの採点と同じと見てよい。
+
+### 詳しい指標：SambaMOTR の自分の出力（Submission 1138865、12/21 ユーザーが貼り付け）
+
+- COMBINED 行は `B/submissions/sambamotr_mine/codabench_scoring_stdout.txt` に保存した。
+
+| | HOTA | DetA | AssA | MOTA | IDF1 | IDSW |
+|---|---|---|---|---|---|---|
+| 自分の出力（test） | 67.000 | 78.617 | 57.278 | 87.952 | 71.132 | 2497 |
+| 作者の公開出力（test、1138868） | 67.227 | 78.629 | 57.661 | 88.074 | 71.259 | 2372 |
+| 差（自分 − 作者） | −0.23 | −0.01 | −0.38 | −0.12 | −0.13 | +125 |
+
+- DetA はほぼ同じ（−0.01）で、差は AssA（−0.38）と IDSW（+125）に出ている。段階3で見た「19/35 系列で途中から ID の付き方が分かれる」と同じ向き。手元の環境で、検出はそのまま再現でき、対応付けが少し悪い側に分かれた。
+
+## 結果のまとめ（DanceTrack test、12/21）
+
+| 手法 | 出力 | HOTA | DetA | AssA | MOTA | IDF1 | IDSW | 論文・README の HOTA |
+|---|---|---|---|---|---|---|---|---|
+| MOTIP | 自分の環境 | 70.06 | 80.37 | 61.26 | 90.67 | 75.24 | 2355 | 69.6 |
+| SambaMOTR | 自分の環境 | 67.00 | 78.62 | 57.28 | 87.95 | 71.13 | 2497 | 67.2 |
+| SambaMOTR | 作者の公開出力 | 67.23 | 78.63 | 57.66 | 88.07 | 71.26 | 2372 | 67.2 |
+
+- 公開コードを手元（142 の RTX A4000、公式の環境）で推論しても、論文の値から大きくは落ちなかった（SambaMOTR −0.2、MOTIP +0.5）。
+- 採点側の違いはない（SambaMOTR の作者の出力が README と一致）。
+- 参考：SAM2MOT の自分の再現は test HOTA 70.8（10月、o365tococo・S4）。
+- 段階0〜4はすべて終わった。残りは conda 環境2つと、TrackEval のフォルダに写した val の出力の片付け（ユーザーが判断）。
