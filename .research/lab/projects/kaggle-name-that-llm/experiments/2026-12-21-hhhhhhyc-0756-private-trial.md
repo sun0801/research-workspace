@@ -33,3 +33,7 @@ tags: [public-notebook, private-fork, runtime, score-validation]
 
 - Try one private version because the `.756` bias/weight title claim was the strongest recent public lead above ref `60117685` `.754`, and its full competition-rerun path can be adjudicated by the accepted scoring run. The direct comparison shows it is near-identical to the previously audited vkmxoa bias fork (one `p_full` fallback difference) rather than an independently scored new method. A prior completed candidate used the same asset mounts and GPU/network settings. Treat `.756` as unverified until our own scoring result returns.
 - Preview gate passed for mount count and the 3-row output format only. One full-scoring submission is the next gate. The matching asset/compute configuration previously completed the `.754` full-scoring ref `60117685` in about 8 hours of observed elapsed time, but this version's runtime remains unmeasured and has limited headroom to the 9-hour cap. Do not treat the preview as score evidence or submit a duplicate version.
+
+## Scoring result
+
+- At 10:56 JST on 12/21, the scheduled CLI poll changed ref `60176252` from `PENDING` to `COMPLETE` with Public score `.740`. This is `.014` below ref `60117685` `.754`; the `.756` title claim was not reproduced. Do not resubmit this version or another copy of the same recipe. The exact kernel runtime remains unmeasured because the available notebook output is still the 3-row preview.
