@@ -6,7 +6,7 @@ status: in_progress
 tags: [kaggle, permissive, lightning-v26]
 ---
 
-# Lightning V26 verified reproduction trial
+# Lightning V26 prompt-panel assignment trial
 
 ## Candidate evidence
 
@@ -17,9 +17,11 @@ tags: [kaggle, permissive, lightning-v26]
 
 ## Preparation and decision
 
-- Pulled current Lightning V26 into `/mnt/HDD10TB-2/aburatani/kaggle/name-that-llm/notebooks/ntl-private-lightning-v26-verified-20261221/`. Local notebook has 46 code cells. Metadata now uses the new private slug `suntree0801/ntl-private-lightning-v26-verified-20261221`, has no inherited `id_no`, and enables GPU with internet disabled. Notebook inference code and input refs are unchanged.
+- The unchanged Lightning V26 base was pulled and compared: 46/46 code cells matched. The local candidate now uses slug `suntree0801/ntl-private-lightning-v26-panel-assign-20261221` under `/mnt/HDD10TB-2/aburatani/kaggle/name-that-llm/notebooks/ntl-private-lightning-v26-panel-assign-20261221/`; metadata has no inherited `id_no`, GPU enabled, internet disabled, and the original inputs. Exactly one notebook cell changed: it preserves the TF-IDF groups before the existing Qwen-group replacement and applies SciPy Hungarian assignment to final native-blend probabilities within those TF-IDF groups. Assigned one-hot logits keep the existing submission/logit assertion consistent. The generated `infer.py` parses successfully.
+- Proxy OOF screen: on 2,699 strong-stack public OOF rows, known prompt-panel assignment gives BA `.936276` vs row argmax `.796925` (`+.139351`), with all five prompt-group folds higher. With the label-free fixed TF-IDF groups (`cap=18`, `thr=.15`), inferred-group assignment gives `.902168` (`+.105242`) and every fold is higher. Clustering ARI is `.867037`, homogeneity `.998959`, completeness `.918247`; 375 inferred groups. These are not exact V26 OOF or Public evidence.
+- The local official `test.csv` has only three preview rows, so the same grouping vectorizer cannot fit (`max_df` below `min_df`) and test-group accuracy is unavailable. No conclusion about hidden-test group quality is drawn from that preview.
 - Existing Lightning V22 submission ref `60195595` was still `PENDING` at 16:47 JST on 12/21. To keep one candidate at a time, this V26 candidate is prepared locally only; no push or submission yet.
-- Risk line: V26 is a verified `.756` public-scoring recipe with only a `.002` gain over our current best, and the external Q14 adapter's provenance/license is unclear; run one private fork trial only after V22 resolves, then compare actual score and runtime.
+- Risk line: the `.105` proxy lift is not exact V26 OOF and test grouping is unverified; the external Q14 adapter also has unclear provenance/license. Run one private fork trial only after V22 resolves and let the Public score decide.
 
 ## Next action
 

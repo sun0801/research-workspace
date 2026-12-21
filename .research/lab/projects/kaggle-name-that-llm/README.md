@@ -18,24 +18,19 @@ last_updated: 2026-12-21
 
 ## 現在の状況
 
-- **目標**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。Public bestはref`60117685`の`.754`。12/21 11:03 JSTの公式Leaderboardは自チーム`sun`が759位（`.754`）、銀境界529位`.754`、銅境界1,058位`.753`、首位`.844`。締切は2027-01-14 23:59 UTC、Private順位は未確定。[公式状況](experiments/2026-12-21-official-competition-status.md)
-- **提出照合**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine / Kaliden / Aikh`.44`は9h超過、V27+Native Q8は初発原因不明のgeneric error。同版再提出なし。[照合ログ](experiments/2026-12-19-submission-runtime-reconciliation.md)
-- **直近提出**: vkmxoa `.773`表示candidate ref`60095525`は22:30 JST確認で`COMPLETE`、Public`.747`。受付から完了観測まで7.5〜8hの範囲だが、kernel runtime自体は未測定。private previewは`COMPLETE`、34 mountsと3行出力schemaを確認。[候補ログ](experiments/2026-12-19-vkmxoa-0773-nosinkhorn-trial.md)
-- **直近提出**: vkmxoa`.789` cluster private v1 ref`60117685`は07:20 JSTに`COMPLETE`、Public`.754`。ref`60095525`の`.747`から改善。cluster cell単独の寄与は未分離で、上流baseの`.754`作者報告と同点。完了までの観測上限は約8時間、Notebook runtime自体は未測定。同版を再提出しない。[候補ログ](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md)
-- **直近採点**: `.756` claimのprivate fork ref`60176252`は12/21 12:46 JST確認で`COMPLETE`、Public`.740`。best ref`60117685`の`.754`より`.014`低く、同版/同recipeは再提出しない。[試行ログ](experiments/2026-12-21-hhhhhhyc-0756-private-trial.md)
-- **採点待ち**: Lightning V22 cross-family ATLAS（親version 22、公開`.756` claim）のprivate fork ref`60195595`は12/21 16:16 JSTも`PENDING`。次候補として、公開Leaderboardで`.756`が確認できたLightning V26の46 code cells完全一致forkをローカル準備済み。V22が終わるまでpush/提出しない。[V22試行](experiments/2026-12-21-lightning-v22-cross-family-trial.md) · [V26準備](experiments/2026-12-21-lightning-v26-verified-trial.md)
-- **公開監査**: V26/LBW22/BG756A、Zehao V64/V65、Kozy、Queue Ramp、HHHHYc variantsは根拠不足で(c)。CSVWK/ZV63X/Marat/Joey/Fhjz clones、Lightning`.753`、Cosmorin/Ozertuu、Gatewoodのnegative/parity試行は(b)。Mizishran V16は取消(c)。[監査ログ](experiments/2026-12-21-source-audit-log.md)
-- **手元検証**: V42のV1 GLM後段proxyはprompt-fold評価済み。Kimi priority/reservation込みBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。Host142の32-group Kimi layer69 pilotは5,633 positions/5,641.9s（1.00 token/s）、全件layer69は約111h推定。Kimi 8 part・94 shardとsupport 3 artifactは12/21にCPU manifest verifierで一致確認済み（全件推論は期限に間に合わないため未起動）。ATLAS loaderは2行55.25s、382-token行2.30s、peak8.7/9.9 GiB。ATLAS OOFのLL argmax BA`.4270892369`はDataset記載と一致するがfold IDなし。Dennis v42/v43の公開outputはともに3行previewでtrain中間値なし。Host142の24-prompt full-pass合成入力pilotは7,771.2s、peak 5.7/5.8 GiB・5.1/5.5 GiB、形状検査済み。利用可能なOOF proxyでBAは測定済みだがexact v42 stack agreementは未達。12/21 04:41のCPU rerunもexit 0（primary `.676083→.695769`、confirmation`.676083→.695414`、いずれもavailable OOF proxy）。exact v42 gateは未達。詳細は[検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
-- **Kimi probe**: Host142 batch 1/2は5,707.5/5,883.8秒で完了し、checkpointは64/2,699行。peak reservedは最大6.7/6.7 GiB。全件線形見込み約133hのため、12/23までのStage1合格は不可能と判断し、Kimi全件抽出は再開せず利用可能なOOF/proxy検証へ範囲縮小。exact stack gate未達。[Stage1検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
-- **関連proxy screen**: Hendrichscullen style+TF-IDF+LightGBMはstrong-stack v2 prompt folds上で`.7969252→.7980363`（alpha`.05`）だが、Stage1のexact v42 gate未達・楽観cache上の単一探索で独立確認なし。Stage2候補として採用せず保留。 Valter CC0 independent OOF referenceのouter-fold cross-fitは`.796925→.797666`（差`.000741`）でfold差が不揃い、系列定義も不明瞭なため提出には使わない。[検証](experiments/2026-12-19-public-stack-local-validation.md) · [12/21監査](experiments/2026-12-21-source-audit-log.md)
-- **Qwen class-LM pilot**: CC0 adapter + official Qwen3-4B reference gate failed: 8/8 argmax一致だが最大確率差`.06394`が許容`.05`超過。64-row pilot/OOF/previewは実施せず、GPU解放済み。[spec](specs/2026-12-20-claude-classlm-4b-addon-spec.md) · [検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
-- **比較用OOF**: CC0 `tbn12321/ntl-stack-oof` v2をtrain IDs・prompt foldと照合。2,699行・5 folds・BA`.796925`。README報告LB`.758`に対応するNotebook/refは未特定。combinerのみOOFで約`.04` optimisticとの注意があるため、順位付け用の補助screenに限る。[監査](experiments/2026-12-20-source-audit-log.md)
-- **運用枠**: 12/21 UTCの提出は1/5（ref`60195595`）。12/20 UTCはref`60176252`の1件を使用。Kaggle GPU quotaは前回11:11 JST確認で29.97/30.00h、refreshは12/26 09:00 JST。rate guardは16:23 JSTで5h残85%、weekly残69%。
-- **継続条件**: Public best`.754`が`.746`を超えているため、12/23後もlocal validationは裏で継続。exact Kimi全件抽出は約133h見込みで再開せず、available OOF/proxy範囲に縮小。[Stage1 log](experiments/2026-12-19-public-stack-local-validation.md)
-- **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
-- **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。
-- **最終提出**: 1/10に採点成功済みPublic bestと誤り方の異なる候補を選ぶ。Rulesの勝者条件・失格条件の原文を確認し、ref・理由・リスクを記録する。
-- **記録**: 過去の公式情報・候補監査は[12/16公式状況](experiments/2026-12-16-official-competition-status.md)、[12/14](experiments/2026-12-14-source-audit-log.md)、[12/15](experiments/2026-12-15-source-audit-log.md)、[12/16](experiments/2026-12-16-source-audit-log.md)を参照。
+- **目標・境界**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。12/21 11:03 JST公式Leaderboardで自チーム`.754`・759位、銀境界`.754`・529位、銅境界`.753`・1,058位、首位`.844`。締切は2027-01-14 23:59 UTC。[公式状況](experiments/2026-12-21-official-competition-status.md)
+- **Public best**: ref`60117685`の`.754`。ref`60095525`は`.747`。12/21のref`60176252`は`.740`で失敗、同版/同recipeは再提出しない。[vkmxoa](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md) · [HHHHYc](experiments/2026-12-21-hhhhhhyc-0756-private-trial.md)
+- **採点待ち**: Lightning V22 cross-family ATLAS private ref`60195595`は17:17 JSTに`PENDING`。12/21 UTC提出は1/5。次候補V26 + TF-IDF panel assignmentはローカル準備済みで、V22終端までpush/提出しない。[V22](experiments/2026-12-21-lightning-v22-cross-family-trial.md) · [V26](experiments/2026-12-21-lightning-v26-verified-trial.md)
+- **V26 proxy screen**: strong-stack OOFでknown prompt assignment BA`.796925→.936276`、固定TF-IDF inferred groupsでは`.902168`（差`+.105242`、5 foldsすべて改善）。これはV26 exact OOF/test結果ではない。test.csvは公開3行previewでgroup精度未検証。[試行ログ](experiments/2026-12-21-lightning-v26-verified-trial.md) · [screen spec](specs/2026-12-21-prompt-panel-assignment-screen-spec.md)
+- **Dennis v42 local validation**: available proxy上のprimary BA`.676083→.695769`、confirmation`.676083→.695414`。exact v42 stack agreement未達。Kimi layer69は64/2,699 positions、約133h全件見込みのため再開せず。詳細は[validation log](experiments/2026-12-19-public-stack-local-validation.md)
+- **Local candidates**: Dennis V42 GLM-stage proxyのBAはprimary`.68910→.73800`、confirmation`.68984→.74022`。全件LLM抽出は期限・時間に合わず保留。ATLAS loaderはpeak8.7/9.9 GiB。既存ログにpilot・OOF・limitを記録。
+- **Other proxy screens**: Hendrichscullen `.7969252→.7980363`（alpha`.05`）は独立確認なしで保留。Valter CC0 cross-fit差`.000741`でfold差不揃い、提出不使用。[validation](experiments/2026-12-19-public-stack-local-validation.md)
+- **Candidate/runtime history**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine/Kaliden/Aikh`.44`は9h超、V27+Native Q8は原因未確定generic error。同版再提出なし。[照合](experiments/2026-12-19-submission-runtime-reconciliation.md)
+- **公開監査**: 12/21の複数Notebook/Discussionを(b)/(c)判定。詳細は[監査ログ](experiments/2026-12-21-source-audit-log.md)と[12/20ログ](experiments/2026-12-20-source-audit-log.md)。
+- **枠・条件**: Kaggle GPU quotaの前回確認は29.97/30h、refresh 12/26 09:00 JST。rate guardは17:14 JSTで5h 80%、weekly 68%。offline・9h・Rules 6(a)・日次5件を維持。有料API/データは使わない。
+- **最終提出**: 1/10に採点成功済みPublic bestと誤り方の異なる候補を選び、Rules勝者・失格条件の原文、ref・理由・リスクを記録する。
+- **Stage1/Native Q8**: Public`.754`が`.746`を超えたためlocal validationは裏で継続。Native Q8は12/26 23:59 JSTまでに実推論・相補性・9h内見込みが揃わなければ打ち切り。再開時は短いspecを書く。
+- **提出・監査の過去記録**: [12/16公式状況](experiments/2026-12-16-official-competition-status.md)、[12/14](experiments/2026-12-14-source-audit-log.md)、[12/15](experiments/2026-12-15-source-audit-log.md)、[12/16](experiments/2026-12-16-source-audit-log.md)参照。
 
 ## 記録方針
 
