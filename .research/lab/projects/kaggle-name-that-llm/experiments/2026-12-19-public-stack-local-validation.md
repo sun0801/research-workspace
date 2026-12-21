@@ -481,3 +481,10 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - Host142 `142-X10DAi` で既存のprompt-grouped評価環境と成果物を確認した。GPU0は15 MiB、GPU1は174 MiB使用、`MemAvailable`は約208 GiB。Stage1の複数report.jsonと入力cacheが引き続き存在し、既存CPU evaluatorでproxy BAを再現できる状態。
 - この確認ではGPUジョブ・評価の再実行はしていない。正確なDennis v42 train中間値がないため、既存のfold-safe proxy結果をV42実測と解釈しない。提出ref `60176252` は09:23 JST時点でPENDING、score欄は空欄（次回30分確認は09:53 JST）。
+
+## Valter independent OOF cross-fit screen（2026-12-21 09:42 JST）
+
+- Kaggle Dataset `valter/ntl-merge-oof-v1` v2（CC0-1.0）を取得し、`oof_proxy.npz`、`oof_ids_classes.json`、READMEをartifact cacheへ保存した。OOF ID・class順は`tbn12321/ntl-stack-oof` v2および公式trainと一致する2,699行・150 prompts。strong-stackの5-fold割当を公式`prompt_id`と照合し、prompt leakageがないことをassertした。
+- 再現スクリプト: `/mnt/HDD10TB-2/aburatani/kaggle/name-that-llm/artifacts/public-stack-local-validation-v1/valter-merge-oof-crossfit-20261221/screen.py`。出力: 同ディレクトリの`report.json`。各outer foldで残り4 foldsから候補weight（0–0.20、0.01刻み）を選び、held-out foldで評価した。これはCPU-onlyで、Kaggle GPUを使っていない。
+- strong-stack OOF baseline BAは`.796925`。Valterの`reference`系列はstandalone`.541559`、cross-fit pooled BA`.797666`（`+.000741`）、5 foldの選択weightは`.09/.05/.10/.13/.10`。held-out fold別の差は`0/+0.00556/+0.00185/-0.00370/+0.00006`で一貫しない。`nested`と`nested_calibrated`系列のcross-fit差はそれぞれ`-0.000741`、`-0.000743`。
+- 読み取れる判断: independent OOFの小さな補助信号はあるが、全体差は小さくfold間でも不安定。さらにDataset READMEのproxy BA`.466`と配列系列の説明が合わず、各系列の由来・fold対応は公開資料で未説明。stage2や提出に採用せず、Stage1 exact v42 agreementの代替にもしない。外部LB`.729`との性能差もあり、test improvementを推論しない。
