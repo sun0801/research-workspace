@@ -550,3 +550,11 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 新着公開候補2件を確認。V26 Flashgateは`bigheadjr/ntl-v26-0756-flashgate`、LBW22 C9は`huanansu/ntl-lbw22-c9`。両方metadataはT4/offline、dataset source 19件・model source 1件。両Kaggle sessionは`COMPLETE`だが、保存output/logはともに3行のvisible previewだけで、版固有score refと全件runtimeを示さない。
 - V26本文はLightning V22 `.756`を無変更baseとする一方、取得sourceをprivate V22 notebookとcode-cell比較するとATLAS weight `.32→.30`、voteのweight引数化、後段Flash morphology gate追加を確認。public notebookの全文比較であるため、説明と差分の不一致は候補根拠の不確実性として残す。LBW22 C9は`.741`のV51系統からKimi marginをATLAS decisionへ渡す手法で、現在の`.754` bestより古い。
 - 判断：(c)保留。双方とも採点ref/scoreと9時間内完走根拠がないためprivate fork・提出へ進めない。V26は版固有のfull-score結果とruntime根拠、LBW22はさらに現bestを上回る根拠が得られた場合に再評価する。候補行は[当日監査一覧](2026-12-21-source-audit-log.md)。
+
+## V42 Sinkhorn + V1 GLM + ATLASのprompt-grouped proxy評価（2026-12-21 18:24 JST）
+
+- V42公開Notebook sourceの`kimi_plan.py`と`atlas_rules.py`をlocal copyに対して`sha256sum -c`で比較し、両方「一致」（先頭8桁：`4f50147f`、`adb4696f`）。Notebook sourceからSinkhorn weight`.30` / target mix`.35`を確認。
+- 既存V1 GLM + Kimi-queue proxy evaluatorに、held-out foldごとにV42 `decide_scores`と同じSinkhorn変換を任意適用できるようにした。`--sinkhorn 0.30 --sinkhorn-target-mix 0.35`で再計算し、five-reader proxy上のpooled BAはprimary baseline`.690950`→V1 GLM`.740224`、confirmation`.692066`→`.741335`。
+- さらにV42 helperの`decision_scores`、`atlas_rules.request/fit_pairs/compare`を使い、Kimi posteriorなしの同一OOF prompt foldsでATLAS後段を適用。ATLAS後BAはprimary`.744678`（前段比`+.004454`）、independent confirmation`.744305`（`+.002970`）。各split 5-fold・全foldでpair変更gate pass。primaryは3/5 fold、confirmationは5/5 foldでfold BAが改善。
+- 実装: `scripts/evaluate_v42_v1_glm_kimi_queue_oof.py`（Sinkhornオプション）と`evaluate_v42_atlas_proxy_oof.py`。評価report・OOFは`artifacts/public-stack-local-validation-v1/v1-glm-kimi-queue-proxy-fold-sinkhorn30/`、`v42-atlas-after-glm-proxy-oof/`。LightGBMは既存の隔離packageを`PYTHONPATH`で使用し、共有venvは変更しなかった。
+- 解釈・リスク：これはV42の後段構造・Sinkhorn・ATLASルールを公開OOFで再現したprompt-grouped proxy。baseはfive-reader fold-fitted proxyであり、Kimi posteriorも欠けるため、V42 exact output agreementは未達。`.744678/.744305`をLB予測や提出判断へ直接外挿しない。
