@@ -563,3 +563,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - 既存のHost142 Kimi layer-69 checkpointから`done=64/2699`のfloat16 state（64×7168）を読み、公開V42 `kimi_plan.probe_logits` と `kprobe_d9_69_c01.npz` をCPUで適用。有限な64×18 logitsが得られ、16クラスにargmaxが分布。小artifactは`artifacts/public-stack-local-validation-v1/kimi-local/kprobe64-logits.npz`。
 - これはprobe入力/出力の接続smokeだけ。保存probeは1組でfold固有OOF重みではないため、この64行のBAは報告せず、prompt-grouped評価にも混ぜない。全件layer-69推論は既測定約133h見込みのまま再開しない。Kimi込みStage1 exact gateは未達。
+
+## Kaggle側出力の比較可能範囲を確認（2026-12-21 18:59 JST）
+
+- `.cache/public-notebooks/dennis-v42-20261216/output-v42/` と `output-v43/` の `submission.parquet` を、実行ログと `variant-proof.json` を合わせて確認。両方とも `visible_preview=true` の3行で、session logに `Public example only.` と明記され、parquet内容も一致した。これは形式確認用のpreviewであり、V42の全test推論出力・中間スコアではないため、ローカル後段との予測一致gateには使えない。
+- 判断：Stage1のBA proxy比較は有効なまま、Kaggle出力とのexact agreementは未達。より広い同一入力の中間スコアまたは予測が取得できるまでは、proxyとexact再現を区別して扱う。
