@@ -2,7 +2,7 @@
 date: 2026-12-21
 project: kaggle-name-that-llm
 type: experiment
-status: pending
+status: complete
 tags: [public-notebook, private-fork, cross-family-atlas, score-validation]
 ---
 
@@ -41,3 +41,4 @@ tags: [public-notebook, private-fork, cross-family-atlas, score-validation]
 - 11:36 JST: submitted the private kernel version once with `kaggle competitions submit -c name-that-llm -f submission.parquet -k suntree0801/private-lightning-v22-cross-family-trial -v 1`; Kaggle returned ref `60195595`, initially `PENDING`. Daily UTC slot count is now 1/5. Do not resubmit this version; wait for this ref to finish and record its score/runtime outcome.
 - 11:56 JST: source path review confirmed competition rerun sets `FAST_COMMIT=false`, so this ref exercises full inference rather than the public 3-row preview. Only the ref's terminal status can provide direct completion/runtime evidence for this fork.
 - 12:46 JST: Kaggle CLI still returned ref `60195595` as `PENDING`, with no public score. The public version's preview is complete, but exact full-run elapsed time remains unmeasured; continue the regular poll and do not resubmit.
+- 20:18 JST: authenticated `kaggle competitions submissions name-that-llm --format json --page-size 200` returned ref `60195595` as `COMPLETE`, Public `.756`. It was submitted at 11:36:46.910 JST and was terminal by 20:18 JST, so observed completion is within the 9-hour cap (elapsed upper bound 8h41m52s); Kaggle CLI does not expose the exact completion timestamp or runtime. This beats our prior best ref `60117685` (`.754`) by `.002`. Do not resubmit V22; V26 is the next candidate.
