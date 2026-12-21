@@ -492,3 +492,50 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 ## Valter cross-fit誤り遷移の記録（2026-12-21 09:56 JST）
 
 - 同じcross-fitを再実行し、`reference` blendが変更した24/2,699予測の内訳をreportへ保存した。baseline誤りから修正11、正解から悪化9、両方誤りで予測先だけ変更4。クラス別recall差はGemini 3.6 Flash・GPT 5.5・GPT 5.6 Sol・Terraが各`+0.00667`、Gemini 3.8 Flash・Kimi K3が各`-0.00667`、残り12クラスは0。全体cross-fit BA差は`.000741`のままで、分布変化は少数クラスに限られる。
+
+## Host142環境・中間値の再確認（2026-12-21 11:40 JST）
+
+- Host142 `142-X10DAi` で確認：GPU0は15 MiB/16 GiB、GPU1は174 MiB/32 GiB、両方0%使用。`MemAvailable`は約206.6 GiB。関連する評価/Kimiプロセスは見つからなかった。評価環境・fold cache・既存reportは残っており、CPU proxy evaluatorは利用可能。GPU jobは起動していない。
+- Stage1で使える保存済みOOFはpipeline-codeのQwen系予測系列とPB115、およびATLAS `oof_all.parquet`。どちらもDennis v42の正確なbase blend / Kimi sibling中間値ではない。V42 Notebookの出力は3行previewで、中間train値を含まない。追加の公開Dataset検索（`name that llm oof intermediate logits`、`name-that-llm Kimi K3 train OOF scores`、`Dennis v42 train predictions`）でも利用可能な該当cacheは見つからなかった（最初は無関係な結果1件、後2件は結果なし）。
+- 判断：Stage1のprompt-grouped BA環境はHost142に維持され、proxy比較は再現できる。一方、V42 exact-output agreement gateは必要なintermediate cacheがないため未達のまま。Kimi layer69全train相当は既測定pilotから約111h推定で、今は実行しない。exact v42と誤認してStage2候補の採否に使わず、欠損が解消されるまでproxy評価の範囲に限定する。
+
+## 追加Dataset file inventory（2026-12-21 11:52 JST）
+
+- V42の添付Datasetを追加で確認。`lumibee/ntl-prefixb-full-115`には`flash_features.csv`・`glm53_features.csv`・`paired_token_features.parquet`と設定JSONがあり、Kimi train OOFは含まれない。`nishantdahal/ntl-handwriting-blend`はDeBERTa/Qwen adapter等の重みとpool parquet、`nischaydnk/ntl-27b-adapters-pub`は27B adapter重みのみ。これらからV42 Kimi中間予測を回収できない。
+- このinventoryでも新しいexact train intermediateは見つからず、Stage1のexact agreement gateは変わらない。既存proxy evaluatorだけを使える状態として維持する。
+
+## Dennis v42 output inventory（2026-12-21 11:55 JST）
+
+- Kaggle CLIで`dennis6886/name-that-llm-glm-review-and-sibling-odds/42`の保存outputを回収。39 files（Python 34、JSON 3、Parquet 1、log 1）。Parquetは`submission.parquet`のみで、proofは`variant=paired1215_3`, `visible_preview=true`, `rows=3`。OOF/logit/score cacheは含まれない。
+- したがって同Notebookの保存outputからはStage1に必要なtrain intermediateを得られないことを確認。exact gate未達の原因は引き続き中間予測の欠損で、proxy evaluatorの範囲を超える主張はしない。
+
+## native24 Dataset全件OOF inventory（2026-12-21 12:07 JST）
+
+- Kaggle `lightningv08/ntl-olmo2-native24-final-inference-assets` の全11ページ・1,100ファイルを確認。OOF/prediction名は301件あったが、Kimi名のファイルは0件。182ファイルの`ntl-oof-validation-cache`コンポーネントはApache 2.0で、metadataはQwen+LoRA Ensemble v1/v2向けと明記し、公開full-fit LoRAに一致するOOFは未確認としている。Qwen14/8、Qwen3.5、DeBERTa等のouter-fold cacheがあるが、V42のadapter/stackとの一致を示す根拠はない。
+- 判断：大きい公開Dataset内に別stack向けOOFはあるが、V42の不足するKimi中間値やexact Qwen14v5出力には該当しない。Stage1 exact gateは未達のまま。別stackのOOFをV42の代替根拠に流用しない。
+- Qwen14名の資産を追加点検。`ntl-oof-q35-heads` version 1はQwen3/Qwen3.5 ensemble（公開`.516`）のfit head・fold metadata・OOF logitsを説明するが、component内に`qwen14`名のNPZはない。`ntl-oof-validation-cache` version 2のqwen14 outer arraysは別の“Original Qwen + LoRA Ensemble”向けで、metadata自身がpublic full-fit LoRAとのmatching OOF未確認と明記。V42のq14v5 adapters/推論と同じ出力だとする根拠は得られなかった。
+
+- `siddhantrajhans/name-that-llm-pipeline-code`も全108ファイルを確認。Kimi関連はfusion設定、prefix、`kimi_rows_top3.txt`（518 row indices）、`kimi_rows_top4.txt`（905 row indices）、reader/stage scriptsで、Kimi likelihoodの保存済みOOFはない。`kimi_stage.py`は入力テキストをKimi 94 shard modelで再推論してTSVを書き出す構成。したがってこのDatasetから直接Kimi train intermediateを取り出せない。
+
+## Kimi入力manifestの再確認（2026-12-21 12:22 JST）
+
+- 取得ログ末尾はKimi K3 INT3のp0〜p6を完了とし、p7 version 2もローカルに存在していた。過去の「p5/p6取得待ち」という記録は古い状態だった。
+- Kimi runtime environmentから `kimi_plan.verify_inputs(root)` をCPUのみで実行。8 partのmanifest、94 unique shardのファイルサイズ・重複、config/tokenizer、support 3 artifactの一致検査が通った（ログ表記：一致）。manifest先頭8桁はp0–p7順に `6ce61fcd`, `c440cb60`, `d4eb9e3b`, `ee950e2a`, `e4b38e48`, `56a2830f`, `deb07444`, `903694bc`。support artifact先頭8桁は同順で `5f7d2da7`, `d5d149fe`, `f132c238`。
+- 入力がそろっているため、次の技術ゲートは重み取得ではなく実推論。現runnerはtrain全行のlayer 69抽出で、既存pilotの外挿は約111時間。12/23の判断期限に間に合わないため全件jobは起動していない。限定subsetだけでは全体prompt-grouped BAを置き換えず、V42 exact agreementも主張しない。
+- 理由・リスク：巨大な抽出が期限判断や公開版の主作業を占有するのを避ける。実測・保存済み中間値・対象範囲を変えない方法が見つかるまでStage1はproxy環境として維持し、exact gateは未達とする。
+
+## Kimi layer69 checkpoint batch pilot（2026-12-21 12:37 JST）
+
+- 承認済みKimi probe specに沿い、外部runner `scripts/extract_kimi_layer69_train_resumable.py` を追加した。32行ごとに重い推論を区切り、完了batchをatomic `*.partial.npz` checkpointへ保存して同じ入力・batch設定でresumeできる。最長sequenceからbatch化し、GPU使用はUUID固定。起動時にfree VRAM reserve、batch前にMemAvailable 16 GiB、batch後に各GPUの `max(4 GiB, 25%)` reserveを検査する。構文確認は成功。
+- 12:35 JST rate guardは5h 71%、weekly 72%。12:37 JST Host142 `142-X10DAi` の直前gateはGPU0 A4000 UUID `GPU-135ac6e4-8006-058e-ae74-0bb708d0f143`（15 MiB使用）、GPU1 RTX PRO 4500 UUID `GPU-8a059266-7ede-0427-ff30-08ba7a9b5224`（174 MiB使用）、計算processなし、MemAvailable 216,630,564 kB。`CUDA_DEVICE_ORDER=PCI_BUS_ID` とUUID順の `CUDA_VISIBLE_DEVICES` を指定。
+- cgroup観測では`user.slice` memory.maxは212,831,432,704 bytes、memory.currentは212,223,066,112 bytes。ただし内訳はinactive file約193,345,474,560 bytesで、ホストMemAvailableは約206 GiB。再利用可能なpage cacheが主な占有と見えるが、cgroup内の空きは小さいため、開始後もMemAvailableとOOM eventを監視する。強制的なjob個別memory limitは設定していない。
+- tmux `codex-kimi-layer69-resumable-20261221` で12:37 JSTに32行の最長batchだけを開始（`--max-batches 1`）。12:38 JSTにrunner PID `2328846` が稼働し、GPU使用は211/486 MiB・利用率0%、MemAvailable 214,345,780 kB。run logは `artifacts/public-stack-local-validation-v1/logs/kimi-layer69-resumable-20261221.log`。まだbatch結果・VRAM peak・checkpointは未確認で、全train extractionは未開始。
+- 12:39 JSTの同じrun確認ではPID `2328846` とtmux sessionがlive。layer 0を実行中（layer elapsed 24.4s、reader log throughput 0.17 GB/s）。GPU使用は7063/7314 MiB（利用率18%/0%）、MemAvailable 212,468,136 kB。batch完了・checkpointはまだなく、ここでは同じsessionを継続。
+- 既存の単一pass外挿は約111h。batch分割ではモデルweight readの再反復が増えるため、初回batchの完了時間を使って再推定する。初回のreserve gateが通ることを確認してから全batchへresumeする。V42 exact stack agreementは引き続き未達。
+
+## 公開候補差分と採点poll（2026-12-21 12:42–12:46 JST）
+
+- 12:46 JSTにKaggle CLIで採点を確認。`.756` claimのprivate fork ref `60176252` は `COMPLETE`, Public `.740`。best ref `60117685` の `.754` を下回るため同版・同recipeは再提出しない。Lightning V22 ref `60195595` は引き続き `PENDING` で、追加提出はしない。
+- 新着公開候補2件を確認。V26 Flashgateは`bigheadjr/ntl-v26-0756-flashgate`、LBW22 C9は`huanansu/ntl-lbw22-c9`。両方metadataはT4/offline、dataset source 19件・model source 1件。両Kaggle sessionは`COMPLETE`だが、保存output/logはともに3行のvisible previewだけで、版固有score refと全件runtimeを示さない。
+- V26本文はLightning V22 `.756`を無変更baseとする一方、取得sourceをprivate V22 notebookとcode-cell比較するとATLAS weight `.32→.30`、voteのweight引数化、後段Flash morphology gate追加を確認。public notebookの全文比較であるため、説明と差分の不一致は候補根拠の不確実性として残す。LBW22 C9は`.741`のV51系統からKimi marginをATLAS decisionへ渡す手法で、現在の`.754` bestより古い。
+- 判断：(c)保留。双方とも採点ref/scoreと9時間内完走根拠がないためprivate fork・提出へ進めない。V26は版固有のfull-score結果とruntime根拠、LBW22はさらに現bestを上回る根拠が得られた場合に再評価する。候補行は[当日監査一覧](2026-12-21-source-audit-log.md)。
