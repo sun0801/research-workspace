@@ -15,7 +15,7 @@ Evaluate whether one-to-one label assignment within each known prompt panel impr
 ## Inputs and method
 
 - Use cached `strong-stack-oof-v2/stack_oof.npz` (`lp`, `y`, `folds`, `ids`, `labels`) and local official `train.csv`. The source OOF was previously checked as 2,699 rows with five prompt-grouped folds; align through exact `id` values before use.
-- Confirm each `prompt_id` maps to exactly one OOF fold and report group sizes. For each prompt, use the 18-class `lp` score matrix and SciPy Hungarian assignment to maximize total score, assigning each class at most once. The one 17-row panel uses the rectangular assignment without filling a missing row.
+- Confirm each `prompt_id` maps to exactly one OOF fold and report group sizes. The cached `lp` values are natural-log probabilities: convert each row to probabilities with stable softmax, then use SciPy Hungarian assignment to maximize the summed probabilities, assigning each class at most once. The one 17-row panel uses rectangular assignment without filling a missing row.
 - Compare against row-wise argmax on identical rows. Report pooled balanced accuracy, per-fold balanced accuracy, changed prediction count, and class recalls. Do not tune penalties or weights on this screen.
 
 ## Decision gates
@@ -38,3 +38,7 @@ Evaluate whether one-to-one label assignment within each known prompt panel impr
 ## Evidence source
 
 - Discussion 770705, “Open Pool v22 Audit …” (read 2026-12-21): reports Hungarian assignment on a weak surface baseline and explicitly conditions use on a one-per-class test panel. The method is evaluated independently here because the reported `0.4745` is not transferable to the strong stack.
+
+## Objective correction (2026-12-21)
+
+The first screen version passed cached log-probabilities directly to Hungarian assignment. That differs from the candidate's probability-sum objective. Corrected evidence is in `specs/2026-12-21-v26-heldout-panel-screen-spec.md` and its artifact report; the earlier `.9363` known-prompt and `.9022` inferred-group scores are superseded, not comparable candidate results.
