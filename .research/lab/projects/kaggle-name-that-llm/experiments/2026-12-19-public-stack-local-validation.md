@@ -488,3 +488,7 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 再現スクリプト: `/mnt/HDD10TB-2/aburatani/kaggle/name-that-llm/artifacts/public-stack-local-validation-v1/valter-merge-oof-crossfit-20261221/screen.py`。出力: 同ディレクトリの`report.json`。各outer foldで残り4 foldsから候補weight（0–0.20、0.01刻み）を選び、held-out foldで評価した。これはCPU-onlyで、Kaggle GPUを使っていない。
 - strong-stack OOF baseline BAは`.796925`。Valterの`reference`系列はstandalone`.541559`、cross-fit pooled BA`.797666`（`+.000741`）、5 foldの選択weightは`.09/.05/.10/.13/.10`。held-out fold別の差は`0/+0.00556/+0.00185/-0.00370/+0.00006`で一貫しない。`nested`と`nested_calibrated`系列のcross-fit差はそれぞれ`-0.000741`、`-0.000743`。
 - 読み取れる判断: independent OOFの小さな補助信号はあるが、全体差は小さくfold間でも不安定。さらにDataset READMEのproxy BA`.466`と配列系列の説明が合わず、各系列の由来・fold対応は公開資料で未説明。stage2や提出に採用せず、Stage1 exact v42 agreementの代替にもしない。外部LB`.729`との性能差もあり、test improvementを推論しない。
+
+## Valter cross-fit誤り遷移の記録（2026-12-21 09:56 JST）
+
+- 同じcross-fitを再実行し、`reference` blendが変更した24/2,699予測の内訳をreportへ保存した。baseline誤りから修正11、正解から悪化9、両方誤りで予測先だけ変更4。クラス別recall差はGemini 3.6 Flash・GPT 5.5・GPT 5.6 Sol・Terraが各`+0.00667`、Gemini 3.8 Flash・Kimi K3が各`-0.00667`、残り12クラスは0。全体cross-fit BA差は`.000741`のままで、分布変化は少数クラスに限られる。
