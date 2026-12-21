@@ -579,3 +579,9 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - Stage1のBA差は公開五reader OOF proxy上で算出済みだが、同一中間入力でKaggle V42の出力を照合する条件は未達。原因は、保存済みKaggle出力が3行previewだけで、公開cacheにもV42のKimi layer-69 18-class logitsがなく、全件抽出は約133h見込みであること。
 - Stage2への利用判断：現proxyは誤り分析・仮説の絞り込みに限って参考にできる。baseがV42 exactではなく、独立confirmationのpaired-bootstrap区間も0を含むため、Stage2候補の採用判定やKaggle予測効果の見積もりには使わない。Stage1のexact gateを満たしたとは扱わず、新しい同一入力データがないまま大規模Kimi抽出を再開しない。12/23にこの範囲を狭めるか終了するか再判断する。
+
+## Proxy OOFの誤り遷移screen（2026-12-22 08:20 JST）
+
+- 既存`v42-atlas-after-glm-proxy-oof/oof_predictions.parquet`をtrain.csvへID join（2 splitに同じIDがあるためmany-to-one）して集計。primaryではATLAS前後で61/2,699件・53 promptが変化し、28件を正解化、16件を誤答化。confirmationでは69/2,699件・59 promptが変化し、31件を正解化、23件を誤答化。これらはraw flip数で、class-balanced BAへの単純加算ではない。
+- 両splitで頻出する遷移は`gemini-3.7-flash→gemini-3.8-flash`（8/9件）、`gemini-3.7-flash→gemini-3.6-flash`（6/6件）、`gemini-3.6-flash→gemini-3.7-flash`（5/5件）。ATLAS変更の影響がFlash系ペアに集まるという仮説の手掛かりに限る。
+- **利用範囲は誤り仮説の絞り込みまで**：OOFのbaseはV42 exactではなく、Kimi posteriorも欠ける。既報の独立confirmation区間は0を含むため、この集計からKaggle効果・採用判断・runtimeを推定しない。Stage1 exact gate未達の扱いを変えない。
