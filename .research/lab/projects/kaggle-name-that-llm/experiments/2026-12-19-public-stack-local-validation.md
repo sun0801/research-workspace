@@ -531,6 +531,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - cgroup観測では`user.slice` memory.maxは212,831,432,704 bytes、memory.currentは212,223,066,112 bytes。ただし内訳はinactive file約193,345,474,560 bytesで、ホストMemAvailableは約206 GiB。再利用可能なpage cacheが主な占有と見えるが、cgroup内の空きは小さいため、開始後もMemAvailableとOOM eventを監視する。強制的なjob個別memory limitは設定していない。
 - tmux `codex-kimi-layer69-resumable-20261221` で12:37 JSTに32行の最長batchだけを開始（`--max-batches 1`）。12:38 JSTにrunner PID `2328846` が稼働し、GPU使用は211/486 MiB・利用率0%、MemAvailable 214,345,780 kB。run logは `artifacts/public-stack-local-validation-v1/logs/kimi-layer69-resumable-20261221.log`。まだbatch結果・VRAM peak・checkpointは未確認で、全train extractionは未開始。
 - 12:39 JSTの同じrun確認ではPID `2328846` とtmux sessionがlive。layer 0を実行中（layer elapsed 24.4s、reader log throughput 0.17 GB/s）。GPU使用は7063/7314 MiB（利用率18%/0%）、MemAvailable 212,468,136 kB。batch完了・checkpointはまだなく、ここでは同じsessionを継続。
+- 12:53 JSTの定刻外確認では同じPID `2328846` とtmux sessionがliveで、layer 10まで進行（layer 10 elapsed 81.2s、累積表示776s、reader throughput 0.17 GB/s）。GPU使用7063/7314 MiB、MemAvailable 213,675,716 kB。checkpointはまだなく、次はこの同じjobを継続する。rate guardは5h残68%、weekly残72%。
+- 13:23 JSTの定刻確認で同じPID `2328846` とtmuxがlive、layer 30まで進行。累積表示2,392s、reader throughput 0.16 GB/s。GPU使用7063/7314 MiB、MemAvailable 213,810,424 kB。partial/final output fileはまだ存在しないため、batch checkpointは未保存。rate guardは5h残98%、weekly残71%。layers 10→30に1,616sかかり、同ペースなら残り39 layersは約53分と推定（未完了部分の予測）。32行batchの完了・peak reserve確認後にのみ、次batchへ進む価値を再評価する。
 - 既存の単一pass外挿は約111h。batch分割ではモデルweight readの再反復が増えるため、初回batchの完了時間を使って再推定する。初回のreserve gateが通ることを確認してから全batchへresumeする。V42 exact stack agreementは引き続き未達。
 
 ## 公開候補差分と採点poll（2026-12-21 12:42–12:46 JST）
