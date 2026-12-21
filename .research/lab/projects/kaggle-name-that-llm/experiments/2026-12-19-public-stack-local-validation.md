@@ -558,3 +558,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - さらにV42 helperの`decision_scores`、`atlas_rules.request/fit_pairs/compare`を使い、Kimi posteriorなしの同一OOF prompt foldsでATLAS後段を適用。ATLAS後BAはprimary`.744678`（前段比`+.004454`）、independent confirmation`.744305`（`+.002970`）。各split 5-fold・全foldでpair変更gate pass。primaryは3/5 fold、confirmationは5/5 foldでfold BAが改善。paired prompt bootstrap（2,000 resamples, seed`20261221`）95% CIはprimary`[0,+.008927]`（nonpositive率`.026`）、confirmation`[-.002585,+.008519]`（`.134`）で両方0を含むため、頑健な改善とは結論しない。
 - 実装: `scripts/evaluate_v42_v1_glm_kimi_queue_oof.py`（Sinkhornオプション）と`evaluate_v42_atlas_proxy_oof.py`。評価report・OOFは`artifacts/public-stack-local-validation-v1/v1-glm-kimi-queue-proxy-fold-sinkhorn30/`、`v42-atlas-after-glm-proxy-oof/`。最初の起動は共有venvにLightGBMがなく評価前に終了。既存の隔離packageを`PYTHONPATH`で使って完了し、共有venvは変更しなかった。
 - 解釈・リスク：これはV42の後段構造・Sinkhorn・ATLASルールを公開OOFで再現したprompt-grouped proxy。baseはfive-reader fold-fitted proxyであり、Kimi posteriorも欠けるため、V42 exact output agreementは未達。`.744678/.744305`をLB予測や提出判断へ直接外挿しない。
+
+## Kimi probeのcached subset接続確認（2026-12-21 18:44 JST）
+
+- 既存のHost142 Kimi layer-69 checkpointから`done=64/2699`のfloat16 state（64×7168）を読み、公開V42 `kimi_plan.probe_logits` と `kprobe_d9_69_c01.npz` をCPUで適用。有限な64×18 logitsが得られ、16クラスにargmaxが分布。小artifactは`artifacts/public-stack-local-validation-v1/kimi-local/kprobe64-logits.npz`。
+- これはprobe入力/出力の接続smokeだけ。保存probeは1組でfold固有OOF重みではないため、この64行のBAは報告せず、prompt-grouped評価にも混ぜない。全件layer-69推論は既測定約133h見込みのまま再開しない。Kimi込みStage1 exact gateは未達。
