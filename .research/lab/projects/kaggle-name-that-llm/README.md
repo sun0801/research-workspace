@@ -18,16 +18,16 @@ last_updated: 2026-12-21
 
 ## 現在の状況
 
-- **目標・境界**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。12/21 20:18 JST公式Leaderboardで自チーム`.756`・357位、rank 535/1,070はともに`.754`（同点あり）、首位`.844`。締切は2027-01-14 23:59 UTC。[公式状況](experiments/2026-12-21-official-competition-status.md)
+- **目標・境界**: Private銅以上。Public`.746`超は銅圏に余裕を作る暫定目安。12/21 23:05 JST公式Leaderboardで自チーム`.756`・406位、銀境界rank535`.755`、銅境界rank1,070`.754`、首位`.844`。締切は2027-01-14 23:59 UTC。[公式状況](experiments/2026-12-21-official-competition-status.md)
 - **Public best**: V22 ref`60195595`の`.756`（20:18 JST確認）。ref`60117685`は`.754`、ref`60095525`は`.747`。12/21のref`60176252`は`.740`で失敗、同版/同recipeは再提出しない。[V22](experiments/2026-12-21-lightning-v22-cross-family-trial.md) · [vkmxoa](experiments/2026-12-19-vkmxoa-0789-cluster-trial.md) · [HHHHYc](experiments/2026-12-21-hhhhhhyc-0756-private-trial.md)
-- **次候補**: Lightning V26 + TF-IDF panel assignmentはprivate push済み、remote slug `suntree0801/private-lightning-v26-panel-assignment` が`QUEUED`。previewの`COMPLETE`と出力を確認してからfull scoringへ進む。[V22](experiments/2026-12-21-lightning-v22-cross-family-trial.md) · [V26](experiments/2026-12-21-lightning-v26-verified-trial.md)
+- **採点待ち**: V26 previewは`COMPLETE`で3行format outputを検査済み。full-scoring ref`60222825`は23:05 JSTに`PENDING`、当日2/5。次のstatus確認は30分後。[V22](experiments/2026-12-21-lightning-v22-cross-family-trial.md) · [V26](experiments/2026-12-21-lightning-v26-verified-trial.md)
 - **V26 proxy screen**: 確率objectiveのheld-out prompt foldsでBA`.796925→.883627`（`+.086701`、5 folds・18 class recallすべて改善、prompt bootstrap 95% CI `[+.07152,+.10153]`）。旧`.902168`等はraw log-probability目的のため訂正。V26 exact OOF/testではなく、test.csvは公開3行previewで精度未検証。[試行ログ](experiments/2026-12-21-lightning-v26-verified-trial.md)
 - **Qwen grouping screen**: Host142 GPU0の2,699-row inference完了（6m36s, peak10,281 MiB, exit0）。Prompt-grouped BAはargmax`.796925`、TF-IDF`.883627`、Qwen grouping`.898829`（差`+.015203`、全5 folds正、prompt-bootstrap 95% CI `[+.007407,+.023704]`）。公開stack OOF proxyのみでV26 exact/testではない。[試行ログ](experiments/2026-12-21-lightning-v26-verified-trial.md) · [spec](specs/2026-12-21-qwen-embedding-panel-group-screen-spec.md)
 - **Dennis v42 local validation**: V42 Sinkhorn`.30/.35` + V1 GLM + 公開ATLAS rulesのprompt-grouped proxy BAはprimary`.740224→.744678`、independent confirmation`.741335→.744305`。Bootstrap CIは両splitで0を含む。Kimi probe smokeは64件のみ。公開Kimi cacheは全18行が揃うpromptが2/150、V42 Kaggle出力も3行previewのみで、exact agreement未達。全件Kimi抽出は約133h見込みで再開しない。[validation log](experiments/2026-12-19-public-stack-local-validation.md)
 - **Other proxy screens**: Hendrichscullen `.7969252→.7980363`（alpha`.05`）は独立確認なしで保留。Valter CC0 cross-fit差`.000741`でfold差不揃い、提出不使用。[validation](experiments/2026-12-19-public-stack-local-validation.md)
 - **Candidate/runtime history**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine/Kaliden/Aikh`.44`は9h超、V27+Native Q8は原因未確定generic error。同版再提出なし。[照合](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **公開監査**: 12/21の複数Notebook/Discussionを(b)/(c)判定。詳細は[監査ログ](experiments/2026-12-21-source-audit-log.md)と[12/20ログ](experiments/2026-12-20-source-audit-log.md)。
-- **枠・条件**: Kaggle GPU quotaは20:18 JST確認で29.94/30h、refresh 12/26 09:00 JST。rate guardは20:18 JSTで5h 28%、weekly 51%。12/21提出は1/5（V22完了）。offline・9h・Rules 6(a)を維持。有料API/データは使わない。
+- **枠・条件**: Kaggle GPU quotaは23:04 JST確認で29.93/30h、refresh 12/26 09:00 JST。rate guardは23:04 JSTで5h 100%、weekly 46%。12/21提出は2/5（V22完了、V26採点待ち）。offline・9h・Rules 6(a)を維持。有料API/データは使わない。
 - **最終提出**: 1/10に採点成功済みPublic bestと誤り方の異なる候補を選び、Rules勝者・失格条件の原文、ref・理由・リスクを記録する。
 - **Stage1/Native Q8**: Public`.756`が`.746`を超えたためlocal validationは裏で継続。Native Q8は12/26 23:59 JSTまでに実推論・相補性・9h内見込みが揃わなければ打ち切り。再開時は短いspecを書く。
 - **提出・監査の過去記録**: [12/16公式状況](experiments/2026-12-16-official-competition-status.md)、[12/14](experiments/2026-12-14-source-audit-log.md)、[12/15](experiments/2026-12-15-source-audit-log.md)、[12/16](experiments/2026-12-16-source-audit-log.md)参照。
