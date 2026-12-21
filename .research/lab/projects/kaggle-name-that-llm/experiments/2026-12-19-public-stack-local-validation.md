@@ -574,3 +574,8 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 - 既存`inputs/kimi-public-v1/kimi_k3_train_scores.npz`を`run_report.json`と実装で照合。これはKimi-K3のtoken-level `(logprob, entropy, E[logp^2], rank)`で、V42 `probe_logits` のlayer-69 hidden-state由来18-class logitsとは別形式。IDはtrain 2,699行中1,934行に一致する。
 - `prompt_id`で集計すると150群中、全18行のcacheが揃うのは2群（36行）だけ。残り148群は部分coverageで、完全prompt group assignmentのBA評価には使えない。
 - 判断：この公開cacheはtoken-likelihood proxyの参考にはなるが、V42 exact intermediate scoreや全prompt Stage1 gateを置き換えない。Stage1の完全Kimi pathは引き続き未達とし、部分promptだけのBAを全体結果として報告しない。
+
+## Stage1 gate auditとStage2への利用判断（2026-12-21 19:51 JST）
+
+- Stage1のBA差は公開五reader OOF proxy上で算出済みだが、同一中間入力でKaggle V42の出力を照合する条件は未達。原因は、保存済みKaggle出力が3行previewだけで、公開cacheにもV42のKimi layer-69 18-class logitsがなく、全件抽出は約133h見込みであること。
+- Stage2への利用判断：現proxyは誤り分析・仮説の絞り込みに限って参考にできる。baseがV42 exactではなく、独立confirmationのpaired-bootstrap区間も0を含むため、Stage2候補の採用判定やKaggle予測効果の見積もりには使わない。Stage1のexact gateを満たしたとは扱わず、新しい同一入力データがないまま大規模Kimi抽出を再開しない。12/23にこの範囲を狭めるか終了するか再判断する。
