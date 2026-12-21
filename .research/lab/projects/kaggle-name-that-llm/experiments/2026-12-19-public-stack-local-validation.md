@@ -568,3 +568,9 @@ tags: [public-stack, local-validation, prompt-grouped, dennis-v42]
 
 - `.cache/public-notebooks/dennis-v42-20261216/output-v42/` と `output-v43/` の `submission.parquet` を、実行ログと `variant-proof.json` を合わせて確認。両方とも `visible_preview=true` の3行で、session logに `Public example only.` と明記され、parquet内容も一致した。これは形式確認用のpreviewであり、V42の全test推論出力・中間スコアではないため、ローカル後段との予測一致gateには使えない。
 - 判断：Stage1のBA proxy比較は有効なまま、Kaggle出力とのexact agreementは未達。より広い同一入力の中間スコアまたは予測が取得できるまでは、proxyとexact再現を区別して扱う。
+
+## 公開Kimi token-likelihood cacheのprompt coverage（2026-12-21 19:02 JST）
+
+- 既存`inputs/kimi-public-v1/kimi_k3_train_scores.npz`を`run_report.json`と実装で照合。これはKimi-K3のtoken-level `(logprob, entropy, E[logp^2], rank)`で、V42 `probe_logits` のlayer-69 hidden-state由来18-class logitsとは別形式。IDはtrain 2,699行中1,934行に一致する。
+- `prompt_id`で集計すると150群中、全18行のcacheが揃うのは2群（36行）だけ。残り148群は部分coverageで、完全prompt group assignmentのBA評価には使えない。
+- 判断：この公開cacheはtoken-likelihood proxyの参考にはなるが、V42 exact intermediate scoreや全prompt Stage1 gateを置き換えない。Stage1の完全Kimi pathは引き続き未達とし、部分promptだけのBAを全体結果として報告しない。
