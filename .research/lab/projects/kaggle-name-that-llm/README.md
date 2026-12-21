@@ -27,7 +27,7 @@ last_updated: 2026-12-21
 - **関連proxy screen**: Hendrichscullen style+TF-IDF+LightGBMはstrong-stack v2 prompt folds上で`.7969252→.7980363`（alpha`.05`）だが、Stage1のexact v42 gate未達・楽観cache上の単一探索で独立確認なし。Stage2候補として採用せず保留。 Valter CC0 independent OOF referenceのouter-fold cross-fitは`.796925→.797666`（差`.000741`）でfold差が不揃い、系列定義も不明瞭なため提出には使わない。[検証](experiments/2026-12-19-public-stack-local-validation.md) · [12/21監査](experiments/2026-12-21-source-audit-log.md)
 - **Qwen class-LM pilot**: CC0 adapter + official Qwen3-4B reference gate failed: 8/8 argmax一致だが最大確率差`.06394`が許容`.05`超過。64-row pilot/OOF/previewは実施せず、GPU解放済み。[spec](specs/2026-12-20-claude-classlm-4b-addon-spec.md) · [検証ログ](experiments/2026-12-19-public-stack-local-validation.md)
 - **比較用OOF**: CC0 `tbn12321/ntl-stack-oof` v2をtrain IDs・prompt foldと照合。2,699行・5 folds・BA`.796925`。README報告LB`.758`に対応するNotebook/refは未特定。combinerのみOOFで約`.04` optimisticとの注意があるため、順位付け用の補助screenに限る。[監査](experiments/2026-12-20-source-audit-log.md)
-- **運用枠**: 12/20 UTCの提出は0/5（5件利用可）。Kaggle GPU quotaは29.97/30.00h、次回refreshは12/26 09:00 JST。rate guardは12/21 09:54 JST確認で5h残88%、weekly残75%。
+- **運用枠**: 12/20 UTCの提出は0/5（5件利用可）。Kaggle GPU quotaは29.97/30.00h、次回refreshは12/26 09:00 JST。rate guardは12/21 10:40 JST確認で5h残86%、weekly残74%。
 - **継続条件**: 12/23までにPublic`.746`超の版がなければ、この検証から段階2（手元で効果を確かめた改善）を主作業へ切り替える。
 - **Native Q8**: 12/26 23:59 JSTまでに実推論・相補性・9h内完走見込みが揃わなければ打ち切る。再開時は短いspecを書く。
 - **運用**: rate guard・週次GPU枠・実行中ref・UTC日次5件・offline/9h・Rules 6(a)を維持。有料API/データ、非公開データは使わない。
