@@ -27,7 +27,7 @@ last_updated: 2026-12-21
 - **Other proxy screens**: Hendrichscullen `.7969252→.7980363`（alpha`.05`）は独立確認なしで保留。Valter CC0 cross-fit差`.000741`でfold差不揃い、提出不使用。[validation](experiments/2026-12-19-public-stack-local-validation.md)
 - **Candidate/runtime history**: Dennis`.744`、Kozy V51`.741`、Aikh v38`.743`。V65-refine/Kaliden/Aikh`.44`は9h超、V27+Native Q8は原因未確定generic error。同版再提出なし。[照合](experiments/2026-12-19-submission-runtime-reconciliation.md)
 - **公開監査**: 12/21の複数Notebook/Discussionを(b)/(c)判定。詳細は[監査ログ](experiments/2026-12-21-source-audit-log.md)と[12/20ログ](experiments/2026-12-20-source-audit-log.md)。
-- **枠・条件**: Kaggle GPU quotaの前回確認は29.97/30h、refresh 12/26 09:00 JST。rate guardは17:59 JSTで5h 100%、weekly 62%。offline・9h・Rules 6(a)・日次5件を維持。有料API/データは使わない。
+- **枠・条件**: Kaggle GPU quotaは18:45 JST確認で29.94/30h、refresh 12/26 09:00 JST。rate guardは18:35 JSTで5h 96%、weekly 61%。12/21提出は1/5（V22 ref60195595採点待ち）。offline・9h・Rules 6(a)を維持。有料API/データは使わない。
 - **最終提出**: 1/10に採点成功済みPublic bestと誤り方の異なる候補を選び、Rules勝者・失格条件の原文、ref・理由・リスクを記録する。
 - **Stage1/Native Q8**: Public`.754`が`.746`を超えたためlocal validationは裏で継続。Native Q8は12/26 23:59 JSTまでに実推論・相補性・9h内見込みが揃わなければ打ち切り。再開時は短いspecを書く。
 - **提出・監査の過去記録**: [12/16公式状況](experiments/2026-12-16-official-competition-status.md)、[12/14](experiments/2026-12-14-source-audit-log.md)、[12/15](experiments/2026-12-15-source-audit-log.md)、[12/16](experiments/2026-12-16-source-audit-log.md)参照。
