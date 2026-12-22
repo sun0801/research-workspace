@@ -35,3 +35,9 @@ tags: [kaggle, permissive, wellkilo, kimi, atlas]
 
 - Polling (2026-12-22 10:08 JST): the scheduled 30-minute poll returned `PENDING` for ref `60238431`; no score/output change. Started the next combined `sleep 1800` + filtered submission query.
 - Third-party score evidence (2026-12-22 10:13 JST): Hazard's public reproduction note reports its private scoring ref `60227663` at `.757`. Source inspection finds 35/35 code cells identical across Hazard v1, Wellkilo v2, and our offline lbjyang mirror. The public output available to inspect is only a 3-row preview, and Kaggle denied access to Hazard's private kernel; therefore the score/ref and under-9h run are reported claims, not independently inspected artifacts. This supports the already-running one-time full-score test `60238431`; no duplicate was started.
+
+- Polling (2026-12-22 10:39 JST): scheduled 30-minute poll returned `PENDING` for ref `60238431`; the score remains unavailable. Started the next single `sleep 1800` + filtered status query.
+
+- Polling (2026-12-22 11:10 JST): scheduled poll returned `PENDING` for `60238431`; no score or status change. Started the next combined 30-minute sleep and filtered query.
+
+- Polling (2026-12-22 11:40 JST): scheduled 30-minute poll returned `PENDING` for `60238431`; no score change. Started the next combined `sleep 1800` + filtered status query.
