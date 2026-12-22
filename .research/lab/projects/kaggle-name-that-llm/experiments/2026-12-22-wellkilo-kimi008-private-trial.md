@@ -46,3 +46,5 @@ tags: [kaggle, permissive, wellkilo, kimi, atlas]
 
 - Polling (2026-12-22 12:10 JST): scheduled 30-minute poll returned `PENDING` for ref `60238431`; no score is available. Started the next combined sleep and filtered status query.
 - Additional lineage check (2026-12-22 12:13 JST): Alex Chilton's public version history reports another private Wellkilo `.757` scoring ref `60232841`; its own accessible output is only a 3-row preview. This supports the one-time Kimi `.08` trial but supplies no separately inspectable runtime or score artifact, so ref `60238431` remains the only active test.
+
+- Polling (2026-12-22 12:40 JST): scheduled poll returned `PENDING` for `60238431`; no score/status change. Started the next single `sleep 1800` plus filtered submission query.
