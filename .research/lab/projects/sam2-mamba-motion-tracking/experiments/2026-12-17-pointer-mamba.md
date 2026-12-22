@@ -382,3 +382,10 @@ GT の枠のうち、同じフレームに IoU 0.5 以上の予測の枠（ID �
 
 - 141 の tmux `ptr_post_141g0`・`ptr_post_141g1b`・`ptr_post_141g2b` は、仕事を終えた（12/19 00:05・00:17・00:10 に `worker done`）ときに自分で閉じた。141・142 とも、このジョブの tmux セッション・残ったプロセス（PPID 1 の DataLoader）はない。GPU の使用の登録もすべて外した。
 - worktree `_ptr`（141・142）は、まだ消していない。pointer案の実装（`pointer_trainer.py`・`sam2_pointer.py`・`pointer_mamba.py`・設定 `ptr_*.yaml` などの未追跡ファイル17個と、5ファイルの変更）が未コミットのまま worktree の中にしかないため。コミットするか、本体へ移すかをユーザーに確認してから片付ける。
+
+## worktree `_ptr` の片付け（12/22 19:40〜19:45、枠拡張の spec の「別に行う片付け」、12/19 ユーザー決定）
+
+- 142 の `_ptr`（ブランチ `feat/pointer-mamba`）の未コミットの実装（変更5ファイル・新しいファイル17個。141 の `_ptr` と md5 で全部一致）を、コミット `3cc3eef` にした（push しない）。
+- ignore されたファイルの照合：`checkpoints/sam2.1_hiera_small.pt` と `runs/mose_temporal_mamba_20260930` は本体へのリンク、`results` は本体の `results/` へのリンク（結果は本体にある）。`comet_logs/` は本体になかった（142 は68個、141 は94個）ので、本体の `comet_logs/` へ写し、`cmp` で全部一致を確かめた。
+- 142：`git worktree remove` で消した。
+- 141（detached、`7c18048`）：142 から `3cc3eef` を fetch し、worktree の変更・新しいファイルがすべてそのコミットと同じであることを確かめてから、`git worktree remove --force` で消した。141 の本体（`dev`、`7c18048`）は動かしていない。
