@@ -41,3 +41,8 @@ tags: [kaggle, permissive, wellkilo, kimi, atlas]
 - Polling (2026-12-22 11:10 JST): scheduled poll returned `PENDING` for `60238431`; no score or status change. Started the next combined 30-minute sleep and filtered query.
 
 - Polling (2026-12-22 11:40 JST): scheduled 30-minute poll returned `PENDING` for `60238431`; no score change. Started the next combined `sleep 1800` + filtered status query.
+
+- Resource recheck (2026-12-22 11:51 JST): `codex_rate_limit.py --guard 15` passed (5h 98%, weekly 42%); authenticated `kaggle quota` shows GPU 29.91/30h, refresh 2026-12-26 09:00 JST.
+
+- Polling (2026-12-22 12:10 JST): scheduled 30-minute poll returned `PENDING` for ref `60238431`; no score is available. Started the next combined sleep and filtered status query.
+- Additional lineage check (2026-12-22 12:13 JST): Alex Chilton's public version history reports another private Wellkilo `.757` scoring ref `60232841`; its own accessible output is only a 3-row preview. This supports the one-time Kimi `.08` trial but supplies no separately inspectable runtime or score artifact, so ref `60238431` remains the only active test.
