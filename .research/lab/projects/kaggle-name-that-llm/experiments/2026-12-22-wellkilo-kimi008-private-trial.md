@@ -30,3 +30,8 @@ tags: [kaggle, permissive, wellkilo, kimi, atlas]
 - Polling運用（2026-12-22 08:40 JST）: 時刻だけを見るターンを挟まず、`sleep 1800` の直後に認証済み提出一覧を1回取得する単一プロセスで待機中。通常sandboxは既知のbwrap loopback制限で起動失敗したため、既存プロセスを重複起動せず状態確認のみsandbox外で行った。
 
 - Polling (2026-12-22 09:06 JST): started the next single process as `sleep 1800` followed by one authenticated submission-list query filtered to ref `60238431`; do not query early. The targeted recovery query was needed only because the preceding full output was truncated.
+
+- Polling (2026-12-22 09:38 JST): next 30-minute authenticated poll completed with ref `60238431` still `PENDING`; no score/output change. A fresh single `sleep 1800` + filtered status query is now running.
+
+- Polling (2026-12-22 10:08 JST): the scheduled 30-minute poll returned `PENDING` for ref `60238431`; no score/output change. Started the next combined `sleep 1800` + filtered submission query.
+- Third-party score evidence (2026-12-22 10:13 JST): Hazard's public reproduction note reports its private scoring ref `60227663` at `.757`. Source inspection finds 35/35 code cells identical across Hazard v1, Wellkilo v2, and our offline lbjyang mirror. The public output available to inspect is only a 3-row preview, and Kaggle denied access to Hazard's private kernel; therefore the score/ref and under-9h run are reported claims, not independently inspected artifacts. This supports the already-running one-time full-score test `60238431`; no duplicate was started.
