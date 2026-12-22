@@ -1,0 +1,129 @@
+# gt_input_check.py の出力（2026-12-21、142 の GPU 1 = RTX PRO 4500 Blackwell）
+
+## check（照合）
+device: NVIDIA RTX PRO 4500 Blackwell (CUDA_VISIBLE_DEVICES=1) host 142-X10DAi
+motion cfg: {'ckpt_path': '/mnt/HDD10TB-2/aburatani/2025_09_aburatani_Mamba_Trackers/ssm_tracker/saved_ckpts/mamba_stateful_dancetrack/epoch100.pth', 'enable_time_thresh': 5, 'max_window': 12, 'scale_factor': 1.0, 'd_model': 256, 'd_state': 16, 'num_layers': 3, 'd_conv': 4, 'expand': 2, 'max_inference_seqlen': 2048, 'delta_clip': 0.1}
+[INFO] Loaded exact MambaStateful checkpoint: /mnt/HDD10TB-2/aburatani/2025_09_aburatani_Mamba_Trackers/ssm_tracker/saved_ckpts/mamba_stateful_dancetrack/epoch100.pth
+direct model loaded strict: <All keys matched successfully>
+check seq dancetrack0004 obj 0 frames 60 W 1920.0 H 1080.0
+token[0] (wrapper)        : [0.4427083432674408, 0.5277777910232544, 0.07708333432674408, 0.34259259700775146]
+token[0] (gen_traj_data式): [0.442708, 0.527778, 0.077083, 0.342593]
+  n=30: 状態持ち越し delta [-0.035999998450279236, -0.025800000876188278, -0.1535000056028366, -0.026499999687075615] / 窓11の作り直し delta [-0.0544000007212162, -0.018699999898672104, -0.19529999792575836, -0.04619999974966049]
+compared 56 steps: max |delta(包み, 状態持ち越し) - delta(直接, 全token並列)| = 3.934e-06 (×50 の尺度)
+  max |予測box(包み) - 予測box(直接delta・手で戻す)| = 1.266e-04 px
+  参考 n=30: max |delta(状態持ち越し) - delta(直近11 token の作り直し)| = 4.172e-02
+motion forward dtypes: {'torch.float32': 56}
+
+## run val train
+device: NVIDIA RTX PRO 4500 Blackwell (CUDA_VISIBLE_DEVICES=1) host 142-X10DAi
+motion cfg: {'ckpt_path': '/mnt/HDD10TB-2/aburatani/2025_09_aburatani_Mamba_Trackers/ssm_tracker/saved_ckpts/mamba_stateful_dancetrack/epoch100.pth', 'enable_time_thresh': 5, 'max_window': 12, 'scale_factor': 1.0, 'd_model': 256, 'd_state': 16, 'num_layers': 3, 'd_conv': 4, 'expand': 2, 'max_inference_seqlen': 2048, 'delta_clip': 0.1}
+[INFO] Loaded exact MambaStateful checkpoint: /mnt/HDD10TB-2/aburatani/2025_09_aburatani_Mamba_Trackers/ssm_tracker/saved_ckpts/mamba_stateful_dancetrack/epoch100.pth
+  val 1/25 dancetrack0004: segs 28 recs 4558 14s
+  val 2/25 dancetrack0005: segs 14 recs 9283 26s
+  val 3/25 dancetrack0007: segs 31 recs 18723 52s
+  val 4/25 dancetrack0010: segs 20 recs 25732 71s
+  val 5/25 dancetrack0014: segs 139 recs 38248 104s
+  val 6/25 dancetrack0018: segs 30 recs 41153 111s
+  val 7/25 dancetrack0019: segs 44 recs 57613 156s
+  val 8/25 dancetrack0025: segs 26 recs 64666 175s
+  val 9/25 dancetrack0026: segs 185 recs 68474 184s
+  val 10/25 dancetrack0030: segs 8 recs 76038 204s
+  val 11/25 dancetrack0034: segs 108 recs 87072 233s
+  val 12/25 dancetrack0035: segs 52 recs 92283 247s
+  val 13/25 dancetrack0041: segs 353 recs 108668 288s
+  val 14/25 dancetrack0043: segs 53 recs 110290 292s
+  val 15/25 dancetrack0047: segs 23 recs 119677 317s
+  val 16/25 dancetrack0058: segs 18 recs 130709 348s
+  val 17/25 dancetrack0063: segs 38 recs 138285 368s
+  val 18/25 dancetrack0065: segs 8 recs 141782 377s
+  val 19/25 dancetrack0073: segs 25 recs 150227 401s
+  val 20/25 dancetrack0077: segs 9 recs 161045 430s
+  val 21/25 dancetrack0079: segs 21 recs 175547 470s
+  val 22/25 dancetrack0081: segs 98 recs 194258 520s
+  val 23/25 dancetrack0090: segs 117 recs 207283 555s
+  val 24/25 dancetrack0094: segs 178 recs 218854 585s
+  val 25/25 dancetrack0097: segs 17 recs 223505 597s
+  val done 604s
+
+==== val: 25 系列, 予測した枠 223505, NaN の枠 0, 差分が clip（|δ/50|>0.1）された枠 2
+集計                                                  枠    予測IoU   ≥0.5    ゼロIoU   ≥0.5    等速IoU    窓IoU    予測>ゼロ    予測=ゼロ
+(a) 全枠                                         223505   0.8964  99.8%   0.9089  99.8%   0.9059  0.8997    37.3%     2.7%
+(b) Mamba の差分あり（5 token 以上）                    217437   0.8969  99.8%   0.9097  99.8%   0.9068  0.8997    38.4%     0.0%
+(b1) うち token 5–11（学習の窓の長さ以内）                    8689   0.8825  99.8%   0.8889  99.8%   0.8829  0.8825    44.5%     0.0%
+(b2) うち token 12–100                            57934   0.8971  99.7%   0.9044  99.8%   0.9007  0.8969    43.7%     0.0%
+(b3) うち token 101 以上                           150814   0.8977  99.8%   0.9130  99.9%   0.9105  0.9018    36.0%     0.0%
+(b4) (b) のうち動きゼロ IoU < 0.8（動きが大きい）              20644   0.7547  98.0%   0.7227  98.2%   0.7763  0.7666    69.7%     0.0%
+(b5) (b) のうち動きゼロ IoU ≥ 0.8                     196793   0.9119 100.0%   0.9293 100.0%   0.9204  0.9137    35.1%     0.0%
+
+-- 系列ごとの差の平均（paired bootstrap 10,000回・seed 123、95%区間、0より大きい系列の数 / 25）
+- (a) 予測 − 動きゼロ                           : -0.0130 [-0.0160, -0.0101]（1/25 系列で正）
+- (b) 予測 − 動きゼロ                           : -0.0133 [-0.0164, -0.0103]（1/25 系列で正）
+- (b) 等速 − 動きゼロ                           : -0.0018 [-0.0046, +0.0010]（11/25 系列で正）
+- (b) 窓の作り直し − 動きゼロ                       : -0.0109 [-0.0145, -0.0073]（4/25 系列で正）
+- (b) 予測（状態持ち越し）− 窓の作り直し                  : -0.0025 [-0.0035, -0.0014]（5/25 系列で正）
+- (b1) 予測 − 動きゼロ（token 5–11）              : -0.0091 [-0.0137, -0.0047]（4/25 系列で正）
+- (b3) 予測 − 動きゼロ（token 101 以上）            : -0.0150 [-0.0185, -0.0111]（1/25 系列で正）
+- (b4) 予測 − 動きゼロ（ゼロ IoU < 0.8）            : +0.0321 [+0.0269, +0.0378]（25/25 系列で正）
+[val 606s] motion forward dtypes: {'torch.float32': 217496}
+  train 1/40 dancetrack0001: segs 10 recs 4902 13s
+  train 2/40 dancetrack0002: segs 56 recs 14103 38s
+  train 3/40 dancetrack0006: segs 63 recs 24599 72s
+  train 4/40 dancetrack0008: segs 64 recs 31385 91s
+  train 5/40 dancetrack0012: segs 121 recs 44296 127s
+  train 6/40 dancetrack0015: segs 28 recs 54988 157s
+  train 7/40 dancetrack0016: segs 65 recs 67536 191s
+  train 8/40 dancetrack0020: segs 169 recs 87541 245s
+  train 9/40 dancetrack0023: segs 54 recs 100512 280s
+  train 10/40 dancetrack0024: segs 16 recs 105008 293s
+  train 11/40 dancetrack0027: segs 46 recs 108407 302s
+  train 12/40 dancetrack0029: segs 9 recs 116284 325s
+  train 13/40 dancetrack0032: segs 27 recs 119617 334s
+  train 14/40 dancetrack0033: segs 39 recs 125815 351s
+  train 15/40 dancetrack0037: segs 27 recs 134093 374s
+  train 16/40 dancetrack0039: segs 31 recs 140154 391s
+  train 17/40 dancetrack0044: segs 312 recs 153231 425s
+  train 18/40 dancetrack0045: segs 121 recs 168940 469s
+  train 19/40 dancetrack0049: segs 34 recs 178408 495s
+  train 20/40 dancetrack0051: segs 11 recs 189205 525s
+  train 21/40 dancetrack0052: segs 23 recs 193644 538s
+  train 22/40 dancetrack0053: segs 25 recs 199573 554s
+  train 23/40 dancetrack0055: segs 53 recs 205340 570s
+  train 24/40 dancetrack0057: segs 18 recs 208326 578s
+  train 25/40 dancetrack0061: segs 5 recs 214336 595s
+  train 26/40 dancetrack0062: segs 6 recs 220557 613s
+  train 27/40 dancetrack0066: segs 5 recs 226562 629s
+  train 28/40 dancetrack0068: segs 11 recs 232553 646s
+  train 29/40 dancetrack0069: segs 17 recs 240795 669s
+  train 30/40 dancetrack0072: segs 22 recs 246678 686s
+  train 31/40 dancetrack0074: segs 46 recs 251936 700s
+  train 32/40 dancetrack0075: segs 19 recs 257359 715s
+  train 33/40 dancetrack0080: segs 16 recs 269383 749s
+  train 34/40 dancetrack0082: segs 42 recs 281711 782s
+  train 35/40 dancetrack0083: segs 43 recs 296662 823s
+  train 36/40 dancetrack0086: segs 35 recs 306123 849s
+  train 37/40 dancetrack0087: segs 51 recs 316771 878s
+  train 38/40 dancetrack0096: segs 49 recs 332509 922s
+  train 39/40 dancetrack0098: segs 80 recs 340855 944s
+  train 40/40 dancetrack0099: segs 53 recs 347008 961s
+  train done 971s
+
+==== train: 40 系列, 予測した枠 347008, NaN の枠 0, 差分が clip（|δ/50|>0.1）された枠 123
+集計                                                  枠    予測IoU   ≥0.5    ゼロIoU   ≥0.5    等速IoU    窓IoU    予測>ゼロ    予測=ゼロ
+(a) 全枠                                         347008   0.9044  99.9%   0.8939  99.7%   0.8914  0.9274    49.6%     2.1%
+(b) Mamba の差分あり（5 token 以上）                    339725   0.9052 100.0%   0.8944  99.7%   0.8919  0.9274    50.7%     0.0%
+(b1) うち token 5–11（学習の窓の長さ以内）                   11070   0.9135 100.0%   0.8816  99.6%   0.8807  0.9135    62.4%     0.0%
+(b2) うち token 12–100                            93031   0.9163 100.0%   0.8940  99.6%   0.8913  0.9274    57.3%     0.0%
+(b3) うち token 101 以上                           235624   0.9004 100.0%   0.8952  99.8%   0.8926  0.9280    47.5%     0.0%
+(b4) (b) のうち動きゼロ IoU < 0.8（動きが大きい）              46678   0.8191  99.7%   0.7187  97.9%   0.7751  0.8665    89.4%     0.0%
+(b5) (b) のうち動きゼロ IoU ≥ 0.8                     293047   0.9189 100.0%   0.9224 100.0%   0.9105  0.9371    44.5%     0.0%
+
+-- 系列ごとの差の平均（paired bootstrap 10,000回・seed 123、95%区間、0より大きい系列の数 / 40）
+- (a) 予測 − 動きゼロ                           : +0.0135 [+0.0085, +0.0190]（35/40 系列で正）
+- (b) 予測 − 動きゼロ                           : +0.0138 [+0.0087, +0.0195]（35/40 系列で正）
+- (b) 等速 − 動きゼロ                           : -0.0022 [-0.0057, +0.0011]（14/40 系列で正）
+- (b) 窓の作り直し − 動きゼロ                       : +0.0374 [+0.0305, +0.0451]（40/40 系列で正）
+- (b) 予測（状態持ち越し）− 窓の作り直し                  : -0.0236 [-0.0263, -0.0210]（0/40 系列で正）
+- (b1) 予測 − 動きゼロ（token 5–11）              : +0.0343 [+0.0269, +0.0418]（38/40 系列で正）
+- (b3) 予測 − 動きゼロ（token 101 以上）            : +0.0084 [+0.0040, +0.0133]（26/40 系列で正）
+- (b4) 予測 − 動きゼロ（ゼロ IoU < 0.8）            : +0.1020 [+0.0931, +0.1109]（40/40 系列で正）
+[train 974s] motion forward dtypes: {'torch.float32': 557308}
